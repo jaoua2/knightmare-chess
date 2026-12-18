@@ -26,4 +26,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: knightmare-chess-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: knightmare-chess/android/app/build/outputs/apk/debug/*.apk
