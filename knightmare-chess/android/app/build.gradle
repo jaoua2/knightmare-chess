@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.knightmare.chess'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.knightmare.chess'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    // The game engine and the game page are shared with the computer server:
+    // they are copied in from the folder above this one at build time.
+    sourceSets {
+        main {
+            java.srcDirs += "$buildDir/generated/engine"
+            assets.srcDirs += "$buildDir/generated/web"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug   // lets you install the release build directly; use your own key before publishing
+        }
+    }
+}
+
+def syncShared = tasks.register('syncShared') {
+    def engine = file("$rootDir/../Engine.java")
+    def page = file("$rootDir/../index.html")
+    inputs.files(engine, page)
+    outputs.dir("$buildDir/generated")
+    doLast {
+        def out = file("$buildDir/generated/engine/com/knightmare/chess/Engine.java")
+        out.parentFile.mkdirs()
+        out.setText("package com.knightmare.chess;\n" + engine.getText('UTF-8'), 'UTF-8')
+        def web = file("$buildDir/generated/web/index.html")
+        web.parentFile.mkdirs()
+        web.setText(page.getText('UTF-8'), 'UTF-8')
+    }
+}
+tasks.named("preBuild") { dependsOn(syncShared) }

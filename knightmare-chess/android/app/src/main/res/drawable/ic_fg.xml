@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A playing card with a pawn on it, inside the 108x108 adaptive-icon canvas -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- back card, tilted -->
+    <path android:fillColor="#5F8F93"
+        android:pathData="M44,30 L72,25 Q76,24.5 76.7,28.5 L83,66 Q83.6,70 79.6,70.7 L51.6,75.4 Q47.6,76 47,72 L40.6,34.5 Q40,30.6 44,30 Z" />
+    <!-- front card -->
+    <path android:fillColor="#E6DCCB"
+        android:pathData="M30,33 L60,33 Q64,33 64,37 L64,79 Q64,83 60,83 L30,83 Q26,83 26,79 L26,37 Q26,33 30,33 Z" />
+    <!-- pawn -->
+    <path android:fillColor="#FF5370"
+        android:pathData="M45,43 A6,6 0 1,1 44.99,43 Z M40,55 L50,55 L52.5,70 L37.5,70 Z M35,71 L55,71 Q57,71 57,73 L57,75 L33,75 L33,73 Q33,71 35,71 Z" />
+</vector>
