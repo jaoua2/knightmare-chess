@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Knightmare Chess</title>
+<title>Runic Chess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +58,8 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .pc.w{color:#fffaf2;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 3px 4px #0006}
 .pc.b{color:#1d0812;text-shadow:0 0 1px #fff8,0 3px 4px #0005}
 .pc.clone{opacity:.55;filter:drop-shadow(0 0 4px #b48cff)}
-.fxm{position:absolute;top:6%;right:6%;width:18%;height:18%;border-radius:50%;background:var(--acc);border:2px solid #fff;z-index:2}
+.fxm{position:absolute;top:6%;right:6%;width:18%;height:18%;border-radius:50%;background:var(--fc,var(--acc));border:2px solid #fff;z-index:2}
+.pc.glow{filter:drop-shadow(0 0 5px var(--fc)) drop-shadow(0 0 2px var(--fc))}
 .co{position:absolute;font-size:13px;font-weight:700;line-height:1;color:#22091acc}
 .co.f{right:4px;bottom:3px}.co.r{left:4px;top:3px}
 .sq.d .co{color:#f0ebe1cc}
@@ -71,15 +72,26 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .side{display:grid;gap:22px}
 section h2{font:600 22px/1.1 Cinzel,Georgia,serif;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
 section h2 small{font:400 15px 'Alegreya Sans',sans-serif;color:var(--mute)}
-.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.card{text-align:left;display:flex;flex-direction:column;gap:4px;padding:0 0 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(#41162f,#2c0c1f);overflow:hidden;min-height:150px;transition:transform .15s}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.card{--c:#d2b2c0;text-align:left;display:flex;flex-direction:column;gap:4px;padding:0 0 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(#41162f,#2c0c1f);overflow:hidden;min-height:150px;transition:transform .15s}
 .card>*{padding:0 12px}
-.card .ct{padding:6px 12px;font-size:13px;font-weight:700;background:var(--dk);color:#081e1b}
-.card.opp .ct{background:var(--acc);color:#2a0612}
-.card .cn{font:600 17px/1.15 Cinzel,Georgia,serif;margin-top:6px}
+.card .ct{padding:6px 12px;font-size:13px;font-weight:700;background:var(--c);color:#14101c;display:flex;justify-content:space-between;gap:6px}
+.card .cg{display:flex;align-items:center;gap:8px;margin-top:6px}
+.card .cg svg{flex:none}
+.card .ce{font-size:13px;line-height:1.3;color:var(--mute);border-top:1px dashed var(--line);padding-top:5px}
+.card .ce b{color:var(--c)}
+.card.emp{box-shadow:0 0 0 2px var(--c),0 0 26px color-mix(in srgb,var(--c) 55%,transparent)}
+.card .badge{font-size:12px;font-weight:700;color:#14101c;background:var(--gold);border-radius:999px;padding:1px 8px;align-self:flex-start;margin-left:12px}
+.card .rar{font-size:12px;color:var(--mute);text-transform:none}
+.reso{font-size:15px;color:var(--mute);margin:-4px 0 10px}
+.reso b{font-family:Cinzel,serif}
+.sq .pit{position:absolute;inset:8%;border-radius:22%;background:radial-gradient(circle at 50% 45%,#000 0%,#0c0712 55%,#3fd5e8 140%);box-shadow:inset 0 0 0 2px #3fd5e8aa}
+.opph{display:flex;flex-wrap:wrap;gap:6px}
+.opph span{font-size:14px;padding:3px 10px;border-radius:999px;border:1px solid var(--c);color:var(--ink)}
+.card .cn{font:600 17px/1.15 Cinzel,Georgia,serif;color:var(--c)}
 .card .cx{font-size:14px;line-height:1.35}
 .card .cw{margin-top:auto;font-size:13px;color:var(--mute);font-style:italic}
-.card.ok{border-color:var(--tl);box-shadow:0 0 0 1px var(--tl),0 8px 24px #0007}
+.card.ok{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 8px 24px #0007}
 .card.ok:hover{transform:translateY(-4px)}
 .card.no{opacity:.62;cursor:default}
 .card.disc{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
@@ -105,6 +117,28 @@ details ol{padding-left:22px;margin:8px 0 0;color:var(--mute)}
 .sub2{margin:4px 0 6px 30px}
 #goForm{grid-column:2}
 @media(max-width:820px){#goForm{grid-column:auto}}
+.back{margin-bottom:16px}
+.bhead{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:end}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:96px}
+.stats b{display:block;font:800 24px Cinzel,serif}
+.stats small{color:var(--mute);font-size:13px}
+.stats .bad b{color:var(--acc)}.stats .good b{color:var(--tl)}
+.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0 12px}
+.bname{display:grid;gap:4px;font-weight:700;flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;display:flex;gap:6px;align-items:center}
+.chips button.on{border-color:var(--c,var(--tl));box-shadow:0 0 0 1px var(--c,var(--tl));color:var(--c,var(--tl))}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;align-items:start;margin-top:10px}
+@media(max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.blist{position:sticky;top:12px}
+.blist ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:4px;max-height:70vh;overflow:auto}
+.blist li button{width:100%;display:flex;gap:8px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:4px 6px;min-height:36px}
+.blist li button:hover{background:var(--bg)}
+.blist li span{flex:1}
+.blist li small{color:var(--mute)}
+.card.in{outline:3px solid var(--c);outline-offset:-3px}
+.card.in .cw{color:var(--c);font-style:normal;font-weight:700}
 #cover{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;padding:24px;text-align:center}
 #cover h2{font:800 clamp(30px,6vw,44px)/1.1 Cinzel,Georgia,serif;margin:0 0 10px}
 #cover p{color:var(--mute);margin:0 0 22px;font-size:18px}
@@ -116,6 +150,10 @@ details ol{padding-left:22px;margin:8px 0 0;color:var(--mute)}
 .opp input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--acc);margin:0;flex:none}
 .opp label.sub2{display:grid;gap:6px;cursor:default}
 .opp .muted{font-size:14px;flex-basis:100%;margin:-8px 0 0 30px}
+.opp input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--acc);margin:0;flex:none}
+.opp .sub0{display:grid;gap:4px;font-weight:700;cursor:default}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+.tag{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:2px}
 .rooms{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
 .rooms li.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .rooms b{font-size:18px}
@@ -135,6 +173,140 @@ details ol{padding-left:22px;margin:8px 0 0;color:var(--mute)}
 #flash.go div{animation:fl 1.4s ease-out}
 @keyframes fl{0%{opacity:0;transform:scale(.7) rotate(-6deg)}15%{opacity:1;transform:scale(1.05)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
 #ghost{position:fixed;pointer-events:none;font-size:56px;line-height:1;z-index:30;transform:translate(-50%,-50%)}
+/* kingdom */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:18px}
+.chap{--c:var(--mute);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;background:var(--panel);padding:16px;display:grid;gap:8px;align-content:start}
+.chap.locked{opacity:.55}
+.chap h3{display:flex;align-items:center;gap:12px;margin:0;font:600 22px/1.15 Cinzel,Georgia,serif;color:var(--c)}
+.chap h3 small{display:block;font:500 13px 'Alegreya Sans',sans-serif;color:var(--mute)}
+.chap h3 em{margin-left:auto;font-style:normal;color:var(--tl)}
+.chap p{margin:0}.chap .tagline{color:var(--gold);font-weight:700}
+.chap .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.diffs{display:grid;gap:8px}
+.diff{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.diff:hover,.diff:focus-visible{border-color:var(--c)}
+.diff b{font:600 17px Cinzel,Georgia,serif;color:var(--c)}.diff small{color:var(--mute)}
+.khead{--c:var(--gold);display:grid;gap:12px}
+.khead h2{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;color:var(--c)}
+.khead h2 small{font:500 15px 'Alegreya Sans',sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.kstat{display:grid;grid-template-columns:minmax(0,2fr) auto minmax(0,2fr);gap:10px}
+.kstat>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.kstat small{display:block;color:var(--mute);font-size:13px}
+.army{display:flex;flex-wrap:wrap;gap:2px;font-size:26px;line-height:1.1}
+.army .ak{font-size:26px;line-height:1.1}.army .ak.hurt{opacity:.35;text-decoration:line-through}
+.gold{font:700 26px Cinzel,Georgia,serif;color:var(--gold)}
+.kr{display:flex;flex-wrap:wrap;gap:6px 12px}.kr span{display:inline-flex;align-items:center;gap:4px;font-size:14px}
+@media(max-width:640px){.kstat{grid-template-columns:1fr auto}.kstat>div:last-child{grid-column:1/-1}}
+.kmap{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 30% 20%,#3a1020,#1a0610 70%);overflow:hidden}
+.kmap svg{display:block;width:100%;height:auto;max-height:78vh}
+.kmap line{stroke:#ffffff30;stroke-width:.5;stroke-dasharray:1.2 1}
+.kmap line.walked{stroke:var(--c);stroke-opacity:.8;stroke-dasharray:none}
+.kn{cursor:pointer;outline:none}
+.kn .dot{fill:#1c0612;stroke:#ffffff40;stroke-width:.5}
+.kn.open .dot{stroke:var(--c);stroke-width:.8;filter:drop-shadow(0 0 1.5px var(--c))}
+.kn.done .dot{fill:#2c0c1f;stroke:var(--c);stroke-width:.6}
+.kn.shut{opacity:.4;cursor:default}
+.kn.sel .dot{stroke:var(--gold);stroke-width:1}
+.kn.boss .dot{stroke-width:1}
+.kn .ik{stroke:var(--c);stroke-width:.45;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kn .fillk{fill:var(--c);fill-opacity:.35}
+.kn.shut .ik{stroke:#ffffff70}
+.kn .tick{fill:var(--tl)}
+.kn .here{font-size:4px;text-anchor:middle;fill:var(--gold)}
+.kn .lbl{font:600 3px 'Alegreya Sans',sans-serif;text-anchor:middle;fill:#f4e6dc;paint-order:stroke;stroke:#1a0610;stroke-width:.8px}
+.kmap svg.tall .lbl{font-size:3.4px}
+.kn:focus-visible .dot{stroke:#fff;stroke-width:1}
+.knode{--c:var(--gold);margin-top:12px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;background:var(--panel);padding:14px 16px;display:grid;gap:8px}
+.knode h3{margin:0;font:600 22px/1.15 Cinzel,Georgia,serif}
+.knode h3 small{display:block;font:500 13px 'Alegreya Sans',sans-serif;color:var(--c)}
+.knode h3 em{font-style:normal;color:var(--tl)}
+.knode p{margin:0}.knode .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.shop{display:flex;flex-wrap:wrap;gap:8px}.shop .big{font-size:22px;margin-right:6px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.scene{position:fixed;inset:0;z-index:60;background:#0b0207b8;display:flex;align-items:flex-end;justify-content:center;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sbox{width:min(760px,100%);background:linear-gradient(160deg,#3a1029,#1e0713);border:1px solid var(--gold);border-radius:18px;padding:18px 20px;display:grid;gap:12px;box-shadow:0 20px 60px #000a}
+.swho{display:flex;align-items:center;gap:12px}
+.swho b{font:600 20px Cinzel,Georgia,serif}
+.face{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 22px Cinzel,Georgia,serif;color:#1a0610;background:var(--f);box-shadow:0 0 0 3px #1a0610,0 0 0 5px var(--f)}
+.stxt{margin:0;font-size:19px;line-height:1.5}
+.stxt.narr{font-style:italic;color:#e6d6c8}
+.snext,.schoices{display:flex;gap:10px;flex-wrap:wrap}
+.schoices{display:grid}
+.stage{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:-4px}
+.pt{margin:0;display:grid;justify-items:center;gap:4px;opacity:.42;transform:scale(.9);transform-origin:bottom;transition:opacity .2s,transform .2s}
+.pt.on{opacity:1;transform:none}
+.pt svg{width:clamp(96px,22vw,150px);height:auto;border-radius:14px;box-shadow:0 6px 20px #0008}
+.pt.r svg{transform:scaleX(-1)}
+.pt figcaption{font:600 15px Cinzel,Georgia,serif}
+.sname{font:600 20px Cinzel,Georgia,serif}
+.reveal{display:grid;justify-items:center;text-align:center;gap:6px;padding:8px 0}
+.reveal small{color:var(--mute);text-transform:none;font-size:14px}
+.reveal>b{font:700 28px Cinzel,Georgia,serif}
+.reveal p{margin:0;max-width:520px}
+.reveal .rg{filter:drop-shadow(0 0 18px var(--c));animation:rglow 2.4s ease-in-out infinite}
+@keyframes rglow{50%{filter:drop-shadow(0 0 6px var(--c))}}
+.reveal .army.big .ak{font-size:54px}
+.reveal .gold{font-size:30px}
+.ae{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer}
+.ae input{width:18px;height:18px;accent-color:var(--tl)}
+.prep{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:640px){.prep{grid-template-columns:1fr}}
+.mb{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid #5a2a40;max-width:320px;width:100%}
+.mb span{display:grid;place-items:center;aspect-ratio:1}.mb .l{background:#e6dccb}.mb .d{background:#5f9193}
+.mb .pc{cursor:default;font-style:normal;font-size:clamp(16px,3.4vw,26px);line-height:1}
+.sides{display:grid;gap:12px}.sides h4{margin:0 0 4px;font:600 18px Cinzel,Georgia,serif}.sides p{margin:2px 0 0}
+.army.foe .ak{color:#f4e6dc}
+@media(prefers-reduced-motion:reduce){.reveal .rg{animation:none}.pt{transition:none}}
+.aid{margin:0;padding:8px 12px;border-radius:10px;background:#5fd1c01a;border:1px solid #5fd1c066;color:var(--tl)}
+.promo{align-items:center}
+.pbox{background:linear-gradient(160deg,#3a1029,#1e0713);border:1px solid var(--gold);border-radius:18px;padding:18px;display:grid;gap:12px;justify-items:center;box-shadow:0 20px 60px #000a}
+.pbox b{font:600 20px Cinzel,Georgia,serif}
+.prow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.prow .btn{display:grid;justify-items:center;gap:2px;padding:8px 14px;background:#e6dccb}
+.prow .pc{font-size:48px;cursor:pointer}.prow small{color:#1a0610;font-weight:700}
+.log .ld{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mute);font-style:italic}
+.nwrap{display:grid;gap:6px;align-content:start}
+.prac{display:flex;gap:4px}.prac.wide{flex-basis:100%;align-items:center;gap:6px;flex-wrap:wrap}
+.pip{flex:1;min-width:0;min-height:34px;padding:4px 2px;border-radius:9px;border:1px dashed var(--line);background:var(--bg);color:var(--mute);font-size:12px;white-space:nowrap}
+.prac.wide .pip{flex:0 0 auto;min-width:84px}
+.pip.done{border-style:solid;border-color:var(--gold);color:var(--gold);letter-spacing:1px}
+/* adventure */
+.rcol{display:grid;gap:24px}
+.advcta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center;background:linear-gradient(120deg,#4a1734,#2c0c1f 70%);border-color:var(--gold)}
+.advcta .orb{grid-row:span 3;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#6a2a4c,#1c0612);border:2px solid var(--gold);box-shadow:0 0 24px #f2c46d44}
+.advcta h2{margin:0}
+.advcta p{margin:0;color:var(--mute)}
+.advcta .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;flex:1 1 140px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc))}
+.schools{display:grid;gap:14px;margin-top:18px}
+.school{--c:var(--mute);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;background:var(--panel);padding:14px 16px}
+.school.locked{opacity:.55;border-left-color:var(--line)}
+.school h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:600 22px/1.1 Cinzel,Georgia,serif;color:var(--c)}
+.school h3 small{font:400 15px 'Alegreya Sans',sans-serif;color:var(--mute);margin-left:auto}
+.nodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.node{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:72px}
+.node b{font:600 16px/1.15 Cinzel,Georgia,serif;color:var(--c)}
+.node small{color:var(--mute);font-size:13px}
+.node .st{color:var(--gold);letter-spacing:2px;font-size:16px}
+.node.open{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 18px color-mix(in srgb,var(--c) 30%,transparent)}
+.node.locked{cursor:not-allowed}
+.node.locked b{color:var(--mute)}
+.node.boss{background:linear-gradient(135deg,#2c0c1f,#4a1734);border-style:dashed}
+.node.boss.done{border-style:solid;border-color:var(--gold)}
+.codes{display:grid;gap:10px;margin-top:18px}
+.codes .row{display:flex;gap:10px;flex-wrap:wrap}
+.codes input{flex:1 1 260px;font-family:ui-monospace,monospace;letter-spacing:1px}
+.pz{border-color:var(--gold);margin-bottom:16px;display:grid;gap:8px}
+.pz h2{font:600 24px/1.1 Cinzel,Georgia,serif;margin:0;display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.pz h2 small{font:400 15px 'Alegreya Sans',sans-serif;color:var(--mute);margin-left:auto}
+.pz .goal{font-size:19px;font-weight:700;color:var(--gold);margin:0}
+.pz p{margin:0}
+.pz .hint{border-left:3px solid var(--tl);padding-left:10px;color:var(--tl)}
+.pz .res{font:800 clamp(22px,4vw,30px)/1.15 Cinzel,Georgia,serif}
+.pz .res.won{color:var(--tl)}.pz .res.lost{color:var(--acc)}
+.pz .acts{display:flex;gap:10px;flex-wrap:wrap}
+.card.lock{opacity:.45;filter:grayscale(.7)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -142,8 +314,8 @@ details ol{padding-left:22px;margin:8px 0 0;color:var(--mute)}
 <header class="band">
   <div class="wrap">
     <div>
-      <h1>Knight<span>mare</span> Chess</h1>
-      <p class="sub" id="sub">Chess where cards bend the rules. Each player on their own device.</p>
+      <h1>Runic <span>Chess</span></h1>
+      <p class="sub" id="sub">Chess where runes bend the rules. Each player on their own device.</p>
     </div>
     <div class="who" id="who"></div>
   </div>
@@ -165,13 +337,43 @@ details ol{padding-left:22px;margin:8px 0 0;color:var(--mute)}
         <label><input type="radio" name="op" value="medium"> Bot — Medium <span class="muted">plans each turn around its own hand and saves cards for the right moment</span></label>
         <label><input type="radio" name="op" value="hard"> Bot — Hard <span class="muted">also tracks every card played and guesses what you might be holding</span></label>
       </fieldset>
+      <fieldset class="opp">
+        <legend>Table rules</legend>
+        <label><input type="radio" name="dm" value="common" checked> Common deck <span class="muted">everyone draws from all 50 runes</span></label>
+        <label><input type="radio" name="dm" value="decks"> Personal decks <span class="muted">each player brings their own 20-rune deck</span></label>
+        <label><input type="checkbox" id="att"> Attunement <span class="muted">each player picks a school: its runes are always empowered, its opposite's never</span></label>
+      </fieldset>
+      <fieldset class="opp" id="loadout">
+        <legend>Your runes (also used when you join a table)</legend>
+        <label class="sub0">Deck<select id="deckSel"></select></label>
+        <label class="sub0">Attuned school<select id="schoolSel"></select></label>
+        <div id="p2load" hidden>
+          <label class="sub0">Second player's deck<select id="deckSel2"></select></label>
+          <label class="sub0">Second player's school<select id="schoolSel2"></select></label>
+        </div>
+        <button class="btn" type="button" data-go="builder">Open the deck builder</button>
+      </fieldset>
       <button class="btn pri" type="submit">Sit down</button>
       <p class="muted" style="margin:0">You play White. Against a friend, they open this page on their device and join your room from the list.</p>
     </form>
+    <div class="rcol">
+    <section class="panel advcta">
+      <div class="orb" id="kOrb"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 72V34L36 50L50 22L64 50L80 34V72Z M20 84H80" fill="none" stroke="#f2c46d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+      <h2 class="lh">Kingdom</h2>
+      <p>The story campaign. Start each chapter as a lone king, raise an army, and free the ten Guardians.</p>
+      <div class="row"><span class="muted" id="kCount"></span><button class="btn pri" type="button" data-go="kingdom" id="kGo">Enter the kingdom</button></div>
+    </section>
+    <section class="panel advcta">
+      <div class="orb" id="advOrb"></div>
+      <h2 class="lh">Rune Trials</h2>
+      <p>The 50 rune puzzles on their own. Each rune is learned by solving a puzzle that needs it.</p>
+      <div class="row"><div class="bar"><i id="advBar" style="width:0"></i></div><span class="muted" id="advCount"></span><button class="btn" type="button" data-go="adventure" id="advGo">Open the trials</button></div>
+    </section>
     <section class="panel">
       <h2 class="lh">Tables <small id="roomCount"></small></h2>
       <ul class="rooms" id="rooms"><li class="muted">No tables yet — start one.</li></ul>
     </section>
+    </div>
     <form class="panel lobby" id="goForm">
       <h2 class="lh">Another server</h2>
       <p class="muted" style="margin:0">Join tables hosted on a different computer or phone on your Wi-Fi.</p>
@@ -181,7 +383,71 @@ details ol{padding-left:22px;margin:8px 0 0;color:var(--mute)}
   </div>
 </main>
 
+<main class="band" id="builderView" hidden>
+  <div class="wrap">
+    <button class="btn back" data-go="lobby">← Back to tables</button>
+    <div class="bhead">
+      <div>
+        <h2 class="lh">Deck builder</h2>
+        <p class="muted" style="margin:4px 0 0">20 runes, no duplicates, at most 30 points (common 1, rare 2, ancient 4) and at most 2 ancients.</p>
+      </div>
+      <div class="stats" id="bStats"></div>
+    </div>
+    <div class="brow">
+      <label class="bname">Deck name<input id="bName" maxlength="24" placeholder="My deck"></label>
+      <button class="btn pri" data-b="save">Save deck</button>
+      <button class="btn" data-b="fill">Fill randomly</button>
+      <button class="btn" data-b="clear">Clear</button>
+      <button class="btn" data-b="delete">Delete deck</button>
+      <button class="btn" data-go="lobby">Back to tables</button>
+    </div>
+    <p class="muted" id="bLocked" style="margin:0"></p>
+    <div class="brow" style="margin-top:6px">
+      <label class="bname">Deck code<input id="bCode" autocomplete="off" placeholder="Paste a deck code, or make one"></label>
+      <button class="btn" data-b="code">Make code</button>
+      <button class="btn" data-b="loadcode">Load code</button>
+    </div>
+    <div class="chips" id="bDecks"></div>
+    <div class="chips" id="bFilter"></div>
+    <div class="bgrid">
+      <div class="hand" id="bCat"></div>
+      <aside class="panel blist"><h2 class="lh" style="font-size:20px">In this deck</h2><ol id="bList"></ol></aside>
+    </div>
+  </div>
+</main>
+
+<main class="band" id="advView" hidden>
+  <div class="wrap">
+    <button class="btn back" data-go="lobby">← Back to tables</button>
+    <div class="bhead">
+      <div>
+        <h2 class="lh">Rune Trials</h2>
+        <p class="muted" style="margin:4px 0 0;max-width:640px">Each rune is learned by solving a puzzle that needs it. Solve the five runes of a school, then beat its guardian bot to open the next school. Every rune you discover can go into your decks.</p>
+      </div>
+      <div class="stats" id="aStats"></div>
+    </div>
+    <div class="schools" id="aMap"></div>
+    <section class="panel codes">
+      <h2 class="lh" style="font-size:20px">Move your progress</h2>
+      <p class="muted" style="margin:0">Progress is saved on this device. To carry it to another phone or computer, copy this code there and restore it.</p>
+      <div class="row"><input id="pCode" readonly aria-label="Your progress code"><button class="btn" type="button" data-adv="copy">Copy</button></div>
+      <div class="row"><input id="pIn" autocomplete="off" placeholder="Paste a progress code" aria-label="Progress code to restore"><button class="btn" type="button" data-adv="restore">Restore</button></div>
+      <div class="row"><button class="btn" type="button" data-adv="all" id="pAll">Unlock everything (for testing)</button><button class="btn" type="button" data-adv="reset" id="pReset">Start over</button></div>
+    </section>
+  </div>
+</main>
+
+<main class="band" id="kingdomView" hidden>
+  <div class="wrap">
+    <button class="btn back" data-go="lobby">← Back to tables</button>
+    <div id="kBody"></div>
+  </div>
+</main>
+<div class="scene promo" id="promo" hidden role="dialog" aria-modal="true" aria-label="Promotion"></div>
+<div class="scene" id="scene" hidden role="dialog" aria-modal="true" aria-label="Story"><div class="sbox" id="sbox"></div></div>
+
 <main class="band" id="gameView" hidden>
+  <div class="wrap"><section class="panel pz" id="pzBox" hidden></section></div>
   <div class="wrap game">
     <div>
       <div class="lost" id="lostTop"></div>
@@ -198,10 +464,11 @@ details ol{padding-left:22px;margin:8px 0 0;color:var(--mute)}
       </section>
       <section>
         <h2><span id="handTitle">Your hand</span><small id="deck"></small></h2>
+        <p class="reso" id="reso"></p>
         <div class="hand" id="hand"></div>
       </section>
       <section class="panel">
-        <h2><span id="oppTitle">Opponent</span><small>cards held</small></h2>
+        <h2><span id="oppTitle">Opponent</span><small>runes held</small></h2>
         <div class="back" id="oppBack"></div>
       </section>
       <section class="panel">
@@ -234,6 +501,20 @@ details ol{padding-left:22px;margin:8px 0 0;color:var(--mute)}
 {
 const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 const CN={w:'White',b:'Black'};
+const SCH={
+ tr:{n:'Transformation',c:'#B57BFF',g:'M50 8V92 M50 30L70 50L50 70L30 50Z M30 50L14 34 M70 50L86 66'},
+ sp:{n:'Space',c:'#3FD5E8',g:'M22 22L78 78 M78 22L22 78 M20 38V20H38 M62 20H80V38 M80 62V80H62 M38 80H20V62'},
+ ti:{n:'Time',c:'#F2C46D',g:'M26 12H74 M26 88H74 M32 12L68 88 M68 12L32 88'},
+ de:{n:'Destruction',c:'#FF7A2E',g:'M62 8L36 46L64 54L38 92 M16 24L30 34 M84 66L70 76'},
+ pr:{n:'Protection',c:'#8FB4FF',g:'M18 14H82V50L50 90L18 50Z M50 82V28 M50 52L32 34 M50 52L68 34'},
+ bi:{n:'Binding',c:'#DCEBF5',g:'M28 10V90 M72 10V90 M28 30L72 70 M72 30L28 70'},
+ si:{n:'Sight',c:'#F06BD8',g:'M10 50L50 24L90 50L50 76Z M50 8V24 M50 76V92 M50 41L59 50L50 59L41 50Z'},
+ fo:{n:'Fortune',c:'#2FBF71',g:'M36 92V8 M36 44L72 20 M36 66L72 42'},
+ vo:{n:'Void',c:'#A7A3B8',g:'M22 22H78V78H22Z M12 88L88 12'},
+ bl:{n:'Blood',c:'#E0284F',g:'M20 16H80L50 60Z M50 60V92 M36 80H64'}};
+const RING={common:'',rare:'<circle cx="50" cy="50" r="46" fill="none" stroke="#f2c46d" stroke-width="4"/>',ancient:'<circle cx="50" cy="50" r="46" fill="none" stroke="#f2c46d" stroke-width="4"/><circle cx="50" cy="50" r="37" fill="none" stroke="#f2c46d" stroke-width="3"/>'};
+const XSCH={k0:{n:'Lessons',c:'#F2C46D',g:'M20 72V34L36 50L50 22L64 50L80 34V72Z M20 86H80'}};
+const glyph=(s,size,rar)=>{const k=SCH[s]||XSCH[s]||SCH.vo;return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${rar?RING[rar]||'':''}<path d="${k.g}" fill="none" stroke="${k.c}" stroke-width="${rar&&rar!=='common'?9:8}" stroke-linecap="round" stroke-linejoin="round" ${rar&&rar!=='common'?'transform="translate(50 50) scale(.72) translate(-50 -50)"':''}/></svg>`};
 const MOMENT={before:'Before move',after:'After move',instead:'Instead of move',react:'Reaction'};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
@@ -243,8 +524,10 @@ let V=null,room='',token='',es=null,deadline=0,lanUrls=[],lastLogTop='';
 const ui={sel:null,tg:null,pop:null,ack:null,pendingSel:null};
 const MOVE_CARDS=['C01','C03','C06','C07'];
 
-function store(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}
-function load(k){try{return localStorage.getItem(k)}catch(_){return null}}
+// saved on this device; the Android app keeps it in the app itself, so it follows you to any server you open
+const NS=window.RCStore||null;
+function store(k,v){try{if(NS){NS.set(k,v==null?'':String(v));return}v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}
+function load(k){try{if(NS){let v=NS.get(k);if(v==null||v===''){const l=localStorage.getItem(k);if(l!=null){NS.set(k,l);v=l}else v=null}return v}return localStorage.getItem(k)}catch(_){return null}}
 
 let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
 function flash(n,who){const f=$('flash');$('flashN').textContent=n;$('flashP').textContent=who;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
@@ -262,8 +545,10 @@ async function act(type,extra={}){
 const qs=new URLSearchParams(location.search);
 $('rm').value=qs.get('room')||'table-'+Math.random().toString(36).slice(2,6);
 $('nm').value=load('km-name')||'';
-$('lobby').addEventListener('submit',e=>{e.preventDefault();sitDown($('rm').value,document.querySelector('[name=op]:checked').value)});
-$('lobby').addEventListener('change',()=>{$('nm2Row').hidden=document.querySelector('[name=op]:checked').value!=='hotseat'});
+$('lobby').addEventListener('submit',e=>{e.preventDefault();
+  if(document.querySelector('[name=dm]:checked').value==='decks'){const d=deckById($('deckSel').value);if(!d||deckProblem(d.cards)){toast(unlockedSet().size<20?'Personal decks need 20 discovered runes. Play the Adventure, or use the common deck.':'Choose a complete deck first, or open the deck builder.');return}}
+  sitDown($('rm').value,document.querySelector('[name=op]:checked').value)});
+$('lobby').addEventListener('change',()=>{const hs=document.querySelector('[name=op]:checked').value==='hotseat';$('nm2Row').hidden=!hs;$('p2load').hidden=!hs});
 $('goForm').addEventListener('submit',e=>{
   e.preventDefault();
   let a=$('goAddr').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
@@ -279,7 +564,10 @@ async function sitDown(rm,bot=''){
   if(!room){toast('Enter a room name');$('rm').focus();return}
   store('km-name',name);store('km-room',room);
   try{
-    const r=await post('/api/join',{room,name,bot,name2:$('nm2').value.trim(),token:load('km-token-'+room)||''});
+    const d1=deckById($('deckSel').value),d2=deckById($('deckSel2').value)||d1;
+    const r=await post('/api/join',{room,name,bot,name2:$('nm2').value.trim(),token:load('km-token-'+room)||'',
+      mode:document.querySelector('[name=dm]:checked').value,attune:$('att').checked?'on':'off',
+      deck:d1?d1.cards.join(','):'',school:$('schoolSel').value,deck2:d2?d2.cards.join(','):'',school2:$('schoolSel2').value});
     if(r.error){toast(r.error);return}
     token=r.token;store('km-token-'+room,token);
     history.replaceState(null,'','?room='+encodeURIComponent(room));
@@ -297,13 +585,722 @@ async function loadRooms(){
         const label=mineHere?'Rejoin':r.status==='open'?'Join':'Watch';
         const st={open:'Open seat',playing:'Playing',finished:'Finished'}[r.status];
         const pl=`${esc(r.white||'Empty seat')} (White) vs ${esc(r.black||'empty seat')} (Black)`+(r.status==='playing'?` · turn ${r.turnNo}`:'')+(r.watchers?` · ${r.watchers} watching`:'');
-        return `<li class="r"><div><b>${esc(r.id)}</b><span class="st ${r.status}">${st}</span></div><button class="btn ${r.status==='open'&&!mineHere?'pri':''}" data-room="${esc(r.id)}">${label}</button><div class="pl">${pl}</div></li>`;
+        const tags=(r.mode==='decks'?'<span class="tag">Personal decks</span>':'')+(r.attune?'<span class="tag">Attunement</span>':'');
+        return `<li class="r"><div><b>${esc(r.id)}</b><span class="st ${r.status}">${st}</span>${tags}</div><button class="btn ${r.status==='open'&&!mineHere?'pri':''}" data-room="${esc(r.id)}">${label}</button><div class="pl">${pl}</div></li>`;
       }).join(''):'<li class="muted">No tables yet — start one.</li>';
     }catch(_){}
   }
 }
 $('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)sitDown(b.dataset.room)});
 loadRooms();setInterval(loadRooms,3000);
+
+/* ---------- decks ---------- */
+const OPP={de:'pr',pr:'de',sp:'bi',bi:'sp',ti:'vo',vo:'ti',tr:'si',si:'tr',fo:'bl',bl:'fo'};
+const PRESETS=[
+ {name:'Timekeeper',cards:'C02,C05,C13,C16,C24,C08,C18,C44,C14,C15,C39,C40,C41,C42,C11,C30,C31,C01,C03,C23'.split(',')},
+ {name:'Warlord',cards:'C19,C25,C26,C27,C28,C11,C04,C29,C30,C31,C46,C47,C48,C49,C50,C01,C03,C06,C32,C41'.split(',')},
+ {name:'Trickster',cards:'C06,C20,C17,C21,C22,C01,C07,C12,C03,C23,C09,C35,C36,C37,C38,C32,C14,C39,C44,C46'.split(',')}];
+let CAT=[],CATBY={};
+function decks(){try{const d=JSON.parse(load('rc-decks')||'null');if(Array.isArray(d))return d}catch(_){}return PRESETS.map(x=>({name:x.name,cards:[...x.cards]}))}
+function saveDecks(d){store('rc-decks',JSON.stringify(d))}
+function deckById(n){return decks().find(d=>d.name===n)}
+const cost=id=>({common:1,rare:2,ancient:4})[CATBY[id]?.rarity]||1;
+function deckStats(cards){let pts=0,anc=0;for(const id of cards){pts+=cost(id);if(CATBY[id]?.rarity==='ancient')anc++}return{n:cards.length,pts,anc}}
+function deckProblem(cards){const un=unlockedSet(),lk=cards.filter(id=>!un.has(id)).length;if(lk)return `${lk} undiscovered rune${lk>1?'s':''}`;const s=deckStats(cards);if(s.n!==20)return `${s.n}/20 runes`;if(s.pts>30)return `${s.pts}/30 points`;if(s.anc>2)return `${s.anc} ancients`;return ''}
+function favSchool(cards){const n={};let b='tr';for(const id of cards){const s=CATBY[id]?.school;if(!s)continue;n[s]=(n[s]||0)+1;if(n[s]>(n[b]||0))b=s}return b}
+function fillSelects(){
+  const ds=decks(),cur=load('rc-deck')||ds[0]?.name||'';
+  const opts=ds.map(d=>{const pb=deckProblem(d.cards);return `<option value="${esc(d.name)}"${pb?' disabled':''}>${esc(d.name)}${pb?' — incomplete ('+pb+')':''}</option>`}).join('');
+  for(const id of ['deckSel','deckSel2']){const v=$(id).value;$(id).innerHTML=opts||'<option value="">No decks yet</option>';$(id).value=v&&deckById(v)?v:cur}
+  const so=Object.entries(SCH).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+  for(const id of ['schoolSel','schoolSel2']){const v=$(id).value;$(id).innerHTML=so;const d=deckById($(id==='schoolSel'?'deckSel':'deckSel2').value);$(id).value=v||(d&&CAT.length?favSchool(d.cards):'ti')}
+}
+$('deckSel').addEventListener('change',()=>{store('rc-deck',$('deckSel').value);const d=deckById($('deckSel').value);if(d)$('schoolSel').value=favSchool(d.cards)});
+$('deckSel2').addEventListener('change',()=>{const d=deckById($('deckSel2').value);if(d)$('schoolSel2').value=favSchool(d.cards)});
+
+/* ---------- deck builder ---------- */
+const B={name:'',cards:[],filter:''};
+function openBuilder(){
+  $('lobbyView').hidden=true;$('builderView').hidden=false;
+  if(location.hash!=='#decks'){history.pushState(null,'',location.pathname+location.search+'#decks');pushedNav++}   // so the back button returns to the tables
+  const d=deckById($('deckSel').value)||decks()[0]||{name:'',cards:[]};
+  B.name=d.name;B.cards=[...d.cards];renderBuilder();window.scrollTo(0,0);
+}
+function canAdd(id){
+  if(B.cards.includes(id))return '';
+  if(!unlockedSet().has(id))return 'Locked: discover it in the Adventure';
+  const s=deckStats(B.cards),c=CATBY[id];
+  if(s.n>=20)return 'Deck is full';
+  if(c.rarity==='ancient'&&s.anc>=2)return 'Only 2 ancients allowed';
+  if(s.pts+cost(id)+(19-s.n)>30)return 'Not enough points left';
+  return '';
+}
+function renderBuilder(){
+  const s=deckStats(B.cards),UN=unlockedSet();
+  $('bLocked').textContent=UN.size>=50?'You have discovered every rune.':`You have discovered ${UN.size} of 50 runes.`+(UN.size<20?' A deck needs 20, so keep going in the Adventure. Common-deck tables use all 50 runes anyway.':' Undiscovered runes are greyed out.');
+  $('bStats').innerHTML=[['Runes',s.n,20,s.n===20],['Points',s.pts,30,s.pts<=30],['Ancients',s.anc,2,s.anc<=2]].map(([l,v,m,g])=>`<div class="${g?'good':v>m?'bad':''}"><b>${v}/${m}</b><small>${l}</small></div>`).join('');
+  $('bName').value=B.name;
+  $('bDecks').innerHTML=decks().map(d=>`<button data-load="${esc(d.name)}" class="${d.name===B.name?'on':''}">${esc(d.name)}</button>`).join('')+'<button data-load="">+ New deck</button>';
+  $('bFilter').innerHTML=`<button data-f="" class="${B.filter?'':'on'}">All schools</button>`+Object.entries(SCH).map(([k,v])=>`<button data-f="${k}" style="--c:${v.c}" class="${B.filter===k?'on':''}">${glyph(k,18)}${v.n} <small>${B.cards.filter(id=>CATBY[id]?.school===k).length}</small></button>`).join('');
+  $('bCat').innerHTML=CAT.filter(c=>!B.filter||c.school===B.filter).map(c=>{const inD=B.cards.includes(c.id),why=canAdd(c.id);
+    return cardHTML(c,!inD&&!!why,'dbt',inD?'In deck — click to remove':why||`Add · ${c.cost} point${c.cost>1?'s':''}`,(inD?'in':'')+(UN.has(c.id)?'':' lock'))}).join('');
+  const sorted=[...B.cards].sort((a,b)=>Object.keys(SCH).indexOf(CATBY[a].school)-Object.keys(SCH).indexOf(CATBY[b].school)||a.localeCompare(b));
+  $('bList').innerHTML=sorted.map(id=>`<li><button data-act="dbt" data-c="${id}">${glyph(CATBY[id].school,22,CATBY[id].rarity)}<span>${esc(CATBY[id].name)}</span><small>${cost(id)}</small></button></li>`).join('')||'<li class="muted">Tap runes to add them.</li>';
+}
+$('builderView').addEventListener('click',e=>{
+  const t=e.target.closest('[data-act=dbt],[data-b],[data-load],[data-f],[data-go]');if(!t)return;
+  if(t.dataset.go)return;
+  if(t.dataset.act==='dbt'){const id=t.dataset.c;if(B.cards.includes(id))B.cards=B.cards.filter(x=>x!==id);else{const w=canAdd(id);if(w){toast(w);return}B.cards.push(id)}}
+  else if(t.dataset.f!==undefined)B.filter=t.dataset.f;
+  else if(t.dataset.load!==undefined){const d=deckById(t.dataset.load);B.name=d?d.name:'';B.cards=d?[...d.cards]:[]}
+  else if(t.dataset.b==='clear')B.cards=[];
+  else if(t.dataset.b==='code'){if(!B.cards.length){toast('Add some runes first');return}$('bCode').value=deckCode(B.cards);try{navigator.clipboard.writeText($('bCode').value).then(()=>toast('Deck code copied'),()=>toast('Deck code ready to copy'))}catch(_){toast('Deck code ready to copy')}$('bCode').select();return}
+  else if(t.dataset.b==='loadcode'){const c=parseDeckCode($('bCode').value);if(!c){toast('That is not a valid deck code');return}B.cards=c;B.name='';const un=unlockedSet(),lk=c.filter(id=>!un.has(id)).length;toast(lk?`Loaded. ${lk} of these runes are not discovered yet.`:'Deck loaded. Name it and save it.')}
+  else if(t.dataset.b==='fill'){const un=unlockedSet();const pool=CAT.map(c=>c.id).filter(id=>!B.cards.includes(id)&&un.has(id)).sort(()=>Math.random()-.5);for(const id of pool){if(B.cards.length>=20)break;if(!canAdd(id))B.cards.push(id)}}
+  else if(t.dataset.b==='save'){
+    const name=$('bName').value.trim();if(!name){toast('Give the deck a name');$('bName').focus();return}
+    const ds=decks().filter(d=>d.name!==name&&d.name!==B.name);ds.push({name,cards:[...B.cards]});saveDecks(ds);B.name=name;
+    const pb=deckProblem(B.cards);toast(pb?`Saved, but not playable yet: ${pb}`:'Deck saved');store('rc-deck',name);fillSelects();
+  }
+  else if(t.dataset.b==='delete'){if(!B.name)return;saveDecks(decks().filter(d=>d.name!==B.name));toast('Deck deleted');B.name='';B.cards=[];fillSelects()}
+  renderBuilder();
+});
+$('bName').addEventListener('input',()=>{});
+function closeBuilder(){showLobby()}
+function showLobby(){for(const v of ['builderView','advView','gameView','kingdomView'])$(v).hidden=true;$('lobbyView').hidden=false;fillSelects();loadRooms();advCta();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;
+  if(g.dataset.go==='builder')openBuilder();
+  else if(g.dataset.go==='adventure')openAdventure();
+  else if(g.dataset.go==='kingdom')openKingdom();
+  else if((location.hash==='#decks'||location.hash==='#adventure'||location.hash==='#kingdom')&&pushedNav)history.back();   // closes the screen through popstate
+  else{if(location.hash)history.replaceState(null,'',location.pathname+location.search);showLobby()}});
+let pushedNav=0;
+addEventListener('popstate',()=>{
+  pushedNav=Math.max(0,pushedNav-1);
+  if(!$('builderView').hidden&&location.hash!=='#decks')showLobby();
+  else if(!$('advView').hidden&&location.hash!=='#adventure')showLobby();
+  else if(!$('kingdomView').hidden&&location.hash!=='#kingdom')showLobby();
+  else if(location.hash==='#kingdom'&&$('kingdomView').hidden&&$('gameView').hidden)openKingdom(true);
+  else if(location.hash==='#adventure'&&$('advView').hidden&&$('gameView').hidden)openAdventure(true);
+});
+
+/* ---------- codes: decks and progress, so they can move between devices ---------- */
+const A32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const PATH=['de','pr','sp','tr','bi','ti','bl','fo','si','vo'];
+function enc(b,len){let t='';for(let i=0;i<len;i++){t=A32[Number(b&31n)]+t;b>>=5n}return t}
+function dec(t){let b=0n;for(const ch of t){const v=A32.indexOf(ch);if(v<0)return null;b=(b<<5n)|BigInt(v)}return b}
+function chk(t){let x=7;for(const ch of t)x=(x*31+A32.indexOf(ch)+1)%32;return A32[x]}
+const grp=t=>t.match(/.{1,5}/g).join('-');
+const rix=id=>parseInt(id.slice(1),10)-1, rid=i=>'C'+String(i+1).padStart(2,'0');
+function clean(t){return String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function deckCode(cards){let b=0n;for(const id of cards)b|=1n<<BigInt(rix(id));const body=enc(b,10);return 'D-'+grp(body+chk(body))}
+function parseDeckCode(t){const c=clean(t);if(c.length!==12||c[0]!=='D')return null;const body=c.slice(1,11);if(chk(body)!==c[11])return null;const b=dec(body);if(b==null)return null;const out=[];for(let i=0;i<50;i++)if((b>>BigInt(i))&1n)out.push(rid(i));return out.length?out:null}
+function progressCode(p){let b=0n;for(const[id,st]of Object.entries(p.solved))b|=BigInt(Math.min(3,st))<<BigInt(2*rix(id));PATH.forEach((s,j)=>{if(p.boss[s])b|=1n<<BigInt(100+j)});const body=enc(b,22);return 'P-'+grp(body+chk(body))}
+function parseProgressCode(t){const c=clean(t);if(c.length!==24||c[0]!=='P')return null;const body=c.slice(1,23);if(chk(body)!==c[23])return null;const b=dec(body);if(b==null)return null;
+  const p={v:1,solved:{},boss:{}};for(let i=0;i<50;i++){const st=Number((b>>BigInt(2*i))&3n);if(st)p.solved[rid(i)]=st}PATH.forEach((s,j)=>{if((b>>BigInt(100+j))&1n)p.boss[s]=1});return p}
+
+/* ---------- adventure ---------- */
+let ADV=null,PZ=null,BOSS=null,armAdv='';
+function prog(){try{const p=JSON.parse(load('rc-progress')||'null');if(p&&p.v===1){p.solved=p.solved||{};p.boss=p.boss||{};p.practice=p.practice||{};return p}}catch(_){}return{v:1,solved:{},boss:{},practice:{}}}
+const PRAC=id=>(ADV&&ADV.practice&&ADV.practice[id])||[];
+const STEP=['Easy','Medium','Hard'];
+function pracRow(base,attr){const p=prog();return PRAC(base).map(x=>{const st=p.practice[x.id];return `<button class="pip${st?' done':''}" ${attr}="${x.id}" title="${STEP[x.step-1]} practice: ${esc(x.title)}">${st?`<span aria-label="${st} stars">${stars(st)}</span>`:STEP[x.step-1]}</button>`}).join('')}
+function saveProg(p){store('rc-progress',JSON.stringify(p))}
+function unlockedSet(){return new Set(Object.keys(prog().solved))}
+const bySchool=s=>ADV?ADV.puzzles.filter(z=>z.school===s):[];
+const schoolOpen=(p,i)=>i===0||!!p.boss[ADV.path[i-1]];
+function puzzleOpen(p,id){const z=ADV.puzzles.find(x=>x.id===id);if(!z)return false;const i=ADV.path.indexOf(z.school);if(!schoolOpen(p,i))return false;const l=bySchool(z.school),k=l.findIndex(x=>x.id===id);return k===0||!!p.solved[l[k-1].id]}
+const bossOpen=(p,s)=>schoolOpen(p,ADV.path.indexOf(s))&&bySchool(s).every(z=>p.solved[z.id]);
+function nextStep(p){if(!ADV)return null;for(let i=0;i<ADV.path.length;i++){const s=ADV.path[i];if(!schoolOpen(p,i))return null;for(const z of bySchool(s))if(!p.solved[z.id])return{pz:z.id,label:z.rune};if(!p.boss[s])return{boss:s,label:'Guardian of '+SCH[s].n}}return null}
+function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+function advCta(){
+  const p=prog(),n=Object.keys(p.solved).length,nx=ADV?nextStep(p):null;
+  $('advBar').style.width=(n*2)+'%';$('advCount').textContent=`${n}/50 runes`;
+  $('advGo').textContent=n?(nx?'Continue the trials':'Revisit the trials'):'Open the trials';
+  const kk=kload(),kw=Object.keys(kk.won).filter(x=>x!=="k0").length;$('kCount').textContent=kw?`${kw}/10 Guardians freed`:Object.keys(kk.ch).length?'Journey under way':'';$('kGo').textContent=Object.keys(kk.ch).length?'Continue the story':'Enter the kingdom';
+  const s=nx&&nx.pz?ADV.puzzles.find(z=>z.id===nx.pz).school:nx&&nx.boss?nx.boss:'vo';$('advOrb').innerHTML=glyph(s,40);
+}
+function openAdventure(noPush){
+  for(const v of ['lobbyView','builderView','gameView','kingdomView'])$(v).hidden=true;$('advView').hidden=false;
+  if(!noPush&&location.hash!=='#adventure'){history.pushState(null,'',location.pathname+'#adventure');pushedNav++}
+  advRender();window.scrollTo(0,0);
+}
+function advRender(){
+  if(!ADV){$('aMap').innerHTML='<p class="muted">This server has no adventure. Update it to the latest version.</p>';return}
+  const p=prog(),n=Object.keys(p.solved).length,nb=ADV.path.filter(s=>p.boss[s]).length,st=Object.values(p.solved).reduce((a,b)=>a+b,0);
+  $('aStats').innerHTML=[['Runes',n,50],['Guardians',nb,10],['Stars',st,150]].map(([l,v,m])=>`<div class="${v===m?'good':''}"><b>${v}/${m}</b><small>${l}</small></div>`).join('');
+  $('aMap').innerHTML=ADV.path.map((s,i)=>{
+    const k=SCH[s],open=schoolOpen(p,i),list=bySchool(s),done=list.filter(z=>p.solved[z.id]).length,bd=!!p.boss[s],bo=bossOpen(p,s);
+    const nodes=list.map(z=>{const sv=p.solved[z.id],av=open&&puzzleOpen(p,z.id);
+      const node=`<button class="node ${sv?'solved':av?'open':'locked'}" data-pz="${z.id}"${sv||av?'':' aria-disabled="true"'}>${glyph(s,24,CATBY[z.id]?.rarity)}<b>${sv||av?esc(z.rune):'Unknown rune'}</b><small>${sv?esc(z.title):av?esc(z.title)+' · new':'Locked'}</small>${sv?`<span class="st" aria-label="${sv} stars">${stars(sv)}</span>`:''}</button>`;
+      return sv&&PRAC(z.id).length?`<div class="nwrap">${node}<div class="prac">${pracRow(z.id,'data-pz')}</div></div>`:node}).join('');
+    const boss=`<button class="node boss ${bd?'done':bo?'open':'locked'}" data-boss="${s}"${bd||bo?'':' aria-disabled="true"'}><b>Guardian</b><small>${bd?'Defeated · play again':bo?'Beat the '+esc(ADV.boss[s])+' bot with the runes you know':'Solve all five puzzles first'}</small></button>`;
+    return `<section class="school ${open?'':'locked'}" style="--c:${k.c}"><h3>${glyph(s,30)}${k.n}<small>${open?done+'/5 runes'+(bd?' · mastered':''):'Opens when the previous guardian falls'}</small></h3><div class="nodes">${nodes}${boss}</div></section>`}).join('');
+  $('pCode').value=progressCode(p);
+  $('pAll').textContent=armAdv==='all'?'Click again to unlock all 50 runes':'Unlock everything (for testing)';
+  $('pReset').textContent=armAdv==='reset'?'Click again to erase your progress':'Start over';
+}
+function leaveGame(){if(es)es.close();es=null;V=null;PZ=null;BOSS=null;KB=null;$('gameView').hidden=true;$('who').innerHTML='';$('phases').innerHTML='';$('pzBox').hidden=true}
+function showGame(){for(const v of ['lobbyView','advView','builderView','kingdomView'])$(v).hidden=true;$('gameView').hidden=false;connect();window.scrollTo(0,0)}
+async function startPuzzle(id,kn){
+  const p=prog(),pr=ADV&&ADV.practice?Object.values(ADV.practice).flat().find(x=>x.id===id):null;
+  if(pr){if(!kn&&!p.solved[pr.base]){toast('Win this rune first');return}}
+  else if(!kn&&(!ADV||!(p.solved[id]||puzzleOpen(p,id)))){toast('Solve the earlier puzzles first');return}
+  try{
+    const name=$('nm').value.trim()||'Player';room='adv-'+Math.random().toString(36).slice(2,10);
+    const r=await post('/api/join',{room,name,puzzle:id});if(r.error){toast(r.error);return}
+    token=r.token;PZ={id,fails:0,hint:false,showHint:false,done:false,kn:kn||null};BOSS=null;KB=null;showGame();
+  }catch(_){toast('Could not reach the server')}
+}
+async function startBoss(s){
+  const p=prog();if(!ADV||!(p.boss[s]||bossOpen(p,s))){toast('Solve all five puzzles of this school first');return}
+  try{
+    const name=$('nm').value.trim()||'Player';room='adv-'+Math.random().toString(36).slice(2,10);
+    const pool=[...unlockedSet()];
+    const r=await post('/api/join',{room,name,bot:ADV.boss[s],boss:s,pool:pool.join(',')});if(r.error){toast(r.error);return}
+    token=r.token;BOSS={school:s,done:false,pool:pool.length};PZ=null;showGame();
+  }catch(_){toast('Could not reach the server')}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-adv],[data-pz],[data-boss]');if(!b)return;
+  if(b.dataset.pz){const kn=PZ&&PZ.kn&&b.closest('#pzBox')?{ch:PZ.kn.ch,node:PZ.kn.node,replay:true,practice:true}:null;startPuzzle(b.dataset.pz,kn);return}
+  if(b.dataset.boss){startBoss(b.dataset.boss);return}
+  const a=b.dataset.adv;
+  if(a==='retry'){if(PZ&&V&&V.puzzle&&V.puzzle.state!=='won')PZ.fails++;if(PZ)PZ.done=false;act('new');return}
+  if(a==='hint'){PZ.hint=PZ.showHint=true;render();return}
+  if(a==='map'){leaveGame();openAdventure();return}
+  if(a==='copy'){const t=$('pCode').value;try{navigator.clipboard.writeText(t).then(()=>toast('Progress code copied'),()=>toast('Select the code and copy it'))}catch(_){toast('Select the code and copy it')}$('pCode').select();return}
+  if(a==='restore'){const np=parseProgressCode($('pIn').value);if(!np){toast('That is not a valid progress code');return}const p=prog();
+    for(const[id,st]of Object.entries(np.solved))p.solved[id]=Math.max(p.solved[id]||0,st);for(const k of Object.keys(np.boss))p.boss[k]=1;saveProg(p);$('pIn').value='';toast('Progress restored');advRender();return}
+  if(a==='all'||a==='reset'){if(armAdv!==a){armAdv=a;advRender();setTimeout(()=>{armAdv='';if(!$('advView').hidden)advRender()},3000);return}armAdv='';
+    if(a==='all'){const p=prog();for(const z of ADV.puzzles)p.solved[z.id]=p.solved[z.id]||1;for(const s of ADV.path)p.boss[s]=1;saveProg(p);toast('Every rune is unlocked')}
+    else{saveProg({v:1,solved:{},boss:{}});toast('Progress erased')}
+    advRender();return}
+});
+/* ---------- Kingdom: the story campaign ---------- */
+// Who speaks in scenes: name, colour, initial
+const CAST={
+  narr:{n:'',c:'#d9c7b8'},king:{n:'You',c:'#f2c46d',i:'♔'},wren:{n:'Wren',c:'#5fd1c0',i:'W'},
+  mara:{n:'Elder Mara',c:'#e8a87c',i:'M'},tobb:{n:'Sly Tobb',c:'#b08a6a',i:'T'},hesk:{n:'Mother Hesk',c:'#d98c5f',i:'H'},
+  pell:{n:'Pell',c:'#f0d080',i:'P'},gorran:{n:'Gorran Half-Coin',c:'#c9a14a',i:'G'},cadoc:{n:'Brother Cadoc',c:'#9fb3e0',i:'C'},
+  kaelor:{n:'Kaelor the Ember-Warden',c:'#ff7a3d',i:'K'},osric:{n:'Master Osric',c:'#e6dccb',i:'O'}
+};
+
+/* ---------- portraits for the story scenes (drawn in vector, 120×140) ---------- */
+function portrait(id){
+  const P=POR[id];if(!P)return'';
+  const sk=P.skin,sd=P.skinD||'#00000030',hair=P.hair||'#3a2418';
+  const eyes=P.glow
+    ?`<ellipse cx="50" cy="60" rx="3.4" ry="3.4" fill="${P.glow}" filter="url(#gl-${id})"/><ellipse cx="70" cy="60" rx="3.4" ry="3.4" fill="${P.glow}" filter="url(#gl-${id})"/>`
+    :`<ellipse cx="50" cy="60" rx="2.9" ry="3.5" fill="#1b1013"/><ellipse cx="70" cy="60" rx="2.9" ry="3.5" fill="#1b1013"/><circle cx="51" cy="58.8" r="1" fill="#fff"/><circle cx="71" cy="58.8" r="1" fill="#fff"/>`;
+  const brows=P.brows||`<path d="M44 52.5q6-3 11 0M65 52.5q6-3 11 0" stroke="${P.browC||hair}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 120 140" class="por" aria-hidden="true">
+    <defs><radialGradient id="bg-${id}" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="${P.bg}" stop-opacity=".55"/><stop offset="1" stop-color="#14040c"/></radialGradient>
+    <filter id="gl-${id}" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${P.defs||''}</defs>
+    <rect width="120" height="140" rx="14" fill="url(#bg-${id})"/>
+    ${P.back||''}
+    <path d="${P.wide?'M4 140C6 106 30 96 60 96C90 96 114 106 116 140Z':'M12 140C14 108 34 97 60 97C86 97 106 108 108 140Z'}" fill="${P.cloth}"/>
+    ${P.body||''}
+    <path d="M50 78h20v18q-10 7-20 0Z" fill="${sk}"/><path d="M50 84q10 6 20 0v-6h-20Z" fill="${sd}"/>
+    <ellipse cx="35.5" cy="62" rx="4" ry="6" fill="${sk}"/><ellipse cx="84.5" cy="62" rx="4" ry="6" fill="${sk}"/>
+    <ellipse cx="60" cy="58" rx="25" ry="28.5" fill="${sk}"/>
+    ${P.cheek?`<ellipse cx="45" cy="70" rx="5" ry="3" fill="${P.cheek}" opacity=".45"/><ellipse cx="75" cy="70" rx="5" ry="3" fill="${P.cheek}" opacity=".45"/>`:''}
+    ${eyes}${brows}
+    <path d="M60 61q-3.4 7 .5 9.5" stroke="${sd}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="${P.mouth||'M53 76q7 4.5 14 0'}" stroke="${P.lip||'#7a3b34'}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    ${P.front||''}</svg>`;
+}
+const POR={
+  king:{bg:'#f2c46d',skin:'#e8c3a0',skinD:'#c99a76',hair:'#5a3b2a',cloth:'#7a1f35',
+    body:'<path d="M24 114C40 100 80 100 96 114L90 128C76 116 44 116 30 128Z" fill="#f4ece4"/><g fill="#1b1013"><circle cx="40" cy="113" r="1.3"/><circle cx="52" cy="108" r="1.3"/><circle cx="68" cy="108" r="1.3"/><circle cx="80" cy="113" r="1.3"/></g>',
+    front:'<path d="M35 54C34 36 46 30 60 30C74 30 86 36 85 54C82 44 72 39 60 39C48 39 38 44 35 54Z" fill="#5a3b2a"/><path d="M37 66C39 88 50 95 60 95C70 95 81 88 83 66C79 79 70 83 60 83C50 83 41 79 37 66Z" fill="#5a3b2a"/><path d="M49 73q11-5 22 0q-11 3-22 0Z" fill="#5a3b2a"/><path d="M38 38L41 16L51 29L60 12L69 29L79 16L82 38Z" fill="#f2c46d" stroke="#b8862e" stroke-width="1.2" stroke-linejoin="round"/><circle cx="60" cy="31" r="3" fill="#e0284f"/><circle cx="46" cy="33" r="2" fill="#3fd5e8"/><circle cx="74" cy="33" r="2" fill="#3fd5e8"/>'},
+  wren:{bg:'#5fd1c0',skin:'#f1d2b6',skinD:'#d2a989',hair:'#23383d',cloth:'#2f5d63',cheek:'#e98a7a',
+    body:'<path d="M44 100L60 116L76 100" stroke="#a7d8cf" stroke-width="3" fill="none"/><circle cx="84" cy="122" r="4" fill="#132024" opacity=".7"/>',
+    back:'<path d="M86 52L108 14L104 12L84 46Z" fill="#e8f4f1"/><path d="M106 13L90 40" stroke="#5fd1c0" stroke-width="1.4"/>',
+    front:'<path d="M33 64C29 36 45 26 62 27C80 28 91 40 87 64C85 51 80 45 72 41C64 47 50 48 40 44C37 50 35 57 33 64Z" fill="#23383d"/><g stroke="#c9a14a" stroke-width="1.8" fill="#ffffff22"><circle cx="50" cy="60" r="6.5"/><circle cx="70" cy="60" r="6.5"/></g><path d="M56.5 60h7" stroke="#c9a14a" stroke-width="1.8"/><circle cx="76" cy="72" r="1.6" fill="#1d3a40"/>',
+    mouth:'M54 76q6 3 12-1'},
+  mara:{bg:'#e8a87c',skin:'#d9a988',skinD:'#b07e5d',hair:'#cfc8c0',cloth:'#8a4b2f',
+    back:'<circle cx="60" cy="28" r="11" fill="#cfc8c0"/>',
+    body:'<path d="M16 124C34 110 86 110 104 124L106 140H14Z" fill="#a4613f"/><path d="M30 126l-3 9M42 122l-2 9M78 122l2 9M90 126l3 9" stroke="#e8a87c" stroke-width="1.5"/>',
+    front:'<path d="M35 56C34 34 86 34 85 56C80 43 70 38 60 38C50 38 40 43 35 56Z" fill="#cfc8c0"/><path d="M41 64l-4 2M79 64l4 2M44 80q16 7 32 0" stroke="#b07e5d" stroke-width="1.3" fill="none"/>',
+    mouth:'M52 75q8 6 16 0'},
+  tobb:{bg:'#b08a6a',skin:'#c99474',skinD:'#a3714f',hair:'#3a2a1c',cloth:'#4a3829',
+    back:'<path d="M24 104C16 56 32 18 60 18C88 18 104 56 96 104C88 92 86 52 60 46C34 52 32 92 24 104Z" fill="#5b4433"/>',
+    front:'<path d="M30 70C26 38 42 20 60 20C78 20 94 38 90 70C84 52 76 42 60 42C44 42 36 52 30 70Z" fill="#5b4433"/><path d="M41 57l11 13" stroke="#8e4a3c" stroke-width="2" stroke-linecap="round"/><g fill="#6b4a33" opacity=".55"><circle cx="48" cy="82" r=".9"/><circle cx="54" cy="84" r=".9"/><circle cx="60" cy="85" r=".9"/><circle cx="66" cy="84" r=".9"/><circle cx="72" cy="82" r=".9"/></g>',
+    mouth:'M53 77q8 2 14-4',brows:'<path d="M44 51l11 3M65 53q6-4 11-1" stroke="#3a2a1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>'},
+  hesk:{bg:'#d98c5f',skin:'#b97e5c',skinD:'#93603f',hair:'#2a1b14',cloth:'#4a3a33',wide:true,
+    body:'<path d="M38 104h44v36H38Z" fill="#6b5245"/><path d="M38 104L30 96M82 104L90 96" stroke="#6b5245" stroke-width="5"/><ellipse cx="60" cy="124" rx="6" ry="3" fill="#2a1f1b"/>',
+    front:'<path d="M33 54C33 30 87 30 87 54C80 44 70 41 60 41C50 41 40 44 33 54Z" fill="#9c3d22"/><path d="M82 36q12-4 14 6q-8 2-14-2Z" fill="#9c3d22"/><ellipse cx="74" cy="70" rx="5" ry="2.6" fill="#3a2f2b" opacity=".45"/>',
+    mouth:'M52 76q8 4 16-1'},
+  pell:{bg:'#f0d080',skin:'#f0c8a2',skinD:'#cf9f78',hair:'#c4622d',cloth:'#7c5a3a',cheek:'#e98a7a',
+    front:'<path d="M33 60C28 40 36 26 44 30L46 20L52 28L58 16L64 27L72 18L74 30C84 28 92 42 87 60C84 48 76 41 60 41C46 41 38 48 33 60Z" fill="#c4622d"/><g fill="#a0552b"><circle cx="45" cy="67" r=".9"/><circle cx="49" cy="69" r=".9"/><circle cx="43" cy="70" r=".9"/><circle cx="75" cy="67" r=".9"/><circle cx="71" cy="69" r=".9"/><circle cx="77" cy="70" r=".9"/></g><ellipse cx="62" cy="68" rx="4" ry="1.8" fill="#5a4a44" opacity=".35"/>',
+    mouth:'M54 76q6 3.5 12 0'},
+  gorran:{bg:'#c9a14a',skin:'#c58a64',skinD:'#9c6644',hair:'#6b4b2a',cloth:'#5a3b22',wide:true,
+    body:'<g fill="#e3b94f"><circle cx="40" cy="120" r="3"/><circle cx="50" cy="126" r="3"/><circle cx="70" cy="126" r="3"/><circle cx="80" cy="120" r="3"/></g>',
+    front:'<path d="M35 60C34 50 36 44 40 42C38 50 39 56 41 62ZM85 60C86 50 84 44 80 42C82 50 81 56 79 62Z" fill="#6b4b2a"/><path d="M34 66C34 96 48 104 60 104C72 104 86 96 86 66C80 80 72 84 60 84C48 84 40 80 34 66Z" fill="#6b4b2a"/><path d="M47 72q13-6 26 0q-13 4-26 0Z" fill="#6b4b2a"/><path d="M34 48L86 56" stroke="#1b1013" stroke-width="2.4"/><ellipse cx="50" cy="60" rx="6" ry="5.4" fill="#1b1013"/><path d="M30 66a5 5 0 0 0 10 0Z" fill="#e3b94f" stroke="#a37d26" stroke-width=".8"/>',
+    mouth:'M53 77q7 2 14 0',brows:'<path d="M65 52q6-3 11 0" stroke="#6b4b2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>'},
+  cadoc:{bg:'#9fb3e0',skin:'#e5bf9c',skinD:'#c29872',hair:'#8d6b4a',cloth:'#6d7fa8',cheek:'#e98a7a',
+    body:'<path d="M60 98v42" stroke="#4f5f85" stroke-width="3"/><ellipse cx="44" cy="120" rx="5" ry="3" fill="#2a2a33" opacity=".5"/><ellipse cx="80" cy="112" rx="4" ry="2.5" fill="#2a2a33" opacity=".5"/><path d="M56 110h8M60 106v10" stroke="#f2c46d" stroke-width="2"/>',
+    front:'<path d="M35 62C33 46 38 38 47 35C43 44 43 52 44 60ZM85 62C87 46 82 38 73 35C77 44 77 52 76 60Z" fill="#8d6b4a"/><path d="M46 36q14-6 28 0" stroke="#8d6b4a" stroke-width="2" fill="none" opacity=".5"/>',
+    mouth:'M52 75q8 6 16 0'},
+  osric:{bg:'#e6dccb',skin:'#e2b896',skinD:'#bb8d6b',hair:'#ece8e2',cloth:'#2a2430',browC:'#f4f1ec',
+    body:'<g><path d="M40 104h40v36H40Z" fill="#f1ebe0"/><path d="M40 104h10v9H40ZM60 104h10v9H60ZM50 113h10v9H50ZM70 113h10v9H70ZM40 122h10v9H40ZM60 122h10v9H60ZM50 131h10v9H50ZM70 131h10v9H70Z" fill="#2a2430"/></g>',
+    brows:'<path d="M42 51q7-6 13-1M65 50q6-5 13 1" stroke="#f4f1ec" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    front:'<path d="M35 60C33 46 37 40 42 38C40 46 40 53 41 60ZM85 60C87 46 83 40 78 38C80 46 80 53 79 60Z" fill="#ece8e2"/><path d="M37 66C38 100 50 120 60 124C70 120 82 100 83 66C78 80 70 84 60 84C50 84 42 80 37 66Z" fill="#ece8e2"/><path d="M47 73q13-6 26 0q-13 5-26 0Z" fill="#ece8e2"/><path d="M60 92v26M53 96l2 18M67 96l-2 18" stroke="#cfc9c1" stroke-width="1"/>',
+    mouth:'M54 77q6 2 12 0'},
+  kaelor:{bg:'#ff7a3d',skin:'#d8a07c',skinD:'#a9704f',hair:'#ff7a3d',cloth:'#3a2a2a',glow:'#ffcf5c',wide:true,
+    defs:'<linearGradient id="fl-kaelor" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0401a"/><stop offset=".6" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffd166"/></linearGradient>',
+    body:'<path d="M30 112l12 8 6 14M90 112l-12 8-6 14M60 104v14" stroke="#ff7a3d" stroke-width="1.6" fill="none" opacity=".9"/><path d="M14 116q20-12 46-12q26 0 46 12" stroke="#5a4040" stroke-width="5" fill="none"/>',
+    brows:'<path d="M43 50l12 4.5M65 54.5l12-4.5" stroke="#e0401a" stroke-width="2.8" fill="none" stroke-linecap="round"/>',
+    front:'<path d="M33 54C28 34 38 22 46 8C47 22 52 22 57 4C61 18 67 18 73 6C76 20 88 28 87 54C81 41 71 37 60 37C49 37 39 41 33 54Z" fill="url(#fl-kaelor)"/><path d="M36 68C38 92 50 102 60 108C70 102 82 92 84 68C78 80 70 84 60 84C50 84 42 80 36 68Z" fill="url(#fl-kaelor)"/><path d="M48 73q12-5 24 0q-12 4-24 0Z" fill="#e0401a"/>',
+    mouth:'M53 78q7-2 14 0'}
+};
+
+const PRICES={p:15,n:35,b:35,r:55,q:95},HEAL=10,PIECE={p:'Pawn',n:'Knight',b:'Bishop',r:'Rook',q:'Queen'};
+const PROLOGUE=[
+  ['narr',"Elderhaven was kept by ten runes, and the ten runes were kept by ten Guardians."],
+  ['narr',"Fire and shield, distance and change, binding and time, blood and luck, sight and silence. Each school had its Guardian, and each Guardian answered to the Great Rune in the heart of the capital."],
+  ['narr',"On the night of the Long Eclipse, Chancellor Varrick Morne walked into the Rune Hall carrying a hammer of black glass."],
+  ['narr',"The Great Rune broke. Ten Guardians screamed as one, and across the kingdom every school of magic slipped its leash."],
+  ['narr',"The king's guard died at the palace doors to buy their king a single minute. It was enough. You ran east, toward the border, toward the smoke."],
+  ['king',"A king without an army is just one piece on an empty board."],
+  ['king',"Then I'll start with one piece."]
+];
+const KD=[
+ {id:'k0',title:"The King's Lessons",ready:true,lessons:true,
+  teaser:"For beginners: before the eclipse, old Master Osric teaches a young king how every piece moves, how to checkmate, and how games are drawn.",
+  done:[['osric',"That's all an old man can teach you. The rest you'll learn the hard way, across the board from people who want to win."],['osric',"And one day, my king, the board may be the whole kingdom. Remember: every piece matters. Even the smallest pawn."]],
+  nodes:[
+   {id:'yard',x:6,y:44,short:'The Yard',kind:'story',name:'The Palace Yard',links:['rook','bishop'],
+    blurb:"Ten years before the eclipse. A chalk board drawn on the flagstones.",
+    intro:[
+     ['narr',"Ten years before the Long Eclipse. The palace yard, early morning. A great chessboard is chalked on the flagstones, and an old man is setting out pieces as tall as your knee."],
+     ['osric',"You're late, young majesty. The board waits for no one, not even future kings."],
+     ['osric',"I am Osric. I taught your mother, and her father before her. Today I teach you."],
+     ['osric',"The board has eight rows, called ranks, and eight columns, called files. We name each square by its file and rank: a1 is the corner on your left, h8 the far corner on the right."],
+     ['osric',"Each side has sixteen pieces: a king, a queen, two rooks, two bishops, two knights and eight pawns. White always moves first, and then the players take turns, one move each."],
+     ['king',"And how do I win?"],
+     ['osric',"By trapping the enemy king so it cannot escape. We call that checkmate. But first, you must know how each piece walks. Come."]]},
+   {id:'rook',x:20,y:22,short:'The Rook',kind:'lesson',pz:'t-rook',name:'The Rook',links:['queen'],blurb:"Straight lines, like the castle walls.",
+    intro:[['osric',"The rook moves in straight lines, as far as it likes: along a rank or along a file. It cannot jump, so anything in the way stops it."],['osric',"It captures the same way it moves, by landing on an enemy piece. Here, three straw pawns. Knock them down."]],
+    outro:[['osric',"Good. Rooks love open lines. Remember that, and keep them out of the corners when the battle starts."]]},
+   {id:'bishop',x:20,y:66,short:'The Bishop',kind:'lesson',pz:'t-bishop',name:'The Bishop',links:['queen'],blurb:"Diagonals only, one colour forever.",
+    intro:[['osric',"The bishop moves diagonally, as far as it likes. Notice: a bishop that starts on a dark square stays on dark squares for the whole game."],['osric',"Three pawns, all on dark squares. That's no accident."]],
+    outro:[['osric',"Each side has one bishop for the light squares and one for the dark. Together they cover the board."]]},
+   {id:'queen',x:34,y:44,short:'The Queen',kind:'lesson',pz:'t-queen',name:'The Queen',links:['knight'],blurb:"Every straight line and every diagonal.",
+    intro:[['osric',"The queen moves like a rook and a bishop together. Any direction, any distance. She is worth nearly as much as both rooks."],['osric',"Two pawns and a knight. Take them all."]],
+    outro:[['osric',"A strong piece. Too strong to lose carelessly. Your mother lost hers in her first game against me. She never did it again."]]},
+   {id:'knight',x:48,y:22,short:'The Knight',kind:'lesson',pz:'t-knight',name:'The Knight',links:['pawn'],blurb:"The only piece that leaps.",
+    intro:[['osric',"The knight is a strange creature. It moves in an L: two squares in a straight line, then one square to the side. And it leaps over anything in its way."],['osric',"A knight always lands on a square of the other colour. Hop to the three pawns."]],
+    outro:[['osric',"Knights are short-legged but sly. They love the middle of the board and hate the edges."]]},
+   {id:'pawn',x:48,y:66,short:'The Pawn',kind:'lesson',pz:'t-pawn',name:'The Pawn',links:['passant'],blurb:"The humblest piece, with the biggest dream.",
+    intro:[['osric',"The pawn walks forward one square at a time. On its very first move it may take two. It never walks backwards."],['osric',"But it captures differently: one square diagonally forward. And if a pawn reaches the far side of the board, it is promoted: you choose a queen, a rook, a bishop or a knight. Nearly always the queen, but not quite always."],['osric',"Your pawn is blocked. Find another way to the end."]],
+    outro:[['osric',"From the smallest soldier, a queen. That's why a wise king never ignores a pawn."]]},
+   {id:'passant',x:60,y:44,short:'En Passant',kind:'lesson',pz:'t-passant',name:'En Passant',links:['check'],blurb:"A rule even some masters forget.",
+    intro:[['osric',"One more pawn trick. If an enemy pawn uses its double step to run past your pawn, landing right beside it, you may capture it as if it had only moved one square."],['osric',"We call it en passant, 'in passing'. You may only do it on the very next move. Watch my pawn."]],
+    outro:[['osric',"Now you know a rule half the court doesn't. Use it wisely, and only when it helps."]]},
+   {id:'check',x:72,y:22,short:'Check',kind:'lesson',pz:'t-check',name:'Check',links:['castle'],blurb:"When the king is attacked.",
+    intro:[['osric',"When a piece attacks a king, we say the king is in check. A king in check must get out of it at once, by moving, by blocking the attack, or by capturing the attacker."],['osric',"And a king may never step into check. That's the one move you're never allowed. Now, my rook is checking your king."]],
+    outro:[['osric',"Capturing the attacker is often best, when the piece is unprotected. Always look before you take, though."]]},
+   {id:'castle',x:72,y:66,short:'Castling',kind:'lesson',pz:'t-castle',name:'Castling',links:['mate'],blurb:"The king's one great leap.",
+    intro:[['osric',"Once per game, the king may castle: it moves two squares toward one of its rooks, and that rook hops over to stand beside it. It tucks the king away and wakes the rook."],['osric',"But there are conditions. Neither piece may have moved before. The squares between them must be empty. And the king must not be in check, pass through an attacked square, or land on one."]],
+    outro:[['osric',"Most games, you'll want to castle early. A king in the middle of a battle is a king in danger."]]},
+   {id:'mate',x:84,y:44,short:'Checkmate',kind:'lesson',pz:'t-mate',name:'Checkmate',links:['queenmate'],blurb:"How every game is won.",
+    intro:[['osric',"Now, the goal of it all. Checkmate is a check the king cannot escape: it cannot move, nothing can block, and the attacker cannot be taken."],['osric',"The black king has hidden behind its own pawns. Very safe, it thinks."]],
+    outro:[['osric',"The back-rank mate. Remember it from both sides of the board. Your own pawns can be a prison."]]},
+   {id:'queenmate',x:92,y:22,short:"Queen's Kiss",kind:'lesson',pz:'t-queenmate',name:"The Queen's Kiss",links:['stalemate'],blurb:"Queen and king, working together.",
+    intro:[['osric',"A queen next to the enemy king is a deadly thing, so long as her own king stands behind her. The enemy king can't take a protected queen."]],
+    outro:[['osric',"The kiss of death, the old masters called it. A little dramatic, but they weren't wrong."]]},
+   {id:'stalemate',x:92,y:66,short:'Stalemate',kind:'lesson',pz:'t-stalemate',name:'Stalemate',links:['final'],blurb:"How a won game slips away.",
+    intro:[
+     ['osric',"Not every game ends in checkmate. Some are drawn, and nobody wins. The most painful is stalemate: the player to move is not in check, but has no legal move at all."],
+     ['osric',"There are other draws. If neither side has enough pieces left to checkmate, like a lone king against a king and a knight, the game is drawn."],
+     ['osric',"If the very same position appears three times, the game is drawn. And if fifty moves pass on each side with no capture and no pawn move, the game is drawn too."],
+     ['osric',"Here you can mate in one. There's also a tempting move that throws it all away. Choose carefully."]],
+    outro:[['osric',"When you're winning, always ask: after my move, can my opponent move at all? A king with nowhere to go and no check is a draw, not a win."]]},
+   {id:'final',x:98,y:44,short:'The Lone King',kind:'boss',battle:'k0-final',name:"Osric's Test",links:[],needsShrines:true,blurb:"Two rooks against a lone king.",
+    intro:[['osric',"One last test. Two rooks against my lonely king. No tricks, no runes. Just you, the board, and a stubborn old man."],['osric',"Use one rook to cut the king off, and the other to check it on the next line. Then swap. Like climbing a ladder."]],
+    outro:[['osric',"Checkmate. Well done, majesty."],['narr',"Ten years later, on the night of the Long Eclipse, you will remember this morning, and the old man's last words."]]}
+  ]},
+ {id:'de',title:'The Ashen Marches',ready:true,
+  teaser:"Kaelor the Ember-Warden burns the eastern Marches. Win back the five runes of Destruction and face him in his forge.",
+  done:[['wren',"One Guardian freed. Nine to go."],['wren',"And Majesty? The Protection runes are calling from the west. From Brannoch, the Shield City. I have a bad feeling it won't be glad to see us."]],
+  nodes:[
+   {id:'watch',x:4,y:60,short:"Ember Watch",kind:'story',name:'Ruins of Ember Watch',links:['emberfall'],
+    blurb:"Where you woke, among the ashes of the old border tower.",
+    intro:[
+     ['narr',"You wake in the ruins of Ember Watch, the old fire tower on the eastern border. Ash falls like grey snow."],
+     ['wren',"Oh, good. You're not dead. I was running out of polite ways to check."],
+     ['king',"Who are you?"],
+     ['wren',"Wren. Third assistant to the Court Rune-Scribe. As of the eclipse, that makes me the entire Court Rune-Scribe's office."],
+     ['wren',"The runes didn't vanish when the Great Rune broke, Majesty. They scattered. I can feel five of them here in the Marches, burning like coals. Destruction runes."],
+     ['wren',"And the one setting the fires is Kaelor. The Ember-Warden himself."],
+     ['king',"Kaelor was the gentlest of the ten."],
+     ['wren',"Was. Grief does strange things to fire mages. There's a village down the road, Emberfall. They'll need a king. You'll need them more."]]},
+   {id:'emberfall',x:16,y:42,short:"Emberfall",kind:'story',name:'Emberfall',links:['falling','bridge','mill'],
+    blurb:"A village of millers and stubborn people.",reward:{gold:20,army:{p:3}},
+    intro:[
+     ['mara',"A king? In Emberfall? We haven't seen so much as a tax collector in thirty years."],
+     ['mara',"Kaelor's fire took the mill two nights ago. Gorran's bandits took the grain yesterday. We've nothing left but our pride and our pitchforks."],
+     ['king',"Then lend me the pitchforks, and I'll lend you a crown's worth of stubbornness."],
+     ['mara',"Ha! Three of our young ones have been itching for a fight since the smoke came. Take them, and bring them back."],
+     ['narr',"Three villagers join your army as pawns, and Mara presses a purse of 20 gold into your hand."],
+     ['wren',"There's a shrine in the hills to the north. I can feel a rune there. And Gorran's men hold the stone bridge to the south. Either way, we go through."]]},
+   {id:'falling',x:28,y:16,short:"Falling Stars",kind:'shrine',pz:'C25',name:'Shrine of Falling Stars',links:['market'],
+    blurb:"A cracked shrine where stones fell from a clear sky.",
+    intro:[['wren',"A Destruction shrine. The rune sleeping here is Meteor. Every shrine sets a trial, and the rune only answers to whoever solves it."],['wren',"Read the board before you touch it. The trial is always fair, never kind."]],
+    outro:[['wren',"Meteor is yours. It smashes an enemy pawn on one of the four centre squares, but it costs you your move."],['wren',"Runes you win here go into your hand in every battle of this chapter."]]},
+   {id:'mill',x:8,y:82,short:"The Old Mill",kind:'battle',battle:'de-mill',side:true,name:'The Old Mill',links:[],
+    blurb:"An optional mission: raiders loot the village mill.",reward:{gold:30,army:{p:2}},
+    intro:[['mara',"Majesty! Two of Gorran's riders are at the old mill, taking the last of the flour. It's not on your road, I know."],['king',"It's my kingdom. Every road is on my road."]],
+    outro:[['mara',"The miller's two sons have asked to march with you. And here, the little we saved. Don't argue."],['narr',"Two millers' sons join your army as pawns, with 30 gold."]]},
+   {id:'bridge',x:28,y:68,short:"Stone Bridge",kind:'battle',battle:'de-b1',name:'The Old Stone Bridge',links:['market'],
+    blurb:"Bandits demand a toll from anyone crossing.",reward:{gold:40,army:{n:1}},
+    intro:[['tobb',"Toll's gone up, travellers. Everything you own."],['king',"I own a kingdom."],['tobb',"Then the toll's a kingdom. Lads!"]],
+    outro:[['tobb',"Gorran'll hear about this!"],['narr',"The bandits scatter. In their wagon you find a frightened horse trader, tied up with his own reins, and a purse of 40 gold."],['narr',"The trader, a broad woman named Isolde, takes one look at the burning hills and asks to ride with you. She joins your army as a knight."]]},
+   {id:'market',x:40,y:42,short:"Cinder Market",kind:'market',name:'Cinder Market',links:['chain','ridge'],
+    blurb:"A crossroads market that refuses to close, fire or no fire.",
+    intro:[['hesk',"Mother Hesk. Smith, mender, and seller of anything that isn't nailed down. And a few things that are."],['hesk',"Soldiers cost coin, Majesty, even for kings. Especially for kings. And if your people come back hurt, my back room has clean beds."],['wren',"She means she'll sell us fighters and patch up the wounded. For a price."]]},
+   {id:'chain',x:52,y:16,short:"The Chain",kind:'shrine',pz:'C27',name:'Shrine of the Chain',links:['orchard'],
+    blurb:"Blackened links hang from every beam.",
+    intro:[['wren',"Chain Blast sleeps here. When you capture, the blast leaps to an enemy pawn standing next to the fallen piece."]],
+    outro:[['wren',"Chain Blast is yours. Cast it before your move, then capture next to the pawn you want gone."]]},
+   {id:'ridge',x:52,y:68,short:"Wolf Ridge",kind:'battle',battle:'de-b2',name:'Wolf Ridge',links:['orchard'],
+    blurb:"Wolves of cinder and smoke hunt along the ridge.",reward:{gold:60,army:{b:1}},
+    intro:[['narr',"The wolves on the ridge are made of ash and ember. Where they run, the grass catches fire."],['cadoc',"Majesty! Two of them lead the pack. Break those two and the rest will scatter. I'd help, but I'm a priest. I mostly pray at things."]],
+    outro:[['cadoc',"Well. That's the first time my prayers have been answered with a pitchfork."],['cadoc',"Brother Cadoc, of the Abbey of the Long Road. If you'll have a slightly singed priest, I'll walk your diagonals."],['narr',"Brother Cadoc joins your army as a bishop. The wolves' den held 60 gold in melted coins."]]},
+   {id:'orchard',x:63,y:42,short:"Burnt Orchard",kind:'story',name:'The Burnt Orchard',links:['severed','firewatch','camp'],
+    blurb:"Rows of black trees. Someone is still here.",
+    intro:[
+     ['narr',"The orchard is a field of black stumps. A girl of about twelve is digging in the ash with a spoon."],
+     ['pell',"Don't step on the roots. Some of them are still alive."],
+     ['king',"Where are your family?"],
+     ['pell',"Emberfall, before. Now nowhere. I'm Pell. I know every path between here and Gorran's camp, and I can throw a stone further than any boy in the Marches."],
+     ['wren',"Majesty, she wants to come with us."],
+     {choice:[
+      {t:"Let Pell join your army",army:{p:1},say:[['pell',"I won't let you down. Well, I might, but not on purpose."],['narr',"Pell joins your army as a pawn."]]},
+      {t:"Send her back to Elder Mara, with a letter",gold:25,say:[['pell',"Fine. But when you're a proper king again, I want a proper job."],['narr',"A few days later a runner from Emberfall finds you, with 25 gold and a note from Mara: For the girl's keep, and the king's."]]}]},
+     ['wren',"Three paths from here. The shrine of the severed root, the old fire tower, and Gorran's camp. All of them uphill. Naturally."]]},
+   {id:'severed',x:75,y:14,short:"Severed Root",kind:'shrine',pz:'C26',name:'Shrine of the Severed Root',links:['cave'],
+    blurb:"An old tree split cleanly in two.",
+    intro:[['wren',"Sunder lives here. It destroys an enemy pawn or knight that moved on your opponent's last turn. Punish whatever they just did."]],
+    outro:[['wren',"Sunder is yours. Watch what your opponent moves, then cut it down."]]},
+   {id:'firewatch',x:77,y:42,short:"Firewatch",kind:'shrine',pz:'C28',name:'Firewatch Tower',links:['cave'],
+    blurb:"The tallest tower in the Marches, still burning.",
+    intro:[['wren',"Firestorm. It burns every pawn on one file, yours and theirs. A blunt rune. Kaelor's favourite, once."]],
+    outro:[['wren',"Firestorm is yours. Use it to tear open a file for your rooks, and mind your own pawns."]]},
+   {id:'camp',x:75,y:70,short:"Gorran's Camp",kind:'battle',battle:'de-b3',name:"Gorran's Camp",links:['cave'],
+    blurb:"The bandit chief's stockade, banner flying.",reward:{gold:80,army:{r:1}},
+    intro:[['gorran',"So you're the king who's been beating my boys. Gorran Half-Coin. Half my coin buys loyalty, the other half buys silence."],['gorran',"That banner in the corner is all I have left that's worth anything. Take it, and I'll listen to what a king has to say."]],
+    outro:[['gorran',"Hmph. You fight like a farmer with a grudge. I like that."],['gorran',"I always said half my coin was for sale. Let's see if my loyalty is. My siege tower is yours, and so am I, while the pay is good."],['narr',"Gorran's siege tower joins your army as a rook, with 80 gold from his strongbox."]]},
+   {id:'cave',x:88,y:58,short:"Cave of Embers",kind:'shrine',pz:'C19',name:'Cave of Embers',links:['forge'],reward:{gold:30},
+    blurb:"A cave that remembers everything that burned.",
+    intro:[
+     ['narr',"Deep in the cave, the walls glow with old memories. One of them is Kaelor, younger, laughing, teaching a boy to light a candle without touching it."],
+     ['wren',"His apprentice. Tamas. He was in the Rune Hall the night of the eclipse."],
+     ['king',"And he didn't come out."],
+     ['wren',"No. The last rune of Destruction is Vengeance. It answers a loss with a loss. I think you can guess why it's strongest here."]],
+    outro:[['wren',"Vengeance is yours. When your opponent takes one of your pieces, you may destroy any of theirs except the king."],['wren',"That's all five. Kaelor's forge is at the top of the pass. He'll know we're coming."],['narr',"Behind the last memory lies the old Ember Watch strongbox: 30 gold, kept safe from the fire. Mother Hesk's market is still on the way."]]},
+   {id:'forge',x:95,y:28,short:"Kaelor's Forge",kind:'boss',battle:'de-boss',name:"Kaelor's Forge",links:[],needsShrines:true,
+    blurb:"The Guardian of Destruction waits here.",
+    intro:[
+     ['kaelor',"You come to my forge carrying runes stolen from my own shrines."],
+     ['king',"Your shrines are ash, Kaelor. So are half the Marches."],
+     ['kaelor',"Then let the rest burn too! What is there left to keep? Tamas is gone. Morne broke the world and the world didn't even notice!"],
+     ['king',"I noticed. Emberfall noticed. Come back, Kaelor, and help me make him answer for it."],
+     ['kaelor',"Words. Fire doesn't listen to words. Show me."]],
+    outro:[
+     ['narr',"The forge goes quiet. For the first time in weeks, the smoke over the Marches thins, and the stars come out."],
+     ['kaelor',"The fire... it's quiet. Majesty, I don't know what I've done. I don't know if I can be forgiven."],
+     ['king',"Help me find Varrick Morne. Start there."],
+     ['kaelor',"Then take this. My sigil. As long as you carry it, the runes of Destruction will answer to you, wherever you go."],
+     ['narr',"Kaelor the Ember-Warden is free. The Ashen Marches are yours."]]}
+  ]},
+ {id:'pr',title:'The Shield City',teaser:"Dame Ysolde guards Brannoch so well that no one may leave, ever again."},
+ {id:'sp',title:'The Folding Wastes',teaser:"Roads that loop back on themselves, and Oru the Wayfarer lost in his own maze."},
+ {id:'tr',title:'The Masquerade of Lys',teaser:"A city where nobody is who they seem, least of all the Mirror Duchess."},
+ {id:'bi',title:'Rootdeep Forest',teaser:"Old Thorn has bound the forest so tightly that nothing grows, and nothing leaves."},
+ {id:'ti',title:'The Clockwork Abbey',teaser:"The same day, again and again, under the eye of Brother Hours."},
+ {id:'bl',title:'The Crimson Fields',teaser:"Two armies bound by blood oaths to Marshal Vey, fighting a war nobody remembers starting."},
+ {id:'fo',title:'Port Gilt',teaser:"A harbour where everything is a wager, and the Dice Queen never loses."},
+ {id:'si',title:'The Observatory',teaser:"Seer Ilen can see everything that will happen, and can no longer do anything about it."},
+ {id:'vo',title:'The Hollow Throne',teaser:"Varrick Morne waits in the capital, and so does whatever he let in."}
+];
+
+function kload(){try{const k=JSON.parse(load('rc-kingdom')||'null');if(k&&k.v===1){k.ch=k.ch||{};k.won=k.won||{};return k}}catch(_){}return{v:1,prologue:false,ch:{},won:{}}}
+function ksave(k){store('rc-kingdom',JSON.stringify(k))}
+let KV={view:'chapters',ch:null,sel:null},KB=null,karm='';
+const chapterOf=id=>KD.find(c=>c.id===id);
+const nodeOf=(c,id)=>c.nodes.find(n=>n.id===id);
+const kOpen=(k,i)=>i<=1||!!k.won[KD[i-1].id];   // the lessons are optional: chapter 1 is always open
+function nodeOpen(c,st,n){
+  if(st.done[n.id])return true;
+  if(n.needsShrines&&!c.nodes.filter(x=>x.kind==='shrine'||x.kind==='lesson').every(x=>st.done[x.id]))return false;
+  if(n===c.nodes[0])return true;
+  return c.nodes.some(x=>x.links.includes(n.id)&&st.done[x.id]);
+}
+function count(o){return Object.values(o||{}).reduce((a,b)=>a+b,0)}
+function armyStr(o){return Object.entries(o).filter(([,v])=>v>0).map(([t,v])=>t+v).join('')}
+function fit(st){const o={};for(const t of 'qrbnp'){const v=(st.army[t]||0)-(st.diff==='medium'?(st.injured[t]||0):0);if(v>0)o[t]=v}return o}
+function addTo(o,add){for(const[t,v]of Object.entries(add||{}))o[t]=(o[t]||0)+v}
+const SYM={k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'};
+function armyHTML(st){
+  const parts=[`<span class="ak" title="King">${SYM.k}</span>`];
+  for(const t of 'qrbnp'){const v=st.army[t]||0,h=st.diff==='medium'?Math.min(v,st.injured[t]||0):0;
+    for(let i=0;i<v;i++)parts.push(`<span class="ak${i<h?' hurt':''}" title="${PIECE[t]}${i<h?' (injured)':''}">${SYM[t]}</span>`)}
+  return parts.join('');
+}
+function openKingdom(noPush){
+  for(const v of ['lobbyView','builderView','gameView','advView'])$(v).hidden=true;$('kingdomView').hidden=false;
+  if(!noPush&&location.hash!=='#kingdom'){history.pushState(null,'',location.pathname+'#kingdom');pushedNav++}
+  const k=kload();
+  if(!k.prologue){k.prologue=true;ksave(k);playScene(PROLOGUE,()=>kRender())}
+  kRender();window.scrollTo(0,0);
+}
+function kRender(){
+  const k=kload(),b=$('kBody');
+  if(KV.view==='map'&&KV.ch&&k.ch[KV.ch]){kMapView(k);return}
+  KV.view='chapters';
+  b.innerHTML=`<div class="bhead"><div><h2 class="lh">The Kingdom of Elderhaven</h2>
+    <p class="muted" style="margin:4px 0 0;max-width:660px">A story campaign. Each chapter is one school of runes: you start it as a lone king, gather an army and gold, learn the school's runes at its shrines, and free its Guardian.</p></div>
+    <button class="btn" data-k="prologue">Read the prologue</button></div>
+    <div class="chapters">${KD.map((c,i)=>{
+      const s=SCH[c.id]||XSCH[c.id],st=k.ch[c.id],open=kOpen(k,i),won=k.won[c.id];
+      let body;
+      if(!c.ready)body=`<p class="muted">${esc(c.teaser)}</p><p class="tagline">Coming soon</p>`;
+      else if(!open)body=`<p class="muted">Free the previous Guardian to open this chapter.</p>`;
+      else if(st)body=`<p>${esc(c.teaser)}</p><p class="muted">${c.lessons?'':st.diff[0].toUpperCase()+st.diff.slice(1)+' · '}${Object.keys(st.done).length}/${c.nodes.length} ${c.lessons?'lessons':'places · '+st.gold+' gold'}${won?' · completed':''}</p>
+        <div class="acts"><button class="btn pri" data-k="map" data-ch="${c.id}">Continue</button><button class="btn" data-k="restart" data-ch="${c.id}">${karm==='restart-'+c.id?'Click again to restart':'Restart chapter'}</button></div>`;
+      else if(c.lessons)body=`<p>${esc(c.teaser)}</p>${won?'<p class="muted">Completed.</p>':''}<div class="acts"><button class="btn pri" data-k="begin" data-ch="${c.id}" data-diff="easy">${won?'Take the lessons again':'Start the lessons'}</button></div>`;
+      else body=`<p>${esc(c.teaser)}</p>${won?`<p class="muted">Completed on ${won}.</p>`:''}<p class="muted" style="margin-top:8px">Choose a difficulty:</p>
+        <div class="diffs">${[['easy','Easy','Captured pieces return after each battle.'],['medium','Medium','Captured pieces are injured: they sit out the next battle, or heal at an inn.'],['hard','Hard','Captured pieces are lost for good. Stronger bots.']].map(([d,n,t])=>`<button class="diff" data-k="begin" data-ch="${c.id}" data-diff="${d}"><b>${n}</b><small>${t}</small></button>`).join('')}</div>`;
+      return `<section class="chap ${open&&c.ready?'':'locked'}" style="--c:${s.c}"><h3>${glyph(c.id,34)}<span><small>Chapter ${i} · ${c.lessons?'For beginners':s.n}</small>${esc(c.title)}</span>${won?'<em>✓</em>':''}</h3>${body}</section>`}).join('')}</div>`;
+}
+function kMapView(k){
+  const c=chapterOf(KV.ch),st=k.ch[c.id],s=SCH[c.id]||XSCH[c.id],b=$('kBody');
+  const sel=KV.sel&&nodeOf(c,KV.sel)||nodeOf(c,st.at)||c.nodes[0];
+  b.innerHTML=`<div class="khead" style="--c:${s.c}">
+      <h2 class="lh">${glyph(c.id,32)}${esc(c.title)}<small>${c.lessons?'For beginners':st.diff[0].toUpperCase()+st.diff.slice(1)}</small></h2>
+      ${c.lessons?'<p class="muted" style="margin:0">Pure chess, no runes. Each lesson starts with Master Osric explaining the rule, then you try it on the board.</p>':''}
+      <div class="kstat"${c.lessons?' hidden':''}><div><small>Army</small><div class="army">${armyHTML(st)}</div></div>
+      <div><small>Gold</small><b class="gold">${st.gold}</b></div>
+      <div><small>Runes</small><div class="kr">${st.runes.length?st.runes.map(id=>`<span title="${esc(CATBY[id]?.name||id)}">${glyph(c.id,22,CATBY[id]?.rarity)}${esc(CATBY[id]?.name||id)}</span>`).join(''):'<span class="muted">None yet: visit the shrines</span>'}</div></div></div></div>
+    <div class="kmap" id="kMapBox" style="--c:${s.c}"></div>
+    <div class="knode" id="kNode"></div>
+    <div class="acts" style="margin-top:14px"><button class="btn" data-k="chapters">All chapters</button></div>`;
+  drawMap(c,st,sel);nodePanel(c,st,sel);
+}
+function nodeIcon(n,school){
+  if(n.kind==='shrine')return `<svg x="-2.4" y="-2.4" width="4.8" height="4.8" viewBox="0 0 100 100"><path d="${SCH[school].g}" fill="none" stroke="${SCH[school].c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if(n.kind==='battle')return '<path d="M-2,-2 L2,2 M2,-2 L-2,2 M-2.4,1.2 L-1.2,2.4 M2.4,1.2 L1.2,2.4" class="ik"/>';
+  if(n.kind==='boss')return '<path d="M-2.4,1.6 L-2.4,-1.2 L-1.2,0 L0,-2.2 L1.2,0 L2.4,-1.2 L2.4,1.6 Z" class="ik fillk"/>';
+  if(n.kind==='lesson')return '<path d="M-1.4,2.2 L1.4,2.2 L0.9,0.2 A1.3,1.3 0 1 0 -0.9,0.2 Z" class="ik fillk"/>';
+  if(n.kind==='market')return '<circle r="2" class="ik"/><path d="M0,-1.1 L0,1.1 M-0.8,-0.5 L0.8,0.5" class="ik"/>';
+  return '<path d="M-2,-1.6 L0,-0.9 L2,-1.6 L2,1.6 L0,2.2 L-2,1.6 Z M0,-0.9 L0,2.2" class="ik"/>';
+}
+function drawMap(c,st,sel){
+  const box=$('kMapBox'),tall=box.clientWidth<620,W=tall?92:168,H=tall?136:86;
+  const P=n=>tall?[n.y*0.95+8,n.x*1.3+6]:[n.x*1.55+8,n.y+3];
+  let lines='',nodes='';
+  for(const n of c.nodes)for(const l of n.links){const m=nodeOf(c,l),[x1,y1]=P(n),[x2,y2]=P(m);
+    lines+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${st.done[n.id]?'walked':''}"/>`}
+  for(const n of c.nodes){const [x,y]=P(n),open=nodeOpen(c,st,n),done=!!st.done[n.id];
+    nodes+=`<g class="kn ${done?'done':open?'open':'shut'}${n.id===sel.id?' sel':''}${n.kind==='boss'?' boss':''}" data-kn="${n.id}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${esc(n.name)}${done?', done':open?'':', locked'}">
+      <circle r="${n.kind==='boss'?5:4.2}" class="dot"/>${nodeIcon(n,c.id)}${n.id===st.at?'<text y="-5.6" class="here">♔</text>':''}${done?'<circle cx="3.2" cy="-3.2" r="1.5" class="tick"/>':''}
+      <text y="${n.kind==='boss'?8.6:7.8}" class="lbl">${esc(n.short||n.name)}</text></g>`}
+  box.innerHTML=`<svg viewBox="-2 -4 ${W+4} ${H+8}" preserveAspectRatio="xMidYMid meet" class="${tall?'tall':''}">
+    <defs><radialGradient id="kg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="var(--c)" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+    <rect x="-2" y="-4" width="${W+4}" height="${H+8}" rx="4" fill="url(#kg)"/>${lines}${nodes}</svg>`;
+}
+function nodePanel(c,st,n){
+  const open=nodeOpen(c,st,n),done=!!st.done[n.id],el=$('kNode');
+  const kind={story:'Story',shrine:'Rune shrine',lesson:'Lesson',battle:n.side?'Side mission':'Battle',market:'Market and inn',boss:c.lessons?'Final test':'Guardian'}[n.kind];
+  let act='',extra='';
+  if(!open)act=`<p class="muted">${n.needsShrines?(c.lessons?'Finish every lesson first.':'Win all five runes of this chapter first.'):'Reach a neighbouring place first.'}</p>`;
+  else if(n.kind==='lesson')act=`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Try it again':'Start the lesson'}</button>`;
+  else if(n.kind==='story')act=`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Hear it again':'Listen'}</button>`;
+  else if(n.kind==='shrine')act=`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Replay the trial':'Enter the shrine'}</button>${done?`<span class="muted">${esc(CATBY[n.pz]?.name||'')} won here.</span>`:''}`
+    +(done&&PRAC(n.pz).length?`<div class="prac wide"><span class="muted">Practice:</span>${pracRow(n.pz,'data-kp')}</div>`:'');
+  else if(n.kind==='battle'||n.kind==='boss'){
+    const bench=st.diff==='medium'?count(st.injured):0;
+    act=c.lessons&&done?`<button class="btn pri" data-k="go" data-n="${n.id}">Try it again</button>`
+      :`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Fight again (no rewards or losses)':n.kind==='boss'?(c.lessons?'Take the test':'Face the Guardian'):'Fight'}</button>${bench?`<span class="muted">${bench} injured piece${bench>1?'s':''} will sit this one out.</span>`:''}`;
+
+  }else if(n.kind==='market'){
+    const inj=count(st.injured),total=count(st.army);
+    act=`<div class="shop">${Object.entries(PRICES).map(([t,p])=>`<button class="btn" data-k="buy" data-t="${t}"${st.gold<p||total>=23?' disabled':''}><span class="big">${SYM[t]}</span>${PIECE[t]} · ${p} gold</button>`).join('')}
+      ${st.diff==='medium'?`<button class="btn" data-k="heal"${!inj||st.gold<inj*HEAL?' disabled':''}>Heal ${inj||'no'} injured piece${inj===1?'':'s'}${inj?' · '+inj*HEAL+' gold':''}</button>`:''}</div>
+      <p class="muted">An army can hold up to 23 pieces besides the king: a full set, plus extras that start on your third rank.</p>
+      ${st.done[n.id]?'':`<button class="btn" data-k="go" data-n="${n.id}">Talk to Mother Hesk</button>`}`;
+  }
+  el.style.setProperty('--c',(SCH[c.id]||XSCH[c.id]).c);
+  el.innerHTML=`<h3><small>${kind}</small>${esc(n.name)}${done&&n.kind!=='market'?' <em>✓</em>':''}</h3><p>${esc(n.blurb)}</p><div class="acts">${act}</div>${extra}`;
+}
+
+// a dialogue scene; choices change the chapter
+let SC=null;
+// who stands opposite the king in a scene: whoever last spoke, or the first to speak
+const isTalk=x=>Array.isArray(x)&&x[0]!=='king'&&x[0]!=='narr';
+function playScene(items,done,ch){SC={items:items.slice(),i:0,done,ch,partner:(items.find(isTalk)||[])[0]||null};$('scene').hidden=false;sceneRender()}
+function gainHTML(g){
+  const icons=[];for(const t of 'qrbnp')for(let i=0;i<((g.army||{})[t]||0);i++)icons.push(`<span class="ak">${SYM[t]}</span>`);
+  return `<div class="reveal gain"><small>${icons.length?'Your army grows':'Reward'}</small>${icons.length?`<div class="army big">${icons.join('')}</div><b>${describeArmy(g.army,false)}</b>`:''}${g.gold?`<b class="gold">+${g.gold} gold</b>`:''}</div>`;
+}
+function runeHTML(id){
+  const c=CATBY[id];if(!c)return '';const k=SCH[c.school]||SCH.vo;
+  return `<div class="reveal rune" style="--c:${k.c}"><div class="rg">${glyph(c.school,124,c.rarity)}</div><small>New rune · ${k.n} · ${c.rarity}</small><b style="color:${k.c}">${esc(c.name)}</b><p>${esc(c.text)}</p><p class="muted"><b>Empowered:</b> ${esc(c.emp)}</p></div>`;
+}
+function sceneRender(){
+  const it=SC.items[SC.i];
+  if(!it){$('scene').hidden=true;const d=SC.done;SC=null;if(d)d();return}
+  const box=$('sbox'),last=SC.i===SC.items.length-1;
+  const nextBtns=`<div class="snext"><button class="btn pri" data-sc="next">${last?'Close':'Next'}</button>${SC.items.length>3&&!last?'<button class="btn" data-sc="skip">Skip</button>':''}</div>`;
+  if(it.rune||it.gain){box.innerHTML=(it.rune?runeHTML(it.rune):gainHTML(it.gain))+nextBtns;box.querySelector('[data-sc=next]').focus();return}
+  if(isTalk(it))SC.partner=it[0];
+  const who=it.choice?'king':it[0],w=CAST[who]||CAST.narr,pa=SC.partner;
+  const stage=`<div class="stage">${pa?`<figure class="pt${who===pa?' on':''}">${portrait(pa)}<figcaption style="color:${CAST[pa].c}">${esc(CAST[pa].n)}</figcaption></figure>`:'<span></span>'}<figure class="pt r${who==='king'?' on':''}">${portrait('king')}<figcaption style="color:${CAST.king.c}">You</figcaption></figure></div>`;
+  if(it.choice){
+    box.innerHTML=stage+`<p class="stxt">What do you do?</p><div class="schoices">${it.choice.map((o,j)=>`<button class="btn" data-sc="${j}">${esc(o.t)}</button>`).join('')}</div>`;
+    box.querySelector('.schoices button').focus();return;
+  }
+  box.innerHTML=stage+`${w.n?`<b class="sname" style="color:${w.c}">${esc(w.n)}</b>`:''}<p class="stxt${w.n?'':' narr'}">${esc(it[1])}</p>`+nextBtns;
+  box.querySelector('[data-sc=next]').focus();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-sc]');if(!b||!SC)return;const a=b.dataset.sc;
+  if(a==='next')SC.i++;
+  else if(a==='skip'){while(SC.i<SC.items.length&&!SC.items[SC.i].choice)SC.i++}
+  else{const it=SC.items[SC.i],o=it.choice[+a];
+    if(SC.ch){const k=kload(),st=k.ch[SC.ch];if(st){if(o.gold)st.gold+=o.gold;addTo(st.army,o.army);st.choices[SC.i]=+a;ksave(k)}}
+    SC.items.splice(SC.i,1,...(o.say||[]),...(o.gold||o.army?[{gain:{gold:o.gold,army:o.army}}]:[]));}
+  sceneRender();
+});
+addEventListener('keydown',e=>{if(SC&&(e.key==='Escape')){$('scene').hidden=true;const d=SC.done;SC=null;if(d)d()}});
+
+// fixed rewards only: enough for a full army by the Guardian, never more.
+// Medium pays a little extra for the inn, Hard a little extra to replace some losses.
+const GOLD_SCALE={easy:1,medium:1.1,hard:1.25};
+const goldFor=(st,g)=>Math.round(g*(GOLD_SCALE[st.diff]||1)/5)*5;
+function finishNode(chId,nid){
+  const k=kload(),st=k.ch[chId],c=chapterOf(chId),n=nodeOf(c,nid);
+  if(!st||st.done[nid])return;
+  st.done[nid]=1;if(n.reward){if(n.reward.gold)st.gold+=goldFor(st,n.reward.gold);addTo(st.army,n.reward.army)}
+  if(n.kind==='shrine'&&!st.runes.includes(n.pz))st.runes.push(n.pz);
+  if(n.kind==='boss')k.won[chId]=st.diff;
+  ksave(k);
+}
+function goNode(nid){
+  const k=kload(),c=chapterOf(KV.ch),st=k.ch[c.id],n=nodeOf(c,nid);if(!n||!nodeOpen(c,st,n))return;
+  st.at=nid;ksave(k);KV.sel=nid;
+  const first=!st.done[nid];
+  if(n.kind==='story'){playScene(first?n.intro.concat(n.reward?[{gain:{army:n.reward.army,gold:n.reward.gold?goldFor(st,n.reward.gold):0}}]:[]):n.intro.filter(x=>!x.choice),()=>{if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
+  if(n.kind==='market'){playScene(n.intro,()=>{finishNode(c.id,nid);kRender()});return}
+  const start=()=>n.kind==='shrine'||n.kind==='lesson'?startPuzzle(n.pz,{ch:c.id,node:nid,replay:!first}):showPrep(c,n,!first);
+  if(first&&n.intro)playScene(n.intro,start);else start();
+}
+// what you know before a battle: both armies on a small board, the enemy's runes, the goal
+let KBAT=null;
+fetch('/api/kingdom').then(r=>r.json()).then(d=>{KBAT=Object.fromEntries(d.battles.map(b=>[b.id,b]))}).catch(()=>{});
+function placeArmy(o){
+  const slots={q:['d1'],r:['a1','h1'],b:['c1','f1'],n:['b1','g1'],p:['d2','e2','c2','f2','b2','g2','a2','h2']};
+  const spare=['d1','c1','f1','b1','g1','a1','h1','d2','e2','c2','f2','b2','g2','a2','h2','d3','e3','c3','f3'];
+  const used=new Set(['e1']),out=[['k','e1']],extra=[];let total=0;
+  for(const t of 'qrbnp')for(let i=0;i<(o[t]||0)&&total<15;i++,total++){const q=slots[t].find(x=>!used.has(x));if(!q){extra.push(t);continue}used.add(q);out.push([t,q])}
+  for(const t of extra){const x=spare.find(x=>!used.has(x)&&!(t==='p'&&x[1]==='1'));if(x){used.add(x);out.push([t,x])}}
+  return out;
+}
+function describeArmy(o,king=true){
+  const names={q:['queen','queens'],r:['rook','rooks'],b:['bishop','bishops'],n:['knight','knights'],p:['pawn','pawns']};
+  const parts=king?['a king']:[];
+  for(const t of 'qrbnp'){const v=(o||{})[t]||0;if(v)parts.push(`${v===1?'a':v} ${names[t][v===1?0:1]}`)}
+  if(!parts.length)return 'nobody';
+  const t=parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0];return t[0].toUpperCase()+t.slice(1);
+}
+function miniBoard(pieces){
+  const at={};for(const[t,q,c]of pieces)at[q]=[t,c];
+  let h='';for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const q='abcdefgh'[f]+r,p=at[q];h+=`<span class="${(f+r)%2?'l':'d'}">${p?`<i class="pc ${p[1]}">${G[p[0]]}</i>`:''}</span>`}
+  return `<div class="mb" role="img" aria-label="Starting position">${h}</div>`;
+}
+function showPrep(c,n,replay){
+  const k=kload(),st=k.ch[c.id],b=KBAT&&KBAT[n.battle];
+  if(!b){startBattle(c.id,n,replay);return}
+  KV.sel=n.id;kRender();
+  const mine=c.lessons?{}:replay?{...st.army}:fit(st),theirs={};let theyKing=false;
+  for(const tk of b.enemy){const t=tk[0];if(t!==t.toLowerCase())continue;if(t==='k')theyKing=true;else theirs[t]=(theirs[t]||0)+1}
+  const pieces=placeArmy(c.lessons?{}:replay?st.army:fit(st)).map(([t,q])=>[t,q,'w']).concat(b.enemy.map(tk=>tk[0]===tk[0].toUpperCase()?[tk[0].toLowerCase(),tk.slice(1),'w']:[tk[0],tk.slice(1),'b']));
+  const bench=st.diff!=='medium'||c.lessons?0:count(st.injured);
+  const val={p:1,n:3,b:3,r:5,q:9},matOf=o=>Object.entries(o).reduce((a,[t,v])=>a+(val[t]||0)*v,0);
+  const extraW={};for(const tk of b.enemy)if(tk[0]===tk[0].toUpperCase()&&tk[0]!=='K')extraW[tk[0].toLowerCase()]=(extraW[tk[0].toLowerCase()]||0)+1;
+  for(const[t,v]of Object.entries(extraW))mine[t]=(mine[t]||0)+v;
+  const enemyMat=b.enemy.filter(tk=>tk[0]===tk[0].toLowerCase()).reduce((a,tk)=>a+(val[tk[0]]||0),0),myMat=matOf(mine),deficit=enemyMat-myMat;
+  let aid='';
+  if(deficit>0&&!c.lessons){const pool=CAT.filter(x=>x.school===c.id&&!st.runes.includes(x.id)).length+CAT.filter(x=>{const i=PATH.indexOf(x.school);return i>=0&&i<PATH.indexOf(c.id)&&!st.runes.includes(x.id)}).length;
+    const n2=Math.min(pool,Math.min(5,Math.ceil(deficit/4))),parts=[];if(n2)parts.push(`${n2} extra rune${n2>1?'s':''} of ${SCH[c.id].n}`);if(deficit>=4)parts.push('a full opening hand');if(deficit>=8)parts.push(`attunement to ${SCH[c.id].n} (every rune of it empowered)`);
+    aid=`<p class="aid">Outnumbered by ${deficit} point${deficit>1?'s':''}.${parts.length?' To make up for it you get '+parts.join(', ')+'.':''}</p>`}
+  const ic=(o,king,cl)=>[king?`<span class="ak">${cl==='b'?G.k:SYM.k}</span>`:'',...'qrbnp'.split('').flatMap(t=>Array((o[t]||0)).fill(`<span class="ak">${cl==='b'?G[t]:SYM[t]}</span>`))].join('');
+  const el=$('kNode');
+  el.innerHTML=`<h3><small>Before the battle</small>${esc(n.name)}</h3><p class="goal">${esc(b.goal)}</p>${aid}<p class="muted" style="margin:0">Strength: you ${myMat}, the enemy ${enemyMat} (pawn 1, knight and bishop 3, rook 5, queen 9).</p>
+    <div class="prep">${miniBoard(pieces)}<div class="sides">
+      <div><h4>Your army</h4><div class="army">${ic(mine,true,'w')}</div><p>${describeArmy(mine)}.${bench?` ${bench} injured piece${bench>1?'s':''} sit${bench>1?'':'s'} this one out.`:''}</p>
+        <p class="muted">${st.runes.length?'Your runes: '+st.runes.map(id=>esc(CATBY[id]?.name||id)).join(', ')+'.':'No runes yet.'}</p></div>
+      <div><h4>The enemy</h4><div class="army foe">${ic(theirs,theyKing,'b')}</div><p>${describeArmy(theirs,theyKing)}.</p>
+        <p class="muted">${b.runes.length?'Their runes: '+b.runes.map(id=>esc(CATBY[id]?.name||id)).join(', ')+'.':'No runes.'} Played by the ${esc(b.levels[st.diff])} bot.</p></div>
+    </div></div>
+    <div class="acts"><button class="btn pri" data-k="fight" data-n="${n.id}">To battle!</button><button class="btn" data-k="notyet">Not yet</button>${n.id!==c.nodes.find(x=>x.kind==='market')?.id?'':''}</div>`;
+  KV.prep={node:n.id,replay};
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function startBattle(chId,n,replay){
+  const k=kload(),st=k.ch[chId];
+  try{
+    const name=$('nm').value.trim()||'Player';room='adv-'+Math.random().toString(36).slice(2,10);
+    const c=chapterOf(chId),free=c.lessons;   // lessons and their test never cost anything
+    const r=await post('/api/join',{room,name,battle:n.battle,army:armyStr(free?{}:replay?st.army:fit(st)),runes:st.runes.join(','),diff:st.diff});
+    if(r.error){toast(r.error);return}
+    token=r.token;KB={ch:chId,node:n.id,replay,applied:false};PZ=null;BOSS=null;showGame();
+  }catch(_){toast('Could not reach the server')}
+}
+function applyBattle(won,lost){
+  if(KB.replay)return;
+  const k=kload(),st=k.ch[KB.ch];if(!st)return;
+  if(st.diff==='hard')for(const t of lost)st.army[t]=Math.max(0,(st.army[t]||0)-1);
+  if(st.diff==='medium'){st.injured={};for(const t of lost)st.injured[t]=(st.injured[t]||0)+1}
+  ksave(k);
+  if(won)finishNode(KB.ch,KB.node);
+}
+// back to the map after a battle or shrine, with the closing scene if it was won
+function kReturn(ctx,won){
+  leaveGame();KV.view='map';KV.ch=ctx.ch;KV.sel=ctx.node;openKingdom();
+  const c=chapterOf(ctx.ch),n=nodeOf(c,ctx.node);
+  if(won&&!ctx.replay&&n.outro){const st=kload().ch[ctx.ch]||{diff:'easy'},g=n.reward?[{gain:{army:n.reward.army,gold:n.reward.gold?goldFor(st,n.reward.gold):0}}]:[];
+    playScene(n.kind==='boss'?n.outro.concat(c.done||[]):n.kind==='shrine'?[{rune:n.pz}].concat(n.outro,g):n.outro.concat(g),()=>kRender())}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(b)startPuzzle(b.dataset.kp,{ch:KV.ch,node:KV.sel,replay:true,practice:true})});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-kn]');if(g&&SC)return;if(g){KV.sel=g.dataset.kn;const k=kload();nodePanel(chapterOf(KV.ch),k.ch[KV.ch],nodeOf(chapterOf(KV.ch),KV.sel));drawMap(chapterOf(KV.ch),k.ch[KV.ch],nodeOf(chapterOf(KV.ch),KV.sel));return}
+  const b=e.target.closest('[data-k]');if(!b)return;const a=b.dataset.k;
+  if(a==='prologue'){playScene(PROLOGUE,()=>{});return}
+  if(a==='chapters'){KV.view='chapters';kRender();return}
+  if(a==='begin'){const k=kload(),c=chapterOf(b.dataset.ch);k.ch[c.id]={diff:b.dataset.diff,done:{},army:{},injured:{},gold:0,runes:[],at:c.nodes[0].id,choices:{}};ksave(k);KV={view:'map',ch:c.id,sel:c.nodes[0].id};kRender();goNode(c.nodes[0].id);return}
+  if(a==='map'){KV={view:'map',ch:b.dataset.ch,sel:null};kRender();return}
+  if(a==='restart'){const id='restart-'+b.dataset.ch;if(karm!==id){karm=id;kRender();setTimeout(()=>{karm='';if(!$('kingdomView').hidden&&KV.view==='chapters')kRender()},3000);return}
+    karm='';const k=kload();delete k.ch[b.dataset.ch];ksave(k);kRender();return}
+  if(a==='go'){goNode(b.dataset.n);return}
+  if(a==='fight'){const c=chapterOf(KV.ch);startBattle(c.id,nodeOf(c,b.dataset.n),!!(KV.prep&&KV.prep.replay));return}
+  if(a==='notyet'){KV.prep=null;kRender();return}
+  if(a==='buy'){const k=kload(),st=k.ch[KV.ch],t=b.dataset.t;if(st.gold<PRICES[t]||count(st.army)>=23)return;st.gold-=PRICES[t];st.army[t]=(st.army[t]||0)+1;ksave(k);toast(`A ${PIECE[t].toLowerCase()} joins your army`);kRender();return}
+  if(a==='heal'){const k=kload(),st=k.ch[KV.ch],n=count(st.injured);if(!n||st.gold<n*HEAL)return;st.gold-=n*HEAL;st.injured={};ksave(k);toast('Your wounded are back on their feet');kRender();return}
+  if(a==='back'){const ctx=KB||PZ&&PZ.kn;if(!ctx)return;
+    if(KB&&!KB.applied&&V&&V.puzzle){KB.applied=true;KB.won=false;applyBattle(false,V.puzzle.lost||[])}
+    kReturn(ctx,KB?KB.won:!!(PZ&&V&&V.puzzle&&V.puzzle.state==='won'));return}
+  if(a==='khint'){KB.hint=true;render();return}
+  if(a==='retry'){const ctx=KB;leaveGame();const c=chapterOf(ctx.ch);KV={view:'map',ch:ctx.ch,sel:ctx.node};startBattle(ctx.ch,nodeOf(c,ctx.node),ctx.replay);return}
+});
+addEventListener('resize',()=>{if(!$('kingdomView').hidden&&KV.view==='map'){const k=kload(),c=chapterOf(KV.ch);if(c&&k.ch[c.id])drawMap(c,k.ch[c.id],nodeOf(c,KV.sel)||c.nodes[0])}});
+
+if(location.hash==='#kingdom')setTimeout(()=>openKingdom(true),0);
+fetch('/api/adventure').then(r=>r.json()).then(d=>{ADV=d;advCta();if(!$('advView').hidden)advRender();if(location.hash==='#adventure'&&!$('lobbyView').hidden)openAdventure(true)}).catch(()=>{});
+fetch('/api/cards').then(r=>r.json()).then(d=>{CAT=d.cards;CATBY=Object.fromEntries(CAT.map(c=>[c.id,c]));fillSelects();if(!$('advView').hidden)advRender()}).catch(()=>{});
 fetch('/api/lan').then(r=>r.json()).then(d=>{lanUrls=d.urls||[]}).catch(()=>{});
 if(qs.get('room')&&load('km-name')&&load('km-token-'+qs.get('room')))sitDown(qs.get('room'));
 
@@ -312,14 +1309,14 @@ function connect(){
   es=new EventSource('/api/events?room='+encodeURIComponent(room)+'&token='+encodeURIComponent(token));
   es.onmessage=e=>{const prev=V;V=JSON.parse(e.data);if(V.window)deadline=Date.now()+V.window.ms;else deadline=0;announce(prev);fixUi();render()};
   es.onerror=()=>{$('sub').innerHTML='<span class="conn">Reconnecting to the server…</span>'};
-  es.onopen=()=>{$('sub').textContent='Chess where cards bend the rules. Each player on their own device.'};
+  es.onopen=()=>{$('sub').textContent='Chess where runes bend the rules. Each player on their own device.'};
 }
 
 /* show a big banner when someone plays a card */
 function announce(prev){
   const top=V.log[0]?.t||'';
   if(prev&&top!==lastLogTop){
-    for(const l of V.log){if(l.t===lastLogTop)break;const m=l.t.match(/^(White|Black) plays ([^-]+?)( - |$)/);if(m){flash(m[2],m[1]+' plays');break}}
+    for(const l of V.log){if(l.t===lastLogTop)break;const m=l.t.match(/^(White|Black) casts ([^-(]+?)( \(empowered\))?( - |$)/);if(m){flash(m[2],m[1]+' casts'+(m[3]?' · empowered':''));break}}
   }
   lastLogTop=top;
 }
@@ -358,13 +1355,16 @@ function clickSq(q){
   if(V.phase==='draw')return toast('Draw a card or skip the draw first');
   if(V.phase==='after')return toast('You have moved — play an after-move card or end your turn');
   if(ui.sel!=null&&V.moves.some(m=>m[0]===ui.sel&&m[1]===q)){
-    const from=ui.sel;ui.sel=null;ui.pop=q;act('move',{from,to:q});render();return;
+    const from=ui.sel;ui.sel=null;
+    const pc=V.board[from];
+    if(pc&&pc.t==='p'&&(q>>3)===(pc.c==='w'?0:7)){promoPick(from,q);render();return}
+    ui.pop=q;act('move',{from,to:q});render();return;
   }
   const p=V.board[q];
   if(p&&p.c===V.you&&ui.sel!==q){
     ui.sel=q;
-    if(!V.moves.some(m=>m[0]===q))toast('That piece has no legal moves right now');
-  }else ui.sel=null;
+    if(!V.moves.some(m=>m[0]===q))toast(V.blocked||'That piece has no legal moves right now');
+  }else if(ui.sel!==q)ui.sel=null;   // tapping the piece that is already picked up keeps it picked up
   render();
 }
 let drag=null;const ghost=document.createElement('div');ghost.id='ghost';ghost.hidden=true;document.body.appendChild(ghost);
@@ -392,10 +1392,12 @@ let arm=false;
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act;
+  if(a==='dbt')return;   // handled by the deck builder
   if(a==='cancel'){ui.tg=null;render();return}
   if(a==='reveal'){ui.ack=V&&V.you;render();return}
   if(a==='new'){if(!arm){arm=true;render();setTimeout(()=>{arm=false;render()},3000);return}arm=false;act('new');return}
-  if(a==='leave'){if(es)es.close();es=null;V=null;$('gameView').hidden=true;$('lobbyView').hidden=false;$('who').innerHTML='';$('phases').innerHTML='';history.replaceState(null,'',location.pathname);loadRooms();return}
+  if(a==='leave'){leaveGame();history.replaceState(null,'',location.pathname);showLobby();return}
+  if(a==='pick'){act('pick',{card:b.dataset.c});return}
   if(a==='card'){
     const c=V.hand.find(h=>h.id===b.dataset.c);if(!c)return;
     if(V.discarding&&myTurn()){act('discard',{card:c.id});return}
@@ -409,12 +1411,83 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.tg||ui.sel!=nul
 setInterval(()=>{const el=$('wt');if(el&&deadline)el.textContent=Math.max(0,Math.ceil((deadline-Date.now())/1000))+'s'},250);
 
 /* ---------- view ---------- */
-function cardHTML(c,disc){
-  const ok=!disc&&!c.why;
-  return `<button class="card ${c.timing==='opp'?'opp':''} ${disc?'disc':ok?'ok':'no'}" data-act="card" data-c="${esc(c.id)}" title="${esc(c.dur)} · ${esc(c.scope)}">
-    <span class="ct">${c.timing==='opp'?"Opponent's turn":'Your turn'} · ${MOMENT[c.moment]||''}</span>
-    <span class="cn">${esc(c.name)}</span><span class="cx">${esc(c.text)}</span>
-    <span class="cw">${disc?'Click to discard':esc(c.why||'Click to play')}</span></button>`;
+function cardHTML(c,disc,act='card',note=null,extra=''){
+  const ok=act!=='card'||(!disc&&!c.why), k=SCH[c.school]||SCH.vo;
+  return `<button class="card ${disc?'disc':ok?'ok':'no'} ${c.empNow?'emp':''} ${extra}" style="--c:${k.c}" data-act="${act}" data-c="${esc(c.id)}" title="${esc(k.n)} · ${esc(c.rarity)} · ${esc(c.dur)}">
+    <span class="ct"><span>${c.timing==='opp'?"Opponent's turn":'Your turn'} · ${MOMENT[c.moment]||''}</span></span>
+    ${c.empNow?'<span class="badge">Empowered</span>':''}
+    <span class="cg">${glyph(c.school,34,c.rarity)}<span><span class="cn">${esc(c.name)}</span><br><span class="rar">${esc(k.n)} · ${esc(c.rarity)}</span></span></span>
+    <span class="cx">${esc(c.empNow?c.emp:c.text)}</span>
+    ${c.empNow?'':`<span class="ce"><b>Empowered:</b> ${esc(c.emp)}</span>`}
+    <span class="cw">${note!=null?esc(note):act==='pick'?'Click to keep':disc?'Click to discard':esc(c.why||'Click to cast')}</span></button>`;
+}
+// end the turn by itself once nothing is left to do (a setting, on by default)
+const autoEndOn=()=>load('rc-autoend')!=='off';
+let aeKey='';
+function autoEnd(){
+  const key=V.room+':'+V.turnNo+':'+V.turn;if(aeKey===key)return;aeKey=key;
+  setTimeout(()=>{if(V&&V.phase==='after'&&V.room+':'+V.turnNo+':'+V.turn===key&&!V.window&&!V.over&&autoEndOn()&&!V.hand.some(h=>!h.why))act('end')},900);
+}
+document.addEventListener('change',e=>{if(e.target.id==='aeChk'){store('rc-autoend',e.target.checked?'on':'off');if(V)render()}});
+// a pawn reaching the far side: choose what it becomes
+function promoPick(from,to){
+  const c=V.board[from].c,box=$('promo');
+  box.innerHTML=`<div class="pbox"><b>Promote your pawn to</b><div class="prow">${['q','r','b','n'].map(t=>`<button class="btn" data-promo="${t}" aria-label="${{q:'Queen',r:'Rook',b:'Bishop',n:'Knight'}[t]}"><span class="pc ${c}">${G[t]}</span><small>${{q:'Queen',r:'Rook',b:'Bishop',n:'Knight'}[t]}</small></button>`).join('')}</div><button class="btn" data-promo="">Cancel</button></div>`;
+  box.dataset.from=from;box.dataset.to=to;box.hidden=false;box.querySelector('[data-promo=q]').focus();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-promo]');if(!b)return;const box=$('promo');box.hidden=true;
+  if(b.dataset.promo){ui.pop=+box.dataset.to;act('move',{from:+box.dataset.from,to:+box.dataset.to,promo:b.dataset.promo})}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('promo').hidden)$('promo').hidden=true});
+// the puzzle or guardian panel above the board
+function advBanner(){
+  const pb=$('pzBox');
+  if(V.puzzle&&PZ){
+    const z=V.puzzle,k=SCH[z.school]||XSCH[z.school]||SCH.vo;let res='',nx='',prac='';
+    if(z.state==='won'){
+      if(!PZ.done&&z.base){PZ.done=true;PZ.stars=PZ.hint?1:PZ.fails?2:3;const p=prog();p.practice[z.id]=Math.max(p.practice[z.id]||0,PZ.stars);saveProg(p)}
+      if(!PZ.done){PZ.done=true;PZ.stars=PZ.hint?1:PZ.fails?2:3;if(CATBY[z.id]){const p=prog();PZ.first=!p.solved[z.id];p.solved[z.id]=Math.max(p.solved[z.id]||0,PZ.stars);saveProg(p)}else PZ.first=false}
+      if(PZ.kn&&!PZ.kn.applied){PZ.kn.applied=true;if(!PZ.kn.replay)finishNode(PZ.kn.ch,PZ.kn.node)}
+      const n=PZ.kn||z.base?null:nextStep(prog());
+      const base=z.base||(CATBY[z.id]?z.id:''),list=PRAC(base),after=z.base?list.find(x=>x.step===z.step+1):list[0];
+      prac=after?`<button class="btn${z.base?' pri':''}" data-pz="${after.id}">${z.base?'Next practice':'Practise '+esc(CATBY[base]?.name||'')}: ${STEP[after.step-1].toLowerCase()}</button>`:'';
+      res=z.base?`<p class="res won">Practice solved! <span aria-label="${PZ.stars} stars">${stars(PZ.stars)}</span></p><p>${after?'One more step up.':'That is all three practice puzzles for '+esc(z.rune)+'.'}</p>`:CATBY[z.id]?`<p class="res won">Solved! <span aria-label="${PZ.stars} stars">${stars(PZ.stars)}</span></p><p>${PZ.first?`You discovered <b style="color:${k.c}">${esc(z.rune)}</b>. It is now part of your collection.`:'You already knew this rune.'}${PZ.stars<3?' Solve it with no hint and no retries for three stars.':''}</p>${list.length?'<p class="muted">Three practice puzzles are now open for this rune: easy, medium and hard.</p>':''}`:`<p class="res won">Well done!</p><p>Lesson learned.</p>`;
+      if(n)nx=n.pz?`<button class="btn pri" data-pz="${n.pz}">Next: ${esc(n.label)}</button>`:`<button class="btn pri" data-boss="${n.boss}">Face the ${esc(n.label)}</button>`;
+    }else if(z.state==='lost')res=`<p class="res lost">Not this time.</p>`;
+    pb.innerHTML=`<h2>${glyph(z.school,30,CATBY[z.base||z.id]?.rarity)}${esc(z.title)}<small>${k.n}${z.rune?' · '+esc(z.rune):''}${z.base?' · practice, '+STEP[z.step-1].toLowerCase():''}${z.state?'':` · turn ${z.turn} of ${z.turns}`}</small></h2>
+      <p class="goal">${esc(z.goal)}</p><p>${esc(z.intro)}</p>${PZ.showHint?`<p class="hint">${esc(z.hint)}</p>`:''}${res}
+      <div class="acts">${z.state==='won'?prac:''}${PZ.kn&&z.state==='won'?`<button class="btn${prac&&z.base?'':' pri'}" data-k="back">Back to the map</button>`:nx}<button class="btn ${z.state==='lost'?'pri':''}" data-adv="retry">${z.state?'Try again':'Start over'}</button>${!z.state&&!PZ.showHint?`<button class="btn" data-adv="hint">${CATBY[z.id]?'Hint (costs stars)':'Hint'}</button>`:''}${PZ.kn?(z.state==='won'?'':'<button class="btn" data-k="back">Back to the map</button>'):'<button class="btn" data-adv="map">Trials map</button>'}</div>`;
+    pb.hidden=false;return;
+  }
+  if(V.puzzle&&V.puzzle.battle&&KB){
+    const z=V.puzzle,c=chapterOf(KB.ch),n=nodeOf(c,KB.node),k=SCH[KB.ch]||XSCH[KB.ch];
+    if(z.state&&!KB.applied){KB.applied=true;KB.won=z.state==='won';applyBattle(KB.won,z.lost||[])}
+    const st=kload().ch[KB.ch]||{diff:'easy'},lost=(z.lost||[]).map(t=>SYM[t]).join(' ');
+    if(chapterOf(KB.ch).lessons)st.diff='easy';
+    const fate={easy:'They will be back after the battle.',medium:'They are injured and will sit out the next battle.',hard:'They are lost for good.'}[st.diff];
+    let res='';
+    if(z.state==='won')res=`<p class="res won">Victory!</p>${KB.replay?'<p class="muted">A replay: no rewards and no losses.</p>':''}`;
+    else if(z.state==='lost')res=`<p class="res lost">Defeat.</p><p>${esc(V.over||'')}</p>`;
+    pb.innerHTML=`<h2>${glyph(KB.ch,30)}${esc(z.title)}<small>${k.n} · ${esc(z.level)} bot${z.state?'':` · turn ${z.turn} of ${z.turns}`}</small></h2>
+      <p class="goal">${esc(z.goal)}</p><p>${esc(z.intro)}</p>${z.aid?`<p class="aid">${esc(z.aid)}</p>`:''}${KB.replay&&!z.state?'<p class="muted">A replay: no rewards and no losses.</p>':''}${KB.hint?`<p class="hint">${esc(z.hint)}</p>`:''}
+      ${lost?`<p>Fallen: <span class="army" style="display:inline-flex;font-size:22px">${lost}</span>${KB.replay?'':' '+fate}</p>`:''}${res}
+      <div class="acts">${z.state==='won'?'<button class="btn pri" data-k="back">Back to the map</button>':''}${z.state==='lost'?'<button class="btn pri" data-k="retry">Fight again</button>':''}${!z.state&&!KB.hint?'<button class="btn" data-k="khint">Advice</button>':''}${!z.state?'<button class="btn" data-k="back">Retreat to the map</button>':z.state==='lost'?'<button class="btn" data-k="back">Back to the map</button>':''}</div>`;
+    pb.hidden=false;return;
+  }
+  if(BOSS&&V.mode==='boss'){
+    const s=BOSS.school,k=SCH[s];let res='',nx='';
+    if(V.over){
+      const won=/White wins/.test(V.over);
+      if(won&&!BOSS.done){BOSS.done=true;const p=prog();p.boss[s]=1;saveProg(p)}
+      const i=ADV?ADV.path.indexOf(s):-1,ns=ADV&&i>=0&&i+1<ADV.path.length?ADV.path[i+1]:null,n=nextStep(prog());
+      res=won?`<p class="res won">Guardian defeated!</p><p>${ns?`The school of <b style="color:${SCH[ns].c}">${SCH[ns].n}</b> is now open.`:'You have mastered every school. Every rune is yours, so build your decks and take on your friends.'}</p>`:`<p class="res lost">The guardian wins this time.</p>`;
+      if(won&&n)nx=n.pz?`<button class="btn pri" data-pz="${n.pz}">Next: ${esc(n.label)}</button>`:`<button class="btn pri" data-boss="${n.boss}">Face the ${esc(n.label)}</button>`;
+      if(!won)nx=`<button class="btn pri" data-act="new">Try again</button>`;
+    }
+    pb.innerHTML=`<h2>${glyph(s,30)}Guardian of ${k.n}<small>${esc(V.names.b||'')} · each side draws from your ${BOSS.pool} discovered runes</small></h2>
+      <p>Win a full game against the bot to master the school.</p>${res}<div class="acts">${nx}<button class="btn" data-adv="map">Adventure map</button></div>`;
+    pb.hidden=false;return;
+  }
+  pb.hidden=true;
 }
 function render(){
   if(!V)return;
@@ -447,8 +1520,10 @@ function render(){
     if(tgC.includes(q)||(ui.tg&&ui.tg.picked.includes(q)))cl.push('tg');
     if(ui.pop===q)cl.push('pop');
     let inner='';
-    if(p){
-      inner=`<span class="pc ${p.c}${p.clone?' clone':''}" title="${CN[p.c]}${p.clone?' shadow clone':''}${p.fx.length?' — '+esc(p.fx.join(', ')):''}">${G[p.t]}</span>${p.fx.length?'<i class="fxm"></i>':''}`;
+    if(p&&p.t==='h')inner='<i class="pit" title="Chasm: no piece may enter or cross"></i>';
+    else if(p){
+      const fc=p.fx.length?(SCH[p.fx[0].s]||SCH.vo).c:'';
+      inner=`<span class="pc ${p.c}${p.clone?' clone':''}${fc?' glow':''}" style="${fc?'--fc:'+fc:''}" title="${CN[p.c]}${p.clone?' shadow clone':''}${p.fx.length?' — '+esc(p.fx.map(x=>x.n).join(', ')):''}">${G[p.t]}</span>${p.fx.length?`<i class="fxm" style="--fc:${fc}"></i>`:''}`;
     }
     if(i>=56)inner+=`<span class="co f">${'abcdefgh'[f]}</span>`;
     if(i%8===0)inner+=`<span class="co r">${8-r}</span>`;
@@ -462,7 +1537,7 @@ function render(){
   // reaction window banner
   let wb='';
   if(V.window&&!V.over){
-    if(V.window.reactor===me)wb=`<div class="win"><div><b>Your chance to react</b><div class="muted">${esc(V.window.why)} — play a red reaction card or let it go.</div></div><span class="t" id="wt"></span><button class="btn tl" data-act="letgo">Let it go</button></div>`;
+    if(V.window.reactor===me)wb=`<div class="win"><div><b>Your chance to react</b><div class="muted">${esc(V.window.why)} — play a red reaction card or let it go.</div></div>${V.puzzle?'':'<span class="t" id="wt"></span>'}<button class="btn tl" data-act="letgo">Let it go</button></div>`;
     else wb=`<div class="win"><div><b>${nm(V.window.reactor)} may react</b><div class="muted">${esc(V.window.why)}. The game waits for an answer.</div></div><span class="t" id="wt"></span></div>`;
   }
   $('win').innerHTML=wb;
@@ -472,7 +1547,9 @@ function render(){
   const turnName=`${nm(c)} (${CN[c]})`;
   if(V.over)pr=`<span class="over">${esc(V.over)}</span>`;
   else if(V.waiting)pr='Waiting for a second player to sit down.';
-  else if(ui.tg){const cd=V.hand.find(x=>x.id===ui.tg.id);pr=`<b>${esc(cd.name)}:</b> ${esc(cd.steps[ui.tg.picked.length].p)}`;acts=`<button class="btn" data-act="cancel">Cancel card</button>`}
+  else if(V.pick){pr=`<b>Oracle:</b> keep ${V.pick.count} of these. The rest go to the bottom of the deck.<div class="hand" style="margin-top:10px">${V.pick.cards.map(x=>cardHTML(x,false,'pick')).join('')}</div>`}
+  else if(V.picking){pr=`${nm(V.picking)} is looking at the top of the deck…`}
+  else if(ui.tg){const cd=V.hand.find(x=>x.id===ui.tg.id);pr=`<b>${esc(cd.name)}:</b> ${esc(cd.steps[ui.tg.picked.length].p)}`;acts=`<button class="btn" data-act="cancel">Cancel rune</button>`}
   else if(!myTurn()){
     pr=V.bot&&c==='b'?`${nm('b')} is thinking…`:`${turnName} is playing.`;
     if(seated)pr+=`<span class="rh">${V.react?'You have used your reaction this turn.':'You may play one red reaction card at any time during this turn.'}</span>`;
@@ -480,14 +1557,26 @@ function render(){
   else if(V.window)pr='Hold on — your opponent is deciding whether to react.';
   else if(V.discarding)pr=`You hold ${V.hand.length} cards — click ${V.hand.length-5} to discard and end your turn.`;
   else if(V.phase==='draw'){pr='Your turn: draw a card, or skip the draw.';acts=`<button class="btn pri" data-act="draw">Draw a card</button><button class="btn" data-act="skip">Skip draw</button>`}
-  else if(V.phase==='before'&&ui.sel!=null&&V.board[ui.sel]&&V.board[ui.sel].fx.length){pr=`Your ${esc(V.board[ui.sel].fx.join(' and '))} piece is ready — move it to a highlighted square, or pick another piece.`}
+  else if(V.phase==='before'&&ui.sel!=null&&V.board[ui.sel]&&V.board[ui.sel].fx.length){pr=`Your ${esc(V.board[ui.sel].fx.map(x=>x.n).join(' and '))} piece is ready — move it to a highlighted square, or pick another piece.`}
   else if(V.phase==='before'&&V.noMoves&&V.checks.some(q=>V.board[q]&&V.board[q].c===me)){pr='You are in check with no legal move. Play a card that gets your king out of check.'}
-  else if(V.phase==='before'){pr=V.noMoves?'You have no legal move. Play a card or pass.':'Play a before-move or instead-of-move card, or just make your move.';if(V.noMoves)acts=`<button class="btn" data-act="pass">Pass move</button>`}
+  else if(V.phase==='before'&&V.noMoves&&V.blocked){pr=esc(V.blocked)+' Play a card, or pass your move.';acts=`<button class="btn" data-act="pass">Pass move</button>`}
+  else if(V.phase==='before'&&V.checks.some(q=>V.board[q]&&V.board[q].c===me&&V.board[q].t==='k')){pr="You're in check: move out of it, or cast a rune that saves your king."}
+  else if(V.phase==='before'){pr=V.noMoves?(V.hand.length?'You have no legal move. Play a card or pass.':'You have no legal move: pass.'):V.hand.length?'Play a before-move or instead-of-move card, or just make your move.':'Your move.';if(V.noMoves)acts=`<button class="btn" data-act="pass">Pass move</button>`}
   else if(V.phase==='move'&&V.bonusSq>=0){pr='Empower: your piece may take one more step of one square. Pick a highlighted square, or skip it.';acts=`<button class="btn" data-act="skipbonus">Skip extra step</button>`}
+  else if(V.phase==='move'&&V.checks.some(q=>V.board[q]&&V.board[q].c===me&&V.board[q].t==='k')){pr='The rune that was saving your king was cancelled, so your move was taken back. Make a move that gets out of check.'}
   else if(V.phase==='move'){pr=V.noMoves?'No legal extra move — pass.':'Make your extra move.';if(V.noMoves)acts=`<button class="btn" data-act="pass">Pass move</button>`}
-  else if(V.phase==='after'){pr=V.card?'Your turn is done.':'You may play an after-move card, then end your turn.';acts=`<button class="btn pri" data-act="end">End turn</button>`}
-  if(seated)acts+=`<button class="btn" data-act="new">${arm?'Click again to restart':'New game'}</button>`;
-  acts+=`<button class="btn" data-act="leave">Leave table</button>`;
+  else if(V.phase==='after'&&V.rescue){pr=`Your king is in check: cast <b>${esc(V.rescue)}</b> now to save it.`}
+  else if(V.phase==='after'&&V.rescue===''){pr='Your king was left in check and nothing can save it now. Ending the turn loses the game.';acts=`<button class="btn pri" data-act="end">End turn</button>`}
+  else if(V.phase==='after'){
+    const can=seated&&V.turn===me&&!V.discarding&&V.hand.some(h=>!h.why),auto=autoEndOn();
+    pr=!can&&auto&&V.turn===me?'Nothing left to do: ending your turn…':V.card?'Your turn is done.':'You may cast an after-move rune, then end your turn.';
+    acts=`<button class="btn pri" data-act="end">End turn</button>`;
+    if(!can&&auto&&seated&&V.turn===me&&!V.discarding&&!V.over)autoEnd();
+  }
+  if(seated)acts+=`<label class="ae"><input type="checkbox" id="aeChk"${autoEndOn()?' checked':''}> End my turn by itself</label>`;
+  if(seated&&!V.puzzle)acts+=`<button class="btn" data-act="new">${arm?'Click again to restart':'New game'}</button>`;
+  acts+=KB||PZ&&PZ.kn?`<button class="btn" data-k="back">Back to the map</button>`:PZ||BOSS?`<button class="btn" data-adv="map">Trials map</button>`:`<button class="btn" data-act="leave">Leave table</button>`;
+  advBanner();
   $('prompt').innerHTML=pr;$('acts').innerHTML=acts;
 
   const inv=$('inviteBox');inv.hidden=!V.waiting;
@@ -497,14 +1586,17 @@ function render(){
   }
 
   $('handTitle').textContent=seated?`Your hand (${CN[me]})`:'Spectating';
-  $('deck').textContent=`Deck ${V.deck} · discard ${V.discard}`;
-  $('hand').innerHTML=seated?(V.hand.map(x=>cardHTML(x,V.discarding&&myTurn())).join('')||'<p class="muted">No cards in hand.</p>'):'<p class="muted">Hands are hidden from spectators.</p>';
+  $('deck').textContent=`${V.shared?'Common deck':'Your deck'} ${V.deck} · discard ${V.discard}`;
+  $('hand').innerHTML=seated?(V.hand.map(x=>cardHTML(x,V.discarding&&myTurn())).join('')||'<p class="muted">No runes in hand.</p>'):'<p class="muted">Hands are hidden from spectators.</p>';
   const o=seated?opp(me):c;
   $('oppTitle').textContent=seated?`${V.names[o]||'Opponent'} (${CN[o]})`:`${CN[c]} to play`;
-  $('oppBack').innerHTML=seated?(Array(V.handCount[o]).fill('<i></i>').join('')||'<span class="muted">No cards</span>'):['w','b'].map(x=>`${CN[x]}: ${V.handCount[x]} cards`).join(' · ');
+  const at=seated&&V.attune&&V.attune[me];
+  $('reso').innerHTML=(at?`Attuned to <b style="color:${SCH[at].c}">${SCH[at].n}</b>: those runes are always empowered, <b style="color:${SCH[OPP[at]].c}">${SCH[OPP[at]].n}</b> runes never are. `:'')+(seated&&V.resonance[me]?`Resonance: <b style="color:${SCH[V.resonance[me]].c}">${SCH[V.resonance[me]].n}</b> — your next ${SCH[V.resonance[me]].n} rune is empowered.`:'');
+  if(V.oppHand){$('oppBack').innerHTML='<div class="opph">'+V.oppHand.map(x=>`<span style="--c:${(SCH[x.school]||SCH.vo).c}">${esc(x.name)}</span>`).join('')+'</div>';}
+  else $('oppBack').innerHTML=seated?(Array(V.handCount[o]).fill('<i></i>').join('')||'<span class="muted">No cards</span>'):['w','b'].map(x=>`${CN[x]}: ${V.handCount[x]} cards`).join(' · ');
 
-  $('fx').innerHTML=V.fx.length?V.fx.map(e=>`<li><b>${esc(e.name)}</b><span>${esc(e.detail)}</span></li>`).join(''):'<li class="muted">None — this is plain chess for now.</li>';
-  $('log').innerHTML=V.log.map(l=>`<li class="${esc(l.c)}">${esc(l.t)}</li>`).join('');
+  $('fx').innerHTML=V.fx.length?V.fx.map(e=>`<li>${glyph(e.s,20)}<b style="color:${(SCH[e.s]||SCH.vo).c}">${esc(e.name)}${e.emp?' ✦':''}</b><span>${esc(e.detail)}</span></li>`).join(''):'<li class="muted">None — this is plain chess for now.</li>';
+  $('log').innerHTML=V.log.map(l=>`<li class="${esc(l.c)}">${esc(l.t)}${l.d?`<small class="ld">${esc(l.d)}</small>`:''}</li>`).join('');
 }
 }
 </script>
