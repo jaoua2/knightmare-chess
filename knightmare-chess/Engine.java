@@ -335,7 +335,7 @@ public class Engine {
 
         void startGame() {
             if (battleSpec != null) pz = Kingdom.muster(battleSpec, battleArmy, battleRunes);
-            if (pz != null) { g = Adventure.build(pz); pzState = null; scheduledWin = -1; return; }
+            if (pz != null) { g = pz.battle ? Kingdom.start(pz) : Adventure.build(pz); pzState = null; scheduledWin = -1; return; }
             g = new Game(seatDeck.get(0), seatDeck.get(1), seatSchool[0], seatSchool[1]);
             g.log(name[0] + " (White) against " + name[1] + " (Black)", ' ');
             scheduledWin = -1;
@@ -480,14 +480,14 @@ public class Engine {
 
             String describe() {
                 if (goalText != null) return goalText;
-                String when = turns == 1 ? "this turn" : "within " + turns + " turns";
-                if (goal.equals("mate")) return "Checkmate " + when + ".";
-                if (goal.equals("queen")) return "Get a new queen " + when + ".";
-                if (goal.equals("castle")) return "Castle " + when + ".";
+                String when = turns == 0 ? "" : turns == 1 ? " this turn" : " within " + turns + " turns";
+                if (goal.equals("mate")) return "Checkmate"+ when + ".";
+                if (goal.equals("queen")) return "Get a new queen"+ when + ".";
+                if (goal.equals("castle")) return "Castle"+ when + ".";
                 if (goal.startsWith("take:")) {
                     List<String> names = new ArrayList<>();
                     for (String q : goal.substring(5).split(",")) names.add("the " + Game.NAMES.get(pieceAt(q).charAt(0)).toLowerCase() + " on " + q);
-                    return "Remove " + String.join(" and ", names) + " " + when + ".";
+                    return "Remove " + String.join(" and ", names) + when + ".";
                 }
                 if (goal.startsWith("survive")) {
                     String t = "Survive " + (turns == 1 ? "your opponent's next turn" : "your opponent's next " + turns + " turns");
@@ -568,9 +568,9 @@ public class Engine {
             if (survive && p.goal.length() > 8)
                 for (String q : p.goal.substring(8).split(",")) if (g.sqOf(pid('w', p.pieceAt(q).charAt(0), sq(q))) < 0) return "lost";
             // (a survival is only safe once your next turn has begun, after any checkmate has been seen)
-            if (g.pzTurns > p.turns && !(survive && g.turn == 'w' && g.phase.equals("draw"))) return survive ? "won" : "lost";
+            if (p.turns > 0 && g.pzTurns > p.turns && !(survive && g.turn == 'w' && g.phase.equals("draw"))) return survive ? "won" : "lost";
             // your last turn is over and the opponent has drawn (so any checkmate has been seen): too late
-            if (!survive && g.turn == 'b' && g.pzTurns >= p.turns && g.pzTurns > 0 && !g.phase.equals("draw") && g.pickCards == null) return "lost";
+            if (!survive && p.turns > 0 && g.turn == 'b' && g.pzTurns >= p.turns && g.pzTurns > 0 && !g.phase.equals("draw") && g.pickCards == null) return "lost";
             return null;
         }
 
@@ -737,6 +737,8 @@ public class Engine {
             BATTLES.put(id, p); return p;
         }
         static final String[] LEVELS = {"easy", "medium", "hard"};
+        // the Kingdom's chapter order: five mirror chapters, then five where you face the opposite school
+        static final List<String> ORDER = listOf("de", "sp", "tr", "ti", "fo", "pr", "bi", "si", "bl", "vo");
         static final int MAX_ARMY = 23;   // a full army is 15 pieces besides the king; extras stand on the third rank
         static final Map<String, Adventure.Puzzle> LESSONS = new LinkedHashMap<>();
         static Adventure.Puzzle L(String id) { Adventure.Puzzle p = new Adventure.Puzzle(id); p.chapter = "k0"; LESSONS.put(id, p); return p; }
@@ -786,7 +788,7 @@ public class Engine {
         static Adventure.Puzzle muster(Adventure.Puzzle b, String army, List<String> runes) {
             Adventure.Puzzle q = new Adventure.Puzzle(b.rune);
             q.battle = true; q.chapter = b.chapter; q.level = b.level; q.title = b.title; q.goal = b.goal; q.turns = b.turns;
-            q.intro = b.intro; q.hint = b.hint; q.goalText = b.goalText;
+            q.intro = b.intro; q.hint = b.hint; q.goalText = b.goalText; q.oppAttune = b.oppAttune;
             q.board = place(army) + " " + b.board;
             q.oppHand = new ArrayList<>(b.oppHand); q.oppDeck = new ArrayList<>(b.oppDeck);
             List<String> r = new ArrayList<>();
@@ -796,11 +798,11 @@ public class Engine {
             List<String> extra = new ArrayList<>();
             if (deficit > 0) {
                 List<String> pool = new ArrayList<>();
-                int upto = Adventure.PATH.indexOf(b.chapter);
+                int upto = ORDER.indexOf(b.chapter);
                 for (CardDef C : CARDS.values()) if (C.school().equals(b.chapter) && !r.contains(C.id())) pool.add(C.id());
                 Collections.shuffle(pool);
                 List<String> older = new ArrayList<>();
-                for (CardDef C : CARDS.values()) { int i = Adventure.PATH.indexOf(C.school()); if (i >= 0 && i < upto && !r.contains(C.id())) older.add(C.id()); }
+                for (CardDef C : CARDS.values()) { int i = ORDER.indexOf(C.school()); if (i >= 0 && i < upto && !r.contains(C.id())) older.add(C.id()); }
                 Collections.shuffle(older); pool.addAll(older);
                 for (String id : pool) { if (extra.size() >= Math.min(5, (deficit + 3) / 4)) break; extra.add(id); }
                 r.addAll(extra);
@@ -827,9 +829,24 @@ public class Engine {
                 for (String id : b.oppDeck) runes.add(id);
                 out.add(om("id", b.rune, "title", b.title, "goal", b.describe(), "turns", b.turns,
                            "levels", om("easy", level(b, "easy"), "medium", level(b, "medium"), "hard", level(b, "hard")),
-                           "enemy", Arrays.asList(b.board.trim().split("\\s+")), "runes", runes));
+                           "enemy", Arrays.asList(b.board.trim().split("\\s+")), "runes", runes, "bound", b.oppAttune));
             }
             return Json.of(om("battles", out));
+        }
+
+        // set up a battle; an extra piece that would start by giving check is sent home instead
+        static Game start(Adventure.Puzzle q) {
+            Game g = Adventure.build(q);
+            for (int pass = 0; pass < 24 && g.inCheck('b'); pass++) {
+                for (int q2 = 40; q2 < 64 && g.inCheck('b'); q2++) {   // your third rank first, then the second and first
+                    Piece x = g.B[q2];
+                    if (x == null || x.c != 'w' || x.t == 'k') continue;
+                    g.B[q2] = null;
+                    if (g.inCheck('b')) g.B[q2] = x;
+                    else q.board = q.board.replaceFirst("(^| )" + Character.toUpperCase(x.t) + Game.sqn(q2) + "( |$)", "$1").trim();
+                }
+            }
+            return g;
         }
 
         // the kinds of your pieces (not the king) no longer on the board
@@ -882,6 +899,116 @@ public class Engine {
                 .text("Checkmate the lone king with your two rooks within 25 turns.")
                 .say("Master Osric's final test: two rooks against a lone king.", "Climb a ladder: one rook cuts off a rank, the other checks on the next one, then they leapfrog. If the king attacks a rook, move that rook far away along its rank.");
 
+            // ===== Chapter 2: The Shield City (Protection) =====
+            B("pr-gate", "pr", "easy").t("The Outer Gate").goal("take:d8", 25)
+                .board("kg8 rd8 pc7 pd7 pe7 pf7").opp("C26").deck("C25")
+                .text("Capture the gate captain (the rook on d8) within 25 turns.")
+                .say("The gate captain of Brannoch stands behind a wall of shields. Ysolde has armed her guards with the Destruction runes she gathered up after the eclipse.", "Sunder destroys a pawn or knight that has just moved. Move pieces they can't punish, or make every move count.");
+            B("pr-walls", "pr", "easy").t("The Walls").goal("queen", 22)
+                .board("kg8 rb8 pf6 pg6 ph6").deck("C28")
+                .text("Get one of your pawns over the wall (to the far side) within 22 turns.")
+                .say("Prisoners are held on the far side of the inner wall. One soldier across, and the gate can be opened from within.", "Firestorm burns every pawn on a file. Push pawns on two different files.");
+            B("pr-under", "pr", "easy").t("The Undercroft").goal("survive", 12)
+                .board("ke8 qd8 nb8 ng8").opp("C25").deck("C27")
+                .text("Hold the sewer gate: don't get checkmated for 12 turns.")
+                .say("The Warden's patrol has found Tolliver's tunnels. Hold them off while the refugees slip through.", "Meteor strikes pawns in the centre. Shelter your king behind pawns on the wings.");
+            B("pr-barracks", "pr", "medium").t("Corvin's Barracks").goal("take:a8,h8", 34)
+                .board("kg8 ra8 rh8 nc6 pa7 pb7 pc7 pf7 pg7 ph7").opp("C27").deck("C26", "C19")
+                .text("Capture both of Warden Corvin's siege rooks (on a8 and h8) within 34 turns.")
+                .say("Warden Corvin keeps two siege towers in his barracks. Take them, and the keep has no walls left to hide behind.", "Lose a piece here and Vengeance may take one of yours in return. Trade only when you gain.");
+            B("pr-boss", "pr", "hard").t("Ysolde's Keep").goal("mate", 0).oppAttune("pr")
+                .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C19").deck("C25", "C27", "C26", "C28")
+                .text("Checkmate Dame Ysolde. There is no turn limit.")
+                .say("The Guardian of Protection faces you with her full army. Her own runes left her, so she fights with the fire she took from Kaelor. She is still bound to Protection at heart, so that fire is never empowered for her.", "Vengeance answers every loss. Make sure each capture you make is worth what it might cost you.");
+
+            // ===== Chapter 3: The Folding Wastes (Space) =====
+            B("sp-raiders", "sp", "easy").t("The Sand-Raiders").goal("take:e6", 25)
+                .board("kg8 nc6 ne6 pa7 pf7 pg7 ph7").opp("C23").deck("C01")
+                .text("Capture the raider chief (the knight on e6) within 25 turns.")
+                .say("The Sand-Raiders strike and vanish into the folds of the desert. Their chief rides a horse that can step through space itself.", "Knights hate being chased by pawns. Push them back, then corner the chief.");
+            B("sp-loop", "sp", "easy").t("The Looping Road").goal("queen", 22)
+                .board("kg8 bd6 pf6 ph6").opp("C23").deck("C23")
+                .text("Get one of your pawns to the far side of the board within 22 turns.")
+                .say("Two of Nadira's scouts are stuck where the road folds back on itself. Reach the far end, and the loop breaks.", "Chasms only last a few turns. Keep two pawns moving, and the bishop can't stop both.");
+            B("sp-mirage", "sp", "easy").t("The Mirage Fort").goal("survive", 12)
+                .board("ke8 qd8 nb8 bf8").opp("C07").deck("C01")
+                .text("Hold out in the mirage fort: don't get checkmated for 12 turns.")
+                .say("The fort is half real, half mirage, and its garrison attacks from places that shouldn't exist. Hold on until the mirage fades.", "Their runes let pieces jump. Keep your king surrounded by your own pieces.");
+            B("sp-legion", "sp", "medium").t("The Lost Legion").goal("mate", 30)
+                .board("kg8 rf8 nd7 pa7 pb7 pf7 pg7 ph7").opp("C01").deck("C07", "C03")
+                .text("Checkmate Captain Varn within 30 turns.")
+                .say("Captain Varn's legion has marched in circles for a month, and believes you are just another mirage.", "His pieces leap and phase. Watch every square a knight could reach, even if no knight is on it.");
+            B("sp-boss", "sp", "medium").t("Oru's Labyrinth").goal("mate", 0)
+                .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C01").deck("C07", "C03", "C23", "C12")
+                .text("Checkmate Oru the Wayfarer. There is no turn limit.")
+                .say("The Guardian of Space faces you with a full army, and every rune of his school.", "His pieces arrive from unexpected angles. Count knight jumps and leaps over pieces before you leave anything undefended.");
+
+            // ===== Chapter 4: The Masquerade of Lys (Transformation) =====
+            B("tr-bridge", "tr", "easy").t("The Bridge of Masks").goal("take:e6", 25)
+                .board("kg8 be6 nc6 pf7 pg7 ph7").opp("C22").deck("C06")
+                .text("Capture the masked duellist (the bishop on e6) within 25 turns.")
+                .say("A masked duellist holds the Bridge of Masks, and nobody crosses without a fight. His rune can turn your knights and bishops to stone.", "Petrify only works on knights and bishops. Pawns and rooks have nothing to fear from it.");
+            B("tr-canal", "tr", "easy").t("The Drowned Market").goal("take:a8,d6", 22)
+                .board("kg8 ra8 nd6 pf6 ph6").opp("C22").deck("C17")
+                .text("Capture the smugglers' rook on a8 and knight on d6 within 22 turns.")
+                .say("Smugglers have taken over the drowned market, and they're holding Lio's cousins' boats. Catch both of their leaders.", "The knight is slippery. Take away its squares before you chase it.");
+            B("tr-theatre", "tr", "easy").t("The Masked Theatre").goal("survive", 12)
+                .board("ke8 qd8 nb8 bc8").opp("C06").deck("C21")
+                .text("Hold out on the stage: don't get checkmated for 12 turns.")
+                .say("The curtain rises, and the actors draw real swords. Their pawns may become queens for a turn, so no square is truly safe.", "Keep your king behind a wall of pawns, and watch pawns that could suddenly move like queens.");
+            B("tr-ball", "tr", "medium").t("The Masquerade Ball").goal("mate", 28)
+                .board("kg8 rf8 nd7 pa7 pb7 pc7 pf7 pg7 ph7").opp("C17").deck("C06", "C21")
+                .text("Checkmate the Harlequin within 28 turns.")
+                .say("The Harlequin captains the Duchess's guard, and dances circles around anyone who comes to the ball uninvited.", "His pieces can be cloned and copied. Count every piece twice.");
+            B("tr-boss", "tr", "medium").t("The Palace of Mirrors").goal("mate", 0)
+                .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").deck("C06", "C17", "C21", "C22", "C20")
+                .text("Checkmate the Mirror Duchess. There is no turn limit.")
+                .say("The Guardian of Transformation faces you with a full army, and every rune of her school.", "Any of her pawns might become a queen. Capture pawns that get too far forward, and keep your knights and bishops guarded.");
+
+            // ===== Chapter 5: Rootdeep Forest (Binding) =====
+            B("bi-thicket", "bi", "easy").t("The Poachers' Thicket").goal("take:c6", 25)
+                .board("kg8 nc6 pa7 pf7 pg7 ph7").opp("C01").deck("C07")
+                .text("Capture the poachers' leader (the knight on c6) within 25 turns.")
+                .say("Poachers have strung snares all through the thicket, and their leader rides a horse that never seems to get caught. Old Thorn has bound the runes of Space to his forest, and they use them too.", "Warp Step lets any of their pieces jump like a knight once. Count those squares too.");
+            B("bi-stream", "bi", "easy").t("The Frozen Stream").goal("take:a8,d6", 22)
+                .board("kg8 ra8 nd6 pf6 ph6").opp("C23").deck("C12")
+                .text("Capture the rook on a8 and the knight on d6 within 22 turns.")
+                .say("The stream froze in the middle of summer, and two otter-hunters have made camp on the ice.", "Chasm closes a square for a few turns. Keep two ways open to every target.");
+            B("bi-grove", "bi", "easy").t("The Whispering Grove").goal("survive", 12)
+                .board("ke8 qd8 nb8 ng8").opp("C07").deck("C01")
+                .text("Hold out in the grove: don't get checkmated for 12 turns.")
+                .say("The trees of the grove lean in, whispering, and the forest's guardians close around you. Hold on until the whispering stops.", "Their rooks and queen can jump one piece with Phase Shift. A wall alone won't keep them out.");
+            B("bi-barrow", "bi", "medium").t("The Thorn Knights").goal("mate", 38)
+                .board("kg8 rf8 nd7 pa7 pb7 pc7 pf7 pg7 ph7").opp("C01").deck("C07", "C03")
+                .text("Checkmate Sir Bracken within 38 turns.")
+                .say("Sir Bracken leads Old Thorn's knights, armoured in living bramble. He has sworn that nobody will pass the barrow.", "His pieces can jump, leap over yours and take an extra step. Leave nothing undefended.");
+            B("bi-boss", "bi", "hard").t("The Heartwood").goal("mate", 0).oppAttune("bi")
+                .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C01").deck("C07", "C12")
+                .text("Checkmate Old Thorn. There is no turn limit.")
+                .say("The Guardian of Binding faces you with his full army. His own runes left him, so he fights with the runes of Space he took from Oru. He is still bound to Binding at heart, so they are never empowered for him.", "Bind his best pieces before they can jump. Root and Silence are your answers to his tricks.");
+
+            // ===== Chapter 6: The Clockwork Abbey (Time), fought against the rival school of Space =====
+            B("ti-cloister", "ti", "easy").t("The Looping Cloister").goal("take:c8", 25)
+                .board("kg8 rc8 pa7 pb7 pc7 pf7 pg7 ph7").opp("C13").deck("C05")
+                .text("Capture the sacristan's rook on c8 within 25 turns.")
+                .say("A sacristan has walked the cloister for a month, always on the same path, and he guards it with his life. His runes are Time runes: a move of his may echo, or come twice.", "Echo Strike repeats a move. Before you leave a piece in his rook's path, look two squares further down the line.");
+            B("ti-belfry", "ti", "easy").t("The Silent Belfry").goal("take:a8,d6", 22)
+                .board("kg8 ra8 bd6 pf6 ph6").opp("C02").deck("C05")
+                .text("Capture the rook on a8 and the bishop on d6 within 22 turns.")
+                .say("Two bell-ringers hold the belfry, and they've cut the bell ropes so the hours can never be rung. Take back the tower.", "They can Rewind one of your moves. Don't throw everything into a single blow.");
+            B("ti-orchard", "ti", "easy").t("The Orchard of Hours").goal("survive", 12)
+                .board("ke8 qd8 nb8 rh8").opp("C05").deck("C13")
+                .text("Hold out in the orchard: don't get checkmated for 12 turns.")
+                .say("In the abbey orchard the same apple falls from the same branch every minute, and the abbey's gardeners come at you with every tool they have. Hold on until the bell rings.", "Double Time gives them two moves in one turn. Leave no square that is two moves from mate.");
+            B("ti-works", "ti", "medium").t("The Clockworks").goal("mate", 36)
+                .board("kg8 rf8 nd7 pa7 pb7 pc7 pe6 pf7 pg7 ph7").opp("C13").deck("C05", "C02")
+                .text("Checkmate the Clockwork Prior within 36 turns.")
+                .say("Deep in the abbey the great clock turns, guarded by the Clockwork Prior and his brothers, all moving exactly in time.", "His moves can echo and double, and he can take back one of yours. Keep threats coming from more than one side.");
+            B("ti-boss", "ti", "hard").t("The Clock Tower").goal("mate", 0)
+                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C13").deck("C05", "C02", "C24", "C16")
+                .text("Checkmate Brother Hours. There is no turn limit.")
+                .say("The Guardian of Time faces you with a full army, and every rune of his school.", "He can freeze you for a turn, take back your moves and raise his fallen. Strike when his hand is empty.");
+
             // ===== Chapter 1: The Ashen Marches (Destruction) =====
             B("de-b1", "de", "easy").t("The Old Stone Bridge").goal("queen", 20)
                 .board("kh8 pf6 pg6 ph6")
@@ -899,9 +1026,9 @@ public class Engine {
                 .board("kg8 ra8 nb8 pa7 pb7 pf7 pg7 ph7")
                 .text("Capture Gorran's war banner (the rook on a8) within 25 turns.")
                 .say("The bandit chief Gorran Half-Coin guards his banner in the corner of his camp.", "Open a file toward a8, and use your runes on the pawns that shield it.");
-            B("de-boss", "de", "medium").t("Kaelor's Forge").goal("mate", 40)
+            B("de-boss", "de", "medium").t("Kaelor's Forge").goal("mate", 0)
                 .board("ke8 rh8 nb8 bf8 pa7 pb7 pc7 pd7 pe7").opp("C28").deck("C25", "C27")
-                .text("Checkmate Kaelor the Ember-Warden within 40 turns.")
+                .text("Checkmate Kaelor the Ember-Warden. There is no turn limit.")
                 .say("The Guardian of Destruction waits in his burning forge, with runes of his own.", "Trade pieces only when it opens his king.");
         }
     }
@@ -924,7 +1051,7 @@ public class Engine {
             // ----- Chain Blast -----
             X("C27", 1).t("Two for One").goal("take:d5,e5", 1).board("Kg1 Rd1 kg8 pd5 pe5 pa7")
                 .say("Capture one pawn and the blast takes its neighbour.", "Take the d5 pawn.");
-            X("C27", 2).t("Stop the Runner").goal("take:b2", 1).board("Kg1 Bf6 kh8 pb2 nc3 ph7 pa7")
+            X("C27", 2).t("Stop the Runner").goal("take:b2", 1).board("Kg1 Bf6 kh8 pb2 nc3 pg7 ph7 pa7")
                 .say("A black pawn is one step from becoming a queen, and you can't reach it.", "What stands right next to it, that you can capture?");
             X("C27", 3).t("Clear the Nest").goal("take:c6,b6,c5,d6", 1).board("Kg1 Ba4 kh8 nc6 pb6 pc5 pd6 ph7").attune("de")
                 .say("You are attuned to Destruction here: an empowered Chain Blast destroys every enemy pawn next to the captured square.", "Capture the knight in the middle.");
@@ -949,6 +1076,189 @@ public class Engine {
                 .say("Black takes your rook with check, and a second rook waits behind it.", "Remove the checking rook, then make sure the second one can't do the same.");
             X("C19", 3).t("The Wrong Target").goal("mate", 1).board("Kg1 Rd1 Pa2 Pf2 Pg2 Ph2 kg8 qa5 ne6 pf7 pg7 ph7").script("move a5 a2")
                 .say("Black's queen takes a pawn. You may destroy any piece in return, and the queen is very tempting.", "Which black piece guards d8?");
+            // ----- Guardian -----
+            X("C30", 1).t("Close Ranks").goal("survive:f2,h2", 1).board("Kg1 Rf2 Bh2 Pa2 kh8 pg3 ph4 pf7 pg7 ph7 pa7")
+                .say("A black pawn attacks two of your pieces, both standing next to your king.", "Keep them close to the king, and they're safe.");
+            X("C30", 2).t("Untouchable").goal("mate", 1).board("Kf6 Qg1 kh8 ra7")
+                .say("Queen to g7 would be mate, if the rook couldn't take her. Your king stands right beside g7.", "Pieces next to your king can't be captured.");
+            X("C30", 3).t("The Long Reach").goal("survive:c1,g3", 1).board("Ke1 Rc1 Bg3 Pa2 kh8 ne2 pd3 pc7 pg7 ph7 pa7").attune("pr")
+                .say("You are attuned to Protection here: an empowered Guardian protects your pieces within two squares of your king.", "Rook and bishop are both two squares from your king.");
+            // ----- Ward -----
+            X("C31", 1).t("Fireproof").goal("survive:e4,e5", 1).board("Ke1 Pe4 Pe5 Pa2 kg8 pa7").opp("C28")
+                .say("Black holds a Firestorm, and both your pawns stand on the e-file.", "Raise your ward before Black's turn.");
+            X("C31", 2).t("Two Threats").goal("survive:d4,f3", 1).board("Kg1 Pd4 Nf3 Pa2 kg8 pd5 pe4 pa7").opp("C25")
+                .say("Black's pawn attacks your knight, and Black holds a Meteor for your d4 pawn.", "A ward before your move, then save the knight.");
+            X("C31", 3).t("Double Ward").goal("survive:d4", 2).board("Ke1 Pd4 Pa2 kg8 pd5 pa7").opp("C25", "C28").attune("pr")
+                .say("You are attuned to Protection here: an empowered Ward stops the next two Destruction runes. Black holds two, and has two turns to use them.", "One ward, cast once, is enough this time.");
+            // ----- Armor of Fate -----
+            X("C11", 1).t("Iron Queen").goal("mate", 1).board("Kg1 Qd1 Pf2 Pg2 Ph2 kh8 rb8 pg7 ph7")
+                .say("Queen to d8 is check, but the black rook would take her.", "Make her impossible to capture first.");
+            X("C11", 2).t("Fearless Knight").goal("take:a7", 2).board("Ke1 Nd4 Pa2 ke7 qa7 pd7 ph7")
+                .say("One knight jump forks the king and queen, but a pawn guards that square.", "Armour the knight, then fork.");
+            X("C11", 3).t("The Trapped Bishop").goal("survive:a7", 2).board("Kg1 Ba7 Pa2 kh8 ra8 pb6 pc7 pg7 ph7").attune("pr")
+                .say("You are attuned to Protection here: an empowered Armor of Fate lasts through two of your opponent's turns. Your bishop is trapped.", "Nothing can rescue it. Make it last.");
+            // ----- Sanctuary -----
+            X("C29", 1).t("The Middle Ground").goal("survive:c4,e4", 1).board("Kg1 Nc4 Be4 Pd3 kg8 pd5 pc6 pf7 pg7 ph7")
+                .say("A pawn forks your knight and bishop. They aren't next to each other, but something stands between them.", "Choose your centre carefully.");
+            X("C29", 2).t("Holy Ground").goal("mate", 1).board("Kg1 Qd1 Pc7 Pf2 Pg2 Ph2 kh8 ra8 pg7 ph7")
+                .say("Black's rook guards the back rank. Your pawn on c7 is closer than it looks.", "A sanctuary around c7 reaches d8 and c8.");
+            X("C29", 3).t("Hold the Line").goal("survive:c3,d3,e3", 2).board("Kg1 Rc3 Nd3 Be3 Pa2 kg8 pd4 pc4 pe4 pf7 pg7 ph7").attune("pr")
+                .say("You are attuned to Protection here: an empowered Sanctuary lasts two of your opponent's turns. Three of your pieces are surrounded.", "One centre can cover all three, if they stay close together.");
+            // ----- Sacrificial Shield -----
+            X("C04", 1).t("Bitter Prize").goal("take:f8", 1).board("Kg1 Nf3 Pa2 kg8 rf8 pa7").script("move f8 f3")
+                .say("Black's rook wants your knight.", "Let Black take it. The shield is sprung afterwards, before Black's turn ends.");
+            X("C04", 2).t("Shield, Then Sword").goal("mate", 1).board("Kg1 Rd1 Pf2 Pg2 Ph2 kg8 qb6 pf7 pg7 ph7").script("move b6 f2")
+                .say("Black's queen is about to take your f2 pawn with check.", "If the queen never survives her capture, what is left to stop your rook?");
+            X("C04", 3).t("Double Trouble").goal("take:c8,e8", 1).board("Kg1 Nc3 Ne3 Pa2 kg8 rc8 re8 pa7").opp("C05").script("move c8 c3", "card C05", "move e8 e3").attune("pr")
+                .say("You are attuned to Protection here: an empowered Sacrificial Shield destroys every enemy piece that captured one of yours this turn. Black plans two captures in one turn.", "Wait until both captures are made.");
+
+            // ===== Space =====
+            // ----- Warp Step -----
+            X("C01", 1).t("Over the Knight").goal("mate", 1).board("Kg1 Re6 Pa2 kg8 ne7 pf7 pg7 ph7")
+                .say("Rook to e8 would be mate, but a black knight blocks the file.", "A rook that moves like a knight can reach the back rank another way.");
+            X("C01", 2).t("The Bishop's Fork").goal("take:a8", 2).board("Kg1 Be3 Pa2 Pb2 kg8 ra8 pa6 pg7 ph7")
+                .say("Your bishop can't reach the long diagonal in one move. A knight could.", "Land with check, and the rook in the corner can't run.");
+            X("C01", 3).t("A Quiet Move First").goal("mate", 2).board("Ke1 Rd5 Be7 Nf7 kh7 nb5")
+                .say("Two turns. The black king has only a few squares left.", "Guard g8 first. Then let the bishop leap there.");
+            // ----- Phase Shift -----
+            X("C07", 1).t("Through the Pawn").goal("mate", 1).board("Kc2 Rh2 Bf6 kg8 pf7 ph7 pf5")
+                .say("Your bishop already guards g7 and h8. Only a pawn stands between your rook and the king.", "Jump the h-pawn.");
+            X("C07", 2).t("The Trapped Rook").goal("survive:a7", 1).board("Kc2 Ra7 kb8 pa6 pb7 pc7 nf4 ng6")
+                .say("Your rook has strayed into the black king's corner, and every way out is covered.", "Every way out except one: the way through.");
+            X("C07", 3).t("The Crowded Diagonal").goal("mate", 1).board("Ke1 Qd5 kc8 pd7 pc6 pc7 nb4 nb7").attune("sp")
+                .say("You are attuned to Space here: an empowered Phase Shift jumps over any number of pieces. The black king is shut in by its own army.", "The long diagonal ends in a corner next to the king.");
+            // ----- Empower -----
+            X("C03", 1).t("One Step Further").goal("mate", 1).board("Kg1 Pb6 Pf2 Pg2 Ph2 kg8 pf7 pg7 ph7")
+                .say("The black king is stuck behind its own pawns. Your pawn is two squares from becoming a queen.", "Move it once, then take the extra step.");
+            X("C03", 2).t("Hit and Run").goal("take:a7", 1).board("Kc1 Rb6 kc7 pc5 nh5 ba7")
+                .say("The black bishop on a7 is out of your rook's reach.", "Check first, then step.");
+            X("C03", 3).t("The Long Walk").goal("mate", 1).board("Kf2 Rd7 Pg7 kc8").attune("sp")
+                .say("You are attuned to Space here: an empowered Empower gives two extra steps. Promoting on g8 isn't mate, because the king can take your rook.", "Promote, then walk your new queen to protect the rook.");
+            // ----- Chasm -----
+            X("C23", 1).t("No Way Out").goal("mate", 1).board("Kc2 Rg3 ka8 pa7 pb6")
+                .say("Rook to g8 is check, but the king slips out on b7.", "Close the door before you knock.");
+            X("C23", 2).t("Break the Ladder").goal("survive", 1).board("Ka1 Pg5 ka8 pa7 rb5 rb4")
+                .say("Black's rooks are set for a ladder mate: next turn either one drops to the a-file, and your king has nowhere to run.", "Both rooks need the a-file. One square can stop them both.");
+            X("C23", 3).t("The Closing Door").goal("mate", 2).board("Kc2 Ra5 Bc7 Bg6 kg8 ph6")
+                .say("Two turns. Rook to a8 is check, but the king has f8 and g7.", "A chasm lasts three turns. One for f8, then cover the rest.");
+            // ----- Sudden Swap -----
+            X("C12", 1).t("Change of Guard").goal("survive:c5", 1).board("Kc2 Qc5 Be4 kb8 rc8 pb6")
+                .say("Your queen is pinned: the rook on c8 is lined up with your king, so she can't leave the c-file. And the pawn on b6 is about to take her.", "Someone else can stand on c5 and block the rook.");
+            X("C12", 2).t("Fork in the Road").goal("take:c8", 2).board("Kg1 Be7 Nb1 Pa2 kg8 qc8 pf7 pg7 ph7")
+                .say("A knight on e7 would attack the king and the queen at once. Your knight is far away.", "Your bishop is already standing on the right square.");
+            X("C12", 3).t("Make Way").goal("mate", 1).board("Kc2 Qd2 Rh7 kc8").attune("sp")
+                .say("You are attuned to Space here: an empowered Sudden Swap lets you move as usual afterwards. Your own king is in your queen's way.", "Swap, then the queen lands next to the black king, guarded by the rook.");
+
+            // ===== Transformation =====
+            // ----- Illusion -----
+            X("C06", 1).t("Long Shot").goal("take:f5", 1).board("Kc1 Rh4 Pc2 kd8 pe7 qf5")
+                .say("The black queen on f5 is out of your rook's reach. But she stands on the same diagonal as your pawn on c2.", "For one turn, that pawn moves like a queen.");
+            X("C06", 2).t("The Long Diagonal").goal("mate", 1).board("Kd1 Rb3 Pd6 Ph3 kh8 ph6 ph7")
+                .say("The black king is hemmed in by its own pawns. Your pawn on d6 can't get anywhere near it. Not as a pawn, anyway.", "As a queen it reaches f8 along the diagonal. Landing on the last rank promotes it: choose a queen.");
+            X("C06", 3).t("Queen for Two Turns").goal("mate", 2).board("Ka2 Rd5 Pe3 kb8 pb7").attune("tr")
+                .say("You are attuned to Transformation here: an empowered Illusion lets your pawn move as a queen this turn and next turn too.", "Take away the king's room on the first turn. Finish on the back rank on the second.");
+            // ----- Shadow Clone -----
+            X("C17", 1).t("Two Queens").goal("mate", 1).board("Kd1 Qh3 kh8 pg6 ph7")
+                .say("Queen takes h7 would be check, but the king just takes her back.", "A clone behind her on the h-file would guard h7.");
+            X("C17", 2).t("A Guard on the Seventh").goal("mate", 1).board("Kg1 Rf6 Pe2 kd8 pd6")
+                .say("Rook to f8 is check, but the black king escapes along the seventh rank.", "Put a clone where it can watch the seventh rank.");
+            X("C17", 3).t("The Lasting Shadow").goal("mate", 1).board("Kc2 Qa1 kh7").attune("tr")
+                .say("You are attuned to Transformation here: an empowered clone doesn't fade after its first move, only after its second.", "Clone the queen next to her, then move the clone. The real queen guards it along the long diagonal.");
+            // ----- Mimic -----
+            X("C21", 1).t("Borrowed Crown").goal("mate", 1).board("Kg1 Rg2 Pe5 kh8 qd6 nc6")
+                .say("Your rook already covers the g-file. A queen on g7 would be mate, if you had one.", "The black queen is standing right next to your pawn.");
+            X("C21", 2).t("Borrowed Horse").goal("take:b8", 2).board("Ke2 Pb6 kf8 pg7 pe6 na5 bb8")
+                .say("Your pawn on b6 has a black knight right beside it, and the black king and bishop are a knight's fork apart.", "Become a knight, then jump to d7 with check.");
+            X("C21", 3).t("At Arm's Length").goal("mate", 1).board("Kh1 Pb2 Pa7 ka8 qd4").attune("tr")
+                .say("You are attuned to Transformation here: an empowered Mimic copies a piece up to two squares away. Your pawn on a7 already guards b8.", "The black queen is two squares from your b2 pawn.");
+            // ----- Petrify -----
+            X("C22", 1).t("Stone Bishop").goal("survive:a2", 1).board("Kb1 Ba2 kd8 bd5 nb6")
+                .say("The black bishop on d5 attacks your bishop on a2. Yours can't take it, because the knight guards d5, and it has nowhere else to go.", "A pawn on d5 wouldn't attack a2 at all.");
+            X("C22", 2).t("Nothing in the Way").goal("mate", 2).board("Ka2 Re1 Qf7 kc8 bb6")
+                .say("Rook to e8 is check, but the black bishop can block on d8.", "Petrify takes your whole turn. The mate comes on the next one.");
+            X("C22", 3).t("Pinned to the Throne").goal("survive:e2", 1).board("Ke1 Qe2 ke8 re7").attune("tr")
+                .say("You are attuned to Transformation here: an empowered Petrify turns a rook to stone as well. Your queen is pinned to your king by the rook on e7, and the black king guards it.", "Turn the rook into a pawn, and it no longer attacks your queen.");
+            // ----- Wild Growth -----
+            X("C20", 1).t("Bloom in Place").goal("mate", 2).board("Kg1 Rd5 Pf7 kh8 ph6")
+                .say("Promoting on f8 gives check, but the king slips out to h7.", "A queen that appears on f7 guards g7 and h7. Then your rook can come to the back rank.");
+            X("C20", 2).t("The Pinned Rook").goal("take:d4", 2).board("Ke1 Bf1 Pd2 kd7 rd4")
+                .say("The black rook on d4 stands on the same file as its own king.", "A queen on d2 pins the rook: it can't leave the file, and taking her costs it its life.");
+            X("C20", 3).t("Untouchable").goal("mate", 2).board("Kh2 Rb1 Pe4 ka8 pa7 rc4").attune("tr")
+                .say("You are attuned to Transformation here: an empowered Wild Growth's queen can't be captured until your next turn. The black rook on c4 is waiting for anything that appears on e4.", "A queen on e4 gives check along the long diagonal. Black's only answer is to block.");
+
+            // ===== Binding =====
+            // ----- Root -----
+            X("C32", 1).t("Hold the Knight").goal("mate", 1).board("Ka2 Re3 kh8 pg7 ph7 nc7")
+                .say("Rook to e8 would be mate, but the black knight on c7 can jump in the way.", "Hold the knight where it stands.");
+            X("C32", 2).t("The Queen's Guard").goal("mate", 1).board("Kf2 Bc5 Rb7 Rf7 kc8 qd8")
+                .say("Rook to c7 would be mate, except the black queen would simply take it.", "A rooted queen can't take anything.");
+            X("C32", 3).t("Two Turns of Stillness").goal("mate", 2).board("Kg1 Qg3 Rh5 ke8 qe5").attune("bi")
+                .say("You are attuned to Binding here: an empowered Root holds a piece for two turns. Queen to g7, then rook to h8, would be mate, but the black queen on e5 guards g7.", "Hold the queen for both of your moves.");
+            // ----- Frozen Tide -----
+            X("C10", 1).t("No Air").goal("mate", 2).board("Ke1 Rd5 kc8 pa7 pb7 pc7")
+                .say("The black king hides behind three pawns. Check it on d8 now and it just takes your rook. Wait a turn, and a pawn steps forward to give it air.", "Freeze the pawns. The king's only move is into the corner.");
+            X("C10", 2).t("Rook in the Thicket").goal("survive:a6", 1).board("Kf2 Ra6 kb8 pa5 pb6 pb7 pc7")
+                .say("Your rook on a6 is surrounded. The pawn on b7 is about to take it, and every square it could run to is guarded.", "Only pawns can take it.");
+            X("C10", 3).t("Frozen Recapture").goal("mate", 1).board("Kh1 Qg6 Bh2 ka8 pa6 pb7").attune("bi")
+                .say("You are attuned to Binding here: an empowered Frozen Tide still lets you make your move. Queen takes a6 would be mate, but the pawn on b7 would take her back.", "Freeze the pawns first.");
+            // ----- Void Field -----
+            X("C14", 1).t("No Castling Today").goal("mate", 2).board("Kd1 Qc1 Ra4 ke8 rh8 ph4")
+                .say("Queen to c7 sets up rook to a8 and mate. But the black king would castle out of the way.", "Close the castle gates first.");
+            X("C14", 2).t("The Locked Door").goal("mate", 2).board("Ka2 Rd3 Ra7 ke8 rh8 pf6 nh7")
+                .say("Your rooks are ready to close in on the back rank, but the black king would castle away to safety.", "With castling forbidden, one rook cuts the king off and the other finishes.");
+            X("C14", 3).t("Cut Off").goal("mate", 2).board("Ke1 Qb4 Rc1 Bh2 ke8 rh8 pd6 pe6 pf6")
+                .say("Your queen and rook can build a mating net on the back rank, if the king stays where it is.", "Forbid castling, then use the queen to seal the seventh rank.");
+            // ----- Snare -----
+            X("C33", 1).t("Snared Bishop").goal("mate", 2).board("Kd2 Qb7 Nf4 kh8 ph6 ph7 be8")
+                .say("A knight on e6 would guard g7, threatening queen to g7 and mate. The black bishop can stop that by blocking the seventh rank, but only from d7 or f7.", "Both of those squares are next to e6. Once the bishop is snared there, it can't get back to block your queen on the back rank.");
+            X("C33", 2).t("Net of Knights").goal("mate", 2).board("Kf2 Rf7 Ng4 Ng5 kh8 bh6")
+                .say("Rook to h7 would be mate if a knight guarded it. The black bishop is ready to take one of your knights.", "Bring the other knight to f6. If the bishop takes on g5, it lands right next to it.");
+            X("C33", 3).t("Bishop Hunt").goal("take:f7", 2).board("Kg2 Rg4 Rb2 Nh5 kh8 bf7")
+                .say("The black bishop on f7 has plenty of room to run.", "Put your knight where every escape lands next to it, and a rook ready to strike.");
+            // ----- Silence -----
+            X("C34", 1).t("No Take-Backs").goal("mate", 1).board("Ka1 Qe2 kh8 pg7 ph7").opp("C02")
+                .say("Queen to e8 is mate. But Black holds Rewind, and would simply take your move back.", "Silence them first.");
+            X("C34", 2).t("No Revenge").goal("mate", 1).board("Kc1 Qg5 Nh5 kh8 rg8 bh6").opp("C19")
+                .say("Queen takes the bishop on h6 with mate. But Black holds Vengeance: lose a piece, and they destroy one of yours. Your queen, for instance.", "Silence them first.");
+            X("C34", 3).t("Two Quiet Turns").goal("mate", 2).board("Kg2 Bd1 Qc7 ke8").opp("C02").attune("bi")
+                .say("You are attuned to Binding here: an empowered Silence lasts through two of Black's turns. Bishop to h5 with check, then queen to f7, is mate. But Black holds Rewind.", "An ordinary Silence would only cover your first move.");
+
+            // ===== Time =====
+            // ----- Echo Strike -----
+            X("C13", 1).t("Two Jumps").goal("take:d8", 1).board("Kh2 Qf2 Nf4 kh7 ph6 nd8")
+                .say("The black knight on d8 is two knight-jumps away from yours.", "Jump to e6, then let the echo carry the knight the same way again.");
+            X("C13", 2).t("Into the Back Rank").goal("mate", 2).board("Kb1 Qc4 Rc6 Ng1 kd8 pc7 pe7")
+                .say("Your rook can take on c7, and the echo carries it one more square, to c8 with check.", "Echo Strike can never give checkmate itself. Let it drive the king out, then mate with your queen.");
+            X("C13", 3).t("Down the Diagonal").goal("mate", 2).board("Ka2 Qf3 Bc4 Ra4 ke7 pd5 pd6 pf6")
+                .say("Your queen and rook could trap the king on the back rank, if the queen could reach the seventh rank in time.", "Take on d5, and the echo carries the queen on along the same diagonal.");
+            // ----- Double Time -----
+            X("C05", 1).t("One More Move").goal("mate", 1).board("Kc2 Qa6 Rf7 ke8 na7 pc6 pf6")
+                .say("Queen to c8 would be mate, but the black knight on a7 guards c8.", "Two moves this turn: remove the guard first.");
+            X("C05", 2).t("Queen and Bishop").goal("mate", 1).board("Ka2 Qc4 Bc3 Nb1 kd8 bc8")
+                .say("Queen to c6 and bishop to f6 would be mate. That's two moves.", "Double Time gives you both.");
+            X("C05", 3).t("The Long Way Round").goal("mate", 1).board("Kc2 Qc4 Nf4 Nf5 kh7 pg5")
+                .say("Queen to g7, guarded by your knight on f5, would be mate. But your queen can't reach g7 in one move.", "Find a square from which g7 is one move away.");
+            // ----- Rewind -----
+            X("C02", 1).t("Take That Back").goal("mate", 1).board("Ka1 Qh6 Rf7 Nc5 ka8 rf2").script("move f2 f7")
+                .say("Queen to h8 is mate as long as your rook holds the seventh rank. Black is about to take it.", "Rewind is a reaction: cast it right after Black's move.");
+            X("C02", 2).t("Not the Queen").goal("mate", 1).board("Kg1 Qe2 kh8 pg7 ph7 nc3").script("move c3 e2")
+                .say("The black knight is about to take your queen, with check.", "Undo it, and your queen still has a back-rank mate.");
+            X("C02", 3).t("Borrowed Time").goal("mate", 1).board("Kb1 Qc1 Rg2 kh8 pg6 pa5 ra2").script("move a2 g2").deck("C14", "C05").attune("ti")
+                .say("You are attuned to Time here: an empowered Rewind also draws you a card. Black's rook is about to take yours. Your deck holds Void Field on top, then Double Time.", "With Double Time: rook takes g6, then queen to h6.");
+            // ----- Resurrection -----
+            X("C24", 1).t("Back to Block").goal("survive", 1).board("Kg1 Na4 Ne1 kf8 qa2 re8").script("move e8 e1")
+                .say("The black rook is about to take your knight on e1 with check. With the queen guarding the second rank, your king will have nowhere to go.", "The knight can come back, on your back rank, between the rook and your king.");
+            X("C24", 2).t("The Guard Returns").goal("survive", 1).board("Kd1 Rb4 kd7 pc5 pe5 pe6 rg2 rh6").script("move c5 b4")
+                .say("Black's pawn is about to take your rook on b4. Then the black rooks threaten rook to h1 and mate.", "Bring the rook back to guard your first rank.");
+            X("C24", 3).t("Queen Again").goal("mate", 1).board("Kd1 Qa2 Re5 kf8 pf7 pg7 be6").script("move e6 a2").attune("ti")
+                .say("You are attuned to Time here: an empowered Resurrection brings your piece back and then lets you move. Black's bishop is about to take your queen.", "She returns on b1, which is one move from b8.");
+            // ----- Temporal Anchor -----
+            X("C16", 1).t("Stay Where You Are").goal("mate", 1).board("Kg1 Qf4 kh8 pg7 ph7").script("move h8 g8")
+                .say("Queen to f8 is mate if the black king stays on h8. But it's about to step to g8, where it could take her.", "Temporal Anchor is cast before your opponent moves.");
+            X("C16", 2).t("Frozen Bishop").goal("mate", 1).board("Ke2 Rb1 Rg6 ka8 bf7").script("move f7 b3")
+                .say("Rook to a6 is mate while your other rook holds the b-file. Black's bishop is about to block it on b3.", "Stop Black from moving at all.");
+            X("C16", 3).t("Before She Arrives").goal("mate", 1).board("Kh2 Qg7 Bd5 Rf1 kb8 pa6 pa7 qc4 nc2").script("move c4 c6")
+                .say("Queen to b7, guarded by your bishop, is mate. But the black queen is about to come to c6 to cover b7.", "Anchor them before the queen arrives.");
         }
         static void define() {
             // ===== Destruction =====
@@ -991,8 +1301,8 @@ public class Engine {
                      "The knight forks your rook and bishop. They stand side by side.");
             P("C04").t("Poisoned Pawn").goal("take:d8", 1)
                 .board("Kg1 Pd2 Pf2 Pg2 Ph2 kg8 qd8 pf7 pg7 ph7").script("move d8 d2")
-                .say("Sacrificial Shield is a reaction, cast before your opponent moves: the first enemy piece that captures one of yours this turn is destroyed too.",
-                     "Black's queen is eyeing your d2 pawn. Raise the shield before Black moves.");
+                .say("Sacrificial Shield is a trap: after an enemy piece captures one of yours, cast it before your opponent's turn ends and the capturer is destroyed too. Your opponent never sees it coming.",
+                     "Black's queen is eyeing your d2 pawn. Let her have it.");
             // ===== Space =====
             P("C01").t("Knight's Leap").goal("mate", 1)
                 .board("Kb1 Rc6 Bc4 Ph6 kh8 ph7 pc7")
@@ -1084,7 +1394,7 @@ public class Engine {
                      "Your own pawn blocks the rook's file.");
             P("C48").t("Martyrdom").goal("mate", 1)
                 .board("Kh1 Re1 Pc5 Pg2 Ph2 kg8 qa7 pf7 pg7 ph7").script("move a7 c5")
-                .say("Martyr is a reaction, cast before your opponent moves: any enemy piece that captures one of yours this turn is rooted for its next turn.",
+                .say("Martyr is a trap: after enemy pieces capture yours, cast it before your opponent's turn ends and each capturer is rooted for its next turn.",
                      "The black queen will grab your c5 pawn, and from there it could block on f8.");
             P("C50").t("Frenzy").goal("mate", 1)
                 .board("Ke1 Ra1 Rb1 Pb2 kh8")
@@ -1230,7 +1540,6 @@ public class Engine {
                 Piece rk = n[Game.at(r, rf)].copy(); rk.moved = true; n[Game.at(r, rt)] = rk; n[Game.at(r, rf)] = null;
             }
             if (p.clone) n[m.to] = null;
-            if (victim != null && p.t != 'k' && g.fxOwnedBy("C04", victim.c)) n[m.to] = null; // Sacrificial Shield
             return n;
         }
 
@@ -1624,7 +1933,7 @@ public class Engine {
 
     static class Snap {
         Piece[] board; List<Fx> fx; int[] ep; List<List<Character>> cap; String phase;
-        boolean extra; boolean[] skipDraw, capThis; Last[] lastBy; int[] lastMv;
+        boolean extra; boolean[] skipDraw, capThis; String[] capBy; Last[] lastBy; int[] lastMv;
         List<List<String>> hands, decks, discards; char[] lastLost;
     }
 
@@ -1770,9 +2079,9 @@ public class Engine {
         card("C11", "pr", "common", "Armor of Fate", "you", "before", "Until your next turn",
             "One of your pieces cannot be captured until your next turn.",
             "One of your pieces cannot be captured during your opponent's next two turns.", "Choose one of your pieces (not the king).");
-        card("C04", "pr", "rare", "Sacrificial Shield", "opp", "react", "This turn",
-            "This turn, the first enemy piece that captures one of yours is destroyed too.",
-            "This turn, every enemy piece that captures one of yours is destroyed too.");
+        card("C04", "pr", "rare", "Sacrificial Shield", "opp", "react", "Instant",
+            "After an enemy piece captures one of yours this turn, destroy it too (not a king).",
+            "Destroy every enemy piece that captured one of yours this turn (not a king).");
         card("C29", "pr", "rare", "Sanctuary", "you", "before", "Until your next turn",
             "Your pieces on the chosen square and the eight around it cannot be captured until your next turn.",
             "Your pieces on the chosen square and the eight around it cannot be captured during your opponent's next two turns.", "Choose one of your pieces as the centre.");
@@ -1854,9 +2163,9 @@ public class Engine {
             "Destroy one of your knights or bishops: one of your pawns becomes a queen.",
             "Destroy one of your knights or bishops: one of your pawns becomes a queen. Then make your move as usual.",
             "Choose the knight or bishop to give up.", "Choose the pawn to crown.");
-        card("C48", "bl", "common", "Martyr", "opp", "react", "This turn",
-            "This turn, any enemy piece that captures one of yours is rooted for its next turn.",
-            "This turn, any enemy piece that captures one of yours is rooted for its next two turns.");
+        card("C48", "bl", "common", "Martyr", "opp", "react", "Instant",
+            "After enemy pieces capture yours this turn, each of them is rooted for its next turn.",
+            "After enemy pieces capture yours this turn, each of them is rooted for its next two turns.");
         card("C49", "bl", "rare", "Blood Price", "you", "instead", "Instant",
             "Destroy one of your pieces, then an enemy piece of equal or lower value.",
             "Destroy one of your pieces, then an enemy piece of equal or lower value. Then make your move as usual.",
@@ -1866,10 +2175,10 @@ public class Engine {
             "Destroy one of your pawns: take one extra move this turn, and draw a card.", "Choose the pawn to sacrifice.");
     }
     // runes whose own action changes the board: under the Checkmate Rule they may never give checkmate directly
-    static final Set<String> DIRECT = setOf("C02", "C08", "C09", "C12", "C13", "C17", "C18", "C19", "C20", "C21", "C22", "C24", "C25",
+    static final Set<String> DIRECT = setOf("C02", "C04", "C08", "C09", "C12", "C13", "C17", "C18", "C19", "C20", "C21", "C22", "C24", "C25",
             "C26", "C28", "C37", "C44", "C45", "C46", "C47", "C49", "C50");
     // runes Temporal Anchor stops, because they change the board
-    static final Set<String> BOARD_CHANGING = setOf("C02", "C05", "C09", "C12", "C13", "C17", "C19", "C20", "C21", "C22", "C23", "C24",
+    static final Set<String> BOARD_CHANGING = setOf("C02", "C04", "C05", "C09", "C12", "C13", "C17", "C19", "C20", "C21", "C22", "C23", "C24",
             "C25", "C26", "C28", "C37", "C44", "C46", "C47", "C49", "C50");
     // instead-of-move runes that, when empowered, still let you move
     static final Set<String> EMP_KEEPS_MOVE = setOf("C10", "C12", "C24", "C47", "C49");
@@ -1909,7 +2218,7 @@ public class Engine {
         int[] ep = null, lastMv = null;
         Last[] lastBy = new Last[2];
         List<List<Character>> cap = listOf(new ArrayList<>(), new ArrayList<>());
-        boolean[] capThis = new boolean[2], skipDraw = new boolean[2];
+        boolean[] capThis = new boolean[2], skipDraw = new boolean[2]; String[] capBy = {"", ""};
         boolean card, react, extra, discarding, moved;
         String bonus = null; int bonusLeft = 0;   // Empower: the piece that may take bonus steps, and how many
         Snap undo, cardSnap;
@@ -2204,7 +2513,8 @@ public class Engine {
         String pull(char c) {
             List<String> d = deckOf(c), x = discOf(c);
             if (d.isEmpty()) {
-                if (x.isEmpty() || puzzle) return null;
+                // only the shared common deck is reshuffled; a personal deck that runs out stays empty
+                if (x.isEmpty() || puzzle || !shared()) return null;
                 d.addAll(x); x.clear(); Collections.shuffle(d);
                 log((shared() ? "The" : cn(c) + "'s") + " discard pile is shuffled back into the deck", ' ');
             }
@@ -2221,7 +2531,7 @@ public class Engine {
             s.board = new Piece[64]; for (int i = 0; i < 64; i++) s.board[i] = o.board[i] == null ? null : o.board[i].copy();
             s.fx = new ArrayList<>(); for (Fx e : o.fx) s.fx.add(e.copy());
             s.ep = o.ep == null ? null : o.ep.clone(); s.cap = listOf(new ArrayList<>(o.cap.get(0)), new ArrayList<>(o.cap.get(1)));
-            s.phase = o.phase; s.extra = o.extra; s.skipDraw = o.skipDraw.clone(); s.capThis = o.capThis.clone();
+            s.phase = o.phase; s.extra = o.extra; s.skipDraw = o.skipDraw.clone(); s.capThis = o.capThis.clone(); s.capBy = o.capBy.clone();
             s.lastBy = o.lastBy.clone(); s.lastMv = o.lastMv == null ? null : o.lastMv.clone();
             s.hands = listOf(new ArrayList<>(o.hands.get(0)), new ArrayList<>(o.hands.get(1)));
             s.decks = copyPair(o.decks); s.discards = copyPair(o.discards); s.lastLost = o.lastLost.clone();
@@ -2236,7 +2546,7 @@ public class Engine {
             n.decks = copyPair(decks); n.discards = copyPair(discards); n.attune = attune.clone();
             for (Fx e : fx) n.fx.add(e.copy());
             n.ep = ep == null ? null : ep.clone(); n.lastMv = lastMv == null ? null : lastMv.clone(); n.lastBy = lastBy.clone();
-            n.cap = copyCap(); n.capThis = capThis.clone(); n.skipDraw = skipDraw.clone();
+            n.cap = copyCap(); n.capThis = capThis.clone(); n.capBy = capBy.clone(); n.skipDraw = skipDraw.clone();
             n.card = card; n.react = react; n.extra = extra; n.discarding = discarding; n.moved = moved; n.bonus = bonus; n.bonusLeft = bonusLeft;
             n.undo = copySnap(undo); n.cardSnap = copySnap(cardSnap); n.rescueSnap = copySnap(rescueSnap); n.lastCard = lastCard;
             n.runeSchool = runeSchool.clone(); n.runePly = runePly.clone(); n.lastLost = lastLost.clone();
@@ -2251,7 +2561,7 @@ public class Engine {
             Snap s = new Snap();
             s.board = copyBoard(); s.fx = new ArrayList<>(); for (Fx e : fx) s.fx.add(e.copy());
             s.ep = ep == null ? null : ep.clone(); s.cap = copyCap(); s.phase = phase; s.extra = extra;
-            s.skipDraw = skipDraw.clone(); s.capThis = capThis.clone(); s.lastBy = lastBy.clone(); s.lastMv = lastMv == null ? null : lastMv.clone();
+            s.skipDraw = skipDraw.clone(); s.capThis = capThis.clone(); s.capBy = capBy.clone(); s.lastBy = lastBy.clone(); s.lastMv = lastMv == null ? null : lastMv.clone();
             s.hands = listOf(new ArrayList<>(hands.get(0)), new ArrayList<>(hands.get(1)));
             s.decks = copyPair(decks); s.discards = copyPair(discards); s.lastLost = lastLost.clone();
             return s;
@@ -2259,7 +2569,7 @@ public class Engine {
 
         void restore(Snap s) {
             B = s.board; fx = s.fx; ep = s.ep; cap = s.cap; phase = s.phase; extra = s.extra; skipDraw = s.skipDraw;
-            lastBy = s.lastBy; lastMv = s.lastMv; capThis = s.capThis; lastLost = s.lastLost;
+            lastBy = s.lastBy; lastMv = s.lastMv; capThis = s.capThis; capBy = s.capBy; lastLost = s.lastLost;
             for (int i = 0; i < 2; i++) { hands.get(i).clear(); hands.get(i).addAll(s.hands.get(i)); }
             decks = s.decks; discards = s.discards;
         }
@@ -2306,16 +2616,7 @@ public class Engine {
             log(msg, c);
             if (taken != null) {
                 lose(taken);
-                Fx sh = owned("C04", taken.c);
-                if (sh != null && p.t != 'k' && B[m.to] == p) {
-                    B[m.to] = null; if (!sh.emp) fx.remove(sh); lose(p);
-                    log("Sacrificial Shield: the attacking " + NAMES.get(p.t) + " is destroyed", taken.c);
-                }
-                Fx mt = owned("C48", taken.c);
-                if (mt != null && B[m.to] == p && p.t != 'k') {
-                    Fx r = new Fx("C32", taken.c, "oppTurn", p.id, mt.emp ? 3 : 2); fx.add(r);
-                    log("Martyr: the " + NAMES.get(p.t) + " on " + sqn(m.to) + " is rooted", taken.c);
-                }
+                if (B[m.to] == p && p.t != 'k') capBy[ix(taken.c)] += p.id.replace(",", "") + ",";
                 Fx cb = owned("C27", c);
                 if (cb != null) for (int[] o : KO) {
                     int a = at((cq >> 3) + o[0], (cq & 7) + o[1]);
@@ -2372,6 +2673,26 @@ public class Engine {
         boolean typ(int q, String ts) { return B[q] != null && ts.indexOf(B[q].t) >= 0; }
         String pieceAt(int q) { return NAMES.get(B[q].t) + " on " + sqn(q); }
         boolean swapSafe(char me, int a, int b) { Piece[] n = B.clone(); Piece t = n[a]; n[a] = n[b]; n[b] = t; return !attackedNow(n, kingSq(n, me), opp(me)); }
+        // squares of the enemy pieces that captured one of me's pieces this turn and are still on the board, in capture order
+        List<Integer> capturers(char me) {
+            List<Integer> out = new ArrayList<>();
+            for (String t : capBy[ix(me)].split(",")) { 
+                if (t.isEmpty()) continue;
+                for (int q = 0; q < 64; q++) if (B[q] != null && t.equals(B[q].id) && B[q].c == opp(me) && B[q].t != 'k' && !out.contains(q)) out.add(q);
+            }
+            return out;
+        }
+        // what Sacrificial Shield destroys: the latest capturer (every capturer when empowered), never exposing the enemy king
+        List<Integer> shieldTargets(char me, boolean all) {
+            List<Integer> cs = capturers(me), out = new ArrayList<>(); Piece[] n = B.clone();
+            for (int i = cs.size() - 1; i >= 0; i--) {
+                int q = cs.get(i); if (immune(B[q])) continue;
+                Piece keep = n[q]; n[q] = null;
+                if (checkOn(n, opp(me))) { n[q] = keep; continue; }
+                out.add(q); if (!all) break;
+            }
+            return out;
+        }
         boolean safeRemove(char me, int q) { Piece[] n = B.clone(); n[q] = null; return !checkOn(n, me); }
         boolean anyFxOn(String id) { for (Fx e : fx) if (id.equals(e.target)) return true; return false; }
 
@@ -2465,7 +2786,9 @@ public class Engine {
                 case "C02":
                     if (!moved || undo == null) return "Your opponent has not moved yet";
                     return checkOn(undo.board, turn) ? "That move got out of check, so it can't be rewound" : "";
-                case "C04": case "C16": case "C48": return moved ? "Play this before your opponent moves" : "";
+                case "C16": return moved ? "Play this before your opponent moves" : "";
+                case "C04": if (capturers(me).isEmpty()) return "No enemy piece has captured one of yours this turn"; return shieldTargets(me, true).isEmpty() ? "The piece that captured yours can't be destroyed" : "";
+                case "C48": return capturers(me).isEmpty() ? "No enemy piece has captured one of yours this turn" : "";
                 case "C08": case "C45": return cardSnap != null && lastCard != null ? "" : "Your opponent has no rune to counter right now";
                 case "C09": { Last lb = lastBy[ix(turn)]; return lb != null && lb.ply == ply ? "" : "Your opponent has not moved yet"; }
                 case "C13": return echoMove(me) != null ? "" : "Your last move cannot be repeated";
@@ -2479,7 +2802,7 @@ public class Engine {
                 case "C24": return lastLost[ix(me)] != 0 ? "" : "You have not lost a piece yet";
                 case "C26": return sunderTarget(me, e) >= 0 ? "" : "Your opponent's last move was not by a pawn or knight you can reach";
                 case "C31": return fxOwnedBy("C31", me) ? "Your ward is already up" : "";
-                case "C35": return deckOf(me).size() + discOf(me).size() > 0 ? "" : "The deck is empty";
+                case "C35": return deckOf(me).size() + (shared() ? discOf(me).size() : 0) > 0 ? "" : "The deck is empty";
                 case "C37": return revealable(me, e) ? "" : "Your opponent has nothing to reveal";
                 case "C42": return discOf(me).isEmpty() ? "Your discard pile is empty" : "";
                 default: return "";
@@ -2532,12 +2855,16 @@ public class Engine {
                 case "C01": put(id, me, "turn", B[q0].id, 0); return pieceAt(q0) + (e ? " may move as a knight or normally" : " moves as a knight");
                 case "C02": {
                     Snap u = undo; B = u.board; ep = u.ep; cap = u.cap; lastBy = u.lastBy; lastMv = u.lastMv; lastLost = u.lastLost;
-                    capThis = new boolean[2]; undo = null;
+                    capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null;
                     if (e) drawTo(me, 1);
                     return "the last move is undone" + (e ? "; " + cn(me) + " draws a card" : "");
                 }
                 case "C03": put(id, me, "turn", B[q0].id, 0); return pieceAt(q0) + " is empowered";
-                case "C04": put(id, me, "turn", null, 0); return "the shield is raised";
+                case "C04": {
+                    List<Integer> qs = shieldTargets(me, e); List<String> ds = new ArrayList<>();
+                    for (int q : qs) { ds.add(pieceAt(q)); destroy(q); }
+                    return String.join(", ", ds) + (ds.size() == 1 ? " is" : " are") + " destroyed";
+                }
                 case "C05": extra = true; phase = "move"; if (!e) skipDraw[ix(me)] = true; return "an extra move";
                 case "C06": put(id, me, e ? "ownerStart" : "turn", B[q0].id, e ? 2 : 0); return "the pawn on " + sqn(q0) + " moves as a queen";
                 case "C07": put(id, me, "turn", B[q0].id, 0); return pieceAt(q0) + " can phase";
@@ -2628,7 +2955,11 @@ public class Engine {
                 case "C45": counterRune(me, id, true); if (e) drawTo(me, 1); return "the opponent's rune is absorbed";
                 case "C46": { destroy(q0); int k = drawTo(me, e ? 3 : 2); return "a pawn is given up; " + cn(me) + " draws " + k; }
                 case "C47": { String d = pieceAt(q0); destroy(q0); B[q1].t = 'q'; lastMv = new int[]{q1, q1}; return d + " is given up; the pawn on " + sqn(q1) + " becomes a queen"; }
-                case "C48": put(id, me, "turn", null, 0); return "the martyr's curse is set";
+                case "C48": {
+                    List<String> ds = new ArrayList<>();
+                    for (int q : capturers(me)) { fx.add(new Fx("C32", me, "oppTurn", B[q].id, e ? 3 : 2)); ds.add(pieceAt(q)); }
+                    return String.join(", ", ds) + (ds.size() == 1 ? " is" : " are") + " rooted";
+                }
                 case "C49": { String a = pieceAt(q0), b = pieceAt(q1); destroy(q0); destroy(q1); return a + " is given up; " + b + " is destroyed"; }
                 case "C50": { destroy(q0); extra = true; phase = "move"; if (e) drawTo(me, 1); return "a pawn is given up for an extra move"; }
                 default: return "";
@@ -2753,13 +3084,15 @@ public class Engine {
             fx.removeIf(e -> { if (e.until.equals("ownerStart") && e.owner == c) { e.left--; return e.left <= 0; } return false; });
             syncTerrain();
             if (puzzle && c == 'w') pzTurns++;
-            card = react = extra = moved = false; bonus = null; bonusLeft = 0; capThis = new boolean[2]; undo = null; cardSnap = null; rescueSnap = null; lastCard = null; phase = "draw";
+            card = react = extra = moved = false; bonus = null; bonusLeft = 0; capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null; cardSnap = null; rescueSnap = null; lastCard = null; phase = "draw";
             boolean check = inCheck(c);
             if (!check && gen(c, false).isEmpty()) { over = "Stalemate - the game is drawn"; log(over, ' '); return; }
             String draw = drawn(c);
             if (draw != null) { over = draw; log(over, ' '); return; }
             if (check) log(cn(c) + " is in check", c);
             if (skipDraw[ix(c)]) { skipDraw[ix(c)] = false; log(cn(c) + " skips this draw (Double Time)", c); enterBefore(); }
+            // a personal deck that has run out: nothing to draw, straight on with the turn
+            else if (!shared() && !puzzle && deckOf(c).isEmpty()) enterBefore();
         }
 
         void requestEnd() {
@@ -2894,7 +3227,10 @@ public class Engine {
                 case "draw": {
                     if (!phase.equals("draw")) return "You can only draw at the start of your turn";
                     String x = pull(me);
-                    if (x != null) { hands.get(ix(me)).add(x); log(cn(me) + " draws a rune", me); } else if (!puzzle) log("The deck is empty", ' ');
+                    if (x != null) {
+                        hands.get(ix(me)).add(x); log(cn(me) + " draws a rune", me);
+                        if (!shared() && !puzzle && deckOf(me).isEmpty()) log("That was " + cn(me) + "'s last rune: no more draws from now on, the rest is chess", ' ');
+                    } else if (!puzzle) log(shared() ? "The deck is empty" : cn(me) + "'s deck is empty: no more runes to draw, the rest is chess", ' ');
                     enterBefore(); return null;
                 }
                 case "skip":
@@ -3011,7 +3347,7 @@ public class Engine {
                 else if (e.until.equals("turns")) u = e.left + " turn" + (e.left > 1 ? "s" : "") + " left";
                 else if (e.until.equals("use")) u = e.left + " use" + (e.left > 1 ? "s" : "") + " left";
                 else u = "permanent";
-                fxv.add(om("name", CARDS.get(e.card).name(), "s", CARDS.get(e.card).school(), "emp", e.emp, "detail", cn(e.owner) + on + " - " + u));
+                fxv.add(om("id", e.card, "name", CARDS.get(e.card).name(), "s", CARDS.get(e.card).school(), "emp", e.emp, "detail", cn(e.owner) + on + " - " + u));
             }
             v.put("fx", fxv);
             List<Object> lg = new ArrayList<>();
