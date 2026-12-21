@@ -1,11 +1,14 @@
 package com.knightmare.chess;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -59,12 +62,25 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        // decks, adventure progress and your name live in the app itself, so they follow you
+        // to tables on any server you open (a web page's own storage is tied to its address)
+        web.addJavascriptInterface(new Store(getSharedPreferences("runic", Context.MODE_PRIVATE)), "RCStore");
         setContentView(web);
 
         if (saved != null) web.restoreState(saved);
         else if (server != null) web.loadUrl("http://127.0.0.1:" + server.port() + "/");
         else web.loadData("<body style='background:#22091A;color:#f7ede8;font:18px sans-serif;padding:24px'>"
                 + "The game could not start its built-in server. Close the app completely and open it again.</body>", "text/html", "UTF-8");
+    }
+
+    static class Store {
+        private final SharedPreferences prefs;
+        Store(SharedPreferences p) { prefs = p; }
+        @JavascriptInterface public String get(String key) { return prefs.getString(key, ""); }
+        @JavascriptInterface public void set(String key, String value) {
+            if (value == null || value.isEmpty()) prefs.edit().remove(key).apply();
+            else prefs.edit().putString(key, value).apply();
+        }
     }
 
     private byte[] readAsset(String name) {

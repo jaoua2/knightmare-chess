@@ -1,3 +1,5 @@
+# Builds the Android app on GitHub every time you upload changes.
+# Download it from the Actions tab: open the latest run, then "runic-chess-apk" under Artifacts.
 name: Build Android APK
 
 on:
@@ -25,5 +27,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: knightmare-chess-apk
+          name: runic-chess-apk
           path: knightmare-chess/android/app/build/outputs/apk/debug/*.apk

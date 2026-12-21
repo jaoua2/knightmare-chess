@@ -1,4 +1,4 @@
-// Knightmare Chess - local network server for your computer.
+// Runic Chess - local network server for your computer.
 // No libraries: needs only a Java JDK 11 or newer. Start it with start.bat / start.sh.
 // Options:  --port=8080   --react=20 (seconds a player gets to respond)   --selftest (bot matches)
 
@@ -19,7 +19,7 @@ public class KnightmareServer {
         Path page = Paths.get("index.html");
         Engine.Http.start(port, 1, () -> { try { return Files.readAllBytes(page); } catch (Exception e) { return null; } });
         System.out.println();
-        System.out.println("  Knightmare Chess is running.");
+        System.out.println("  Runic Chess is running.");
         System.out.println("  On this computer:      http://localhost:" + Engine.PORT);
         for (String u : Engine.lanUrls()) System.out.println("  On your Wi-Fi network: " + u);
         System.out.println("  Players get " + Engine.REACT_SECONDS + "s to respond to reaction prompts.");
@@ -46,7 +46,7 @@ public class KnightmareServer {
                     long ms = (System.nanoTime() - t) / 1_000_000;
                     int k = (who == 'w' ? w : b).equals(pr[0]) ? 0 : 1;
                     int added = g.logSeqSnapshot() - before;
-                    for (int j = 0; j < added && j < g.log.size(); j++) if (g.log.get(j)[0].contains(" plays ")) cardsPlayed[k]++;
+                    for (int j = 0; j < added && j < g.log.size(); j++) if (g.log.get(j)[0].contains(" casts ")) cardsPlayed[k]++;
                     maxMs[k] = Math.max(maxMs[k], ms); totalMs[k] += ms; steps[k]++;
                     if (g.logSeqSnapshot() == before && g.winOpen) g.closeWindow();
                 }
