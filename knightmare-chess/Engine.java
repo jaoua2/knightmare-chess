@@ -1154,8 +1154,8 @@ public class Engine {
                 .say("Rook to g8 is check, but the king slips out on b7.", "Close the door before you knock.");
             X("C23", 2).t("Break the Ladder").goal("survive", 1).board("Ka1 Pg5 ka8 pa7 rb5 rb4")
                 .say("Black's rooks are set for a ladder mate: next turn either one drops to the a-file, and your king has nowhere to run.", "Both rooks need the a-file. One square can stop them both.");
-            X("C23", 3).t("The Closing Door").goal("mate", 2).board("Kc2 Ra5 Bc7 Bg6 kg8 ph6")
-                .say("Two turns. Rook to a8 is check, but the king has f8 and g7.", "A chasm lasts three turns. One for f8, then cover the rest.");
+            X("C23", 3).t("The Closing Door").goal("mate", 2).board("Kc2 Ra5 Ba7 Bg6 kg8 ph6")
+                .say("Two turns. Your own bishop stands in the rook's way, so Ra8 must wait a turn, and by then the king would slip out.", "A chasm lasts three turns. Close f8 now and send the bishop to guard g7 and h8. Next turn, the rook.");
             // ----- Sudden Swap -----
             X("C12", 1).t("Change of Guard").goal("survive:c5", 1).board("Kc2 Qc5 Be4 kb8 rc8 pb6")
                 .say("Your queen is pinned: the rook on c8 is lined up with your king, so she can't leave the c-file. And the pawn on b6 is about to take her.", "Someone else can stand on c5 and block the rook.");
