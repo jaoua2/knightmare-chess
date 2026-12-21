@@ -873,6 +873,8 @@ public class Engine {
                 char t = Character.toLowerCase(L);
                 if (g.sqOf(Adventure.pid('w', t, Adventure.sq(tk.substring(1)))) < 0) out.add("" + t);
             }
+            // a piece brought back by Resurrection stands in for one fallen piece of its kind
+            for (Piece x : g.B) if (x != null && x.c == 'w' && x.id.startsWith("r") && x.id.substring(1).chars().allMatch(Character::isDigit)) out.remove("" + x.t);
             return out;
         }
 
