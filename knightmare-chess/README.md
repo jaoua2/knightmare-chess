@@ -1,122 +1,122 @@
 # Runic Chess
-
+ 
 Chess where runes bend the rules. Play it three ways:
-
+ 
 - **On your Wi-Fi:** one computer runs the server, and everyone plays in their own browser on a phone, tablet or laptop. Each player sees only their own cards.
 - **On an Android phone, with no computer:** play against the Easy, Medium or Hard bot, or pass-and-play on one screen.
 - **From the Android app, on your network:** join tables on your computer's server, or host tables on the phone for friends on the same Wi-Fi.
-
+ 
 ---
-
+ 
 ## Part 1 — The server on your computer
-
+ 
 ### Install Java (once)
-
+ 
 You need a Java **JDK, version 11 or newer**. Check with:
-
+ 
 ```
 javac -version
 ```
-
+ 
 If that fails or shows a version below 11, install the free Temurin JDK from https://adoptium.net (pick the latest LTS). No other installs are needed: no Maven, no Spring, no Node.
-
+ 
 ### Start it
-
+ 
 - **Windows:** double-click `start.bat`
 - **Mac / Linux:** open a terminal in this folder and run `./start.sh` (first time: `chmod +x start.sh`)
-
+ 
 The script compiles the game (a few seconds), then prints the addresses to use, for example:
-
+ 
 ```
   On this computer:      http://localhost:8080
   On your Wi-Fi network: http://192.168.1.23:8080
 ```
-
+ 
 Keep that window open while you play. Ctrl+C stops it.
-
+ 
 **Windows firewall:** the first time, Windows asks whether to allow Java on networks. Tick **Private networks** and allow it, or other devices won't be able to connect.
-
+ 
 ### Options
-
+ 
 ```
 start.bat --port=9000 --react=30
 ./start.sh --port=9000 --react=30
 ```
-
+ 
 - `--port` changes the port (default 8080)
 - `--react` sets the seconds a player gets to respond to a reaction prompt (default 20)
 - `--selftest` plays bot-versus-bot matches and prints the results instead of starting the server (`--games=4` sets how many per pairing)
-
+ 
 ---
-
+ 
 ## Part 2 — The Android app
-
+ 
 The app runs the same game server inside the phone, so it plays fully offline.
-
+ 
 ### Build it without installing anything (GitHub)
-
+ 
 1. Create a free account at https://github.com, then click **+ → New repository**. Name it `knightmare-chess`, choose **Private**, and click **Create repository**.
 2. On the new repository's page, click **uploading an existing file**. Open your unzipped `knightmare-chess` folder, select everything inside it (including the `.github` folder), drag it onto the page, and click **Commit changes**.
 3. Open the **Actions** tab. A run called *Build Android APK* starts by itself and takes about 5 to 10 minutes. When it shows a green tick, click it and download **knightmare-chess-apk** under *Artifacts*.
 4. Unzip that download to get `app-debug.apk`, and copy it to your phone.
-
+ 
 Every time you upload changed files, GitHub builds a fresh APK.
-
+ 
 ### Or build it with Android Studio
-
+ 
 1. Install **Android Studio** (free, from https://developer.android.com/studio).
 2. In Android Studio choose **Open** and select the `android` folder inside this project. Keep it inside this project: the app copies `Engine.java` and `index.html` from the folder above it every time it builds, so the phone and the computer always play by the same rules.
 3. Wait for the first **Gradle sync** to finish. It downloads the Android build tools once, which takes a few minutes. If Android Studio offers to upgrade the Android Gradle Plugin, accepting is fine.
 4. Install it on your phone:
    - **With a cable:** turn on **Developer options → USB debugging** on the phone, plug it in, pick it from the device list at the top of Android Studio, and press **Run ▶**.
    - **As a file:** choose **Build → Build App Bundle(s) / APK(s) → Build APK(s)**. Android Studio shows a link to the `.apk` (it lands in `android/app/build/outputs/apk/debug/`). Copy it to the phone, open it, and allow installing apps from that source when asked.
-
+ 
 It needs Android 8.0 or newer.
-
+ 
 ### Using the app
-
+ 
 - **Against a bot:** start a table, pick Easy, Medium or Hard, and play. No Wi-Fi needed.
 - **Pass and play:** pick *Pass and play on this device* and type the second player's name. Between turns a cover screen hides the cards and tells you who to hand the phone to. The same happens when the game pauses so the other player can react.
 - **Join your computer's server:** type its address (for example `192.168.1.23:8080`) in the **Another server** box on the first page. The back button returns to the phone's own tables.
 - **Host on the phone:** tables you start on the phone can be joined by friends on the same Wi-Fi. When a seat is open, the game shows the phone's address to send them.
-
+ 
 Games live in the app's memory: if Android closes the app completely, the game in progress is lost.
-
+ 
 ---
-
+ 
 ## Playing
-
+ 
 ### Tables
-
+ 
 The first page lists every table on the server: who is sitting where, whether a seat is open, and how far the game has got. Several games can run at once.
-
+ 
 - **Join** takes the open seat (you play Black when someone else started the table).
 - **Watch** opens a full table as a spectator; spectators see the board but no one's cards.
 - **Rejoin** appears on tables where you already hold a seat on this device. Closing the tab or app is fine: reopen it on the same device and you get your seat back.
 - To start your own, type a room name, pick an opponent and press **Sit down**. You play White.
-
+ 
 Empty tables nobody has touched for two hours are cleared away.
-
+ 
 ### A turn
-
+ 
 1. Draw one card, or skip. Hand limit is five at the end of your turn.
 2. Before moving, you may play one card marked *Before move* or *Instead of move*.
 3. Move a piece (drag it, or tap it and then tap a square) unless you played an *Instead* card.
 4. If you have not played a card yet, you may play one *After move* card.
 5. End the turn. Effects that last "this turn" expire.
-
-
+ 
+ 
 Games are drawn by stalemate, when neither side has enough pieces left to checkmate (king against king, or against king and one knight or bishop, unless a Resurrection rune could still bring a piece back), when the same position comes up three times, or after fifty moves each with no capture and no pawn move.
-
+ 
 When a rune is cast, the game log shows what it does right under the line, including the empowered effect when it was empowered.
-
+ 
 A pawn that reaches the far side is promoted: a small window lets you choose a queen, rook, bishop or knight.
-
+ 
 When your move is made and you hold no rune you could still cast, your turn ends by itself. Untick *End my turn by itself* under the board to end it yourself instead.
 ### The runes
-
+ 
 Every card is a rune from one of ten schools. The school sets the card's colour and glyph, and a piece under a rune's effect glows in that colour.
-
+ 
 | School | What it does | Runes |
 |---|---|---|
 | Transformation | changes what a piece is | Illusion, Wild Growth, Shadow Clone, Mimic, Petrify |
@@ -129,129 +129,142 @@ Every card is a rune from one of ten schools. The school sets the card's colour 
 | Fortune | cards and draws | Knight's Debt, Windfall, Gamble, Tithe, Scavenge |
 | Void | cancels runes and effects | Blitz Counter, Dispel Mist, Null Field, Unravel, Absorb |
 | Blood | pay with your own pieces | Sacrifice, Blood Pact, Martyr, Blood Price, Frenzy |
-
+ 
 **Resonance.** Every rune has a regular effect and a stronger *empowered* effect. A rune is empowered when the last rune you cast, on your previous turn or as a reaction since then, was of the same school. The game shows your current resonance above your hand, and empowered runes glow with an *Empowered* badge.
-
+ 
 **Rarity.** The ring around a glyph shows rarity: no ring for common, one ring for rare, two rings for ancient.
-
+ 
 ### Table rules: deck and Attunement
-
+ 
 Whoever opens a table picks its rules in the *Table rules* box:
-
-- **Common deck:** both players draw from one shared deck holding one copy of each of the 50 runes.
-- **Personal decks:** each player brings their own 20-rune deck and has their own draw and discard piles.
+ 
+- **Common deck:** both players draw from one shared deck holding one copy of each of the 50 runes. When it runs out, the discard pile is shuffled to make a new deck.
+- **Personal decks:** each player brings their own 20-rune deck and has their own draw and discard piles. A personal deck is never reshuffled: once yours runs out, you stop drawing and the rest of the game is plain chess (you can still cast the runes left in your hand).
 - **Attunement** (can be added to either): each player picks a school before the game. Runes of that school are always empowered; runes of its opposite school never are. The opposite pairs are Destruction–Protection, Space–Binding, Time–Void, Transformation–Sight and Fortune–Blood.
-
+ 
 Your deck and attuned school are chosen in the *Your runes* box on the first page, and are used both when you open a table and when you join one. Bots bring a random legal deck and attune to the school they hold most of.
-
+ 
 ### Kingdom (the story campaign)
-
+ 
 Open the Kingdom from the first page. In the kingdom of Elderhaven, Chancellor Varrick Morne has shattered the Great Rune and driven the ten Guardians mad. You are the king who escaped, alone.
-
+ 
 - **Chapter 0, *The King's Lessons*:** for beginners, and optional. Master Osric teaches plain chess with no runes: how each piece moves (including en passant and castling), check, checkmate, and how games are drawn, each followed by a small exercise on the board. It ends with a test: checkmating a lone king with two rooks.
-- **Chapters:** each chapter is one school of runes. You start it as a lone king, with no army and no gold. Chapter 1, *The Ashen Marches* (Destruction), is playable now; the other nine are outlined on the chapter screen and will follow.
+- **Chapters:** each chapter is one school of runes. You start it as a lone king, with no army and no gold. The ten chapters come in two halves, and each school is paired with its attunement opposite:
+  - **Chapters 1 to 5 are mirror matches.** You win the school's runes at its shrines, and the Guardian and his soldiers fight with that same school: 1 *The Ashen Marches* (Destruction, Kaelor), 2 *The Folding Wastes* (Space, Oru), 3 *The Masquerade of Lys* (Transformation, Seraphine), 4 *The Clockwork Abbey* (Time, Brother Hours), 5 *Port Gilt* (Fortune, the Dice Queen).
+  - **Chapters 6 to 10 fight the opposite school,** which you already learned in the first half: 6 *The Shield City* (Protection against Destruction, Ysolde), 7 *Rootdeep Forest* (Binding against Space, Old Thorn), 8 *The Observatory* (Sight against Transformation, Seer Ilen), 9 *The Crimson Fields* (Blood against Fortune, Marshal Vey), 10 *The Hollow Throne* (Void against Time, Varrick Morne, the finale).
+ 
+  The story of the second half: each of these Guardians grew obsessed with the opposite school, studying its mysteries until their own runes rejected them and scattered to the shrines where you find them. They fight you with the stolen runes, but they are still bound to their own school at heart, so (as with attunement) the stolen runes are never empowered for them. In return they always field a full army and are played by the hard bot, whatever the difficulty. When you beat them they come back to their senses, thank you, and apologise for what their followers were made to do; in the ending animation the stolen power drains out of them and their own colour returns.
+ 
+  **Planned bonus after Chapter 10:** if every chapter has been won on Hard, the Dark King can be challenged. He has a full army, is attuned to every school at once (all his runes are always empowered), holds every rune except the ancient ones, and is always played by the hard bot.
+ 
+  Chapters 1 to 4, 6 and 7 are playable now; the others are outlined on the chapter screen and will follow. While a chapter is still missing, the next ready chapter opens instead (finishing Chapter 4 opens Chapter 6). The chapter screen shows which school a second-half chapter fights against, and each ending's animation uses the runes that were really fought with.
 - **The map:** travel between places on the chapter's map. Stories move the plot, sometimes with a choice to make. Shrines hold the school's rune puzzles. Battles are full games against a bot using *your* army. Markets sell pieces. The Guardian's lair opens once you have all five runes.
 - **Your army:** villagers, rescued travellers and defeated enemies join as pieces. Your army is set out on your side of the board for each battle, and the runes you have won in the chapter are dealt to you as your deck.
 - **Difficulty**, chosen when you start a chapter:
   - **Easy:** captured pieces come back after the battle. The bots are a step weaker.
   - **Medium:** captured pieces are injured. They sit out the next battle and then recover, or you can heal them at an inn for 10 gold each.
   - **Hard:** captured pieces are lost for good. The bots are a step stronger.
-- **Before every battle** you see both armies set out on a small board, the enemy's runes, the goal, the turn limit and which bot you face. You can still back out with *Not yet*.
+- **Before every battle** you see both armies set out on a small board, the enemy's runes, the goal, the turn limit and which bot you face. You can still back out with *Not yet*. Guardian battles have no turn limit: you play until someone is checkmated, or the game is drawn (a draw counts as not winning, so you can try again).
 - **Scenes** show portraits of whoever you are talking to. Runes you win and soldiers who join you are shown as they arrive.
 - **Gold is limited.** Missions pay fixed rewards, once. If you do them all, Chapter 1 gives enough to complete a full army before the Guardian, and no more: 260 gold on Easy, about 285 on Medium (a little extra for the inn) and about 330 on Hard (a little extra to replace some losses). Spend it carefully. Armies can hold up to 23 pieces besides the king; extras start on your third rank.
 - **Outnumbered?** Runes make up for it. Before each battle the game adds up both armies (pawn 1, knight and bishop 3, rook 5, queen 9). For every 4 points you are behind you get an extra rune of the chapter's school (up to 5); 4 or more behind, you start with every rune in hand; 8 or more behind, you are attuned to the school, so its runes are always empowered. The battle preview tells you exactly what you get.
 - Battles you have won can be replayed from their place on the map, for fun: no rewards and no losses. You can retreat from a battle at any time, which counts as a defeat. *Restart chapter* starts it over with a fresh army.
+- **Every rune has its own sigil** (Meteor a falling star, Armor of Fate a helm, Temporal Anchor an anchor…), drawn in its school's colour with rings for rare and ancient runes. It's on the cards, in the deck builder, on the maps and in the effects list.
+- **When you win a rune**, a short animation shows it: its sigil draws itself in light, rings spread and particles shaped for its school fly out (flames for Destruction, small shields for Protection…), then its name and both of its effects appear. This happens in the Kingdom and the Rune Trials alike.
+- **When you defeat a Guardian**, an animated ending plays (about 25 seconds): the king walks in and duels the Guardian, casting each of the chapter's runes in turn, with the characters striking, staggering and finally kneeling (in Chapter 1, Meteor raining down, Chain Blast exploding, Firestorm turning Kaelor's own fire on him; in Chapter 6, Ysolde calling down Kaelor's meteors on a Guardian's shield dome, Ward snuffing out a stolen fire rune, Sacrificial Shield turning her last blow back on her). It can be skipped, and watched again from the chapter list.
 - Runes won at the Kingdom's shrines also count as discovered for the Rune Trials and the deck builder.
-
+ 
 ### Rune Trials
-
+ 
 Open the Rune Trials from the first page to play the 50 rune puzzles on their own and discover the runes one at a time. Each rune has a puzzle that can only be solved with it: checkmate, win a piece, or survive your opponent's turn. The bot defends as well as it can.
-
+ 
 - The schools open in a fixed order, from simple to tricky: Destruction, Protection, Space, Transformation, Binding, Time, Blood, Fortune, Sight, Void. Inside a school, the five puzzles open one after another.
 - Solving a puzzle discovers its rune. You earn 3 stars for solving it first try with no hint, 2 after a retry, and 1 if you used the hint. You can replay any puzzle to improve your stars.
 - When a school's five runes are solved, its guardian opens: a full game against a bot (Easy for the first three schools, Medium for the next four, Hard for the last three), where both sides draw from the runes you have discovered so far. Beat it to open the next school.
 - Puzzles have no reaction timer, so take your time.
-
-**Practice:** once you win a rune, three practice puzzles open for it: easy, medium and hard. They are optional and earn stars. They appear under the rune in the Rune Trials, at its shrine in the Kingdom, and as a button right after you win the rune; your practice stars are shared between the two. Practice is ready for the five Destruction runes so far; the other schools follow.
-
+ 
+**Practice:** once you win a rune, three practice puzzles open for it: easy, medium and hard. They are optional and earn stars. They appear under the rune in the Rune Trials, at its shrine in the Kingdom, and as a button right after you win the rune; your practice stars are shared between the two. Practice is ready for the Destruction, Protection, Space, Transformation, Binding and Time runes so far; the other schools follow.
+ 
 Personal decks can only use runes you have discovered, so you need 20 before you can build one. Common-deck tables, bots and pass-and-play always use all 50 runes.
-
+ 
 Every puzzle has been checked by a solver: it can be won against any defence, and it cannot be won without its rune.
-
+ 
 ### Progress and codes
-
+ 
 Your progress and decks are saved on your device. In the Android app they are kept in the app itself, so they stay the same whichever server you open from it. In a browser they are kept per server address.
-
+ 
 - **Progress code:** at the bottom of the Rune Trials screen. Copy it, then paste it into *Restore* on another device to carry your discovered runes, stars and guardians across. Restoring only adds progress; it never removes any.
 - **Deck code:** in the deck builder, *Make code* turns the current deck into a short code like `D-AM2BS-NF7EZ-C`; *Load code* reads one back. Share them with friends.
 - *Unlock everything (for testing)* and *Start over* are at the bottom of the Rune Trials screen. Each asks you to click twice.
-
+ 
 ### Deck building
-
+ 
 Open the deck builder from the first page. A deck must have:
-
+ 
 - exactly 20 runes, with no duplicates;
 - a cost of at most 30 points: common 1, rare 2, ancient 4;
 - at most 2 ancient runes.
-
+ 
 Filter by school, tap a rune to add or remove it, or use *Fill randomly* to complete a deck. The counters turn red when a rule is broken, and runes that no longer fit say why. Decks are saved on your device. Runes you have not discovered yet are greyed out. Three starter decks are included: Timekeeper (Time, Void and Fortune), Warlord (Destruction, Protection and Blood) and Trickster (Transformation, Space and Sight). They become playable once you have discovered their runes.
-
+ 
 A few runes need a moment of explanation:
 - **Chasm** turns an empty square into a pit for a few turns. Nothing can land on it or slide across it.
 - **Root** and **Snare** hold a piece in place, and a held piece gives no check.
 - **Oracle** shows you the top cards of the deck; tap the ones you keep.
 - **Ward** blocks your opponent's next Destruction rune. The rune still counts as cast.
-
+ 
 ### Check and checkmate
-
+ 
 Normal chess rules apply, with these additions for cards:
-
+ 
 - **Cards can give check, but a card's own action can never give checkmate.** Runes that move, change, create or destroy pieces themselves (for example Sudden Swap, Wild Growth, Mimic, Petrify, Meteor, Firestorm, Resurrection, Blood Price, Vengeance) are tested first. If the result would be checkmate, the card has no effect, still counts as your card for the turn, and you draw a replacement. You still get your move, and that move may deliver mate.
 - **Moves you make yourself can mate, even when a card powers them:** Warp Step, Illusion, Phase Shift, the Empower step and the Double Time extra move.
 - **Lasting effects can help checkmate.** Frozen Tide, Temporal Anchor and Armor of Fate stay in force when a king is in check. If they leave no way out, that is checkmate.
 - **A piece cannot give check with a move a card has made impossible.** Pawns frozen by Frozen Tide, and pieces held by Temporal Anchor, threaten nothing while the effect lasts.
 - **You may be in check during your turn only if you get out of it that same turn.** Your move must escape check, or you can play a card that does. An instead-of-move card played while in check must be the thing that gets you out. If you are in check with no legal move, it is only checkmate once no card in your hand could save you.
 - **A move may leave your king in check if a rune saves it right after.** If you hold an after-move rune (Echo Strike, for example) that would then remove the check, that move is allowed, and you must cast the rune before ending your turn. If your opponent cancels it with a reaction (Blitz Counter, Absorb), the move is taken back: both runes stay spent, and you must make an ordinary move that gets out of check. If none exists, that is checkmate.
-- **No one ends a turn in check because of a reaction.** Rewind cannot undo a move that got out of check. Mirror Move cannot give check, and Vengeance cannot expose a king, during the opponent's turn.
-
+- **No one ends a turn in check because of a reaction.** Rewind cannot undo a move that got out of check. Mirror Move cannot give check, and Vengeance and Sacrificial Shield cannot expose a king, during the opponent's turn.
+ 
 ### Reactions and the response timer
-
+ 
 Red-topped cards are reactions, played on your opponent's turn (one per turn). When you hold a reaction you can use right now, the game pauses at three moments and asks you:
-
-- after your opponent draws, before they move (Sacrificial Shield, Temporal Anchor)
+ 
+- after your opponent draws, before they move (Temporal Anchor)
 - right after your opponent plays a card (Blitz Counter)
-- when your opponent tries to end their turn (Rewind, Mirror Move, Vengeance)
-
+- when your opponent tries to end their turn (Rewind, Mirror Move, Vengeance, and the traps Sacrificial Shield and Martyr)
+ 
+Sacrificial Shield and Martyr are traps: nothing shows before the capture, so your opponent can't play around them. Once an enemy piece has captured one of yours, you spring the trap before their turn ends. The Shield destroys the capturer (empowered: every capturer that turn), and Martyr roots it.
+ 
 You can play a card or press **Let it go**. If you don't answer within 20 seconds, the turn carries on. You can also play a reaction at any other moment during the opponent's turn.
-
+ 
 Note: because the pause only happens when you hold a usable reaction, an attentive opponent can guess that you have one.
-
+ 
 ### Bots
-
+ 
 The bot plays Black, draws, plays cards and reacts on your turn like a human would.
-
+ 
 - **Easy** looks one move ahead, often plays a random move, and plays cards at random.
 - **Medium** plays around its own hand. Every card has a "keep it for later" value, so it only spends a card when this turn gains more than saving it would. It plans whole turns (which card, when, and with which move), looks at your best reply, and counts on its own reaction cards as a safety net: a bot holding Rewind or Vengeance will accept risks a bot without them would not. With a full hand it uses cards more freely and discards its least useful ones.
 - **Hard** does all of that, then thinks about your cards too. It knows all 50 runes, remembers which have been played, and works out how likely you are to hold each unseen one. Before committing to a plan it asks what each of those cards would do to it: a Rewind on its big capture, Vengeance after a trade, a Warp Step fork on your next turn. It then weighs those risks by their odds. It looks three moves ahead rather than two and knows when an active Sacrificial Shield makes a capture a bad trade.
-
+ 
 Both strategic bots see only what a human would: their own hand, the board, the effects in play and the discard pile. They never peek at your hand or at the order of the deck.
-
+ 
 With the 50 runes, in bot-versus-bot test matches of six games each, Medium beat Easy 6–0, Hard beat Medium 5–1 and Hard beat Easy 6–0. Each decision takes well under a second.
-
+ 
 ---
-
+ 
 ## Files
-
+ 
 - `Engine.java` — the game itself, shared by the computer and the phone: chess rules, all 50 runes, the bots, the Rune Trials puzzles and their solver, the Kingdom's battles, tables and seats, and a small built-in web server. It is the referee: browsers only send requests, and every move and card is checked here.
 - `KnightmareServer.java` — starts the engine (the file keeps its old name so your GitHub setup still works) on your computer and runs the bot self-test.
 - `index.html` — the game page every player sees, in a browser or inside the app.
 - `android/` — the Android Studio project. Its own code is just `MainActivity.java`, which starts the engine, shows the page, and stores your progress and decks in the app.
 - `start.bat`, `start.sh` — compile and start the computer server.
-
+ 
 ## Adding a rune
-
+ 
 All in `Engine.java`:
-
+ 
 1. Add a `card(...)` line in the `static { ... }` block: a new id (e.g. `C51`), its school (`tr`, `sp`, `ti`, `de`, `pr`, `bi`, `si`, `fo`, `vo`, `bl`), rarity (`common`, `rare`, `ancient`), name, timing (`you` or `opp`), moment (`before`, `after`, `instead`, `react`), duration label, regular text, empowered text, and one prompt per target the player must click.
 2. If it needs targets, add a `case` in `targetOk` saying which squares are valid. `resonant(me, id)` tells you whether it is empowered.
 3. If it has a condition (e.g. "only after a capture"), add a `case` in `cond`.
@@ -259,12 +272,12 @@ All in `Engine.java`:
 5. If its own action changes the board, add its id to `DIRECT` (it may never give checkmate directly) and `BOARD_CHANGING` (Temporal Anchor stops it). If it is an instead-of-move rune that keeps your move when empowered, add it to `EMP_KEEPS_MOVE`.
 6. Give it a "keep it for later" value in `Bot.hold`, and its school's glyph and colour already come from the school.
 7. Restart the server, and rebuild the app to put the new rune on the phone.
-
+ 
 8. Give it practice puzzles too: `X("C51", 1)`, `X("C51", 2)` and `X("C51", 3)` in `Puzzles.practice()`, easy to hard. The solver check below covers them the same way (run it over `Adventure.PRACTICE` with the base rune removed from the hand).
 9. Give it a Rune Trials puzzle: add a `P("C51")...` entry in the `Puzzles` class, in its school's place. A board is a list like `"Kg1 Rd1 Pf2 kg8 pf7"` (upper case White, lower case Black; P is a pawn). Goals are `mate`, `take:<square>` (remove the black piece that starts there), `queen`, or `survive` / `survive:<squares>`, with a number of turns. `script(...)` gives Black's opening actions (needed for reactions), `opp(...)` Black's runes, `deck(...)` and `discard(...)` your cards, and `attune(...)` makes your runes empowered. Then run the solver check (see below) to prove the puzzle needs its rune.
-
+ 
 To check every puzzle, compile and run this small program next to the engine. It prints OK for each puzzle that can be won with its rune and cannot be won without it:
-
+ 
 ```java
 public class Check { public static void main(String[] a) {
   for (Engine.Adventure.Puzzle p : Engine.Adventure.ALL.values()) {
@@ -274,21 +287,22 @@ public class Check { public static void main(String[] a) {
     System.out.println((with && !without ? "OK  " : "BAD ") + p.rune + " " + p.title);
   } } }
 ```
-
+ 
 Keep `Engine.java` to Java 8 library calls (for example `new ArrayList<>()` rather than `List.of(...)`) so it still runs on older Android phones. The helpers `listOf`, `setOf`, `om` and `sm` at the top of the file cover the common cases.
-
+ 
 ## Playing over the internet later
-
+ 
 This edition is built for one home network. To play with someone elsewhere, the same server can run on a rented cloud machine, or behind a tunnelling service, without code changes; you'd want to add passwords for rooms first.
-
+ 
 ## Adding a Kingdom chapter
-
+ 
 - **Lessons** (Chapter 0) are puzzles in `Kingdom.LESSONS`, added with `L("t-...")`. `.dummy()` makes the opponent a training dummy whose king only shuffles aside.
-- **Battles** go in the `Kingdom` class in `Engine.java`: `B("pr-b1", "pr", "easy")` with a title, a goal (as for puzzles), a turn limit, and the enemy's pieces in lower case (your army is placed automatically). `opp(...)` and `deck(...)` give the enemy runes.
-- **The story and the map** go in `index.html`, in the `KD` list: one entry per chapter with its places (`nodes`), each with a position on the map, its links, its kind (`story`, `shrine`, `battle`, `market`, `boss`), its scenes (`intro`, `outro`), and its reward (`gold` and `army`). Speakers are listed in `CAST`. Set `ready:true` to open the chapter.
-
+- **Battles** go in the `Kingdom` class in `Engine.java`: `B("pr-b1", "pr", "easy")` with a title, a goal (as for puzzles), a turn limit (0 for none), and the enemy's pieces in lower case (your army is placed automatically). `opp(...)` and `deck(...)` give the enemy runes.
+- **The story and the map** go in `index.html`, in the `KD` list: one entry per chapter with its places (`nodes`), each with a position on the map, its links, its kind (`story`, `shrine`, `battle`, `market`, `boss`), its scenes (`intro`, `outro`), and its reward (`gold` and `army`). Speakers are listed in `CAST`. Set `ready:true` to open the chapter. Its ending cinematic goes in `CINE` (also in `index.html`): a backdrop (`CBG`), the Guardian's figure (`CF`: colours, headgear, weapon, shield), and a `run` script that moves the actors with `tw` (tween any property: position, arm angles, lean, crouch, glow), `wait`, `rune` and `sigil` (show a rune being cast), `burst` and `spawn` (particles), `shake`, `flashS`, `hit` and `say` (subtitle).
+ 
 ## Roadmap
-
+ 
 - **Phase 3 — Rune Trials (done):** 50 puzzles, 10 guardians, progress and deck codes, decks limited to discovered runes.
 - **Kingdom:** chapters 2 to 10 of the story campaign.
 - **Phase 4 — Online play:** host the server on the internet, with real accounts and sign-in. Progress and decks then live on the server, so they follow you anywhere and can't be edited by hand. Today they are kept on each device, and the progress code is the way to move them.
+ 
