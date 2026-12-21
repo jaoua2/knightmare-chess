@@ -871,7 +871,8 @@ const CAST={
   nadira:{n:'Nadira',c:'#e8b04a',i:'N'},ama:{n:'Ama',c:'#7fd6e0',i:'A'},varn:{n:'Captain Varn',c:'#c9a14a',i:'V'},oru:{n:'Oru the Wayfarer',c:'#3fd5e8',i:'O'},
   lio:{n:'Lio',c:'#5ab0c8',i:'L'},coralie:{n:'Coralie',c:'#c86bd8',i:'C'},fennick:{n:'Fennick',c:'#e0a040',i:'F'},harlequin:{n:'The Harlequin',c:'#e0284f',i:'H'},seraphine:{n:'Seraphine, the Mirror Duchess',c:'#b57bff',i:'S'},
   hilde:{n:'Hilde',c:'#c4452a',i:'H'},tamsin:{n:'Tamsin',c:'#e8a05a',i:'T'},fern:{n:'Fern',c:'#f2c46d',i:'F'},bracken:{n:'Sir Bracken',c:'#6a8a4a',i:'B'},thorn:{n:'Old Thorn',c:'#dcebf5',i:'T'},
-  marta:{n:'Sister Marta',c:'#e8c06a',i:'M'},quill:{n:'Brother Quill',c:'#8a6a4a',i:'Q'},lark:{n:'Lark',c:'#9fd8ff',i:'L'},tobias:{n:'Prior Tobias',c:'#b08a4a',i:'T'},hours:{n:'Brother Hours',c:'#f2c46d',i:'H'}
+  marta:{n:'Sister Marta',c:'#e8c06a',i:'M'},quill:{n:'Brother Quill',c:'#8a6a4a',i:'Q'},lark:{n:'Lark',c:'#9fd8ff',i:'L'},tobias:{n:'Prior Tobias',c:'#b08a4a',i:'T'},hours:{n:'Brother Hours',c:'#f2c46d',i:'H'},
+  pell:{n:'Harbourmaster Pell',c:'#4a6a9a',i:'P'},dot:{n:'Dot',c:'#e85a4a',i:'D'},bertolt:{n:'Bertolt the Pawnbroker',c:'#5a8a5a',i:'B'},lucan:{n:'Croupier Lucan',c:'#2a7a5a',i:'L'},vessa:{n:'The Dice Queen',c:'#e8b84a',i:'V'}
 };
 
 /* ---------- portraits for the story scenes (drawn in vector, 120×140) ---------- */
@@ -1055,6 +1056,28 @@ const POR={
     brows:'<path d="M43 54l12 1M65 55l12-1" stroke="#2a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>',
     front:'<path d="M32 56C30 34 44 24 60 24C76 24 90 34 88 56C84 46 76 42 70 40C66 30 54 30 50 40C44 42 36 46 32 56Z" fill="#4a4a4a"/><circle cx="71" cy="62" r="9" fill="none" stroke="#c9a14a" stroke-width="2.4"/><path d="M80 62q10 4 8 20" stroke="#c9a14a" stroke-width="1.4" fill="none"/>',
     mouth:'M53 78h14'},
+  pell:{bg:'#4a6a9a',skin:'#d9a57e',skinD:'#b07e5c',hair:'#eeeae2',cloth:'#22304a',wide:true,browC:'#eeeae2',
+    body:'<path d="M46 98l14 16l14-16" fill="none" stroke="#e8c06a" stroke-width="2.4"/><g fill="#e8c06a"><circle cx="60" cy="122" r="2.6"/><circle cx="60" cy="132" r="2.6"/></g>',
+    front:'<path d="M36 68C34 88 46 100 60 100C74 100 86 88 84 68C80 78 72 82 60 82C48 82 40 78 36 68Z" fill="#eeeae2"/><path d="M48 74q12 5 24 0" stroke="#eeeae2" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 40C34 24 48 20 60 20C72 20 86 24 90 40Z" fill="#1a2438"/><path d="M26 42h68" stroke="#111a2a" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="31" r="4" fill="#e8c06a"/>',
+    mouth:'M54 77q6 2 12 0'},
+  dot:{bg:'#e85a4a',skin:'#f0c8a4',skinD:'#d0a080',hair:'#8a4a2a',cloth:'#5a6a8a',cheek:'#e98a7a',
+    back:'<path d="M34 60C28 80 30 96 26 104M86 60C92 80 90 96 94 104" stroke="#8a4a2a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="26" cy="106" r="4" fill="#e85a4a"/><circle cx="94" cy="106" r="4" fill="#e85a4a"/>',
+    front:'<path d="M33 52C32 34 44 26 60 26C76 26 88 34 87 52C80 42 70 38 60 38C50 38 40 42 33 52Z" fill="#8a4a2a"/><path d="M32 46C36 30 48 24 60 24C72 24 84 30 88 46C80 38 70 34 60 34C50 34 40 38 32 46Z" fill="#e85a4a"/><g fill="#b06a4a" opacity=".7"><circle cx="44" cy="68" r="1"/><circle cx="48" cy="71" r="1"/><circle cx="72" cy="71" r="1"/><circle cx="76" cy="68" r="1"/></g>',
+    mouth:'M53 76q7 5 14 0'},
+  bertolt:{bg:'#5a8a5a',skin:'#e0b896',skinD:'#bf9372',hair:'#6a5040',cloth:'#2e4a2e',wide:true,
+    body:'<path d="M40 100h40v40H40Z" fill="#6a8a3a"/><g fill="#e8c06a"><circle cx="60" cy="110" r="2"/><circle cx="60" cy="120" r="2"/><circle cx="60" cy="130" r="2"/></g><path d="M64 112q10 4 14 0" stroke="#e8c06a" stroke-width="1.4" fill="none"/>',
+    front:'<path d="M34 58C33 48 36 40 40 38M86 58C87 48 84 40 80 38" stroke="#6a5040" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M47 74q6-4 13 0q7-4 13 0q-6 5-13 2q-7 3-13-2Z" fill="#6a5040"/><circle cx="70" cy="60" r="7" fill="none" stroke="#e8c06a" stroke-width="2"/><path d="M77 62q6 8 2 22" stroke="#e8c06a" stroke-width="1.2" fill="none"/>',
+    mouth:'M55 80q5 2 10 0'},
+  lucan:{bg:'#2a7a5a',skin:'#ecd2bc',skinD:'#c8a890',hair:'#141018',cloth:'#141018',lip:'#8a4a44',
+    body:'<path d="M48 104l12 8l12-8v14l-12-8l-12 8Z" fill="#a8282e"/><path d="M50 98l10 40l10-40" fill="#f4f1ec"/><path d="M52 104l8 6l8-6" fill="none" stroke="#141018" stroke-width="2"/>',
+    brows:'<path d="M44 53l11-2M65 51l11 2" stroke="#141018" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+    front:'<path d="M34 50C34 34 46 28 60 28C74 28 86 34 86 50C78 42 70 40 60 40C50 40 42 42 34 50Z" fill="#141018"/><path d="M30 46q30-14 60 0l-4 8q-26-10-52 0Z" fill="#2a8a5a" opacity=".9"/><path d="M58 76q-6 4-10 2M62 76q6 4 10 2" stroke="#141018" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    mouth:'M54 81q6 2 12-1'},
+  vessa:{bg:'#e8b84a',skin:'#c88a62',skinD:'#a06a46',hair:'#2a1418',cloth:'#8a1c2a',lip:'#a02a3a',
+    back:'<path d="M30 60C20 84 24 104 32 116M90 60C100 84 96 104 88 116" stroke="#2a1418" stroke-width="16" fill="none" stroke-linecap="round"/>',
+    body:'<path d="M30 112q30 16 60 0" stroke="#e8c06a" stroke-width="3" fill="none"/><rect x="54" y="116" width="12" height="12" rx="2" fill="#f4f1ec" transform="rotate(12 60 122)"/><g fill="#8a1c2a"><circle cx="58" cy="120" r="1.4"/><circle cx="62" cy="124" r="1.4"/></g>',
+    front:'<path d="M33 56C30 36 44 28 60 28C76 28 90 36 87 56C82 44 72 38 60 40C48 38 38 44 33 56Z" fill="#2a1418"/><path d="M38 34l6-16l8 10l8-14l8 14l8-10l6 16Z" fill="#e8c06a"/><rect x="55" y="20" width="10" height="10" rx="2" fill="#f4f1ec" transform="rotate(-10 60 25)"/><g fill="#8a1c2a"><circle cx="58" cy="23" r="1.2"/><circle cx="62" cy="27" r="1.2"/><circle cx="60" cy="25" r="1.2"/></g><rect x="31" y="70" width="6" height="6" rx="1.2" fill="#f4f1ec"/><rect x="83" y="70" width="6" height="6" rx="1.2" fill="#f4f1ec"/><circle cx="73" cy="72" r="1.2" fill="#3a1418"/>',
+    mouth:'M52 77q8 4 16-1'},
   hours:{bg:'#f2c46d',skin:'#e7c09c',skinD:'#c79a74',hair:'#9a9aa8',cloth:'#6a6a7a',glow:'#fff2b0',lip:'#9a6a5a',
     back:'<path d="M28 60C26 40 34 26 44 22M92 60C94 40 86 26 76 22" stroke="#9a9aa8" stroke-width="9" fill="none" stroke-linecap="round"/>',
     body:'<g transform="translate(60 120)"><path d="M-10 -12h20l-8 12 8 12h-20l8-12Z" fill="#c9d4ee" stroke="#c9a14a" stroke-width="2.4"/><path d="M-5 -8h10l-5 6Z" fill="#e8c06a"/><path d="M-5 10h10l-5-6Z" fill="#e8c06a"/></g>',
@@ -1492,7 +1515,95 @@ const KD=[
      ['hours',"Ten o'clock. I'd forgotten ten o'clock. It's... it's a very nice hour, isn't it?"],
      ['hours',"Take my sigil, Majesty. And go on into tomorrow. I'll follow you, a little slower."]]}
   ]},
- {id:'fo',title:'Port Gilt',teaser:"A harbour where everything is a wager, and the Dice Queen never loses."},
+ {id:'fo',title:'Port Gilt',ready:true,
+  teaser:"In Port Gilt every game is rigged so that the House always wins, and the House is the Dice Queen, Guardian of Fortune. Win back the five runes of Fortune and break her winning streak.",
+  done:[['wren',"Five Guardians freed. Half the kingdom's runes are back where they belong, and Port Gilt's ships are putting out to sea."],['vessa',"Majesty, a parting tip, free of charge. Three days inland, Dame Ysolde has walled up Brannoch. And for a month she's been buying every Destruction rune that comes through my port. She pays in shields."],['king',"Then we go to Brannoch."],['vessa',"I'd bet on you, Majesty. Honestly, this time."]],
+  nodes:[
+   {id:'gate',x:4,y:58,short:'The Gilded Gate',kind:'story',name:'The Gilded Gate',links:['quay'],
+    blurb:"A harbour town where the cobbles are paved with lost bets.",
+    intro:[
+     ['narr',"The road comes down out of the hills to the sea, and to Port Gilt: a crowded harbour of painted houses, gambling dens and gold-leafed signs. Not one ship is moving."],
+     ['narr',"Coins lie in the gutters, and nobody stoops to pick them up. A fisherman sitting on a bollard tells you why: 'They belong to the House. Everything does.'"],
+     ['wren',"The Dice Queen. Guardian of Fortune. She used to bless the fleet every spring, and the sailors swore she was the luckiest woman alive."],
+     ['king',"And now?"],
+     ['wren',"Now every game in Port Gilt is rigged, Majesty, and the House always wins. Her people carry Fortune runes. Expect them never to run out of tricks."]]},
+   {id:'quay',x:16,y:40,short:'The Quay',kind:'story',name:'The Quay',links:['fountain','tables','galley'],
+    blurb:"A quay full of ships that may not sail.",reward:{gold:20,army:{p:3}},
+    intro:[
+     ['pell',"Majesty! Harbourmaster Pell. Forty years I've sent ships out of this harbour, and for a month I've sent out none. Every ship in Port Gilt has been wagered to the House, and lost."],
+     ['pell',"The Dice Queen says it's for our own good. No one can lose a ship at sea if no ship ever sails."],
+     ['king',"We're going to the House of Chance, to win them back."],
+     ['pell',"Then take three of my dockhands. They're sick of sitting on their hands. And twenty gold from the harbour box, before the House wins that too."],
+     ['narr',"Three dockhands join your army as pawns, with 20 gold."],
+     ['wren',"A Fortune shrine at the old wishing fountain. Card sharps running the tables on the quay. And Pell says the House keeps its debtors chained in a galley in the outer harbour."]]},
+   {id:'fountain',x:28,y:16,short:'The Fountain',kind:'shrine',pz:'C39',name:'The Wishing Fountain',links:['pawnshop'],
+    blurb:"A fountain where every coin you throw comes back twice.",
+    intro:[['wren',"Windfall. Throw one coin into this fountain and two come back up. The rune does the same with runes."]],
+    outro:[['wren',"Windfall is yours. After your move, draw two runes. Empowered, three. The runes you need are never far away, if you dig for them."]]},
+   {id:'galley',x:8,y:82,short:'The Galley',kind:'battle',battle:'fo-galley',side:true,name:"The Debtors' Galley",links:[],
+    blurb:"An optional mission: rowers chained to a ship that never sails.",reward:{gold:30,army:{p:2}},
+    intro:[['pell',"The House chains its debtors to the oars of that galley. They row nowhere, all day, to pay off what they owe. Two of my own nephews are down there."]],
+    outro:[['narr',"The chains come off, and the rowers climb out blinking into the sun. Pell's two nephews hug him so hard he drops his hat."],['pell',"They're yours, Majesty, and the galley's strongbox too. Thirty gold. Rowing money, they called it."],['narr',"Two sailors join your army as pawns, with 30 gold."]]},
+   {id:'tables',x:28,y:66,short:'The Tables',kind:'battle',battle:'fo-tables',name:'The Card Tables',links:['pawnshop'],
+    blurb:"Card sharps who never lose a hand.",reward:{gold:40,army:{n:1}},
+    intro:[['narr',"Along the quay, card sharps sit at little tables under striped awnings, calling out to anyone who passes. The cards in their hands seem to change while you watch."],['wren',"Fortune runes, Majesty. They're drawing whatever they need."],['king',"Then we'll take the tables before they draw it."]],
+    outro:[['narr',"The sharps flee into the crowd. One gambler stays behind at an empty table: Sir Garrick, a knight who lost his horse here at cards a month ago, and has been trying to win it back ever since."],['narr',"He wins it back from the sharps' table, joins your army as a knight, and hands you their winnings: 40 gold."]]},
+   {id:'pawnshop',x:40,y:42,short:'The Pawnshop',kind:'market',name:"Bertolt's Pawnshop",links:['dicepit','auction'],
+    blurb:"A shop full of everything Port Gilt has lost.",
+    intro:[['narr',"A narrow shop stacked to the ceiling with anchors, fiddles, wedding rings and ships in bottles, every one with a little paper ticket."],['bertolt',"Welcome, welcome. Bertolt, pawnbroker. Everything here was pawned to pay a bet. I keep it all safe, in case its owners ever win again. They haven't yet."],['wren',"Soldiers to hire and a healer for the injured. And a very sad collection of tickets."]]},
+   {id:'dicepit',x:52,y:16,short:'The Dice Pit',kind:'shrine',pz:'C40',name:'The Dice Pit',links:['lighthouse'],
+    blurb:"A sunken pit where sailors once threw everything on one roll.",
+    intro:[['wren',"Gamble. Sailors used to come down here to throw their whole purse on a single roll of the dice. The rune throws away your whole hand instead."]],
+    outro:[['wren',"Gamble is yours. After your move, discard your hand and draw that many runes, plus one. A bad hand is only bad until you throw it in."]]},
+   {id:'auction',x:52,y:68,short:'The Auction',kind:'battle',battle:'fo-auction',name:'The Auction House',links:['lighthouse'],
+    blurb:"An auction where everything is for sale, including you.",reward:{gold:60,army:{b:1}},
+    intro:[['narr',"In the Auction House the auctioneer is selling the harbour bell, the chapel's candlesticks, and, lot forty-two, the harbour chaplain himself. When you walk in, he points his hammer at you."],['wren',"Hold on until the hammer falls, Majesty. They'll throw everything they have at you."]],
+    outro:[['narr',"The hammer falls, and nobody bids. Lot forty-two climbs down from the stage: Father Anselm, the harbour chaplain, who has been for sale for a month and is very glad to be nobody's."],['narr',"He joins your army as a bishop, and gives you the auction's takings: 60 gold."]]},
+   {id:'lighthouse',x:63,y:42,short:'The Lighthouse',kind:'story',name:'The Dark Lighthouse',links:['toll','vault','tower'],
+    blurb:"A lighthouse that has not been lit since the eclipse.",
+    intro:[
+     ['narr',"At the end of the mole stands the lighthouse, dark. On its steps a girl in a red cap is throwing dice against the wall, and writing the numbers down in chalk."],
+     ['dot',"Sixes come up one time in six. Except here. Here the House's dice come up six every single time. I've thrown nine hundred and twelve. I'm Dot."],
+     ['king',"We're going to the House of Chance."],
+     ['dot',"Then you'll need someone who can count. Or the lighthouse could be lit again. My father kept it, before he wagered it."],
+     {choice:[
+      {t:"Bring her along, to count the odds",army:{p:1},say:[['dot',"Nine hundred and thirteen. That's the last one. Let's go."],['narr',"Dot joins your army as a pawn. She knows exactly how unlikely everything is."]]},
+      {t:"Help her light the lighthouse again",gold:25,say:[['narr',"You climb the stairs together and light the great lamp. Out at sea, every waiting ship sees it. The harbour cheers, and the fishermen take up a collection of 25 gold, which Dot presses into your hands."]]}]},
+     ['wren',"Three ways on: the Toll Bridge, the Counting House, or the Debtors' Tower. The House of Chance is beyond them all."]]},
+   {id:'toll',x:74,y:16,short:'The Toll Bridge',kind:'shrine',pz:'C41',name:'The Toll Bridge',links:['beach'],
+    blurb:"A bridge where every crossing pays the House.",
+    intro:[['wren',"Tithe. Every cart that crosses this bridge pays the House a coin. The rune makes every capture pay you."]],
+    outro:[['wren',"Tithe is yours. Cast it before your move: this turn, each capture draws you a rune. Make your captures count twice."]]},
+   {id:'vault',x:76,y:70,short:'The Counting House',kind:'battle',battle:'fo-vault',name:'The Counting House',links:['beach'],
+    blurb:"The House's vault, and the croupier who guards it.",reward:{gold:80,army:{r:1}},
+    intro:[['lucan',"Bonsoir, Majesty. Croupier Lucan, at your service. Every wager in Port Gilt ends up here, in my vault. And the House, I'm afraid, does not give refunds."],['king',"Your House cheats, Lucan."],['lucan',"The House is careful. There's a difference. Gentlemen! Place your bets."]],
+    outro:[['lucan',"Well. The odds were... not what I calculated."],['lucan',"She told us after the eclipse: luck is cruel, so there will be no more luck. The House wins, always, and keeps everything safe. No one in Port Gilt can ever lose again. Of course, no one can ever win either."],['narr',"Croupier Lucan joins your army with the House's armoured strongbox cart, as a rook, and the vault's float: 80 gold."]]},
+   {id:'tower',x:84,y:44,short:"The Debtors' Tower",kind:'shrine',pz:'C15',name:"The Debtors' Tower",links:['beach'],
+    blurb:"A tower where every debt is written on the walls.",
+    intro:[['wren',"Knight's Debt. This tower is covered in every debt ever owed in Port Gilt. The rune keeps its own account: every knight you lose is paid back in runes."]],
+    outro:[['wren',"Knight's Debt is yours. Cast it once and it lasts all game: whenever you lose a knight, draw two runes. Empowered, your bishops count too. A loss is never only a loss."]]},
+   {id:'beach',x:90,y:24,short:"The Wreckers' Beach",kind:'shrine',pz:'C42',name:"The Wreckers' Beach",links:['house'],reward:{gold:30},
+    blurb:"A beach where the sea gives back what it took.",
+    intro:[
+     ['narr',"Below the cliffs is a long grey beach, strewn with driftwood, barrels and the ribs of old wrecks. The tide gives things back here, sometimes."],
+     ['wren',"Scavenge. The rarest Fortune rune. It doesn't make new luck; it finds what you threw away."],
+     ['narr',"A ship's figurehead lies half buried in the sand, a woman with dice in her crown. Someone has carved into it, long before the eclipse: 'Fortune favours the bold. Never the careful.'"]],
+    outro:[['wren',"Scavenge is yours. That's all five. After your move, take the top rune of your discard pile back into your hand. Nothing you lose is gone for good."],['narr',"In the wreck of a rowing boat, a purse of 30 gold, and a single die, worn smooth, that rolls a different number every time."]]},
+   {id:'house',x:97,y:52,short:'The House of Chance',kind:'boss',battle:'fo-boss',name:'The House of Chance',links:[],needsShrines:true,
+    blurb:"The Dice Queen waits at her table in the House of Chance.",
+    intro:[
+     ['narr',"The House of Chance is a palace of red velvet and gold. Every table is full, and every player is losing. At the great table at the centre, a woman in a crown of gold and dice is shuffling a deck of runes."],
+     ['vessa',"Majesty! Sit, sit. Every game in this room ends the same way. It's very restful, once you get used to it."],
+     ['king',"Let them win again. Let them lose, if they must."],
+     ['vessa',"On the night of the eclipse I watched a storm sink eleven ships in my harbour. Eleven. Good sailors, who'd trusted their luck because I told them to. So I took luck away. Here nobody wins, and nobody ever loses anything again."],
+     ['dot',"Your dice come up six every time! Nine hundred and twelve times!"],
+     ['vessa',"...Nine hundred and thirteen, I'd think, by now. Very well, Majesty. One game. The House plays to win."]],
+    outro:[
+     ['narr',"The Dice Queen's dice slip from her fingers and roll across the table. For the first time in a month, they don't come up six."],
+     ['narr',"All over the House, cards come up wrong and dice come up ones. Somebody wins a hand. Somebody shouts. Out in the harbour, a ship raises its sail."],
+     ['vessa',"I lost. I'd forgotten what that feels like. It's terrible. It's wonderful."],
+     ['vessa',"Take my sigil, Majesty. And let them sail. The sea will take some of them, and that's the bet sailors make. It was never mine to take away."]]}
+  ]},
  {id:'pr',title:'The Shield City',against:'de',ready:true,
   teaser:"Dame Ysolde, Guardian of Protection, has sealed Brannoch so tightly that no one may leave, and armed her guards with the Destruction runes she gathered after the eclipse. Win back the five runes of Protection, and turn them against the fire you know so well.",
   done:[['wren',"Six Guardians freed. And now a city full of people who remember what it's like to walk out of a gate."],['ysolde',"Majesty. North of here, in Rootdeep Forest, Old Thorn has bound everything so tightly that nothing grows and nothing leaves. The Binding runes are his."],['king',"Then we go to the forest. Will you come?"],['ysolde',"Brannoch needs its Guardian. But my shield goes with you."]],
@@ -1500,7 +1611,7 @@ const KD=[
    {id:'road',x:4,y:58,short:'The Wall Road',kind:'story',name:'The Wall Road',links:['camp'],
     blurb:"The road west, ending at a wall with no door.",
     intro:[
-     ['narr',"Three days west of the Marches, the road ends at a wall. Not a gate that is shut: a wall, smooth and white, where the gate of Brannoch used to be."],
+     ['narr',"Three days inland from Port Gilt, the road ends at a wall. Not a gate that is shut: a wall, smooth and white, where the gate of Brannoch used to be."],
      ['wren',"Ysolde did this. The Shield-Mother. When the Great Rune broke, she must have felt every person in her city at once, and every way they could be hurt."],
      ['king',"So she shut them in."],
      ['wren',"And everyone else out. Look at the tents along the wall, Majesty. Families who were out at market that night. They've been waiting outside their own city for a month."],
@@ -1706,6 +1817,9 @@ const CF={
   twig:{skin:'#8a6a4a',hair:'#5a7a3a',robe:'#5a4a2a',robeD:'#3e3220',trim:'#9aba6a',head:'helm',plate:'#6a5a3a',weapon:'spear',metal:'#9aba6a',big:.58},
   hours:{skin:'#e7c09c',hair:'#9a9aa8',robe:'#6a6a7a',robeD:'#4a4a58',trim:'#c9a14a',cape:'#5a5a68',head:'tonsure',weapon:'hourglass',long:true,big:.96},
   novice:{skin:'#e8c3a0',hair:'#5a3b2a',robe:'#6a5a4a',robeD:'#4a3e32',trim:'#e8d8c0',head:'helm',plate:'#8a7a6a',weapon:'spear',metal:'#c9ced8',big:.62},
+  vessa:{skin:'#c88a62',hair:'#2a1418',longHair:true,robe:'#1e1620',robeD:'#120c14',trim:'#e8c06a',cape:'#c9962e',head:'crown',gold:'#e8c06a',weapon:'cards',long:true,big:1.02},
+  sailor:{skin:'#d9a57e',hair:'#6a4a2a',robe:'#2a3a5a',robeD:'#1a2640',trim:'#eeeae2',head:'hood',weapon:'spear',metal:'#c9ced8',big:.62},
+  dealer:{skin:'#ecd2bc',hair:'#141018',robe:'#141018',robeD:'#0a080c',trim:'#2a8a5a',head:'helm',plate:'#2a8a5a',weapon:'spear',metal:'#e8c06a',big:.64},
   soldier:{skin:'#e8c3a0',hair:'#3b2a22',robe:'#7a1f35',robeD:'#561428',trim:'#f4ece4',head:'helm',plate:'#b9c0cc',weapon:'spear',shield:'round',metal:'#c9ced8',big:.62}
 };
 const c_D2R=Math.PI/180,c_lerp=(a,b,k)=>a+(b-a)*k,c_clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1793,6 +1907,7 @@ function c_weapon(c,a,f,T){ // drawn pointing along +y from the hand
   if(w==='mirror'){c.strokeStyle='#d8b8ff';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(0,-6);c.lineTo(0,34);c.stroke();c.save();c.translate(0,50);c.fillStyle='#d8b8ff';c.beginPath();c.ellipse(0,0,13,17,0,0,7);c.fill();const gg=c.createLinearGradient(-10,-14,10,14);gg.addColorStop(0,'#ffffff');gg.addColorStop(.5,'#c9d4ee');gg.addColorStop(1,'#8a7ab8');c.fillStyle=gg;c.beginPath();c.ellipse(0,0,10,14,0,0,7);c.fill();if(a.calm<1){c.strokeStyle=`rgba(40,20,60,${.6*(1-a.calm)})`;c.lineWidth=1.2;c.beginPath();c.moveTo(-6,-8);c.lineTo(1,0);c.lineTo(-3,9);c.moveTo(1,0);c.lineTo(8,-3);c.stroke()}c.restore()}
   if(w==='staff'){c.strokeStyle='#7a5a3a';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(0,-92);c.lineTo(0,100);c.stroke();c.save();c.translate(0,112);c.strokeStyle=f.trim;c.lineWidth=3.5;if(a.headGone){c.beginPath();c.arc(0,0,12,.4,2.2);c.stroke();c.beginPath();c.arc(0,0,12,3.2,4.6);c.stroke()}else{c.shadowColor='#3fd5e8';c.shadowBlur=14*(1-a.calm);c.beginPath();c.arc(0,0,12,0,7);c.stroke();c.rotate(T*(a.calm>0?.4:5));c.fillStyle='#3fd5e8';c.beginPath();c.moveTo(0,-10);c.lineTo(3,0);c.lineTo(0,10);c.lineTo(-3,0);c.fill()}c.restore()}
   if(w==='spear'){c.strokeStyle='#6b4a32';c.lineWidth=4;c.beginPath();c.moveTo(0,-30);c.lineTo(0,70);c.stroke();c.fillStyle=f.metal;c.beginPath();c.moveTo(-5,70);c.lineTo(5,70);c.lineTo(0,90);c.fill()}
+  if(w==='cards'&&!a.headGone){c.save();c.translate(0,46);for(let i=-2;i<=2;i++){c.save();c.rotate(i*.28+Math.sin(T*2)*.04);c.fillStyle='#f4ece0';c_rr(c,-8,0,16,24,3);c.strokeStyle=f.trim;c.lineWidth=1.6;c.strokeRect(-6,2,12,20);c.fillStyle=['#ff7a3d','#3fd5e8','#b98cff','#e8c06a','#6ad48a'][i+2];c.beginPath();c.moveTo(0,7);c.lineTo(4,12);c.lineTo(0,17);c.lineTo(-4,12);c.fill();c.restore()}c.restore()}
 }
 function c_shield(c,a,f,T){
   if(a.shieldGone)return;c.save();c.translate(-4,-62);c.rotate(-a.armB*c_D2R);c.translate(0,46);c.rotate(a.armB*c_D2R*.85);
@@ -1829,6 +1944,27 @@ const CBG={
     S.cam1(.55);gear(90,120,80,14,G*.3,c_mix('#5a4020','#a07a3a',k));gear(205,48,46,10,-G*.52,c_mix('#4a3418','#8a6a30',k));gear(700,150,96,16,-G*.25,c_mix('#5a4020','#a07a3a',k));gear(560,40,40,9,G*.6,c_mix('#4a3418','#8a6a30',k));c.restore();
     S.cam1(1);g=c.createLinearGradient(0,388,0,460);g.addColorStop(0,c_mix('#4a3018','#8a6038',k));g.addColorStop(1,c_mix('#24160a','#4a3018',k));c.fillStyle=g;c.fillRect(-300,388,1400,200);c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=2;c.beginPath();for(let x=-300;x<1100;x+=90){c.moveTo(x,388);c.lineTo(x,460)}c.moveTo(-300,412);c.lineTo(1100,412);c.stroke();c.restore();
     if(Math.random()<.3*S.dt*60*S.spin)S.spawn({x:Math.random()*800,y:100+Math.random()*250,vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8,l:4,r:1.4,c:'#ffe0a0',k:'spark',drag:1})},
+  casino(c,S,T){const k=S.calm;S.gearT+=S.dt*S.spin;const G=S.gearT;
+    let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,c_mix('#2a0610','#3a1a20',k));g.addColorStop(.85,c_mix('#5a1020','#7a3a30',k));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
+    S.cam1(.25);
+    // the great window: night over the harbour, until the end
+    const wx=400,wy=40;g=c.createLinearGradient(0,wy,0,wy+300);g.addColorStop(0,c_mix('#0a1024','#f2b07a',k));g.addColorStop(1,c_mix('#1a2440','#ffe2b0',k));c.fillStyle=g;c.beginPath();c.moveTo(wx-150,wy+300);c.lineTo(wx-150,wy+130);c.arc(wx,wy+130,150,Math.PI,0);c.lineTo(wx+150,wy+300);c.fill();
+    c.fillStyle=c_mix('#0e1a30','#4a7aa8',k);c.fillRect(wx-150,wy+230,300,70);
+    if(k>0){c.fillStyle=`rgba(255,230,170,${.9*k})`;c.beginPath();c.arc(wx+60,wy+232-k*30,26,Math.PI,0);c.fill()}
+    const sail=(x,h)=>{c.fillStyle=c_mix('#1a1a24','#3a2a20',k);c.fillRect(x-18,wy+262,36,8);c.fillRect(x-1,wy+262-h,2,h);c.fillStyle=c_mix('#2a2a38','#f4ece0',k);c.beginPath();c.moveTo(x+2,wy+262-h);c.lineTo(x+2+h*.5*Math.max(k,.15),wy+256);c.lineTo(x+2,wy+256);c.fill()};
+    sail(wx-80,60);sail(wx+20,90*(.4+.6*k));sail(wx+100,50);
+    c.strokeStyle='#c9a14a';c.lineWidth=10;c.beginPath();c.moveTo(wx-150,wy+300);c.lineTo(wx-150,wy+130);c.arc(wx,wy+130,150,Math.PI,0);c.lineTo(wx+150,wy+300);c.stroke();c.lineWidth=4;c.beginPath();c.moveTo(wx,wy-20);c.lineTo(wx,wy+300);c.moveTo(wx-150,wy+150);c.lineTo(wx+150,wy+150);c.stroke();
+    c.restore();
+    S.cam1(.55);
+    // a roulette wheel on the wall, and red curtains
+    const rw=(x,y,r)=>{c.save();c.translate(x,y);c.rotate(G*1.6);for(let i=0;i<18;i++){c.fillStyle=i%2?'#1a0a10':(i===0?'#2a8a5a':'#a8282e');c.beginPath();c.moveTo(0,0);c.arc(0,0,r,i*Math.PI/9,(i+1)*Math.PI/9);c.fill()}c.fillStyle='#c9a14a';c.beginPath();c.arc(0,0,r*.28,0,7);c.fill();c.restore();c.strokeStyle='#c9a14a';c.lineWidth=5;c.beginPath();c.arc(x,y,r,0,7);c.stroke()};
+    rw(80,150,70);rw(720,150,70);
+    c.fillStyle=c_mix('#6a0a1a','#8a2a2a',k);for(const x of[-40,820]){c.beginPath();c.moveTo(x,-40);c.quadraticCurveTo(x+60,200,x+20,420);c.lineTo(x+90,420);c.quadraticCurveTo(x+70,200,x+120,-40);c.fill()}
+    c.restore();
+    S.cam1(1);g=c.createLinearGradient(0,388,0,460);g.addColorStop(0,c_mix('#3a1418','#5a3428',k));g.addColorStop(1,c_mix('#1a080c','#2a1810',k));c.fillStyle=g;c.fillRect(-300,388,1400,200);
+    c.fillStyle='rgba(201,161,74,.22)';for(let i=-6;i<20;i++){c.beginPath();c.moveTo(i*60,388);c.lineTo(i*60+30,388);c.lineTo(i*60+70,460);c.lineTo(i*60+40,460);c.fill()}
+    c.restore();
+    if(Math.random()<.25*S.dt*60*(1-k))S.spawn({x:Math.random()*800,y:-10,vx:(Math.random()-.5)*10,vy:40+Math.random()*30,l:5,r:2,c:'#e8c06a',k:'spark',drag:1})},
   forest(c,S,T){const k=S.calm;
     let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,c_mix('#0e1a24','#6aa8d8',k));g.addColorStop(.8,c_mix('#3a4a5a','#e0f0c8',k));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
     if(k>0){c.save();c.globalAlpha=.25*k;c.fillStyle='#fff6c8';for(let i=0;i<4;i++){c.beginPath();c.moveTo(120+i*170,-20);c.lineTo(180+i*170,-20);c.lineTo(80+i*170+80,460);c.lineTo(20+i*170+80,460);c.fill()}c.restore()}
@@ -2232,6 +2368,90 @@ const CINE={
     tw3.forEach(a=>tw(a,{alpha:0},1600));tw(kn,{a:0},1400);tw(wolf,{a:0},1400);tw(ice,{w:0},1400);
     tw(K,{armF:22,aW:165},800);
     tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1400)}},
+  fo:{bg:'casino',title:'The House of Chance',boss:'vessa',free:'The Dice Queen is free',run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
+    const put=(a,x)=>{a.x=x;a.px=x};
+    // a rune card in flight: cream face, gold edge, a coloured gem
+    const card=(x,y,col,o={})=>ent(Object.assign({x,y,r:0,s:1,a:1,col,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.rotate(this.r);c.scale(this.s,this.s);c.shadowColor=this.col;c.shadowBlur=14;c.fillStyle='#f4ece0';c_rr(c,-14,-20,28,40,4);c.shadowBlur=0;c.strokeStyle='#c9a14a';c.lineWidth=2;c.strokeRect(-11,-17,22,34);c.fillStyle=this.col;c.beginPath();c.moveTo(0,-8);c.lineTo(7,0);c.lineTo(0,8);c.lineTo(-7,0);c.fill();c.restore()}},o));
+    const die=(x,y,size,o={})=>ent(Object.assign({x,y,r:0,size,pips:6,a:1,glow:0,crack:0,draw(c){if(this.a<=0)return;const z=this.size;c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.rotate(this.r);if(this.glow){c.shadowColor='#e8c06a';c.shadowBlur=30*this.glow}c.fillStyle='#f4ece0';c_rr(c,-z/2,-z/2,z,z,z*.18);c.shadowBlur=0;c.fillStyle='#8a1c2a';const P={1:[[0,0]],6:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]}[this.pips];for(const[px,py]of P){c.beginPath();c.arc(px*z*.26,py*z*.26,z*.09,0,7);c.fill()}if(this.crack){c.strokeStyle='#3a1418';c.lineWidth=3;c.beginPath();c.moveTo(-z*.4,-z*.5);c.lineTo(-z*.1,-z*.1);c.lineTo(-z*.25,z*.15);c.lineTo(z*.1,z*.5);c.stroke()}c.restore()}},o));
+    put(B,620);B.armF=50;B.aW=120;
+    const N=addActor('sailor',-60,1);
+    say("The House of Chance. The Dice Queen waits at her table, shuffling a deck of runes.");
+    tw(N,{x:120},2300,c_EASE.io);await tw(K,{x:230},2300,c_EASE.io);await wait(200);
+    say("\u201cThe House always wins, Majesty. Shall we play?\u201d");
+    await wait(1100);
+
+    say("She flicks a hand of runes across the room, sharp as knives.");
+    await tw(B,{armF:150,aW:150},300,c_EASE.out);
+    const thrown=[0,1,2].map(i=>card(B.x-30,250+i*18,'#a8282e',{r:i}));
+    thrown.forEach((t,i)=>tw(t,{x:K.x+60,y:270+i*10,r:8+i},800,c_EASE.in));
+    await wait(250);rune('C39');sigil('C39',K);
+    say("Windfall. Two runes come up for every one she throws.");
+    const mine=[card(K.x+20,330,'#e8c06a',{s:.2}),card(K.x+50,330,'#e8c06a',{s:.2})];
+    mine.forEach((m,i)=>tw(m,{y:260+i*24,s:1.1},400,c_EASE.out));await wait(450);
+    thrown.forEach(t=>{t.dead=1;burst(t.x,t.y,10,'#e8c06a',{shard:1})});shake(6);
+    await tw(B,{armF:50,aW:120},300);mine.forEach(m=>tw(m,{a:0,y:m.y-40},500).then(()=>m.dead=1));
+    await wait(900);
+
+    say("She rolls her loaded dice. They come up six, every time.");
+    const d1=die(B.x-40,360,34),d2=die(B.x-80,350,34);
+    await Promise.all([tw(d1,{x:N.x+10,r:-9},900,c_EASE.in),tw(d2,{x:N.x-20,r:-11},950,c_EASE.in)]);
+    hit(N,1);shake(8);burst(N.x,330,20,'#e8c06a',{});d1.dead=1;d2.dead=1;await tw(N,{crouch:1,lean:-40,alpha:.35},500,c_EASE.in);
+    await wait(300);rune('C15');sigil('C15',K);
+    say("Knight's Debt. A fallen friend is paid back, in runes.");
+    const debt=[card(N.x,320,'#6ad48a',{s:.5}),card(N.x+10,320,'#6ad48a',{s:.5})];
+    debt.forEach((d,i)=>tw(d,{x:K.x-30+i*36,y:230,s:1,r:i?.3:-.3},700,c_EASE.out));await wait(800);
+    debt.forEach(d=>tw(d,{a:0},500).then(()=>d.dead=1));
+    await wait(700);
+
+    say("Her croupiers come for the king, one from each side.");
+    const D1=addActor('dealer',900,-1),D2=addActor('dealer',-80,1);
+    tw(D1,{x:K.x+120},1200,c_EASE.io);await tw(D2,{x:K.x-110},1200,c_EASE.io);
+    rune('C41');sigil('C41',K);
+    say("Tithe. Every capture pays the king a rune.");
+    await tw(K,{armF:160,aW:170},180,c_EASE.out);await tw(K,{armF:60,aW:70,lean:10},120,c_EASE.in);
+    hit(D1,1);burst(D1.x,300,18,'#2a8a5a',{});shake(6);tw(D1,{x:D1.x+60,alpha:0,lean:-30},500).then(()=>D1.dead=1);
+    const t1=card(D1.x,280,'#e8c06a',{s:.4});tw(t1,{x:K.x,y:200,s:1},500,c_EASE.out).then(()=>tw(t1,{a:0},300).then(()=>t1.dead=1));
+    K.face=-1;await tw(K,{lean:0},120);await tw(K,{armF:160,aW:170},180,c_EASE.out);await tw(K,{armF:60,aW:70,lean:10},120,c_EASE.in);
+    hit(D2,1);burst(D2.x,300,18,'#2a8a5a',{});shake(6);tw(D2,{x:D2.x-60,alpha:0,lean:30},500).then(()=>D2.dead=1);
+    const t2=card(D2.x,280,'#e8c06a',{s:.4});tw(t2,{x:K.x,y:200,s:1},500,c_EASE.out).then(()=>tw(t2,{a:0},300).then(()=>t2.dead=1));
+    await wait(500);K.face=1;tw(K,{armF:22,aW:165,lean:0},400);await wait(800);
+
+    say("Every rune the king holds is wrong for this fight.");
+    const hand=[-2,-1,0,1,2].map(i=>card(K.x+i*30,210,'#8a7a6a',{r:i*.15}));await wait(700);
+    rune('C40');sigil('C40',K);
+    say("Gamble. He throws his whole hand away, and deals himself a new one.");
+    hand.forEach((h,i)=>tw(h,{x:K.x-120+i*90,y:370+(i%2)*12,r:h.r+6},700,c_EASE.out));await wait(750);
+    const fresh=[-1,0,1].map(i=>card(K.x+i*34,120,'#e8c06a',{s:.3}));
+    await Promise.all(fresh.map((f,i)=>tw(f,{y:210,s:1.1,r:i*.2-.2},500,c_EASE.out)));
+    await tw(K,{armF:160,aW:170},200,c_EASE.out);tw(K,{armF:60,aW:70,lean:10},140,c_EASE.in);
+    await Promise.all(fresh.map((f,i)=>tw(f,{x:B.x-10,y:270+i*14,r:10},420,c_EASE.in)));
+    fresh.forEach(f=>{f.dead=1});hit(B,1);burst(B.x-10,290,26,'#e8c06a',{});shake(10);await tw(B,{x:650,lean:-12},300,c_EASE.out);tw(B,{lean:0},300);tw(K,{armF:22,aW:165,lean:0},400);
+    await wait(900);
+
+    say("She calls up her great loaded die, the one that has never come up anything but six.");
+    tw(cam,{z:1.12,x:470,y:240},800,c_EASE.io);B.glowC='#e8c06a';await tw(B,{armF:165,aW:170,glow:1},600,c_EASE.out);
+    const big=die(B.x,140,20,{glow:1});await tw(big,{size:90,r:6.3},900,c_EASE.out);
+    say("It rolls toward the king.");
+    const roll=tw(big,{x:K.x+140,y:330,r:-6},1500,c_EASE.in);await wait(500);
+    rune('C42');sigil('C42',K,1.3);flashS('#e8c06a',.35);
+    say("Scavenge. From everything he threw away, one rune comes back: the one that wins.");
+    const back=hand[2];back.col='#e8c06a';await tw(back,{x:K.x+20,y:220,r:0,s:1.3},500,c_EASE.out);
+    await roll;await tw(K,{armF:160,aW:170},180,c_EASE.out);tw(K,{armF:60,aW:70,lean:10},140,c_EASE.in);
+    await tw(back,{x:big.x,y:big.y},260,c_EASE.in);back.dead=1;
+    big.crack=1;big.glow=0;shake(12);burst(big.x,big.y,30,'#f4ece0',{shard:1});
+    await tw(big,{r:-9.4,x:big.x+30},700,c_EASE.out);big.pips=1;
+    say("The great die settles, cracked. For the first time in a month, it comes up one.");
+    hand.forEach(h=>tw(h,{a:0},700).then(()=>h.dead=1));
+    await wait(1300);
+    await tw(K,{x:B.x-90,armF:22,aW:165,lean:0},1400,c_EASE.io);
+    B.headGone=1;burst(B.x-10,330,22,'#f4ece0',{fall:1});
+    say("The Dice Queen opens her hand. Her runes flutter to the floor.");
+    tw(big,{a:0},800).then(()=>big.dead=1);
+    tw(B,{glow:0},400);await tw(B,{crouch:1,lean:8,headDown:12,armF:10,aW:40},900,c_EASE.io);
+    tw(cam,{z:1,x:400,y:225},1400,c_EASE.io);tw(N,{crouch:0,lean:0,alpha:1},900);
+    say("Out in the harbour, a ship raises its sail.");
+    S.spin=.2;tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1300)}},
   ti:{bg:'clocktower',title:'The Clock Tower',boss:'hours',free:'Brother Hours is free',run:async(X)=>{
     const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
     const put=(a,x)=>{a.x=x;a.px=x};

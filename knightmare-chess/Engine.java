@@ -1004,7 +1004,7 @@ public class Engine {
                 .text("Checkmate Old Thorn. There is no turn limit.")
                 .say("The Guardian of Binding faces you with his army (all of it on Hard). His own runes left him, so he fights with the runes of Space he took from Oru. He is still bound to Binding at heart, so they are never empowered for him.", "Bind his best pieces before they can jump. Root and Silence are your answers to his tricks.");
 
-            // ===== Chapter 6: The Clockwork Abbey (Time), fought against the rival school of Space =====
+            // ===== Chapter 4: The Clockwork Abbey (Time), a mirror match =====
             B("ti-cloister", "ti", "easy").t("The Looping Cloister").goal("take:c8", 25)
                 .board("kg8 rc8 pa7 pb7 pc7 pf7 pg7 ph7").opp("C13").deck("C05")
                 .text("Capture the sacristan's rook on c8 within 25 turns.")
@@ -1025,6 +1025,28 @@ public class Engine {
                 .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C13").deck("C05", "C02", "C24", "C16")
                 .text("Checkmate Brother Hours. There is no turn limit.")
                 .say("The Guardian of Time faces you with his army (all of it on Hard), and every rune of his school.", "He can freeze you for a turn, take back your moves and raise his fallen. Strike when his hand is empty.");
+
+            // ===== Chapter 5: Port Gilt (Fortune), a mirror match. The Dice Queen's side also holds runes she won at the tables =====
+            B("fo-tables", "fo", "easy").t("The Card Tables").goal("take:c5,e5", 22)
+                .board("kg8 bc5 ne5 pf7 pg7 ph7").opp("C39").deck("C25")
+                .text("Drive off the two card sharps (the bishop on c5 and the knight on e5) within 22 turns.")
+                .say("Two card sharps run the tables on the quay, and they cheat with Fortune runes. Windfall fills their hands, and one of them holds a Meteor he won off a sailor.", "A sharp who draws two runes may suddenly have an answer. Attack with pawns, which cost you little to lose.");
+            B("fo-galley", "fo", "easy").t("The Debtors' Galley").goal("queen", 20)
+                .board("kg7 nc6 pf6 pg6 ph6").opp("C41").deck("C26")
+                .text("Get one of your pawns to the far side of the board within 20 turns.")
+                .say("The rowers chained in the Debtors' Galley owe the House more than they will ever earn. Break through the guards: one pawn across the deck, and the chains come off.", "The guards draw a rune whenever they capture. Don't hand them free captures on the way.");
+            B("fo-auction", "fo", "easy").t("The Auction House").goal("survive", 12)
+                .board("ke8 qd8 ng8 ra8").opp("C40").deck("C07", "C13")
+                .text("Hold out at the auction: don't get checkmated for 12 turns.")
+                .say("At the Auction House everything is for sale, including you. The auctioneer's men come for you with everything they have. Hold out until the hammer falls.", "Gamble lets them trade a weak hand for a strong one. Keep your king covered, and don't count on them running out of runes.");
+            B("fo-vault", "fo", "medium").t("The Counting House").goal("mate", 44)
+                .board("kg8 rf8 nc6 pa7 pb7 pc7 pd6 pf7 pg7 ph7").opp("C39").deck("C42", "C25", "C01")
+                .text("Checkmate Croupier Lucan within 44 turns.")
+                .say("Croupier Lucan guards the House's vault, where every wager in Port Gilt ends up. His Fortune runes keep his hand full, and he holds a Meteor and a Warp Step he won at the tables.", "He can take back a rune he has used. Trade off his best pieces, and keep your king away from the centre squares a Meteor can reach.");
+            B("fo-boss", "fo", "hard").t("The House of Chance").goal("mate", 0)
+                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C40").deck("C39", "C41", "C15", "C42", "C25", "C07", "C13")
+                .text("Checkmate the Dice Queen. There is no turn limit.")
+                .say("The Guardian of Fortune faces you with her army (all of it on Hard), every rune of her school, and the best runes she has won at her tables.", "Her runes refill her hand all game long. Take pieces she needs, and when she gambles, remember she may be holding anything.");
 
             // ===== Chapter 1: The Ashen Marches (Destruction) =====
             B("de-b1", "de", "easy").t("The Old Stone Bridge").goal("queen", 20)
@@ -1276,6 +1298,38 @@ public class Engine {
                 .say("Rook to a6 is mate while your other rook holds the b-file. Black's bishop is about to block it on b3.", "Stop Black from moving at all.");
             X("C16", 3).t("Before She Arrives").goal("mate", 1).board("Kh2 Qg7 Bd5 Rf1 kb8 pa6 pa7 qc4 nc2").script("move c4 c6")
                 .say("Queen to b7, guarded by your bishop, is mate. But the black queen is about to come to c6 to cover b7.", "Anchor them before the queen arrives.");
+
+            // ---- Fortune (Chapter 5) ----
+            X("C39", 1).t("Two From the Top").goal("mate", 2).board("Kc2 Ra3 Pc4 kh8 ph7").deck("C14", "C06", "C31")
+                .say("Windfall draws 2 runes after your move. Your deck holds Void Field, then Illusion, then Ward.", "Put your rook on the seventh rank first. Next turn, a pawn that moves like a queen finishes it.");
+            X("C39", 2).t("Over the Crowd").goal("mate", 2).board("Kg2 Rh1 Rg1 Pe3 kb8").deck("C31", "C07", "C14")
+                .say("Your deck holds Ward, then Phase Shift, then Void Field. Your own king stands in front of your rook.", "Rook to h7 now, and draw. Next turn the other rook jumps over your king.");
+            X("C39", 3).t("Deep Pockets").goal("mate", 2).board("Kh1 Rf5 Rc6 ka8").deck("C31", "C14", "C35", "C01").attune("fo")
+                .say("You are attuned to Fortune here: an empowered Windfall draws 3 runes, not 2. The one you need is fourth in your deck: Warp Step.", "Three from Windfall, one from your next draw. A rook that moves like a knight can still land on the back rank.");
+            X("C40", 1).t("Fold and Redeal").goal("mate", 2).board("Kf2 Rd4 Pa3 ka8").hand("C40", "C31").deck("C14", "C06", "C32")
+                .say("Gamble throws away your hand and draws that many runes plus one. You hold a useless Ward. Your deck holds Void Field, then Illusion.", "Trade the Ward in. A pawn that moves like a queen can cross the whole board on a diagonal.");
+            X("C40", 2).t("All In").goal("mate", 2).board("Kb1 Rb7 Nc2 Pf6 kc8").hand("C40", "C31", "C32").deck("C35", "C14", "C01", "C31")
+                .say("Your hand holds Gamble and two runes that won't help. Your deck holds Oracle, Void Field, then Warp Step.", "Throw away two runes, draw three. Then a pawn that jumps like a knight reaches the back rank.");
+            X("C40", 3).t("Double or Nothing").goal("mate", 2).board("Kf2 Rb6 Ba7 Ra1 ke8").hand("C40", "C31").deck("C14", "C35", "C36", "C07").attune("fo")
+                .say("Empowered, Gamble draws that many runes plus two. The rune you need, Phase Shift, is fourth in your deck.", "Give check on the seventh rank, and gamble. Next turn your rook jumps over your own bishop.");
+            X("C41", 1).t("The Harbour Toll").goal("mate", 2).board("Kd2 Rc4 Pa6 kg8 pc7").deck("C31", "C06", "C14")
+                .say("Tithe: this turn, draw a rune whenever you capture. Your deck holds Ward, then Illusion. Without Tithe you only draw the Ward in time.", "Take the pawn and draw. Then the a-pawn moves like a queen.");
+            X("C41", 2).t("Pay As You Go").goal("mate", 2).board("Kd1 Rg5 Rg3 kh8 pg7 ph6").deck("C31", "C07", "C14")
+                .say("Your deck holds Ward, then Phase Shift. A capture this turn draws one rune early.", "Take on g7, and draw. Next turn the back rook jumps over the front one.");
+            X("C41", 3).t("Double Toll").goal("mate", 2).board("Kh2 Rb3 Be5 Rh1 ka7 pa5 pb5").deck("C31", "C14", "C05", "C35").attune("fo")
+                .say("Empowered, Tithe draws two runes for every capture. Double Time is third in your deck.", "One capture now draws two. Your next draw brings Double Time: two rook moves in one turn.");
+            X("C15", 1).t("Paid in Blood").goal("mate", 2).board("Kc1 Rh1 Ph2 Bc4 Nh4 kh8 pg7 ph7").deck("C31", "C14", "C07", "C32")
+                .say("Knight's Debt: from now on, whenever you lose a knight, draw 2 runes. Phase Shift is third in your deck. Your own pawn blocks your rook.", "Check with the knight where only a pawn can take it. The h-file opens.");
+            X("C15", 2).t("A Debt Collected").goal("mate", 2).board("Kf1 Pe6 Na6 ka8 pa7 pb7 pb6").deck("C31", "C14", "C01", "C32")
+                .say("Black is nearly out of moves. Warp Step is third in your deck.", "Cast the rune, push the pawn, and let Black take the knight. Then a pawn that jumps like a knight.");
+            X("C15", 3).t("The Bishop's Debt").goal("mate", 2).board("Kf1 Pe6 Ba6 Bh2 ka8 pa7 pb7 pb6").deck("C31", "C14", "C01", "C32").attune("fo")
+                .say("You are attuned to Fortune: an empowered Knight's Debt also pays out when you lose a bishop. You have no knight this time.", "The same trap as before, with a bishop as the bait.");
+            X("C42", 1).t("Second Chances").goal("mate", 2).board("Kf1 Rd4 Rh5 kb8 ba4").deck("C31", "C14").discard("C05")
+                .say("Scavenge takes the top rune of your discard pile back into your hand. Double Time lies there.", "Rook to the seventh now. Next turn, two moves in one.");
+            X("C42", 2).t("Beachcombing").goal("mate", 2).board("Ka1 Re5 Rb7 kc8").deck("C31", "C14").discard("C14", "C01")
+                .say("Warp Step is on top of your discard pile.", "Rook to e7, and take it back. A rook that jumps like a knight still reaches the back rank.");
+            X("C42", 3).t("Dig Deeper").goal("mate", 2).board("Kc1 Rb1 Rb7 Rf2 ke8 pd7 pd6").deck("C31", "C14").discard("C07", "C35").attune("fo")
+                .say("You are attuned to Fortune: an empowered Scavenge takes the top two runes. Oracle is on top; Phase Shift is just under it.", "Check from b8, and dig two deep. Then the other rook jumps along the first rank.");
         }
         static void define() {
             // ===== Destruction =====
