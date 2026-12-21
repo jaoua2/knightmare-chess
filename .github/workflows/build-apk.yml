@@ -19,6 +19,9 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Stamp the build number
+        run: sed -i "s|<span id=\"bn\">dev</span>|<span id=\"bn\">${{ github.run_number }} · $(date -u +%Y-%m-%d)</span>|" knightmare-chess/index.html
+
       - name: Build the APK
         working-directory: knightmare-chess/android
         run: |
