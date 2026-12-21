@@ -65,7 +65,20 @@ public class MainActivity extends Activity {
         // decks, adventure progress and your name live in the app itself, so they follow you
         // to tables on any server you open (a web page's own storage is tied to its address)
         web.addJavascriptInterface(new Store(getSharedPreferences("runic", Context.MODE_PRIVATE)), "RCStore");
-        setContentView(web);
+        // Android 15 draws apps under the status and navigation bars: keep the game inside the visible area
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#22091A"));
+        root.addView(web);
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets b = insets.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
+                v.setPadding(b.left, b.top, b.right, b.bottom);
+            } else {
+                v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(), insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            }
+            return insets;
+        });
+        setContentView(root);
 
         if (saved != null) web.restoreState(saved);
         else if (server != null) web.loadUrl("http://127.0.0.1:" + server.port() + "/");

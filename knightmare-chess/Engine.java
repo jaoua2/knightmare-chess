@@ -342,7 +342,7 @@ public class Engine {
         }
 
         int seat(String t) {
-            if (hotseat && t.equals(tok[0])) return Game.ix(g.pickCards != null ? g.pickBy : g.winOpen ? Game.opp(g.turn) : g.turn); // whoever must act now
+            if (hotseat && t.equals(tok[0])) return Game.ix(g.pickCards != null ? g.pickBy : g.winOpen ? Game.opp(g.turn) : g.escaping != 0 ? g.escaping : g.turn); // whoever must act now
             return t.equals(tok[0]) ? 0 : t.equals(tok[1]) ? 1 : -1;
         }
 
@@ -398,7 +398,7 @@ public class Engine {
         // let the bot take its next action after a short pause
         void maybeBot() {
             if (bot == null || botBusy || tok[0] == null || g.over != null) return;
-            boolean need = g.pickCards != null ? g.pickBy == 'b' : g.winOpen ? Game.opp(g.turn) == 'b' : g.turn == 'b';
+            boolean need = g.pickCards != null ? g.pickBy == 'b' : g.winOpen ? Game.opp(g.turn) == 'b' : g.escaping != 0 ? g.escaping == 'b' : g.turn == 'b';
             if (!need) return;
             botBusy = true;
             TIMER.schedule(() -> {
@@ -624,6 +624,7 @@ public class Engine {
                 cardOpts(g, r, out, C -> C.timing().equals("opp"));
                 return out;
             }
+            if (g.escaping != 0) { for (Mv m : g.escapeMoves(g.escaping)) out.add(new Opt(g.escaping, "move", sm("from", "" + m.from, "to", "" + m.to))); return out; }
             char c = g.turn;
             if (g.discarding) { for (String id : new LinkedHashSet<>(g.hands.get(Game.ix(c)))) out.add(new Opt(c, "discard", sm("card", id))); return out; }
             if (g.phase.equals("draw")) { out.add(new Opt(c, "draw", sm())); return out; }
@@ -1160,8 +1161,8 @@ public class Engine {
                 .say("Your queen is pinned: the rook on c8 is lined up with your king, so she can't leave the c-file. And the pawn on b6 is about to take her.", "Someone else can stand on c5 and block the rook.");
             X("C12", 2).t("Fork in the Road").goal("take:c8", 2).board("Kg1 Be7 Nb1 Pa2 kg8 qc8 pf7 pg7 ph7")
                 .say("A knight on e7 would attack the king and the queen at once. Your knight is far away.", "Your bishop is already standing on the right square.");
-            X("C12", 3).t("Make Way").goal("mate", 1).board("Kc2 Qd2 Rh7 kc8").attune("sp")
-                .say("You are attuned to Space here: an empowered Sudden Swap lets you move as usual afterwards. Your own king is in your queen's way.", "Swap, then the queen lands next to the black king, guarded by the rook.");
+            X("C12", 3).t("Make Way").goal("mate", 1).board("Kc5 Qg1 Rh7 ka8 pg2").attune("sp")
+                .say("You are attuned to Space here: an empowered Sudden Swap lets you move as usual afterwards. Your own king stands in your queen's way on the long diagonal.", "Swap king and queen. From the king's square the queen reaches the back rank, and the rook guards the seventh.");
 
             // ===== Transformation =====
             // ----- Illusion -----
@@ -1179,8 +1180,8 @@ public class Engine {
             X("C17", 3).t("The Lasting Shadow").goal("mate", 1).board("Kc2 Qa1 kh7").attune("tr")
                 .say("You are attuned to Transformation here: an empowered clone doesn't fade after its first move, only after its second.", "Clone the queen next to her, then move the clone. The real queen guards it along the long diagonal.");
             // ----- Mimic -----
-            X("C21", 1).t("Borrowed Crown").goal("mate", 1).board("Kg1 Rg2 Pe5 kh8 qd6 nc6")
-                .say("Your rook already covers the g-file. A queen on g7 would be mate, if you had one.", "The black queen is standing right next to your pawn.");
+            X("C21", 1).t("Borrowed Crown").goal("mate", 1).board("Kg1 Rg2 Pg4 kh8 qf5")
+                .say("Your rook guards the g-file from behind your pawn. A queen on g7 would be mate, if you had one.", "The black queen is standing right next to your pawn.");
             X("C21", 2).t("Borrowed Horse").goal("take:b8", 2).board("Ke2 Pb6 kf8 pg7 pe6 na5 bb8")
                 .say("Your pawn on b6 has a black knight right beside it, and the black king and bishop are a knight's fork apart.", "Become a knight, then jump to d7 with check.");
             X("C21", 3).t("At Arm's Length").goal("mate", 1).board("Kh1 Pb2 Pa7 ka8 qd4").attune("tr")
@@ -1874,6 +1875,17 @@ public class Engine {
                 return;
             }
             boolean easy = lvl.equals("easy"), hard = lvl.equals("hard");
+            if (g.escaping != 0 && !g.winOpen) {
+                if (g.escaping != me) return;
+                Mv best = null; int bs = Integer.MIN_VALUE;
+                for (Mv m : g.escapeMoves(me)) {
+                    Game x = g.copy(); x.act(me, "move", sm("from", "" + m.from, "to", "" + m.to));
+                    int sc = eval(x, me) + (easy ? R.nextInt(200) : 0);
+                    if (best == null || sc > bs) { best = m; bs = sc; }
+                }
+                if (best != null) g.act(me, "move", sm("from", "" + best.from, "to", "" + best.to));
+                return;
+            }
             if (g.winOpen && Game.opp(g.turn) == me) {
                 Map<String, String> c = easy ? randomCard(g, me) : planReaction(g, me, lvl);
                 if (c != null && ok(g.act(me, "card", c))) return;
@@ -2244,6 +2256,7 @@ public class Engine {
         boolean curEmp = false;
         final LinkedList<String[]> log = new LinkedList<>();
         boolean winOpen; int winId; long winEnds; String winThen, winWhy;
+        char escaping = 0;   // a rune left this player's king in check on the opponent's turn: they move out of it first
 
         boolean sim = false;
         // Adventure puzzles: no reshuffling of discards, turns counted, the opponent's opening actions scripted
@@ -2565,7 +2578,7 @@ public class Engine {
             n.undo = copySnap(undo); n.cardSnap = copySnap(cardSnap); n.rescueSnap = copySnap(rescueSnap); n.lastCard = lastCard;
             n.runeSchool = runeSchool.clone(); n.runePly = runePly.clone(); n.lastLost = lastLost.clone();
             n.pickBy = pickBy; n.pickCards = pickCards == null ? null : new ArrayList<>(pickCards); n.pickCount = pickCount; n.pickResume = pickResume;
-            n.winOpen = winOpen; n.winThen = winThen; n.winId = winId; n.sim = true;
+            n.winOpen = winOpen; n.winThen = winThen; n.winId = winId; n.sim = true; n.escaping = escaping;
             n.puzzle = puzzle; n.pzTurns = pzTurns; n.script = script; n.scriptAt = scriptAt; n.discarding = discarding;
             n.dummy = dummy; n.hist = hist;
             return n;
@@ -2601,6 +2614,14 @@ public class Engine {
         void destroy(int q) { Piece t = B[q]; B[q] = null; lose(t); }
 
         // a chasm stays only while its Chasm effect lasts
+        // a pawn that a rune (a swap, a jump, a push) puts on the far side promotes, as if it had walked there
+        void promoteStranded() {
+            for (int q = 0; q < 64; q++) {
+                Piece x = B[q];
+                if (x != null && x.t == 'p' && (q >> 3) == (x.c == 'w' ? 0 : 7)) { x.t = 'q'; log(cn(x.c) + " pawn on " + sqn(q) + " reaches the far side and promotes to queen", x.c); }
+            }
+        }
+
         void syncTerrain() {
             for (int q = 0; q < 64; q++) if (B[q] != null && B[q].t == 'h') {
                 String hid = B[q].id; boolean live = false;
@@ -3018,6 +3039,21 @@ public class Engine {
             return true;
         }
 
+        // the moves that get c's king out of a check a rune gave on the opponent's turn (and don't check the opponent back)
+        List<Mv> escapeMoves(char c) {
+            List<Mv> all = gen(c, true), out = new ArrayList<>();
+            for (Mv m : all) {
+                Piece[] n = B.clone(); n[m.to] = n[m.from]; n[m.from] = null; if (m.ep >= 0) n[m.ep] = null;
+                if (!checkOn(n, opp(c))) out.add(m);
+            }
+            return out.isEmpty() ? all : out;
+        }
+        void startEscape(char c, String rune) {
+            if (escapeMoves(c).isEmpty()) { over = "Checkmate - " + cn(opp(c)) + " wins"; log(over, ' '); return; }
+            escaping = c;
+            log(rune + " leaves " + cn(c) + "'s king in check: " + cn(c) + " moves out of check first", c);
+        }
+
         void mateCheck() {
             if (over != null || !(phase.equals("before") || phase.equals("move"))) return;
             char c = turn;
@@ -3177,7 +3213,7 @@ public class Engine {
 
         static int num(Map<String, String> p, String k) { return Integer.parseInt(p.getOrDefault(k, "-1")); }
 
-        String act(char me, String type, Map<String, String> p) { String r = act0(me, type, p); syncTerrain(); return r; }
+        String act(char me, String type, Map<String, String> p) { String r = act0(me, type, p); syncTerrain(); promoteStranded(); return r; }
 
         String act0(char me, String type, Map<String, String> p) {
             if (over != null) return "The game is over - start a new game";
@@ -3188,6 +3224,18 @@ public class Engine {
                 if (!pickCards.contains(id)) return "Not one of the choices";
                 takePick(id);
                 return null;
+            }
+            if (escaping != 0 && !winOpen) {
+                if (me != escaping) return "Waiting for " + cn(escaping) + " to move out of check";
+                if (!type.equals("move")) return "Your king is in check: move out of it first";
+                int from = num(p, "from"), to = num(p, "to");
+                for (Mv m : escapeMoves(me)) if (m.from == from && m.to == to) {
+                    if (m.promo) { String pr = p.getOrDefault("promo", "q"); m.into = pr.length() == 1 && "qrbn".contains(pr) ? pr.charAt(0) : 'q'; }
+                    escaping = 0;
+                    doMove(m, false);
+                    return null;
+                }
+                return "That move does not get your king out of check";
             }
             boolean active = me == turn;
             switch (type) {
@@ -3231,7 +3279,10 @@ public class Engine {
                             return null;
                         }
                     }
+                    boolean wasCheck = inCheck(opp(me));
                     playCard(me, id, t, active);
+                    // only when the caster still has a move to make this turn: otherwise the opponent's own turn comes next anyway
+                    if (active && over == null && escaping == 0 && !wasCheck && inCheck(opp(me)) && (phase.equals("before") || phase.equals("move"))) startEscape(opp(me), C.name());
                     return null;
                 }
             }
@@ -3372,9 +3423,12 @@ public class Engine {
                 if (seated && pickBy == me) { List<Object> pc = new ArrayList<>(); for (String x : pickCards) pc.add(cardInfo(x, me, false)); v.put("pick", om("cards", pc, "count", pickCount)); }
                 else v.put("picking", cs(pickBy));
             }
-            boolean myMove = seated && me == turn && over == null && !winOpen && !discarding && pickCards == null && (phase.equals("before") || phase.equals("move"));
+            boolean escape = seated && escaping == me && over == null && !winOpen;
+            boolean myMove = seated && me == turn && escaping == 0 && over == null && !winOpen && !discarding && pickCards == null && (phase.equals("before") || phase.equals("move"));
             List<Object> mv = new ArrayList<>();
             if (myMove) for (Mv m : legalNow(me)) mv.add(new int[]{m.from, m.to});
+            if (escape) for (Mv m : escapeMoves(me)) mv.add(new int[]{m.from, m.to});
+            v.put("escape", escaping == 0 ? null : cs(escaping));
             v.put("bonusSq", bonus == null ? -1 : sqOf(bonus));
             v.put("moves", mv);
             v.put("noMoves", myMove && mv.isEmpty());

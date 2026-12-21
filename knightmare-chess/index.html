@@ -2689,11 +2689,15 @@ function clickSq(q){
     act('card',{card:t.id,targets:t.picked.join(',')});render();return;
   }
   if(!mine())return;
+  const escaping=V.escape===V.you&&!V.window;   // a rune left your king in check on their turn: one move to get out
+  if(V.escape&&!V.window&&!escaping)return toast(`Waiting for ${CN[V.escape]} to move out of check`);
+  if(!escaping){
   if(!myTurn())return toast(`It is ${CN[V.turn]}'s turn`);
   if(V.window)return toast('Waiting for your opponent to respond');
   if(V.discarding)return toast('Discard down to five cards first');
   if(V.phase==='draw')return toast('Draw a card or skip the draw first');
   if(V.phase==='after')return toast('You have moved — play an after-move card or end your turn');
+  }
   if(ui.sel!=null&&V.moves.some(m=>m[0]===ui.sel&&m[1]===q)){
     const from=ui.sel;ui.sel=null;
     const pc=V.board[from];
@@ -2713,7 +2717,7 @@ document.addEventListener('pointermove',e=>{
   if(!drag||!V)return;
   if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){
     const p=V.board[drag.q];
-    if(p&&myTurn()&&p.c===V.you&&!ui.tg&&V.moves.some(m=>m[0]===drag.q)){
+    if(p&&(myTurn()||V.escape===V.you)&&p.c===V.you&&!ui.tg&&V.moves.some(m=>m[0]===drag.q)){
       drag.moved=true;if(ui.sel!==drag.q){ui.sel=drag.q;render()}
       ghost.textContent=G[p.t];ghost.className='pc '+p.c;ghost.hidden=false;
     }
@@ -2916,6 +2920,7 @@ function render(){
   else if(V.pick){pr=`<b>Oracle:</b> keep ${V.pick.count} of these. The rest go to the bottom of the deck.<div class="hand" style="margin-top:10px">${V.pick.cards.map(x=>cardHTML(x,false,'pick')).join('')}</div>`}
   else if(V.picking){pr=`${nm(V.picking)} is looking at the top of the deck…`}
   else if(ui.tg){const cd=V.hand.find(x=>x.id===ui.tg.id);pr=`<b>${esc(cd.name)}:</b> ${esc(cd.steps[ui.tg.picked.length].p)}`;acts=`<button class="btn" data-act="cancel">Cancel rune</button>`}
+  else if(V.escape&&!V.window&&!V.over){pr=V.escape===me?"A rune left your king in check: make one move to get out of it, then your opponent's turn carries on.":`${nm(V.escape)} is moving out of check…`}
   else if(!myTurn()){
     pr=V.bot&&c==='b'?`${nm('b')} is thinking…`:`${turnName} is playing.`;
     if(seated)pr+=`<span class="rh">${V.react?'You have used your reaction this turn.':'You may play one red reaction card at any time during this turn.'}</span>`;
