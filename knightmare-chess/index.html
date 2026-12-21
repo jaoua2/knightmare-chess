@@ -2802,9 +2802,13 @@ function runeReveal(id,done){
 function promoPick(from,to){
   const c=V.board[from].c,box=$('promo');
   box.innerHTML=`<div class="pbox"><b>Promote your pawn to</b><div class="prow">${['q','r','b','n'].map(t=>`<button class="btn" data-promo="${t}" aria-label="${{q:'Queen',r:'Rook',b:'Bishop',n:'Knight'}[t]}"><span class="pc ${c}">${G[t]}</span><small>${{q:'Queen',r:'Rook',b:'Bishop',n:'Knight'}[t]}</small></button>`).join('')}</div><button class="btn" data-promo="">Cancel</button></div>`;
-  box.dataset.from=from;box.dataset.to=to;box.hidden=false;box.querySelector('[data-promo=q]').focus();
+  box.dataset.from=from;box.dataset.to=to;box.hidden=false;promoTouch=false;box.querySelector('[data-promo=q]').focus();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-promo]');if(!b)return;const box=$('promo');box.hidden=true;
+// the touch that opened the picker must not also choose in it: phones send a late click for it,
+// which would land on whatever button is under the finger. Only a fresh touch (or the keyboard) counts.
+let promoTouch=false;
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#promo'))promoTouch=true},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-promo]');if(!b)return;if(!promoTouch&&e.detail!==0)return;const box=$('promo');box.hidden=true;promoTouch=false;
   if(b.dataset.promo){ui.pop=+box.dataset.to;act('move',{from:+box.dataset.from,to:+box.dataset.to,promo:b.dataset.promo})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('promo').hidden)$('promo').hidden=true});
 // the puzzle or guardian panel above the board
