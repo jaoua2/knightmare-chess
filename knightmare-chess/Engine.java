@@ -2051,8 +2051,8 @@ public class Engine {
             "One of your pawns becomes a copy of an enemy knight, bishop, rook or queen within two squares of it.",
             "Choose one of your pawns.", "Choose the enemy piece to copy.");
         card("C22", "tr", "rare", "Petrify", "you", "instead", "Permanent",
-            "An enemy knight or bishop turns into a pawn.",
-            "An enemy knight, bishop or rook turns into a pawn.", "Choose the enemy piece to petrify.");
+            "An enemy knight or bishop turns into a pawn (not on your back rank).",
+            "An enemy knight, bishop or rook turns into a pawn (not on your back rank).", "Choose the enemy piece to petrify.");
         // ---- Space ----
         card("C01", "sp", "common", "Warp Step", "you", "before", "This turn",
             "One of your pieces moves as a knight this turn.",
@@ -2789,7 +2789,7 @@ public class Engine {
                     }
                     return foe(me, q) && typ(q, "nbrq") && dist(q, pk.get(0)) <= range;
                 }
-                case "C22": return foe(me, q) && typ(q, e ? "nbr" : "nb") && (q >> 3) != 0 && (q >> 3) != 7 && !immune(B[q]);
+                case "C22": return foe(me, q) && typ(q, e ? "nbr" : "nb") && (q >> 3) != (me == 'w' ? 7 : 0) && !immune(B[q]);   // not on your back rank, where the new pawn would promote at once
                 case "C23": return B[q] == null;
                 case "C24": return B[q] == null && lastLost[ix(me)] != 0 && (q >> 3) == resRow(me);
                 case "C25": return foe(me, q) && typ(q, "p") && central(q, e) && !immune(B[q]);
