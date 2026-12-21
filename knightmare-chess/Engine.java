@@ -253,7 +253,7 @@ public class Engine {
         boolean hotseat = false;
         // Adventure: a puzzle table, or a boss battle; neither is listed with the other tables
         Adventure.Puzzle pz = null; String pzState = null; boolean hidden = false; List<String> bossPool = null;
-        Adventure.Puzzle battleSpec = null; String battleArmy = ""; List<String> battleRunes = new ArrayList<>();
+        Adventure.Puzzle battleSpec = null; String battleArmy = ""; List<String> battleRunes = new ArrayList<>(); String battleDiff = null;
 
         // table rules, set by whoever opens the table
         String mode = "common"; boolean attuneOn = false;
@@ -281,7 +281,7 @@ public class Engine {
                 battleSpec = Kingdom.BATTLES.get(p.get("battle"));
                 if (battleSpec == null) return om("error", "No such battle");
                 battleArmy = p.getOrDefault("army", "");
-                battleRunes = parseDeck(p.getOrDefault("runes", ""));
+                battleRunes = parseDeck(p.getOrDefault("runes", "")); battleDiff = p.get("diff");
                 hidden = true; bot = Kingdom.level(battleSpec, p.get("diff")); mode = "battle";
                 tok[0] = UUID.randomUUID().toString(); name[0] = nm;
                 tok[1] = "bot-" + UUID.randomUUID(); name[1] = battleSpec.title;
@@ -334,7 +334,7 @@ public class Engine {
         }
 
         void startGame() {
-            if (battleSpec != null) pz = Kingdom.muster(battleSpec, battleArmy, battleRunes);
+            if (battleSpec != null) pz = Kingdom.muster(battleSpec, battleArmy, battleRunes, battleDiff);
             if (pz != null) { g = pz.battle ? Kingdom.start(pz) : Adventure.build(pz); pzState = null; scheduledWin = -1; return; }
             g = new Game(seatDeck.get(0), seatDeck.get(1), seatSchool[0], seatSchool[1]);
             g.log(name[0] + " (White) against " + name[1] + " (Black)", ' ');
@@ -784,17 +784,30 @@ public class Engine {
             return sb.toString();
         }
 
+        // on Hard, every Guardian fights with a full army
+        static final String FULL_ARMY = "ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7";
+        static boolean guardian(Adventure.Puzzle b) { return b.rune.endsWith("-boss"); }
+        static String enemy(Adventure.Puzzle b, String diff) {
+            if (!"hard".equals(diff) || !guardian(b)) return b.board;
+            StringBuilder sb = new StringBuilder(FULL_ARMY);
+            for (String t : b.board.trim().split("\\s+")) if (!t.isEmpty() && Character.isUpperCase(t.charAt(0))) sb.append(' ').append(t);
+            return sb.toString();
+        }
+
+        static Adventure.Puzzle muster(Adventure.Puzzle b, String army, List<String> runes) { return muster(b, army, runes, null); }
+
         // a playable copy of the battle: your army added, your runes shuffled, three in hand
-        static Adventure.Puzzle muster(Adventure.Puzzle b, String army, List<String> runes) {
+        static Adventure.Puzzle muster(Adventure.Puzzle b, String army, List<String> runes, String diff) {
+            String foe = enemy(b, diff);
             Adventure.Puzzle q = new Adventure.Puzzle(b.rune);
             q.battle = true; q.chapter = b.chapter; q.level = b.level; q.title = b.title; q.goal = b.goal; q.turns = b.turns;
             q.intro = b.intro; q.hint = b.hint; q.goalText = b.goalText; q.oppAttune = b.oppAttune;
-            q.board = place(army) + " " + b.board;
+            q.board = place(army) + " " + foe;
             q.oppHand = new ArrayList<>(b.oppHand); q.oppDeck = new ArrayList<>(b.oppDeck);
             List<String> r = new ArrayList<>();
             for (String id : runes) if (CARDS.containsKey(id) && !r.contains(id)) r.add(id);
             // outnumbered? runes make up for it: extra runes of the school, a full opening hand, then attunement
-            int deficit = material(b.board, false) - material(q.board, true);
+            int deficit = material(foe, false) - material(q.board, true);
             List<String> extra = new ArrayList<>();
             if (deficit > 0) {
                 List<String> pool = new ArrayList<>();
@@ -829,7 +842,8 @@ public class Engine {
                 for (String id : b.oppDeck) runes.add(id);
                 out.add(om("id", b.rune, "title", b.title, "goal", b.describe(), "turns", b.turns,
                            "levels", om("easy", level(b, "easy"), "medium", level(b, "medium"), "hard", level(b, "hard")),
-                           "enemy", Arrays.asList(b.board.trim().split("\\s+")), "runes", runes, "bound", b.oppAttune));
+                           "enemy", Arrays.asList(b.board.trim().split("\\s+")), "runes", runes, "bound", b.oppAttune,
+                           "hardEnemy", guardian(b) ? Arrays.asList(enemy(b, "hard").trim().split("\\s+")) : null));
             }
             return Json.of(om("battles", out));
         }
@@ -917,7 +931,7 @@ public class Engine {
                 .text("Capture both of Warden Corvin's siege rooks (on a8 and h8) within 34 turns.")
                 .say("Warden Corvin keeps two siege towers in his barracks. Take them, and the keep has no walls left to hide behind.", "Lose a piece here and Vengeance may take one of yours in return. Trade only when you gain.");
             B("pr-boss", "pr", "hard").t("Ysolde's Keep").goal("mate", 0).oppAttune("pr")
-                .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C19").deck("C25", "C27", "C26", "C28")
+                .board("ke8 qd8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C19").deck("C25", "C27", "C26", "C28")
                 .text("Checkmate Dame Ysolde. There is no turn limit.")
                 .say("The Guardian of Protection faces you with her full army. Her own runes left her, so she fights with the fire she took from Kaelor. She is still bound to Protection at heart, so that fire is never empowered for her.", "Vengeance answers every loss. Make sure each capture you make is worth what it might cost you.");
 
@@ -983,7 +997,7 @@ public class Engine {
                 .text("Checkmate Sir Bracken within 38 turns.")
                 .say("Sir Bracken leads Old Thorn's knights, armoured in living bramble. He has sworn that nobody will pass the barrow.", "His pieces can jump, leap over yours and take an extra step. Leave nothing undefended.");
             B("bi-boss", "bi", "hard").t("The Heartwood").goal("mate", 0).oppAttune("bi")
-                .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C01").deck("C07", "C12")
+                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C01").deck("C07", "C12")
                 .text("Checkmate Old Thorn. There is no turn limit.")
                 .say("The Guardian of Binding faces you with his full army. His own runes left him, so he fights with the runes of Space he took from Oru. He is still bound to Binding at heart, so they are never empowered for him.", "Bind his best pieces before they can jump. Root and Silence are your answers to his tricks.");
 

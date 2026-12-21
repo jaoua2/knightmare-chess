@@ -2561,15 +2561,16 @@ function miniBoard(pieces){
 function showPrep(c,n,replay){
   const k=kload(),st=k.ch[c.id],b=KBAT&&KBAT[n.battle];
   if(!b){startBattle(c.id,n,replay);return}
+  const E=(st&&st.diff==='hard'&&b.hardEnemy)||b.enemy; // on Hard, every Guardian brings a full army
   KV.sel=n.id;kRender();
   const mine=c.lessons?{}:replay?{...st.army}:fit(st),theirs={};let theyKing=false;
-  for(const tk of b.enemy){const t=tk[0];if(t!==t.toLowerCase())continue;if(t==='k')theyKing=true;else theirs[t]=(theirs[t]||0)+1}
-  const pieces=placeArmy(c.lessons?{}:replay?st.army:fit(st)).map(([t,q])=>[t,q,'w']).concat(b.enemy.map(tk=>tk[0]===tk[0].toUpperCase()?[tk[0].toLowerCase(),tk.slice(1),'w']:[tk[0],tk.slice(1),'b']));
+  for(const tk of E){const t=tk[0];if(t!==t.toLowerCase())continue;if(t==='k')theyKing=true;else theirs[t]=(theirs[t]||0)+1}
+  const pieces=placeArmy(c.lessons?{}:replay?st.army:fit(st)).map(([t,q])=>[t,q,'w']).concat(E.map(tk=>tk[0]===tk[0].toUpperCase()?[tk[0].toLowerCase(),tk.slice(1),'w']:[tk[0],tk.slice(1),'b']));
   const bench=st.diff!=='medium'||c.lessons?0:count(st.injured);
   const val={p:1,n:3,b:3,r:5,q:9},matOf=o=>Object.entries(o).reduce((a,[t,v])=>a+(val[t]||0)*v,0);
-  const extraW={};for(const tk of b.enemy)if(tk[0]===tk[0].toUpperCase()&&tk[0]!=='K')extraW[tk[0].toLowerCase()]=(extraW[tk[0].toLowerCase()]||0)+1;
+  const extraW={};for(const tk of E)if(tk[0]===tk[0].toUpperCase()&&tk[0]!=='K')extraW[tk[0].toLowerCase()]=(extraW[tk[0].toLowerCase()]||0)+1;
   for(const[t,v]of Object.entries(extraW))mine[t]=(mine[t]||0)+v;
-  const enemyMat=b.enemy.filter(tk=>tk[0]===tk[0].toLowerCase()).reduce((a,tk)=>a+(val[tk[0]]||0),0),myMat=matOf(mine),deficit=enemyMat-myMat;
+  const enemyMat=E.filter(tk=>tk[0]===tk[0].toLowerCase()).reduce((a,tk)=>a+(val[tk[0]]||0),0),myMat=matOf(mine),deficit=enemyMat-myMat;
   let aid='';
   if(deficit>0&&!c.lessons){const pool=CAT.filter(x=>x.school===c.id&&!st.runes.includes(x.id)).length+CAT.filter(x=>{const KO=KD.filter(k=>!k.lessons).map(k=>k.id),i=KO.indexOf(x.school);return i>=0&&i<KO.indexOf(c.id)&&!st.runes.includes(x.id)}).length;
     const n2=Math.min(pool,Math.min(5,Math.ceil(deficit/4))),parts=[];if(n2)parts.push(`${n2} extra rune${n2>1?'s':''} of ${SCH[c.id].n}`);if(deficit>=4)parts.push('a full opening hand');if(deficit>=8)parts.push(`attunement to ${SCH[c.id].n} (every rune of it empowered)`);
