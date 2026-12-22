@@ -286,22 +286,30 @@ public class Engine {
             boolean allowed(char who, String sc) {
                 if (taken(sc)) return false;
                 if (war || done()) return true;
-                if (fits(i, who, sc, new HashSet<>(bans), new HashSet<>(w), new HashSet<>(b), new HashMap<>())) return true;
-                for (String x : SCHOOLS.keySet()) if (!taken(x) && fits(i, who, x, new HashSet<>(bans), new HashSet<>(w), new HashSet<>(b), new HashMap<>())) return false;
+                if (fits(who, sc)) return true;
+                for (String x : SCHOOLS.keySet()) if (!taken(x) && fits(who, x)) return false;
                 return true;
             }
-            boolean fits(int k, char who, String sc, Set<String> bn, Set<String> ww, Set<String> bb, Map<String, Boolean> memo) {
-                boolean pick = steps.get(k)[1].equals("pick");
-                Set<String> mine = who == 'w' ? ww : bb;
-                if (pick && mine.contains(OPPOSITE.get(sc))) return false;
-                Set<String> nb = new HashSet<>(bn), nw = new HashSet<>(ww), nbb = new HashSet<>(bb);
+            boolean fits(char who, String sc) {
+                boolean pick = steps.get(i)[1].equals("pick");
+                Set<String> nb = new HashSet<>(bans), nw = new HashSet<>(w), nbb = new HashSet<>(b);
+                if (pick && (who == 'w' ? nw : nbb).contains(OPPOSITE.get(sc))) return false;
                 if (!pick) nb.add(sc); else (who == 'w' ? nw : nbb).add(sc);
-                if (k + 1 >= steps.size()) return true;
-                String key = "" + (k + 1) + new TreeSet<>(nb) + new TreeSet<>(nw) + new TreeSet<>(nbb);
-                Boolean c = memo.get(key); if (c != null) return c;
-                boolean ok = false; char nx = steps.get(k + 1)[0].charAt(0);
-                for (String x : SCHOOLS.keySet()) if (!nb.contains(x) && !nw.contains(x) && !nbb.contains(x) && fits(k + 1, nx, x, nb, nw, nbb, memo)) { ok = true; break; }
-                memo.put(key, ok); return ok;
+                int pw = 0, pb = 0, bn = 0;
+                for (int k = i + 1; k < steps.size(); k++) { String[] st = steps.get(k); if (st[1].equals("ban")) bn++; else if (st[0].equals("w")) pw++; else pb++; }
+                // count what is left: pairs with both schools free, and single free schools and who may take them
+                int f2 = 0, both = 0, onlyW = 0, onlyB = 0, free = 0; Set<String> seen = new HashSet<>();
+                for (String x : SCHOOLS.keySet()) {
+                    if (seen.contains(x)) continue; String o = OPPOSITE.get(x); seen.add(x); seen.add(o);
+                    boolean fx = !nb.contains(x) && !nw.contains(x) && !nbb.contains(x), fo = !nb.contains(o) && !nw.contains(o) && !nbb.contains(o);
+                    if (fx && fo) { f2++; free += 2; continue; }
+                    if (!fx && !fo) continue;
+                    String held = fx ? o : x; free++;
+                    if (nw.contains(held)) onlyB++; else if (nbb.contains(held)) onlyW++; else both++;
+                }
+                if (pw + pb + bn > free) return false;
+                int needW = Math.max(0, pw - onlyW - f2), needB = Math.max(0, pb - onlyB - f2);
+                return needW + needB <= both;
             }
             String apply(char who, String sc) {
                 if (done()) return "The draft is over";
@@ -331,10 +339,12 @@ public class Engine {
         // the bot drafts: a preference order, shuffled a little on the easier levels
         void botDraft() {
             while (draft != null && !draft.done() && bot != null && draft.steps.get(draft.i)[0].equals("b")) {
-                List<String> pref = new ArrayList<>(Arrays.asList("de", "ti", "vo", "bi", "pr", "sp", "bl", "tr", "si", "fo"));
+                List<String> pref = new ArrayList<>(Arrays.asList("de", "ti", "vo", "dm", "bi", "pr", "nc", "sp", "bl", "tr", "si", "fo"));
+                for (String x : SCHOOLS.keySet()) if (!pref.contains(x)) pref.add(x);
                 if (!"hard".equals(bot)) { Collections.shuffle(pref); }
                 String pick = null; for (String x : pref) if (draft.allowed('b', x)) { pick = x; break; }
-                draft.apply('b', pick);
+                if (pick == null) for (String x : pref) if (!draft.taken(x)) { pick = x; break; }
+                if (pick == null || draft.apply('b', pick) != null) break;
                 g.log(name[1] + (draft.steps.get(draft.i - 1)[1].equals("ban") ? " bans " : " picks ") + SCHOOLS.get(pick) + (draft.war ? " (" + SCHOOLS.get(OPPOSITE.get(pick)) + " goes to " + name[0] + ")" : ""), 'b');
             }
             if (draft != null && draft.done()) beginDrafted();
