@@ -146,6 +146,10 @@ section h2 small{font:400 15px 'Alegreya Sans',sans-serif;color:var(--mute)}
 .epi{margin-top:18px;display:grid;gap:14px}.epi .chap{--c:#9a7aff}.epi .nm{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.epi .nm .btn small{display:block;font-size:11px;opacity:.8}
 .sig{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5a4a6a,#0c0810);border:1px solid #9a7aff;color:#d8c8ff;font-size:13px;margin-right:4px}
 @media (prefers-reduced-motion: reduce){.radiant .card,.card.radiant{animation:none}}
+.draftp h2{margin:0 0 6px}.dsch{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin:14px 0}
+.dsch button{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border-radius:12px;border:1px solid var(--c);background:#1a0c16;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dsch button:disabled{cursor:default;opacity:.45}.dsch button.ban{opacity:.35;text-decoration:line-through}.dsch button.mine{background:color-mix(in srgb,var(--c) 22%,#1a0c16);opacity:1}.dsch button.theirs{border-style:dashed;opacity:.8}
+.dsch button small{display:block;font-size:11px;opacity:.75}.dsteps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.dsteps span{font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid #ffffff30}.dsteps span.now{border-color:#f2c46d;color:#f2c46d}.dsteps span.done{opacity:.45}
 .opph span{font-size:14px;padding:3px 10px;border-radius:999px;border:1px solid var(--c);color:var(--ink)}
 .card .cn{font:600 17px/1.15 Cinzel,Georgia,serif;color:var(--c)}
 .card .cx{font-size:14px;line-height:1.35}
@@ -488,6 +492,10 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
         <legend>Table rules</legend>
         <label><input type="radio" name="dm" value="common" checked> Common deck <span class="muted">everyone draws from all 50 runes</span></label>
         <label><input type="radio" name="dm" value="decks"> Personal decks <span class="muted">each player brings their own 20-rune deck</span></label>
+        <label><input type="radio" name="dm" value="alliance2"> Alliance 2v2 <span class="muted">draft two schools each, with bans; you play with their ten runes</span></label>
+        <label><input type="radio" name="dm" value="alliance3"> Alliance 3v3 <span class="muted">three schools each, fifteen runes</span></label>
+        <label><input type="radio" name="dm" value="alliance4"> Alliance 4v4 <span class="muted">four schools each, twenty runes</span></label>
+        <label><input type="radio" name="dm" value="war"> War <span class="muted">all ten schools split five and five: your first pick hands its opposite to your opponent</span></label>
         <label><input type="checkbox" id="att"> Attunement <span class="muted">each player picks a school: its runes are always empowered, its opposite's never</span></label>
       </fieldset>
       <fieldset class="opp" id="loadout">
@@ -523,9 +531,10 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
     </div>
     <form class="panel lobby" id="goForm">
       <h2 class="lh">Another server</h2>
-      <p class="muted" style="margin:0">Join tables hosted on a different computer or phone on your Wi-Fi.</p>
-      <label>Address<input id="goAddr" inputmode="url" autocomplete="off" placeholder="192.168.1.23:8080"></label>
-      <button class="btn" type="submit">Open</button>
+      <p class="muted" style="margin:0">Join tables hosted on a different computer or phone on your Wi-Fi. Type the address shown on that device.</p>
+      <p style="margin:0" id="myAddr"></p>
+      <label>Address<input id="goAddr" inputmode="url" autocomplete="off" placeholder="192.168.1.23:8765"></label>
+      <div class="row"><button class="btn" type="submit">Open</button><button class="btn pri" type="button" id="homeGo" hidden>Play on the game server</button></div>
     </form>
   </div>
 </main>
@@ -594,7 +603,8 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 
 <main class="band" id="gameView" hidden>
   <div class="wrap"><section class="panel pz" id="pzBox" hidden></section></div>
-  <div class="wrap game">
+  <div class="wrap"><section class="panel draftp" id="draftBox" hidden></section></div>
+  <div class="wrap game" id="gameGrid">
     <div>
       <div class="lost" id="lostTop"></div>
       <div class="board" id="board"></div>
@@ -710,6 +720,10 @@ $('goForm').addEventListener('submit',e=>{
   location.href='http://'+a+'/';
 });
 $('goAddr').value=load('km-last-server')||'';
+// when Runic Chess gets a real server on the internet, put its address here (for example 'play.runicchess.com'):
+// the first page then offers it with one tap, and nobody has to type an address
+const HOME_SERVER='';
+if(HOME_SERVER&&location.host!==HOME_SERVER){$('homeGo').hidden=false;$('homeGo').onclick=()=>{location.href=(/^https?:/.test(HOME_SERVER)?'':'http://')+HOME_SERVER+'/'}}
 async function sitDown(rm,bot=''){
   const name=$('nm').value.trim()||'Player';
   room=String(rm).trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
@@ -737,7 +751,7 @@ async function loadRooms(){
         const label=mineHere?'Rejoin':r.status==='open'?'Join':'Watch';
         const st={open:'Open seat',playing:'Playing',finished:'Finished'}[r.status];
         const pl=`${esc(r.white||'Empty seat')} (White) vs ${esc(r.black||'empty seat')} (Black)`+(r.status==='playing'?` · turn ${r.turnNo}`:'')+(r.watchers?` · ${r.watchers} watching`:'');
-        const tags=(r.mode==='decks'?'<span class="tag">Personal decks</span>':'')+(r.attune?'<span class="tag">Attunement</span>':'');
+        const tags=(r.mode==='decks'?'<span class="tag">Personal decks</span>':'')+(/^alliance/.test(r.mode)?`<span class="tag">Alliance ${r.mode.slice(-1)}v${r.mode.slice(-1)}</span>`:'')+(r.mode==='war'?'<span class="tag">War</span>':'')+(r.attune?'<span class="tag">Attunement</span>':'');
         return `<li class="r"><div><b>${esc(r.id)}</b><span class="st ${r.status}">${st}</span>${tags}</div><button class="btn ${r.status==='open'&&!mineHere?'pri':''}" data-room="${esc(r.id)}">${label}</button><div class="pl">${pl}</div></li>`;
       }).join(''):'<li class="muted">No tables yet — start one.</li>';
     }catch(_){}
@@ -3693,7 +3707,7 @@ addEventListener('resize',()=>{if(!$('kingdomView').hidden&&KV.view==='map'){con
 if(location.hash==='#kingdom')setTimeout(()=>openKingdom(true),0);
 fetch('/api/adventure').then(r=>r.json()).then(d=>{ADV=d;advCta();if(!$('advView').hidden)advRender();if(location.hash==='#adventure'&&!$('lobbyView').hidden)openAdventure(true)}).catch(()=>{});
 fetch('/api/cards').then(r=>r.json()).then(d=>{CAT=d.cards;CATBY=Object.fromEntries(CAT.map(c=>[c.id,c]));fillSelects();if(!$('advView').hidden)advRender()}).catch(()=>{});
-fetch('/api/lan').then(r=>r.json()).then(d=>{lanUrls=d.urls||[]}).catch(()=>{});
+fetch('/api/lan').then(r=>r.json()).then(d=>{lanUrls=d.urls||[];const a=lanUrls.map(u=>u.replace(/^https?:\/\//,''));if(a.length)$('myAddr').innerHTML='This device: <b>'+a.map(esc).join('</b> or <b>')+'</b>'}).catch(()=>{});
 if(qs.get('room')&&load('km-name')&&load('km-token-'+qs.get('room')))sitDown(qs.get('room'));
 
 function connect(){
@@ -3915,8 +3929,23 @@ function advBanner(){
   }
   pb.hidden=true;
 }
+function renderDraft(){
+  const D=V.draft,box=$('draftBox');$('gameGrid').hidden=!!D;box.hidden=!D;if(!D)return;
+  const me=V.hotseat?(D.steps[D.i]||{}).who:V.you,cur=D.steps[D.i],myTurn=cur&&(V.hotseat||cur.who===V.you)&&!V.waiting;
+  const who=x=>esc(V.names[x]||CN[x]);
+  const owner=sc=>D.w.includes(sc)?'w':D.b.includes(sc)?'b':null;
+  const n=D.war?5:Math.max(D.steps.filter(x=>x.who==='w'&&x.act==='pick').length,1);
+  box.innerHTML=`<h2 class="lh">${D.war?'War':'Alliance '+n+'v'+n}: the draft</h2>
+    <p class="muted" style="margin:0">Each school you pick brings its five runes to your deck.${D.war?' Your first pick hands its opposite school to your opponent, and the last school goes to White.':' Banned schools are out of the game.'}</p>
+    <div class="dsteps">${D.steps.map((x,j)=>`<span class="${j<D.i?'done':j===D.i?'now':''}">${who(x.who)} ${x.act}s</span>`).join('')}</div>
+    <p>${V.waiting?'Waiting for a second player to join.':cur?`<b>${who(cur.who)}</b> ${cur.act==='ban'?'bans':'picks'} a school${myTurn?' — your choice':' …'}`:''}</p>
+    <div class="dsch">${Object.keys(SCH).map(sc=>{const o=owner(sc),b=D.bans.includes(sc);return `<button type="button" style="--c:${SCH[sc].c}" class="${b?'ban':o?(o===me||(!V.hotseat&&o===V.you)?'mine':'theirs'):''}" data-draft="${sc}" ${b||o||!myTurn?'disabled':''}>${glyph(sc,26)}<span>${SCH[sc].n}<small>${b?'banned':o?'picked by '+who(o):'opposite of '+SCH[OPP[sc]].n}</small></span></button>`}).join('')}</div>
+    <p class="muted" style="margin:0">${who('w')}: ${D.w.map(x=>SCH[x].n).join(', ')||'nothing yet'} · ${who('b')}: ${D.b.map(x=>SCH[x].n).join(', ')||'nothing yet'}</p>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-draft]');if(b&&!b.disabled)act('draft',{school:b.dataset.draft})});
 function render(){
   if(!V)return;
+  renderDraft();if(V.draft){$('cover').hidden=true;return}
   // pass and play: cover the screen whenever the device changes hands
   const cv=$('cover');
   if(V.hotseat&&!V.over&&!V.waiting&&ui.ack!==V.you){

@@ -144,6 +144,18 @@ Whoever opens a table picks its rules in the *Table rules* box:
 
 Your deck and attuned school are chosen in the *Your runes* box on the first page, and are used both when you open a table and when you join one. Bots bring a random legal deck and attune to the school they hold most of.
 
+
+### Alliance and War
+
+Two more table rules, for a bot or a human opponent (on two devices or pass-and-play). Instead of a deck, the players draft whole schools: each school picked brings its five runes to that player's deck. Banned schools are out of the game. Attunement is not used.
+
+- **Alliance 2v2** (two schools each, 10 runes): White bans; Black bans and picks; White picks; Black bans; White picks and bans; Black picks.
+- **Alliance 3v3** (three schools each, 15 runes): the 2v2 order, then White picks, then Black picks.
+- **Alliance 4v4** (four schools each, 20 runes): White bans; Black bans and picks; White picks two; Black picks two; White picks two; Black picks.
+- **War** (all ten schools, five each, 25 runes): White picks one and its opposite goes to Black; Black picks two; White picks two; Black picks one; White picks one; Black picks one; White gets the last school.
+
+The draft screen shows every step, whose choice it is, and which schools are banned or taken. The bot drafts too: the Hard bot prefers the strongest schools, the others choose more loosely.
+
 ### Kingdom (the story campaign)
 
 Open the Kingdom from the first page. In the kingdom of Elderhaven, Chancellor Varrick Morne has shattered the Great Rune (with a hammer someone else put in his hand) and driven the ten Guardians mad. You are the king who escaped, alone.
@@ -334,5 +346,6 @@ This edition is built for one home network. To play with someone elsewhere, the 
 
 - **Phase 3 — Rune Trials (done):** 50 puzzles, 10 guardians, progress and deck codes, decks limited to discovered runes.
 - **Kingdom (done):** all ten chapters, the Dark King and Nightmare.
-- **Later:** Alliance and War modes (design only).
+- **Alliance and War (done):** school drafts for 2v2, 3v3, 4v4 and War.
+- **Later:** a game server on the internet. Its address goes in `HOME_SERVER` near the top of the lobby code in `index.html`; the first page then offers it with one tap.
 - **Phase 4 — Online play:** host the server on the internet, with real accounts and sign-in. Progress and decks then live on the server, so they follow you anywhere and can't be edited by hand. Today they are kept on each device, and the progress code is the way to move them.

@@ -258,6 +258,70 @@ public class Engine {
 
         // table rules, set by whoever opens the table
         String mode = "common"; boolean attuneOn = false;
+        Draft draft = null;   // Alliance and War tables: the players draft whole schools before the game
+        static boolean drafted(String m) { return m.equals("alliance2") || m.equals("alliance3") || m.equals("alliance4") || m.equals("war"); }
+
+        // the draft: whole schools are banned and picked in a fixed order; each school brings its five runes
+        static final class Draft {
+            final List<String[]> steps = new ArrayList<>();   // {seat "w"/"b", "ban"/"pick"}
+            int i = 0; final boolean war;
+            final List<String> bans = new ArrayList<>(), w = new ArrayList<>(), b = new ArrayList<>();
+            Draft(String mode) {
+                war = mode.equals("war");
+                String plan;
+                switch (mode) {
+                    // Alliance 2v2: White bans; Black bans and picks; White picks; Black bans; White picks and bans; Black picks
+                    case "alliance2": plan = "wB bB bP wP bB wP wB bP"; break;
+                    case "alliance3": plan = "wB bB bP wP bB wP wB bP wP bP"; break;
+                    case "alliance4": plan = "wB bB bP wP wP bP bP wP wP bP"; break;
+                    // War: all ten schools. White's first pick sends its opposite to Black; White gets the last school by default
+                    default: plan = "wP bP bP wP wP bP wP bP"; break;
+                }
+                for (String t : plan.split(" ")) steps.add(new String[]{t.substring(0, 1), t.charAt(1) == 'B' ? "ban" : "pick"});
+            }
+            boolean done() { return i >= steps.size(); }
+            boolean taken(String sc) { return bans.contains(sc) || w.contains(sc) || b.contains(sc); }
+            String apply(char who, String sc) {
+                if (done()) return "The draft is over";
+                String[] st = steps.get(i);
+                if (st[0].charAt(0) != who) return "Wait for your opponent's choice";
+                if (sc == null || !SCHOOLS.containsKey(sc)) return "Choose a school";
+                if (taken(sc)) return "That school is already taken";
+                if (st[1].equals("ban")) bans.add(sc); else (who == 'w' ? w : b).add(sc);
+                if (war && i == 0) { String o = OPPOSITE.get(sc); if (!taken(o)) b.add(o); }   // its opposite goes to Black
+                i++;
+                if (war && done()) for (String x : SCHOOLS.keySet()) if (!taken(x)) w.add(x);   // the last school goes to White
+                return null;
+            }
+            List<String> deck(char who) {
+                List<String> d = new ArrayList<>();
+                for (String sc : who == 'w' ? w : b) for (CardDef C : CARDS.values()) if (C.school().equals(sc)) d.add(C.id());
+                return d;
+            }
+            Map<String, Object> view() {
+                List<Object> st = new ArrayList<>();
+                for (String[] x : steps) st.add(om("who", x[0], "act", x[1]));
+                return om("steps", st, "i", i, "bans", bans, "w", w, "b", b, "war", war, "done", done());
+            }
+        }
+        // the bot drafts: a preference order, shuffled a little on the easier levels
+        void botDraft() {
+            while (draft != null && !draft.done() && bot != null && draft.steps.get(draft.i)[0].equals("b")) {
+                List<String> pref = new ArrayList<>(Arrays.asList("de", "ti", "vo", "bi", "pr", "sp", "bl", "tr", "si", "fo"));
+                if (!"hard".equals(bot)) { Collections.shuffle(pref); }
+                String pick = null; for (String x : pref) if (!draft.taken(x)) { pick = x; break; }
+                draft.apply('b', pick);
+                g.log(name[1] + (draft.steps.get(draft.i - 1)[1].equals("ban") ? " bans " : " picks ") + SCHOOLS.get(pick), 'b');
+            }
+            if (draft != null && draft.done()) beginDrafted();
+        }
+        void beginDrafted() {
+            Draft d = draft;
+            g = new Game(d.deck('w'), d.deck('b'), null, null);
+            g.log("The draft is over. " + name[0] + ": " + names(d.w) + ". " + name[1] + ": " + names(d.b) + (d.bans.isEmpty() ? "." : ". Banned: " + names(d.bans) + "."), ' ');
+            g.log(name[0] + " (White) against " + name[1] + " (Black)", ' ');
+        }
+        static String names(List<String> sc) { List<String> n = new ArrayList<>(); for (String x : sc) n.add(SCHOOLS.get(x)); return String.join(", ", n); }
         final List<List<String>> seatDeck = new ArrayList<>(Arrays.asList(null, null));
         final String[] seatSchool = new String[2];
 
@@ -294,7 +358,7 @@ public class Engine {
                 List<String> pool = parseDeck(p.getOrDefault("pool", ""));
                 if (pool.size() < 5 || new HashSet<>(pool).size() != pool.size() || !CARDS.keySet().containsAll(pool)) return om("error", "Not enough runes for a boss battle");
                 bossPool = pool; hidden = true; mode = "boss"; attuneOn = false;
-            } else if (fresh) { mode = "decks".equals(p.get("mode")) ? "decks" : "common"; attuneOn = "on".equals(p.get("attune")); }
+            } else if (fresh) { String m = p.getOrDefault("mode", ""); mode = "decks".equals(m) ? "decks" : drafted(m) ? m : "common"; attuneOn = !drafted(mode) && "on".equals(p.get("attune")); }
             int free = tok[0] == null ? 0 : tok[1] == null ? 1 : -1;
             if (free < 0) return om("token", "spectator-" + UUID.randomUUID(), "seat", "spectator");
             String err = loadout(free, p.get("deck"), p.get("school"));
@@ -323,6 +387,7 @@ public class Engine {
 
         String loadout(int i, String deck, String school) {
             if (mode.equals("boss")) { seatDeck.set(i, bossPool); seatSchool[i] = null; return null; }
+            if (drafted(mode)) { seatDeck.set(i, null); seatSchool[i] = null; return null; }
             if (mode.equals("decks")) {
                 List<String> d = parseDeck(deck); String e = checkDeck(d);
                 if (e != null) return "This table uses personal decks: " + e + ".";
@@ -338,6 +403,11 @@ public class Engine {
         void startGame() {
             if (battleSpec != null) pz = Kingdom.muster(battleSpec, battleArmy, battleRunes, battleDiff);
             if (pz != null) { g = pz.battle ? Kingdom.start(pz) : Adventure.build(pz); pzState = null; scheduledWin = -1; return; }
+            if (drafted(mode)) {
+                draft = new Draft(mode); g = new Game();
+                g.log((mode.equals("war") ? "War" : "Alliance") + ": draft your schools. " + name[0] + " goes first.", ' ');
+                botDraft(); scheduledWin = -1; return;
+            }
             g = new Game(seatDeck.get(0), seatDeck.get(1), seatSchool[0], seatSchool[1]);
             g.log(name[0] + " (White) against " + name[1] + " (Black)", ' ');
             scheduledWin = -1;
@@ -359,6 +429,13 @@ public class Engine {
                 scheduledWin = -1; maybeBot(); return null;
             }
             if (tok[0] == null || tok[1] == null) return "Waiting for a second player to join";
+            if (draft != null && !draft.done()) {
+                if (!type.equals("draft")) return "Draft your schools first";
+                char who = hotseat ? draft.steps.get(draft.i)[0].charAt(0) : Game.col(s);
+                String e = draft.apply(who, p.get("school"));
+                if (e == null) { String[] st = draft.steps.get(draft.i - 1); g.log(name[Game.ix(who)] + (st[1].equals("ban") ? " bans " : " picks ") + SCHOOLS.get(p.get("school")) + (draft.war && draft.i == 1 ? " (" + SCHOOLS.get(OPPOSITE.get(p.get("school"))) + " goes to " + name[1] + ")" : ""), who); botDraft(); }
+                return e;
+            }
             String err;
             try { err = g.act(Game.col(s), type, p); }
             catch (RuntimeException e) { err = "Invalid request"; System.err.println("Rejected action: " + e); }
@@ -399,7 +476,7 @@ public class Engine {
 
         // let the bot take its next action after a short pause
         void maybeBot() {
-            if (bot == null || botBusy || tok[0] == null || g.over != null) return;
+            if (bot == null || botBusy || tok[0] == null || g.over != null || (draft != null && !draft.done())) return;
             boolean need = g.pickCards != null ? g.pickBy == 'b' : g.winOpen ? Game.opp(g.turn) == 'b' : g.escaping != 0 ? g.escaping == 'b' : g.turn == 'b';
             if (!need) return;
             botBusy = true;
@@ -443,6 +520,7 @@ public class Engine {
             v.put("bot", bot);
             v.put("hotseat", hotseat);
             v.put("mode", mode); v.put("attuneOn", attuneOn);
+            if (draft != null && !draft.done()) v.put("draft", draft.view());
             if (pz != null) {
                 Map<String, Object> z = new LinkedHashMap<>(pz.info()); z.put("state", pzState); z.put("turn", Math.max(1, g.pzTurns));
                 if (pz.battle) { z.put("lost", Kingdom.lost(g, pz)); z.put("level", bot); }
