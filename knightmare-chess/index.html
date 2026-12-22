@@ -503,11 +503,8 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
       <div class="stats" id="aStats"></div>
     </div>
     <div class="schools" id="aMap"></div>
+    <div id="aBackup"></div>
     <section class="panel codes">
-      <h2 class="lh" style="font-size:20px">Move your progress</h2>
-      <p class="muted" style="margin:0">Progress is saved on this device. To carry it to another phone or computer, copy this code there and restore it.</p>
-      <div class="row"><input id="pCode" readonly aria-label="Your progress code"><button class="btn" type="button" data-adv="copy">Copy</button></div>
-      <div class="row"><input id="pIn" autocomplete="off" placeholder="Paste a progress code" aria-label="Progress code to restore"><button class="btn" type="button" data-adv="restore">Restore</button></div>
       <div class="row"><button class="btn" type="button" data-adv="all" id="pAll">Unlock everything (for testing)</button><button class="btn" type="button" data-adv="reset" id="pReset">Start over</button></div>
     </section>
   </div>
@@ -782,6 +779,31 @@ function progressCode(p){let b=0n;for(const[id,st]of Object.entries(p.solved))b|
 function parseProgressCode(t){const c=clean(t);if(c.length!==24||c[0]!=='P')return null;const body=c.slice(1,23);if(chk(body)!==c[23])return null;const b=dec(body);if(b==null)return null;
   const p={v:1,solved:{},boss:{}};for(let i=0;i<50;i++){const st=Number((b>>BigInt(2*i))&3n);if(st)p.solved[rid(i)]=st}PATH.forEach((s,j)=>{if((b>>BigInt(100+j))&1n)p.boss[s]=1});return p}
 
+/* a full backup: Rune Trials, practice stars and the Kingdom (chapters won, and on which difficulty) */
+const KDIFF=['','easy','medium','hard'];
+function backupCode(){const p=prog(),k=kload();let b=0n;
+  for(const[id,st]of Object.entries(p.solved))b|=BigInt(Math.min(3,st))<<BigInt(2*rix(id));PATH.forEach((s,j)=>{if(p.boss[s])b|=1n<<BigInt(100+j)});
+  KD.forEach((c,i)=>{const d=KDIFF.indexOf(k.won[c.id]||'');if(d>0)b|=BigInt(d)<<BigInt(110+2*i)});if(k.prologue)b|=1n<<134n;
+  for(const[id,st]of Object.entries(p.practice||{})){const m=/^C(\d\d)-([123])$/.exec(id);if(m&&st)b|=BigInt(Math.min(3,st))<<BigInt(140+2*((+m[1]-1)*3+(+m[2]-1)))}
+  const body=enc(b,88);return 'B-'+grp(body+chk(body))}
+function parseBackupCode(t){const c=clean(t);if(c.length!==90||c[0]!=='B')return null;const body=c.slice(1,89);if(chk(body)!==c[89])return null;const b=dec(body);if(b==null)return null;
+  const o={solved:{},boss:{},practice:{},won:{},prologue:!!((b>>134n)&1n)};
+  for(let i=0;i<50;i++){const st=Number((b>>BigInt(2*i))&3n);if(st)o.solved[rid(i)]=st}PATH.forEach((s,j)=>{if((b>>BigInt(100+j))&1n)o.boss[s]=1});
+  KD.forEach((c,i)=>{const d=Number((b>>BigInt(110+2*i))&3n);if(d)o.won[c.id]=KDIFF[d]});
+  for(let i=0;i<150;i++){const st=Number((b>>BigInt(140+2*i))&3n);if(st)o.practice[rid(Math.floor(i/3))+'-'+(i%3+1)]=st}return o}
+// restore merges: nothing you already have is lost, and a chapter keeps its hardest win
+function restoreCode(t){const o=parseBackupCode(t)||parseProgressCode(t);if(!o)return false;const p=prog();
+  for(const[id,st]of Object.entries(o.solved))p.solved[id]=Math.max(p.solved[id]||0,st);for(const s of Object.keys(o.boss))p.boss[s]=1;
+  for(const[id,st]of Object.entries(o.practice||{}))p.practice[id]=Math.max(p.practice[id]||0,st);saveProg(p);
+  if(o.won){const k=kload();for(const[id,d]of Object.entries(o.won))if(KDIFF.indexOf(d)>KDIFF.indexOf(k.won[id]||''))k.won[id]=d;if(o.prologue)k.prologue=true;ksave(k)}return true}
+const backupPanel=()=>`<section class="panel codes"><h2 class="lh" style="font-size:20px">Back up your progress</h2>
+  <p class="muted" style="margin:0">Your progress is saved on this device only, and uninstalling the app deletes it. This code holds your Rune Trials, practice stars and every Kingdom chapter you have won. Keep a copy somewhere safe, and paste it here on a new device or after reinstalling.</p>
+  <div class="row"><input readonly data-bkcode aria-label="Your backup code" value="${backupCode()}"><button class="btn" type="button" data-bk="copy">Copy</button></div>
+  <div class="row"><input autocomplete="off" data-bkin placeholder="Paste a backup code" aria-label="Backup code to restore"><button class="btn" type="button" data-bk="restore">Restore</button></div></section>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;const box=b.closest('section');
+  if(b.dataset.bk==='copy'){const t=box.querySelector('[data-bkcode]').value;try{navigator.clipboard.writeText(t).then(()=>toast('Backup code copied'),()=>toast('Select the code and copy it'))}catch(_){toast('Select the code and copy it')}}
+  if(b.dataset.bk==='restore'){if(!restoreCode(box.querySelector('[data-bkin]').value)){toast('That is not a valid backup code');return}toast('Progress restored');if(!$('kingdomView').hidden)kRender();else if(!$('advView').hidden)advRender()}});
+
 /* ---------- adventure ---------- */
 let ADV=null,PZ=null,BOSS=null,armAdv='';
 function prog(){try{const p=JSON.parse(load('rc-progress')||'null');if(p&&p.v===1){p.solved=p.solved||{};p.boss=p.boss||{};p.practice=p.practice||{};return p}}catch(_){}return{v:1,solved:{},boss:{},practice:{}}}
@@ -819,7 +841,7 @@ function advRender(){
       return sv&&PRAC(z.id).length?`<div class="nwrap">${node}<div class="prac">${pracRow(z.id,'data-pz')}</div></div>`:node}).join('');
     const boss=`<button class="node boss ${bd?'done':bo?'open':'locked'}" data-boss="${s}"${bd||bo?'':' aria-disabled="true"'}><b>Guardian</b><small>${bd?'Defeated · play again':bo?'Beat the '+esc(ADV.boss[s])+' bot with the runes you know':'Solve all five puzzles first'}</small></button>`;
     return `<section class="school ${open?'':'locked'}" style="--c:${k.c}"><h3>${glyph(s,30)}${k.n}<small>${open?done+'/5 runes'+(bd?' · mastered':''):'Opens when the previous guardian falls'}</small></h3><div class="nodes">${nodes}${boss}</div></section>`}).join('');
-  $('pCode').value=progressCode(p);
+  $('aBackup').innerHTML=backupPanel();
   $('pAll').textContent=armAdv==='all'?'Click again to unlock all 50 runes':'Unlock everything (for testing)';
   $('pReset').textContent=armAdv==='reset'?'Click again to erase your progress':'Start over';
 }
@@ -852,9 +874,6 @@ document.addEventListener('click',e=>{
   if(a==='retry'){if(PZ&&V&&V.puzzle&&V.puzzle.state!=='won')PZ.fails++;if(PZ)PZ.done=false;act('new');return}
   if(a==='hint'){PZ.hint=PZ.showHint=true;render();return}
   if(a==='map'){leaveGame();openAdventure();return}
-  if(a==='copy'){const t=$('pCode').value;try{navigator.clipboard.writeText(t).then(()=>toast('Progress code copied'),()=>toast('Select the code and copy it'))}catch(_){toast('Select the code and copy it')}$('pCode').select();return}
-  if(a==='restore'){const np=parseProgressCode($('pIn').value);if(!np){toast('That is not a valid progress code');return}const p=prog();
-    for(const[id,st]of Object.entries(np.solved))p.solved[id]=Math.max(p.solved[id]||0,st);for(const k of Object.keys(np.boss))p.boss[k]=1;saveProg(p);$('pIn').value='';toast('Progress restored');advRender();return}
   if(a==='all'||a==='reset'){if(armAdv!==a){armAdv=a;advRender();setTimeout(()=>{armAdv='';if(!$('advView').hidden)advRender()},3000);return}armAdv='';
     if(a==='all'){const p=prog();for(const z of ADV.puzzles)p.solved[z.id]=p.solved[z.id]||1;for(const s of ADV.path)p.boss[s]=1;saveProg(p);toast('Every rune is unlocked')}
     else{saveProg({v:1,solved:{},boss:{}});toast('Progress erased')}
@@ -2633,7 +2652,7 @@ function kRender(){
       else if(c.lessons)body=`<p>${esc(c.teaser)}</p>${won?'<p class="muted">Completed.</p>':''}<div class="acts"><button class="btn pri" data-k="begin" data-ch="${c.id}" data-diff="easy">${won?'Take the lessons again':'Start the lessons'}</button></div>`;
       else body=`<p>${esc(c.teaser)}</p>${won?`<p class="muted">Completed on ${won}.</p>${CINE[c.id]?`<button class="btn" data-k="cine" data-ch="${c.id}">Watch the ending</button>`:''}`:''}<p class="muted" style="margin-top:8px">Choose a difficulty:</p>
         <div class="diffs">${[['easy','Easy','Captured pieces return after each battle.'],['medium','Medium','Captured pieces are injured: they sit out the next battle, or heal at an inn.'],['hard','Hard','Captured pieces are lost for good. Stronger bots.']].map(([d,n,t])=>`<button class="diff" data-k="begin" data-ch="${c.id}" data-diff="${d}"><b>${n}</b><small>${t}</small></button>`).join('')}</div>`;
-      return `<section class="chap ${open&&c.ready?'':'locked'}" style="--c:${s.c}"><h3>${glyph(c.id,34)}<span><small>Chapter ${i} · ${c.lessons?'For beginners':s.n}${c.against?' · against '+(SCH[c.against]||{n:''}).n:''}</small>${esc(c.title)}</span>${won?'<em>✓</em>':''}</h3>${body}</section>`}).join('')}</div>`;
+      return `<section class="chap ${open&&c.ready?'':'locked'}" style="--c:${s.c}"><h3>${glyph(c.id,34)}<span><small>Chapter ${i} · ${c.lessons?'For beginners':s.n}${c.against?' · against '+(SCH[c.against]||{n:''}).n:''}</small>${esc(c.title)}</span>${won?'<em>✓</em>':''}</h3>${body}</section>`}).join('')}</div>${backupPanel()}`;
 }
 function kMapView(k){
   const c=chapterOf(KV.ch),st=k.ch[c.id],s=SCH[c.id]||XSCH[c.id],b=$('kBody');
