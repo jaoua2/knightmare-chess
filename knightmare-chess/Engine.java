@@ -3311,7 +3311,7 @@ public class Engine {
                 case "C07": return own(me, q) && typ(q, "brq") && helps("C07", q, me);
                 case "C09": return own(me, q) && mirrorMove(me, q) != null;
                 case "C11": return own(me, q) && !typ(q, "k");
-                case "C12": return own(me, q) && (step == 0 || (q != pk.get(0) && swapSafe(me, pk.get(0), q)));
+                case "C12": return own(me, q) && (step == 0 || (q != pk.get(0) && (e || swapSafe(me, pk.get(0), q))));   // empowered, your move follows: it may pass through check if that move gets out
                 case "C17": {
                     if (step == 0) return own(me, q) && !typ(q, "k");
                     int a = pk.get(0);
