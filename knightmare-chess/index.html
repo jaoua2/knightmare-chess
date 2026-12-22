@@ -795,7 +795,7 @@ function parseBackupCode(t){const c=clean(t);if(c.length!==90||c[0]!=='B')return
 function restoreCode(t){const o=parseBackupCode(t)||parseProgressCode(t);if(!o)return false;const p=prog();
   for(const[id,st]of Object.entries(o.solved))p.solved[id]=Math.max(p.solved[id]||0,st);for(const s of Object.keys(o.boss))p.boss[s]=1;
   for(const[id,st]of Object.entries(o.practice||{}))p.practice[id]=Math.max(p.practice[id]||0,st);saveProg(p);
-  if(o.won){const k=kload();for(const[id,d]of Object.entries(o.won))if(KDIFF.indexOf(d)>KDIFF.indexOf(k.won[id]||''))k.won[id]=d;if(o.prologue)k.prologue=true;ksave(k)}return true}
+  if(o.won){const k=kload();for(const[id,d]of Object.entries(o.won))if(KDIFF.indexOf(d)>KDIFF.indexOf(k.won[id]||''))k.won[id]=d;if(o.prologue)k.prologue=true;rebuildWon(k);k.mig1=1;ksave(k)}return true}
 const backupPanel=()=>`<section class="panel codes"><h2 class="lh" style="font-size:20px">Back up your progress</h2>
   <p class="muted" style="margin:0">Your progress is saved on this device only, and uninstalling the app deletes it. This code holds your Rune Trials, practice stars and every Kingdom chapter you have won. Keep a copy somewhere safe, and paste it here on a new device or after reinstalling.</p>
   <div class="row"><input readonly data-bkcode aria-label="Your backup code" value="${backupCode()}"><button class="btn" type="button" data-bk="copy">Copy</button></div>
@@ -2634,7 +2634,7 @@ function playCine(id,done){
   C.run(X).then(()=>{if(stopped)return;const r=$('crune');r.innerHTML=`<span style="color:var(--gold)">${esc(C.free)}</span>`;r.classList.remove('in');void r.offsetWidth;r.classList.add('in','stay');$('ccap').classList.remove('in');const b=$('cSkip');b.textContent='Continue';b.classList.add('pri');b.focus()});
 }
 
-function kload(){try{const k=JSON.parse(load('rc-kingdom')||'null');if(k&&k.v===1){k.ch=k.ch||{};k.won=k.won||{};return k}}catch(_){}return{v:1,prologue:false,ch:{},won:{}}}
+function kload(){try{const k=JSON.parse(load('rc-kingdom')||'null');if(k&&k.v===1){k.ch=k.ch||{};k.won=k.won||{};if(!k.mig1){rebuildWon(k);k.mig1=1;ksave(k)}return k}}catch(_){}return{v:1,prologue:false,ch:{},won:{},mig1:1}}
 function ksave(k){store('rc-kingdom',JSON.stringify(k))}
 let KV={view:'chapters',ch:null,sel:null},KB=null,karm='';
 const chapterOf=id=>KD.find(c=>c.id===id);
@@ -2790,6 +2790,11 @@ addEventListener('keydown',e=>{if(SC&&(e.key==='Escape')){$('scene').hidden=true
 // Medium pays a little extra for the inn, Hard a little extra to replace some losses.
 const GOLD_SCALE={easy:1,medium:1.1,hard:1.25};
 const goldFor=(st,g)=>Math.round(g*(GOLD_SCALE[st.diff]||1)/5)*5;
+function finishedChapter(c,diff){const st={diff,done:{},army:{},injured:{},gold:0,runes:[],at:c.nodes[c.nodes.length-1].id,choices:{},rebuilt:1};
+  for(const n of c.nodes){st.done[n.id]=1;if(n.pz&&!st.runes.includes(n.pz))st.runes.push(n.pz);const r=n.reward;if(r){if(r.gold)st.gold+=goldFor(st,r.gold);for(const[t,v]of Object.entries(r.army||{}))st.army[t]=(st.army[t]||0)+v}}
+  return st}
+// chapters won by a restored code get their map back, as if they had been played through
+function rebuildWon(k){for(const c of KD)if(c.ready&&!c.lessons&&k.won[c.id]&&!k.ch[c.id])k.ch[c.id]=finishedChapter(c,k.won[c.id]);return k}
 function finishNode(chId,nid){
   const k=kload(),st=k.ch[chId],c=chapterOf(chId),n=nodeOf(c,nid);
   if(!st||st.done[nid])return;
