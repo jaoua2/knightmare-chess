@@ -1301,9 +1301,9 @@ public class Engine {
 
             // ---- Fortune (Chapter 5) ----
             X("C39", 1).t("Two From the Top").goal("mate", 2).board("Kc2 Ra3 Pc4 kh8 ph7").deck("C14", "C06", "C31")
-                .say("Windfall draws 2 runes after your move. Your deck holds Void Field, then Illusion, then Ward.", "Put your rook on the seventh rank first. Next turn, a pawn that moves like a queen finishes it.");
+                .say("Windfall draws 2 runes before your move. Your deck holds Void Field, then Illusion, then Ward.", "Draw, then put your rook on the seventh rank. Next turn, a pawn that moves like a queen finishes it.");
             X("C39", 2).t("Over the Crowd").goal("mate", 2).board("Kg2 Rh1 Rg1 Pe3 kb8").deck("C31", "C07", "C14")
-                .say("Your deck holds Ward, then Phase Shift, then Void Field. Your own king stands in front of your rook.", "Rook to h7 now, and draw. Next turn the other rook jumps over your king.");
+                .say("Your deck holds Ward, then Phase Shift, then Void Field. Your own king stands in front of your rook.", "Draw, then rook to h7. Next turn the other rook jumps over your king.");
             X("C39", 3).t("Deep Pockets").goal("mate", 2).board("Kh1 Rf5 Rc6 ka8").deck("C31", "C14", "C35", "C01").attune("fo")
                 .say("You are attuned to Fortune here: an empowered Windfall draws 3 runes, not 2. The one you need is fourth in your deck: Warp Step.", "Three from Windfall, one from your next draw. A rook that moves like a knight can still land on the back rank.");
             X("C40", 1).t("Fold and Redeal").goal("mate", 2).board("Kf2 Rd4 Pa3 ka8").hand("C40", "C31").deck("C14", "C06", "C32")
@@ -1311,7 +1311,7 @@ public class Engine {
             X("C40", 2).t("All In").goal("mate", 2).board("Kb1 Rb7 Nc2 Pf6 kc8").hand("C40", "C31", "C32").deck("C35", "C14", "C01", "C31")
                 .say("Your hand holds Gamble and two runes that won't help. Your deck holds Oracle, Void Field, then Warp Step.", "Throw away two runes, draw three. Then a pawn that jumps like a knight reaches the back rank.");
             X("C40", 3).t("Double or Nothing").goal("mate", 2).board("Kf2 Rb6 Ba7 Ra1 ke8").hand("C40", "C31").deck("C14", "C35", "C36", "C07").attune("fo")
-                .say("Empowered, Gamble draws that many runes plus two. The rune you need, Phase Shift, is fourth in your deck.", "Give check on the seventh rank, and gamble. Next turn your rook jumps over your own bishop.");
+                .say("Empowered, Gamble draws that many runes plus two. The rune you need, Phase Shift, is fourth in your deck.", "Gamble, then give check on the seventh rank. Next turn your rook jumps over your own bishop.");
             X("C41", 1).t("The Harbour Toll").goal("mate", 2).board("Kd2 Rc4 Pa6 kg8 pc7").deck("C31", "C06", "C14")
                 .say("Tithe: this turn, draw a rune whenever you capture. Your deck holds Ward, then Illusion. Without Tithe you only draw the Ward in time.", "Take the pawn and draw. Then the a-pawn moves like a queen.");
             X("C41", 2).t("Pay As You Go").goal("mate", 2).board("Kd1 Rg5 Rg3 kh8 pg7 ph6").deck("C31", "C07", "C14")
@@ -1325,11 +1325,11 @@ public class Engine {
             X("C15", 3).t("The Bishop's Debt").goal("mate", 2).board("Kf1 Pe6 Ba6 Bh2 ka8 pa7 pb7 pb6").deck("C31", "C14", "C01", "C32").attune("fo")
                 .say("You are attuned to Fortune: an empowered Knight's Debt also pays out when you lose a bishop. You have no knight this time.", "The same trap as before, with a bishop as the bait.");
             X("C42", 1).t("Second Chances").goal("mate", 2).board("Kf1 Rd4 Rh5 kb8 ba4").deck("C31", "C14").discard("C05")
-                .say("Scavenge takes the top rune of your discard pile back into your hand. Double Time lies there.", "Rook to the seventh now. Next turn, two moves in one.");
+                .say("Scavenge takes the top rune of your discard pile back into your hand before you move. Double Time lies there.", "Take it back, then rook to the seventh. Next turn, two moves in one.");
             X("C42", 2).t("Beachcombing").goal("mate", 2).board("Ka1 Re5 Rb7 kc8").deck("C31", "C14").discard("C14", "C01")
-                .say("Warp Step is on top of your discard pile.", "Rook to e7, and take it back. A rook that jumps like a knight still reaches the back rank.");
+                .say("Warp Step is on top of your discard pile.", "Take it back, then rook to e7. A rook that jumps like a knight still reaches the back rank.");
             X("C42", 3).t("Dig Deeper").goal("mate", 2).board("Kc1 Rb1 Rb7 Rf2 ke8 pd7 pd6").deck("C31", "C14").discard("C07", "C35").attune("fo")
-                .say("You are attuned to Fortune: an empowered Scavenge takes the top two runes. Oracle is on top; Phase Shift is just under it.", "Check from b8, and dig two deep. Then the other rook jumps along the first rank.");
+                .say("You are attuned to Fortune: an empowered Scavenge takes the top two runes. Oracle is on top; Phase Shift is just under it.", "Dig two deep, then check from b8. Then the other rook jumps along the first rank.");
         }
         static void define() {
             // ===== Destruction =====
@@ -1482,11 +1482,11 @@ public class Engine {
             // ===== Fortune =====
             P("C39").t("Windfall").goal("mate", 2)
                 .board("Ke1 Pb2 Bc4 Ph6 kh8 ph7 pa7").deck("C31", "C06", "C14")
-                .say("Windfall: after your move, draw 2 runes. The rune you need is the second one down.",
+                .say("Windfall: before your move, draw 2 runes. The rune you need is the second one down.",
                      "Draw now, strike next turn.");
             P("C40").t("Roll the Dice").goal("mate", 2)
                 .board("Ke1 Pb2 Bc4 Ph6 kh8 ph7 pa7").hand("C40", "C31", "C14").deck("C23", "C32", "C06", "C35")
-                .say("Gamble: after your move, discard your hand and draw that many runes plus one. The rune you need is third in the deck.",
+                .say("Gamble: before your move, discard your hand and draw that many runes plus one. The rune you need is third in the deck.",
                      "Your hand is useless. Trade it in.");
             P("C41").t("Tithe").goal("mate", 2)
                 .board("Ke1 Pb2 Be6 Ph6 Ne3 kh8 ph7 pa7 pd5").deck("C31", "C06", "C14")
@@ -1494,7 +1494,7 @@ public class Engine {
                      "Capture something this turn.");
             P("C42").t("Scavenger").goal("mate", 2)
                 .board("Ke1 Pb2 Bc4 Ph6 kh8 ph7 pa7").deck("C31", "C14").discard("C06")
-                .say("Scavenge: after your move, take the top rune of your discard pile into your hand. An Illusion lies there.",
+                .say("Scavenge: before your move, take the top rune of your discard pile into your hand. An Illusion lies there.",
                      "What you threw away can still win.");
             P("C15").t("A Knight's Debt").goal("mate", 2)
                 .board("Ke1 Na4 Pa6 Pb2 Bd5 Ph6 kh8 ph7 pa7").deck("C31", "C06", "C14")
@@ -2209,16 +2209,16 @@ public class Engine {
         card("C15", "fo", "common", "Knight's Debt", "you", "before", "Permanent",
             "Whenever one of your knights is lost, draw 2 cards.",
             "Whenever one of your knights or bishops is lost, draw 2 cards.");
-        card("C39", "fo", "common", "Windfall", "you", "after", "Instant",
+        card("C39", "fo", "common", "Windfall", "you", "before", "Instant",
             "Draw 2 cards.",
             "Draw 3 cards.");
-        card("C40", "fo", "common", "Gamble", "you", "after", "Instant",
+        card("C40", "fo", "common", "Gamble", "you", "before", "Instant",
             "Discard your hand, then draw that many cards plus one.",
             "Discard your hand, then draw that many cards plus two.");
         card("C41", "fo", "common", "Tithe", "you", "before", "This turn",
             "This turn, draw a card whenever you capture.",
             "This turn, draw two cards whenever you capture.");
-        card("C42", "fo", "rare", "Scavenge", "you", "after", "Instant",
+        card("C42", "fo", "rare", "Scavenge", "you", "before", "Instant",
             "Take the top card of the discard pile into your hand.",
             "Take the top two cards of the discard pile into your hand.");
         // ---- Void ----
