@@ -3717,14 +3717,14 @@ function kRender(){
   b.innerHTML=`<div class="bhead"><div><h2 class="lh">The Kingdom of Elderhaven</h2>
     <p class="muted" style="margin:4px 0 0;max-width:660px">A story campaign. Each chapter is one school of runes: you start it as a lone king, gather an army and gold, learn the school's runes at its shrines, and free its Guardian.</p></div>
     <button class="btn" data-k="prologue">Read the prologue</button></div>
-    <div class="chapters">${KD.map((c,i)=>FORBIDDEN.includes(c.id)?'':chapCard(k,c,i)).join('')}</div>${epilogueHTML(k)}${k.dk?'':`<div class="chapters" style="margin-top:14px">${KD.map((c,i)=>FORBIDDEN.includes(c.id)?chapCard(k,c,i):'').join('')}</div>`}${backupPanel()}`;
+    <div class="chapters">${KD.map((c,i)=>FORBIDDEN.includes(c.id)?'':chapCard(k,c,i)).join('')}</div>${epilogueHTML(k)}${backupPanel()}`;
 }
 const FORBIDDEN=['dm','nc'];
 function chapCard(k,c,i){
       const s=SCH[c.id]||XSCH[c.id],st=k.ch[c.id],open=kOpen(k,i),won=k.won[c.id];
       let body;
       if(!c.ready)body=`<p class="muted">${esc(c.teaser)}</p><p class="tagline">Coming soon</p>`;
-      else if(!open)body=`<p class="muted">${c.id==='dm'?'Sealed for a thousand years. Win every chapter on Hard, then defeat the Dark King, to break the seal.':c.id==='nc'?'Sealed. Defeat Queen Marisande first.':'Free the previous Guardian to open this chapter.'}</p>`;
+      else if(!open)body=`<p class="muted">${c.id==='dm'?'Sealed. Defeat the Dark King to break the seal.':c.id==='nc'?'Sealed. Defeat Queen Marisande first.':'Free the previous Guardian to open this chapter.'}</p>`;
       else if(st)body=`<p>${esc(c.teaser)}</p><p class="muted">${c.lessons?'':st.diff[0].toUpperCase()+st.diff.slice(1)+' · '}${Object.keys(st.done).length}/${c.nodes.length} ${c.lessons?'lessons':'places · '+st.gold+' gold'}${won?' · completed':''}</p>
         <div class="acts"><button class="btn pri" data-k="map" data-ch="${c.id}">Continue</button>${won&&CINE[c.id]?`<button class="btn" data-k="cine" data-ch="${c.id}">Watch the ending</button>`:''}<button class="btn" data-k="restart" data-ch="${c.id}">${karm==='restart-'+c.id?'Click again to restart':'Restart chapter'}</button></div>`;
       else if(c.lessons)body=`<p>${esc(c.teaser)}</p>${won?'<p class="muted">Completed.</p>':''}<div class="acts"><button class="btn pri" data-k="begin" data-ch="${c.id}" data-diff="easy">${won?'Take the lessons again':'Start the lessons'}</button></div>`;
