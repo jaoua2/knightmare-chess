@@ -245,6 +245,8 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 .kmap path.road.walked{stroke:var(--c);stroke-opacity:.8;stroke-dasharray:none}
 .kmap path.fold{fill:none;stroke:var(--c);stroke-width:.6;stroke-dasharray:.6 1.6;stroke-linecap:round;opacity:.75;animation:foldmv 3s linear infinite}
 @keyframes foldmv{to{stroke-dashoffset:-11}}
+.kmap path.fold.water{stroke:#6ac8ff;stroke-width:.8;stroke-dasharray:2.4 1.2;opacity:.85}
+.kmap path.fold.mirror{stroke:#e8e0ff;stroke-dasharray:.4 .9;opacity:.9}
 @media(prefers-reduced-motion:reduce){.kmap path.fold{animation:none}}
 .kmap .terr{pointer-events:none}
 .kn{cursor:pointer;outline:none}
@@ -1423,11 +1425,17 @@ const KD=[
      ['narr',"Across the desert the roads unfold, with a sound like a sheet being shaken out. Somewhere, a caravan reaches Ninefold Oasis for the first time in a month, and the camels complain loudly."],
      ['oru',"Take my sigil, Majesty. And if you ever get lost, which you will, ask somebody the way. That's the whole trick of it."]]}
   ]},
- {id:'tr',title:'The Masquerade of Lys',ready:true,
+ {id:'tr',title:'The Masquerade of Lys',ready:true,curvy:true,
   teaser:"In Lys the carnival never ends, and since the eclipse nobody can take off their mask. Seraphine, the Mirror Duchess, Guardian of Transformation, rules a city where nobody is who they seem. Win back the five runes of Transformation and find her real face.",
   done:[['wren',"Three Guardians. And for the first time since we arrived, I'm fairly sure everyone in this city is who they say they are."],['seraphine',"Majesty. East of here, in the Clockwork Abbey, Brother Hours keeps the same day turning, over and over. The Time runes are his now."],['king',"Then we go to the Abbey."],['seraphine',"Go as yourself. It's harder than any mask, I've found. But it's the only face that works."]],
+  terrain:`<path d="M-2 48 C14 40 22 62 36 56 S56 40 66 54 S84 70 104 40" fill="none" stroke="#3a7ab0" stroke-width="7" opacity=".22" stroke-linecap="round"/>
+   <path d="M-2 48 C14 40 22 62 36 56 S56 40 66 54 S84 70 104 40" fill="none" stroke="#8ad0ff" stroke-width=".5" stroke-dasharray="3 2" opacity=".35"/>
+   <ellipse cx="2" cy="48" rx="8" ry="22" fill="#3a7ab0" opacity=".18"/>
+   <ellipse cx="94" cy="34" rx="7" ry="9" fill="none" stroke="#8ad0ff" stroke-width=".6" opacity=".35"/>
+   <g fill="#b98cff" opacity=".1"><rect x="10" y="12" width="8" height="6"/><rect x="40" y="14" width="10" height="7"/><rect x="62" y="16" width="7" height="5"/><rect x="24" y="78" width="9" height="6"/><rect x="58" y="80" width="10" height="5"/><rect x="80" y="64" width="6" height="7"/></g>
+   <g stroke="#e8d8ff" stroke-width=".7" opacity=".35"><path d="M32 52 L37 58"/><path d="M61 48 L64 55"/><path d="M87 46 L90 52"/></g>`,
   nodes:[
-   {id:'lagoon',x:4,y:58,short:'The Lagoon',kind:'story',name:'The Lagoon of Lys',links:['gondola'],
+   {id:'lagoon',x:5,y:48,short:'The Lagoon',kind:'story',name:'The Lagoon of Lys',links:['gondola'],
     blurb:"A city of canals and bridges, where the carnival never stops.",
     intro:[
      ['narr',"Lys rises out of the lagoon in pink and gold, every window lit, every bridge hung with lanterns. Music drifts across the water. It is four in the afternoon."],
@@ -1436,39 +1444,61 @@ const KD=[
      ['king',"And now?"],
      ['wren',"Now nobody can take their mask off. Look at the water, Majesty. Look at our reflections."],
      ['narr',"In the canal, a stranger in a crown looks back at you. Beside him, a stranger in Wren's coat."]]},
-   {id:'gondola',x:16,y:40,short:'The Gondolier',kind:'story',name:'The Gondolier',links:['hall','bridge','canal'],
-    blurb:"A gondolier who still remembers his own name, mostly.",reward:{gold:20,army:{p:3}},
+   {id:'gondola',x:16,y:70,short:'The Gondolier',kind:'story',name:'The Gondolier',folds:[{to:'inn',kind:'water',bend:-.2}],links:['stall','canal'],
+    blurb:"A gondolier who still remembers his own name, mostly.",reward:{gold:20,army:{p:2}},
     intro:[
      ['lio',"Need a boat? Everyone needs a boat in Lys. I'm Lio. I think. I wrote it on my oar, just in case."],
      ['lio',"Since the eclipse, the masks won't come off, and the longer you wear one the more you become it. My brother wore a lion mask to the carnival. Now he roars at customers."],
      ['king',"We're going to the Duchess."],
-     ['lio',"Then you'll want friends who remember who they are. Take my cousins: three gondoliers, very strong arms, terrible singers. And twenty gold for the toll bridges."],
-     ['narr',"Three gondoliers join your army as pawns, with 20 gold."],
-     ['wren',"There's a Transformation shrine in the old Hall of Masks. A duellist holds the bridge to the south. And Lio says smugglers have taken the drowned market."]]},
-   {id:'hall',x:28,y:16,short:'Hall of Masks',kind:'shrine',pz:'C06',name:'The Hall of Masks',links:['coralie'],
+     ['lio',"Then you'll want friends who remember who they are. Take two of my cousins: very strong arms, terrible singers. And twenty gold for the toll bridges."],
+     ['narr',"Two gondoliers join your army as pawns, with 20 gold."],
+     ['lio',"And whenever you like, my gondola will run you down the Grand Canal to the Sleeping Gondola, the floating inn. Faster than any bridge."],
+     ['wren',"Nobody crosses the Grand Canal without a mask, Lio says. There's a mask stall up the steps. And smugglers have taken the drowned market, with Lio's own boat."]]},
+   {id:'canal',x:5,y:84,short:'Canal Market',kind:'battle',battle:'tr-canal',side:true,name:'The Drowned Market',links:[],
+    blurb:"An optional mission: smugglers in the flooded market.",reward:{gold:20,army:{r:1}},
+    intro:[['lio',"The drowned market. Half the stalls are under water, and smugglers have taken the rest. They've got my boat, the Swan, moored on the far side. Get her out past them to the open canal, and she's yours to command."]],
+    outro:[['narr',"The Swan slides out of the drowned market and into the open canal, her lantern swinging. The smugglers watch from the rooftops, soaking wet."],['lio',"She's yours, Majesty. Armoured hull, iron prow, and she'll ram anything that floats. And the smugglers left 20 gold in a jar. Finders keepers is an old Lys law. I think."],['narr',"The Swan joins your army as a rook, with 20 gold."]]},
+   {id:'stall',x:20,y:28,short:'The Mask Stall',kind:'event',name:'The Mask Stall',links:['hall','bridge'],
+    blurb:"A stall at the top of the steps, selling the only thing anyone in Lys still buys.",
+    intro:[
+     ['narr',"At the top of the water-steps a stall is hung with masks, and an old man in a plain paper mask sells them for a copper each. Nobody crosses the Grand Canal without one: the bridge guards won't allow it."],
+     ['wren',"Majesty, if we wear one, we have to choose carefully. In Lys, a mask chooses which doors open for you."],
+     {choice:[
+      {t:"The Fox mask, the mask of the city's thieves",reveal:'cellar',say:[['narr',"You tie on the fox mask. At once a girl in a rat mask brushes past you and whispers: the Rat King's cellar, under the theatre. Bring a big stick."],['wren',"A hidden door. I'll mark it on the map."]]},
+      {t:"The Owl mask, the mask of the palace scholars",reveal:'mirrorpass',say:[['narr',"You tie on the owl mask. In its painted eyes you see, for a moment, the hidden ways of the palace: a passage behind the Gallery of Mirrors that comes out in the Duchess's glasshouse."],['wren',"A secret passage. That could save us a long walk."]]}]},
+     ['narr',"You take the mask off again as soon as you're past the guards. It comes away easily. Masks only stick to people who want to hide."]]},
+   {id:'hall',x:30,y:10,short:'Hall of Masks',kind:'shrine',pz:'C06',name:'The Hall of Masks',links:[],
     blurb:"A hall hung with a thousand masks, all of them watching.",
     intro:[['wren',"Illusion. The carnival rune, the one that made a beggar into a duke for a night. Here it makes a pawn into a queen, for one turn."]],
     outro:[['wren',"Illusion is yours. One of your pawns moves as a queen this turn. It's still a pawn underneath. Unless it reaches the far side, of course."]]},
-   {id:'canal',x:8,y:82,short:'The Drowned Market',kind:'battle',battle:'tr-canal',side:true,name:'The Drowned Market',links:[],
-    blurb:"An optional mission: smugglers in the flooded market.",reward:{gold:30,army:{p:2}},
-    intro:[['lio',"The drowned market. Half the stalls are under water, and smugglers have taken the rest. They've got my cousins' boats. Two more cousins. I have a lot of cousins."]],
-    outro:[['narr',"The smugglers' leaders surrender, soaking wet. The boats are returned, and two more of Lio's cousins climb out of a crate, very cramped."],['lio',"They'll fight for you, Majesty. And the smugglers had 30 gold in a jar. That's yours too. Finders keepers is an old Lys law. I think."],['narr',"Two gondoliers join your army as pawns, with 30 gold."]]},
-   {id:'bridge',x:28,y:66,short:'The Bridge',kind:'battle',battle:'tr-bridge',name:'The Bridge of Masks',links:['coralie'],
+   {id:'bridge',x:34,y:50,short:'The Bridge',kind:'battle',battle:'tr-bridge',name:'The Bridge of Masks',links:['coralie'],
     blurb:"A masked duellist who lets nobody cross.",reward:{gold:40,army:{n:1}},
-    intro:[['narr',"On the Bridge of Masks stands a duellist in a silver wolf mask, sword drawn, cloak swirling, entirely alone."],['king',"Let us pass."],['narr',"The duellist bows deeply, which is not a yes."]],
+    intro:[['narr',"On the Bridge of Masks stands a duellist in a silver wolf mask, sword drawn, cloak swirling. A plain foot soldier, by the look of the boots. But the mask makes her fight like a queen."],['king',"Let us pass."],['narr',"The duellist bows deeply, which is not a yes."]],
     outro:[['narr',"The duellist yields, and the wolf mask comes away in your hand. Underneath is a startled young woman named Bianca, who had forgotten she wasn't a wolf."],['narr',"She joins your army as a knight, and insists on paying the bridge toll she has been collecting for a month: 40 gold."]]},
-   {id:'coralie',x:40,y:42,short:"Coralie's Masks",kind:'market',name:"Coralie's Mask Shop",links:['gallery','theatre'],
+   {id:'coralie',x:46,y:28,short:"Coralie's Masks",kind:'market',name:"Coralie's Mask Shop",links:['gallery','theatre'],
     blurb:"A mask shop, which is either very brave or very foolish right now.",
     intro:[['narr',"A narrow shop under a bridge, its walls covered in masks. Behind the counter, an old woman with a gold mask pushed up on her forehead."],['coralie',"Don't worry, dear, it's off. Mask-makers know the trick: you never pull it down over your eyes. I'm Coralie. I've been making masks in Lys for fifty years, and I've never been less proud of them."],['wren',"Soldiers to hire and a healer for the injured. Every city has one, have you noticed?"]]},
-   {id:'gallery',x:52,y:16,short:'The Gallery',kind:'shrine',pz:'C17',name:'The Gallery of Mirrors',links:['piazza'],
+   {id:'gallery',x:56,y:9,short:'The Gallery',kind:'shrine',pz:'C17',name:'The Gallery of Mirrors',folds:[{to:'glasshouse',hidden:'mirrorpass',kind:'mirror',bend:-.18}],links:[],
     blurb:"A long gallery of mirrors, where your reflection walks a step behind you.",
     intro:[['wren',"Shadow Clone. Every mirror in Lys has a little of it. A piece and its reflection, standing side by side."]],
     outro:[['wren',"Shadow Clone is yours. Copy one of your pieces onto an empty square next to it. The copy fades after its first move, so make it count."]]},
-   {id:'theatre',x:52,y:68,short:'The Theatre',kind:'battle',battle:'tr-theatre',name:'The Masked Theatre',links:['piazza'],
+   {id:'theatre',x:48,y:74,short:'The Theatre',kind:'battle',battle:'tr-theatre',name:'The Masked Theatre',links:['parade','cellar'],
     blurb:"A play with real swords.",reward:{gold:60,army:{b:1}},
-    intro:[['narr',"The old theatre is full, and the play is about a king who comes to Lys. As you enter, the actors on stage turn to look at you."],['wren',"Majesty, I think we're in the play. And I think it's a tragedy. Hold out until the final curtain."]],
+    intro:[['narr',"The old theatre is full, and the play is about a king who comes to Lys. As you enter, eight actors in plain grey masks turn to look at you. Every one of them is playing a queen."],['wren',"Majesty, I think we're in the play. They're only extras, but in Lys an extra can become anything. Hold out until the final curtain."]],
     outro:[['narr',"The curtain falls, the masks crack, and the actors blink like people waking up. The director, Father Anselm, a priest who had joined the troupe for one night only a month ago, is very glad to be a priest again."],['narr',"He joins your army as a bishop. The night's takings, 60 gold, he gives to you 'for the war on bad theatre'."]]},
-   {id:'piazza',x:63,y:42,short:'The Piazza',kind:'story',name:'The Piazza of Faces',links:['tailor','ball','garden'],
+   {id:'cellar',x:34,y:88,short:"The Rat Cellar",kind:'battle',battle:'tr-cellar',side:true,hidden:true,name:"The Rat King's Cellar",links:[],
+    blurb:"An optional mission: the thieves' den under the theatre.",reward:{gold:60,army:{p:1}},
+    intro:[['narr',"Under the theatre's stage a trapdoor opens onto a cellar full of stolen silver, and a court of thieves in rat masks around a throne made of costume trunks."],['narr',"On the throne, the Rat King himself, in a crown of spoons."],['king',"I've come for the silver."],['narr',"The Rat King squeaks, which is not a yes."]],
+    outro:[['narr',"The Rat King topples off his throne, and his crown of spoons rolls away across the floor. Under the mask he is a twelve-year-old pickpocket called Nico, who asks if he can come with you instead of going to bed."],['narr',"Nico joins your army as a pawn. The stolen silver goes back to its owners, all but 60 gold that nobody can account for."]]},
+   {id:'parade',x:62,y:50,short:'The Parade',kind:'event',name:'The Lantern Parade',links:['piazza'],
+    blurb:"A parade of lanterns and drums, winding through the whole city.",
+    intro:[
+     ['narr',"Every evening at seven a parade of paper lanterns winds through Lys, and every evening it's the same parade. The drummers have been drumming for a month."],
+     ['narr',"A stranger in a silver mask steps out of the crowd and holds out a gloved hand. Behind her, the drummers wave their sticks at you, grinning."],
+     {choice:[
+      {t:"Dance with the masked stranger",gold:40,say:[['narr',"You dance the length of the parade. Halfway, the stranger lifts her mask: she is Lucia, the Duchess's maid, and she is crying."],['narr',"'She hasn't looked in a mirror for a month,' Lucia says. 'Please help her.' She presses the Duchess's own purse into your hand: 40 gold, to pay whatever it costs."]]},
+      {t:"Join the drummers",army:{p:2},say:[['narr',"You take up a drum and fall in. By the end of the street two drummers have decided they'd much rather march behind a king than in a circle."],['narr',"Two drummers join your army as pawns."]]}]}]},
+   {id:'piazza',x:72,y:28,short:'The Piazza',kind:'story',name:'The Piazza of Faces',links:['tailor','inn'],
     blurb:"A square full of street players, playing parts they can't stop playing.",
     intro:[
      ['narr',"In the great piazza a street player in a half-white face is reciting the same speech, again and again, to nobody."],
@@ -1478,27 +1508,33 @@ const KD=[
      {choice:[
       {t:"Bring him along, and let him be himself for once",army:{p:1},say:[['fennick',"Myself? I've never played that. I'll need a moment to prepare."],['narr',"Fennick joins your army as a pawn. He marches very well, as if someone had written stage directions for it."]]},
       {t:"Ask him to perform for the crowd, to remind them who they are",gold:25,say:[['narr',"Fennick climbs onto the fountain and performs the story of Lys as it used to be. The crowd laughs and cries, and a few masks slip, just a little. They throw 25 gold into his hat, and he presses it on you."]]}]},
-     ['wren',"Three ways on: the Tailor of Faces, the Masquerade Ball, or the Statue Garden. The Palace of Mirrors is beyond them."]]},
-   {id:'tailor',x:74,y:16,short:'The Tailor',kind:'shrine',pz:'C21',name:'The Tailor of Faces',links:['glasshouse'],
+     ['wren',"The Tailor of Faces is up the alley. And the Duchess's Ball is tonight: we'll have to go through it to reach the palace. Rest first, Majesty. The Sleeping Gondola is moored just below."]]},
+   {id:'tailor',x:80,y:8,short:'The Tailor',kind:'shrine',pz:'C21',name:'The Tailor of Faces',links:[],
     blurb:"An empty workshop where the mannequins wear everyone's faces.",
     intro:[['wren',"Mimic. A tailor's rune: measure someone up and make a copy of them. In chess, a pawn becomes a copy of the enemy piece beside it."]],
     outro:[['wren',"Mimic is yours. One of your pawns becomes a copy of an enemy knight, bishop, rook or queen next to it, and stays that way. The enemy hates seeing its own pieces on your side."]]},
-   {id:'ball',x:76,y:70,short:'The Ball',kind:'battle',battle:'tr-ball',name:'The Masquerade Ball',links:['glasshouse'],
-    blurb:"The Duchess's ball, guarded by the Harlequin.",reward:{gold:80,army:{r:1}},
-    intro:[['harlequin',"Without a mask? At the Duchess's ball? Oh, Majesty. Oh, that won't do at all. Guards! Our guest has forgotten his face. Let's give him a new one."],['king',"I'm wearing my face."],['harlequin',"Exactly the problem!"]],
-    outro:[['harlequin',"Ow. All right. All right! I yield. You know, under this mask I'm just Tomas, the Duchess's dancing master. I used to teach her the pavane."],['harlequin',"She stopped dancing after the eclipse. Stopped looking in mirrors. Then she made the rest of us stop being anyone at all."],['narr',"Tomas joins your army with the guard's war wagon, as a rook, and the ball's prize purse: 80 gold."]]},
-   {id:'garden',x:84,y:44,short:'The Statue Garden',kind:'shrine',pz:'C22',name:'The Statue Garden',links:['glasshouse'],
+   {id:'inn',x:74,y:72,short:'The Sleeping Gondola',kind:'inn',name:'The Sleeping Gondola',links:['ball'],
+    blurb:"A floating inn: three old barges lashed together, full of hammocks.",
+    again:"You rock gently in the hammocks of the Sleeping Gondola. Everyone who was hurt is rested and ready.",
+    intro:[
+     ['narr',"Three old barges lashed together, hung with hammocks and lanterns, rocking on the Grand Canal. The innkeeper wears no mask at all, and when you ask why, she says nobody ever asked her to."],
+     ['wren',"Rest here, Majesty. Lio can bring us straight here by gondola, any time. And tonight is the Duchess's Ball."]]},
+   {id:'ball',x:88,y:84,short:'The Ball',kind:'battle',battle:'tr-ball',name:'The Masquerade Ball',links:['garden'],
+    blurb:"The Duchess's ball, guarded by the Harlequin.",reward:{gold:50,army:{q:1}},
+    intro:[['narr',"In the ballroom, a figure in diamonds dances across the floor, and his reflections dance with him, out of every cracked mirror."],['harlequin',"Without a mask? At the Duchess's ball? Oh, Majesty. Oh, that won't do at all. Guards! Our guest has forgotten his face. Let's give him a new one."],['king',"I'm wearing my face."],['harlequin',"Exactly the problem!"]],
+    outro:[['harlequin',"Ow. All right. All right! I yield. You know, under this mask I'm just Tomas, the Duchess's dancing master. I used to teach her the pavane."],['harlequin',"She stopped dancing after the eclipse. Stopped looking in mirrors. Then she made the rest of us stop being anyone at all."],['narr',"Tomas joins your army as your queen: the Duchess's champion, the finest dancer in Lys, and quite the most dangerous. With him comes the ball's prize purse, 50 gold."]]},
+   {id:'garden',x:90,y:54,short:'The Statue Garden',kind:'shrine',pz:'C22',name:'The Statue Garden',links:['glasshouse'],
     blurb:"A garden of statues, some of which used to be guests.",
     intro:[['wren',"Petrify. Turn the proud to stone, the old rhyme goes. Here it turns a knight or bishop into a plain pawn."]],
     outro:[['wren',"Petrify is yours. An enemy knight or bishop turns into a pawn, instead of your move. Forever. Rooks are too heavy for it, mostly."]]},
-   {id:'glasshouse',x:90,y:24,short:'The Glasshouse',kind:'shrine',pz:'C20',name:'The Glasshouse',links:['palace'],reward:{gold:30},
+   {id:'glasshouse',x:92,y:14,short:'The Glasshouse',kind:'shrine',pz:'C20',name:'The Glasshouse',links:['palace'],reward:{gold:30},
     blurb:"The Duchess's glasshouse, where everything grows into something else.",
     intro:[
      ['narr',"A vast glasshouse of iron and green glass. Inside, seeds become roses become trees in the space of a breath."],
      ['wren',"Wild Growth. The ancient rune of Transformation. A pawn doesn't pretend to be a queen. It becomes one."],
      ['coralie',"(from a letter left on the bench) The Duchess and I planted this together, forty years ago. Tell her the lemon tree still fruits. — C."]],
     outro:[['wren',"Wild Growth is yours. That's all five. One of your pawns becomes a queen, instead of your move."],['narr',"Under the lemon tree, someone has left a purse with 30 gold and no note at all."]]},
-   {id:'palace',x:97,y:52,short:'The Palace',kind:'boss',battle:'tr-boss',name:'The Palace of Mirrors',links:[],needsShrines:true,
+   {id:'palace',x:94,y:34,short:'The Palace',kind:'boss',battle:'tr-boss',name:'The Palace of Mirrors',links:[],needsShrines:true,
     blurb:"The Mirror Duchess waits in a palace with no mirrors left whole.",
     intro:[
      ['narr',"Every mirror in the palace is cracked. At the end of the hall a woman sits on a silver throne, half her face hidden behind a mask of polished mirror."],
@@ -2794,11 +2830,11 @@ function drawMap(c,st,sel){
   for(const n of c.nodes){if(!shown(st,n))continue;for(const l of n.links){const m=nodeOf(c,l);if(!shown(st,m))continue;
     const k=c.curvy?((hash(n.id+l)%9)-4)*.05:0;
     lines+=k?`<path d="${arc(n,m,k)}" class="road${st.done[n.id]?' walked':''}"/>`:`<line x1="${P(n)[0]}" y1="${P(n)[1]}" x2="${P(m)[0]}" y2="${P(m)[1]}" class="${st.done[n.id]?'walked':''}"/>`}
-    for(const f of n.folds||[]){const m=nodeOf(c,f.to);if(foldOpen(st,f)&&shown(st,m))lines+=`<path d="${arc(n,m,.28)}" class="fold"/>`}}
+    for(const f of n.folds||[]){const m=nodeOf(c,f.to);if(foldOpen(st,f)&&shown(st,m))lines+=`<path d="${arc(n,m,f.bend??.28)}" class="fold${f.kind?' '+f.kind:''}"/>`}}
   for(const n of c.nodes){if(!shown(st,n))continue;const [x,y]=P(n),open=nodeOpen(c,st,n),done=!!st.done[n.id];
     nodes+=`<g class="kn ${done?'done':open?'open':'shut'}${n.id===sel.id?' sel':''}${n.kind==='boss'?' boss':''}" data-kn="${n.id}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${esc(n.name)}${done?', done':open?'':', locked'}">
       <circle r="${n.kind==='boss'?5:4.2}" class="dot"/>${nodeIcon(n,c.id)}${n.id===st.at?'<text y="-5.6" class="here">♔</text>':''}${done?'<circle cx="3.2" cy="-3.2" r="1.5" class="tick"/>':''}
-      <text y="${n.kind==='boss'?8.6:7.8}" class="lbl${x>W-12?' ae" x="5"':x<12?' as" x="-5"':'"'}>${esc(n.short||n.name)}</text></g>`}
+      <text y="${n.kind==='boss'?8.6:7.8}" class="lbl${x>W-12?' ae" x="2.5"':x<12?' as" x="-2.5"':'"'}>${esc(n.short||n.name)}</text></g>`}
   box.innerHTML=`<svg viewBox="-2 -4 ${W+4} ${H+8}" preserveAspectRatio="xMidYMid meet" class="${tall?'tall':''}">
     <defs><radialGradient id="kg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="var(--c)" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
     <rect x="-2" y="-4" width="${W+4}" height="${H+8}" rx="4" fill="url(#kg)"/>${c.terrain?`<g class="terr" transform="${tall?'matrix(0 1.3 .95 0 8 6)':'matrix(1.55 0 0 1 8 3)'}">${c.terrain}</g>`:''}${lines}${nodes}</svg>`;

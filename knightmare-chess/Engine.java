@@ -999,21 +999,25 @@ public class Engine {
 
             // ===== Chapter 4: The Masquerade of Lys (Transformation) =====
             B("tr-bridge", "tr", "easy").t("The Bridge of Masks").goal("take:e6", 25)
-                .board("kg8 be6 nc6 pf7 pg7 ph7").opp("C22").deck("C06")
-                .text("Capture the masked duellist (the bishop on e6) within 25 turns.")
-                .say("A masked duellist holds the Bridge of Masks, and nobody crosses without a fight. His rune can turn your knights and bishops to stone.", "Petrify only works on knights and bishops. Pawns and rooks have nothing to fear from it.");
-            B("tr-canal", "tr", "easy").t("The Drowned Market").goal("take:a8,d6", 22)
-                .board("kg8 ra8 nd6 pf6 ph6").opp("C22").deck("C17")
-                .text("Capture the smugglers' rook on a8 and knight on d6 within 22 turns.")
-                .say("Smugglers have taken over the drowned market, and they're holding Lio's cousins' boats. Catch both of their leaders.", "The knight is slippery. Take away its squares before you chase it.");
+                .board("kg8 pe6 nc6 pf7 pg7 ph7").opp("C06").deck("C06", "C06")
+                .text("Capture the masked duellist (the pawn on e6) within 25 turns.")
+                .say("The duellist on the Bridge of Masks is only a foot soldier, but her mask lets her fight like a queen: her runes make a pawn move as a queen for a turn.", "When she has an Illusion in hand, any of her pawns may strike like a queen. Count the long diagonals and files before you step onto them.");
+            B("tr-canal", "tr", "easy").t("The Drowned Market").goal("reach:a3>a8,b8,c8,d8", 16)
+                .board("Ra3 ke8 nc6 nd5 pa6 pb7").opp("C22").deck("C17")
+                .text("Sail Lio's boat, the Swan (the rook on a3), to the far quay on a8, b8, c8 or d8 within 16 turns, without losing her.")
+                .say("Smugglers hold the drowned market, and the Swan is moored behind their lines. Bring her out to the far quay and she's yours.", "The smugglers will block the a-file. A rook can switch files in one move: find an open one.");
             B("tr-theatre", "tr", "easy").t("The Masked Theatre").goal("survive", 12)
-                .board("ke8 qd8 nb8 bc8").opp("C06").deck("C21")
+                .board("ke8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C20").deck("C06", "C20", "C21")
                 .text("Hold out on the stage: don't get checkmated for 12 turns.")
-                .say("The curtain rises, and the actors draw real swords. Their pawns may become queens for a turn, so no square is truly safe.", "Keep your king behind a wall of pawns, and watch pawns that could suddenly move like queens.");
-            B("tr-ball", "tr", "medium").t("The Masquerade Ball").goal("mate", 28)
-                .board("kg8 rf8 nd7 pa7 pb7 pc7 pf7 pg7 ph7").opp("C17").deck("C06", "C21")
-                .text("Checkmate the Harlequin within 28 turns.")
-                .say("The Harlequin captains the Duchess's guard, and dances circles around anyone who comes to the ball uninvited.", "His pieces can be cloned and copied. Count every piece twice.");
+                .say("Every actor on the stage is an extra, a plain pawn in a grey mask. But their runes can turn a pawn into a queen, for one turn or for good.", "Capture pawns that come too far forward before Wild Growth crowns them. A pawn is cheap until suddenly it isn't.");
+            B("tr-ball", "tr", "medium").t("The Masquerade Ball").goal("take:d5", 26)
+                .board("kg8 qd5 rf8 nd7 pa7 pb7 pf7 pg7 ph7").opp("C17").deck("C06", "C21", "C17")
+                .text("Catch the Harlequin (the queen on d5) within 26 turns.")
+                .say("The Harlequin dances across the ballroom with his reflections beside him. Catch him, and the Ball is over.", "A queen is hard to corner. Take away her squares with pawns and minor pieces, and watch for shadow clones that block your lines.");
+            B("tr-cellar", "tr", "easy").t("The Rat King's Cellar").goal("mate", 20)
+                .board("kh8 rg8 pg7 ph7 nf6 bc6").opp("C22").deck("C06")
+                .text("Checkmate the Rat King within 20 turns.")
+                .say("The Rat King sits on his throne of trunks in the corner of the cellar, behind his rook and his pawns. His thieves will try to turn your knights and bishops to stone.", "A king in the corner behind his own pawns can be smothered. Open the long diagonal, or bring a rook to the edge.");
             B("tr-boss", "tr", "medium").t("The Palace of Mirrors").goal("mate", 0)
                 .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").deck("C06", "C17", "C21", "C22", "C20")
                 .text("Checkmate the Mirror Duchess. There is no turn limit.")
