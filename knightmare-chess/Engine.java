@@ -972,10 +972,10 @@ public class Engine {
                 .say("The Guardian of Protection faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Destruction runes the traitor gave her: your runes. She is still bound to Protection at heart, so they are never empowered for her.", "Vengeance answers every loss. Make sure each capture you make is worth what it might cost you.");
 
             // ===== Chapter 3: The Folding Wastes (Space) =====
-            B("sp-raiders", "sp", "easy").t("The Sand-Raiders").goal("rout", 24)
-                .board("kh8 nc6 nd5 ne5 nf6").opp("C23").deck("C01")
-                .text("Unhorse the Sand-Raiders: capture all four riders within 24 turns.")
-                .say("Four Sand-Raiders ride out of the folds, on horses that can step through space itself. Unhorse every one of them.", "Knights hate being chased by pawns, and two knights guarding each other are hard to catch. Split them up.");
+            B("sp-raiders", "sp", "easy").t("The Sand-Raiders").goal("rout", 30)
+                .board("kh8 nc6 ne5 nf6").opp("C23").deck("C01")
+                .text("Unhorse the Sand-Raiders: capture all three riders within 30 turns.")
+                .say("Three Sand-Raiders ride out of the folds, on horses that can step through space itself. Unhorse every one of them.", "Knights hate being chased by pawns, and two knights guarding each other are hard to catch. Split them up.");
             B("sp-loop", "sp", "easy").t("The Looping Road").goal("reach:a3>h8", 12)
                 .board("Na3 kd8 bd6 pe6 pg6").opp("C23").deck("C23", "C23")
                 .text("Lead the scout on her camel (the knight on a3) to the end of the road on h8 within 12 turns, without losing her.")
@@ -2611,10 +2611,31 @@ public class Engine {
             List<Mv> out = new ArrayList<>();
             if (useFx && anchored(c)) return out;
             for (int q = 0; q < 64; q++) if (B[q] != null && B[q].c == c) pieceMoves(q, B[q], useFx, out);
-            out.removeIf(m -> leavesCheck(m, c));
+            out.removeIf(m -> leavesCheck(m, c) && !(useFx && empowerSaves(m, c)));
             // a chasm or other effect that ends with this turn can't be what keeps your king safe
-            if (useFx && c == turn) { List<Fx> end = endingNow(c); if (!end.isEmpty()) out.removeIf(m -> leavesCheckAfter(m, c, end)); }
+            if (useFx && c == turn) { List<Fx> end = endingNow(c); end.removeIf(e -> e.card.equals("C03")); if (!end.isEmpty()) out.removeIf(m -> leavesCheckAfter(m, c, end) && !empowerSaves(m, c)); }
             return out;
+        }
+
+        // Empower: a move may pass through check if the piece's extra step can then bring the king to safety
+        boolean empowerSaves(Mv m, char c) {
+            Piece p = B[m.from]; if (p == null || bonus != null || has("C32", p.id)) return false;
+            Fx ef = fxOn("C03", p.id); if (ef == null) return false;
+            Piece[] n = B.clone(); n[m.to] = p; n[m.from] = null; if (m.ep >= 0) n[m.ep] = null;
+            return stepSaves(n, m.to, p, c, ef.emp ? 2 : 1);
+        }
+        boolean stepSaves(Piece[] n, int q, Piece p, char c, int left) {
+            int r = q >> 3, f = q & 7; List<Integer> ds = new ArrayList<>();
+            if (p.t == 'p') {
+                int dir = p.c == 'w' ? -1 : 1, d = at(r + dir, f); if (d >= 0 && n[d] == null) ds.add(d);
+                for (int b : new int[]{-1, 1}) { int x = at(r + dir, f + b); if (x >= 0 && n[x] != null && n[x].c != p.c && n[x].t != 'k' && n[x].t != 'h') ds.add(x); }
+            } else for (int[] o : KO) { int d = at(r + o[0], f + o[1]); if (d >= 0 && (n[d] == null || (n[d].c != p.c && n[d].t != 'k' && n[d].t != 'h'))) ds.add(d); }
+            for (int d : ds) {
+                Piece[] b = n.clone(); b[d] = p; b[q] = null;
+                int k = kingSq(b, c); if (k < 0 || !attackedNow(b, k, opp(c))) return true;
+                if (left > 1 && stepSaves(b, d, p, c, left - 1)) return true;
+            }
+            return false;
         }
 
         // effects that will be gone by the time the opponent can move: those ending with c's turn, and the opponent's own that end as their turn starts
@@ -3448,9 +3469,10 @@ public class Engine {
                 }
                 case "skipbonus":
                     if (bonus == null) return "There is no extra step to skip";
+                    if (inCheck(me)) return "Your king is in check: take the extra step to get out of it";
                     log(cn(me) + " skips the Empower step", me); bonus = null; bonusLeft = 0; phase = "after"; extra = false; return null;
                 case "pass":
-                    if (bonus != null) { bonus = null; bonusLeft = 0; phase = "after"; extra = false; return null; }
+                    if (bonus != null) { if (inCheck(me)) return "Your king is in check: take the extra step to get out of it"; bonus = null; bonusLeft = 0; phase = "after"; extra = false; return null; }
                     if ((!phase.equals("before") && !phase.equals("move")) || !gen(me, true).isEmpty()) return "You have a legal move";
                     if (inCheck(me)) return "You are in check: get out of it with a move or a rune";
                     log(cn(me) + " has no legal move and passes", me); phase = "after"; extra = false; return null;
