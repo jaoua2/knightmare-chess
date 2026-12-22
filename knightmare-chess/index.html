@@ -261,6 +261,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 .kn .here{font-size:4px;text-anchor:middle;fill:var(--gold)}
 .kn .lbl{font:600 3px 'Alegreya Sans',sans-serif;text-anchor:middle;fill:#f4e6dc;paint-order:stroke;stroke:#1a0610;stroke-width:.8px}
 .kmap svg.tall .lbl{font-size:3.4px}
+.knode .rew{margin:6px 0 0;color:var(--gold);font-weight:600}
 .kn .lbl.ae{text-anchor:end}.kn .lbl.as{text-anchor:start}
 .kn:focus-visible .dot{stroke:#fff;stroke-width:1}
 .knode{--c:var(--gold);margin-top:12px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;background:var(--panel);padding:14px 16px;display:grid;gap:8px}
@@ -2822,11 +2823,19 @@ function nodePanel(c,st,n){
     const inj=count(st.injured),total=count(st.army);
     act=`<div class="shop">${Object.entries(PRICES).map(([t,p])=>`<button class="btn" data-k="buy" data-t="${t}"${st.gold<p||total>=23?' disabled':''}><span class="big">${SYM[t]}</span>${PIECE[t]} · ${p} gold</button>`).join('')}
       ${st.diff==='medium'?`<button class="btn" data-k="heal"${!inj||st.gold<inj*HEAL?' disabled':''}>Heal ${inj||'no'} injured piece${inj===1?'':'s'}${inj?' · '+inj*HEAL+' gold':''}</button>`:''}</div>
+      ${(()=>{const ahead={};let g=0;for(const m of c.nodes)if(!st.done[m.id]&&m.reward){addTo(ahead,m.reward.army);g+=m.reward.gold?goldFor(st,m.reward.gold):0}
+        return count(ahead)||g?`<p class="rew">Still to come in this chapter: ${esc([count(ahead)?(t=>t.charAt(0).toLowerCase()+t.slice(1))(describeArmy(ahead,false)):'',g?g+' gold':''].filter(Boolean).join(', '))}, plus whatever your choices bring.</p>`:''})()}
       <p class="muted">An army can hold up to 23 pieces besides the king: a full set, plus extras that start on your third rank.</p>
       ${st.done[n.id]?'':`<button class="btn" data-k="go" data-n="${n.id}">Talk to ${esc((CAST[((n.intro||[]).find(l=>Array.isArray(l)&&l[0]!=='narr')||['narr'])[0]]||{n:'the keeper'}).n||'the keeper')}</button>`}`;
   }
   el.style.setProperty('--c',(SCH[c.id]||XSCH[c.id]).c);
-  el.innerHTML=`<h3><small>${kind}</small>${esc(n.name)}${done&&n.kind!=='market'?' <em>✓</em>':''}</h3><p>${esc(n.blurb)}</p><div class="acts">${act}</div>${extra}`;
+  // what this place will give you, so you can plan what to buy
+  const gains=[];const r=n.reward||{};
+  if(count(r.army))gains.push((t=>t.charAt(0).toLowerCase()+t.slice(1))(describeArmy(r.army,false)));if(r.gold)gains.push(goldFor(st,r.gold)+' gold');
+  if(n.kind==='shrine'&&CATBY[n.pz])gains.unshift('the rune '+CATBY[n.pz].name);
+  const ch=(n.intro||[]).find(x=>x&&x.choice);
+  const rew=gains.length?`<p class="rew">${done?'Gave you':'Reward'}: ${esc(gains.join(', '))}${ch?', and a choice to make':''}.</p>`:ch&&!done?`<p class="rew">A choice to make here.</p>`:'';
+  el.innerHTML=`<h3><small>${kind}</small>${esc(n.name)}${done&&n.kind!=='market'?' <em>✓</em>':''}</h3><p>${esc(n.blurb)}</p>${rew}<div class="acts">${act}</div>${extra}`;
 }
 
 // a dialogue scene; choices change the chapter
