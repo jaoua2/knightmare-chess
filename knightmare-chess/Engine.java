@@ -958,6 +958,10 @@ public class Engine {
                 .board("kg8 rd8 pc7 pd7 pe7 pf7").opp("C26").deck("C25")
                 .text("Capture the gate captain (the rook on d8) within 25 turns.")
                 .say("The gate captain of Brannoch stands behind a wall of shields. Ysolde has armed her guards with the Destruction runes she gathered up after the eclipse.", "Sunder destroys a pawn or knight that has just moved. Move pieces they can't punish, or make every move count.");
+            B("pr-drain", "pr", "easy").t("The Storm Drain").goal("reach:d3>f8,g8,h8,h7", 16)
+                .board("Nd3 kb8 rc8 bf6 pe5 pg6 ph5 pa7 pb7").opp("C25").deck("C26")
+                .text("Get the rider (your knight on d3) to f8, g8, h8 or h7 within 16 turns. If she is captured, you lose.")
+                .say("The Warden's men guard the old storm drain, and they carry your twisted Destruction runes.", "They hold Meteor now, and Sunder is somewhere in their deck. Sunder destroys a knight that has just moved: if they draw it, get the rider home fast.");
             B("pr-walls", "pr", "easy").t("The Walls").goal("queen", 22)
                 .board("kg8 rb8 pf6 pg6 ph6").deck("C28")
                 .text("Get one of your pawns over the wall (to the far side) within 22 turns.")
@@ -1032,6 +1036,10 @@ public class Engine {
                 .board("kg8 ra8 nd6 pf6 ph6").opp("C23").deck("C12")
                 .text("Capture the rook on a8 and the knight on d6 within 22 turns.")
                 .say("The stream froze in the middle of summer, and two otter-hunters have made camp on the ice.", "Chasm closes a square for a few turns. Keep two ways open to every target.");
+            B("bi-stag", "bi", "medium").t("The White Stag").goal("mate", 30)
+                .board("Re3 kh8 rg8 ng6 pg7 ph7 pa6").opp("C01").deck("C07")
+                .text("Checkmate the Poacher Lord within 30 turns. The white stag fights beside you: it is the rook on e3.")
+                .say("The Poacher Lord has cornered the white stag. He uses your twisted Space runes like everyone in Rootdeep.", "His king is boxed in by his own pawns. Warp Step lets his pieces jump like knights to defend it, so count those squares too.");
             B("bi-grove", "bi", "easy").t("The Whispering Grove").goal("survive", 12)
                 .board("ke8 qd8 nb8 ng8").opp("C07").deck("C01")
                 .text("Hold out in the grove: don't get checkmated for 12 turns.")
