@@ -246,6 +246,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 .kmap path.fold{fill:none;stroke:var(--c);stroke-width:.6;stroke-dasharray:.6 1.6;stroke-linecap:round;opacity:.75;animation:foldmv 3s linear infinite}
 @keyframes foldmv{to{stroke-dashoffset:-11}}
 .kmap path.fold.water{stroke:#6ac8ff;stroke-width:.8;stroke-dasharray:2.4 1.2;opacity:.85}
+.kmap path.fold.clock{stroke:#e8c06a;stroke-dasharray:1.6 .8;opacity:.9}
 .kmap path.fold.mirror{stroke:#e8e0ff;stroke-dasharray:.4 .9;opacity:.9}
 @media(prefers-reduced-motion:reduce){.kmap path.fold{animation:none}}
 .kmap .terr{pointer-events:none}
@@ -941,7 +942,7 @@ const CAST={
   nadira:{n:'Nadira',c:'#e8b04a',i:'N'},ama:{n:'Ama',c:'#7fd6e0',i:'A'},varn:{n:'Captain Varn',c:'#c9a14a',i:'V'},oru:{n:'Oru the Wayfarer',c:'#3fd5e8',i:'O'},
   lio:{n:'Lio',c:'#5ab0c8',i:'L'},coralie:{n:'Coralie',c:'#c86bd8',i:'C'},fennick:{n:'Fennick',c:'#e0a040',i:'F'},harlequin:{n:'The Harlequin',c:'#e0284f',i:'H'},seraphine:{n:'Seraphine, the Mirror Duchess',c:'#b57bff',i:'S'},
   hilde:{n:'Hilde',c:'#c4452a',i:'H'},tamsin:{n:'Tamsin',c:'#e8a05a',i:'T'},fern:{n:'Fern',c:'#f2c46d',i:'F'},bracken:{n:'Sir Bracken',c:'#6a8a4a',i:'B'},thorn:{n:'Old Thorn',c:'#dcebf5',i:'T'},
-  marta:{n:'Sister Marta',c:'#e8c06a',i:'M'},quill:{n:'Brother Quill',c:'#8a6a4a',i:'Q'},lark:{n:'Lark',c:'#9fd8ff',i:'L'},tobias:{n:'Prior Tobias',c:'#b08a4a',i:'T'},hours:{n:'Brother Hours',c:'#f2c46d',i:'H'},
+  marta:{n:'Sister Marta',c:'#e8c06a',i:'M'},quill:{n:'Brother Quill',c:'#8a6a4a',i:'Q'},cog:{n:'Brother Cog',c:'#c89a5a',i:'C'},lark:{n:'Lark',c:'#9fd8ff',i:'L'},tobias:{n:'Prior Tobias',c:'#b08a4a',i:'T'},hours:{n:'Brother Hours',c:'#f2c46d',i:'H'},
   pell:{n:'Harbourmaster Pell',c:'#4a6a9a',i:'P'},dot:{n:'Dot',c:'#e85a4a',i:'D'},bertolt:{n:'Bertolt the Pawnbroker',c:'#5a8a5a',i:'B'},lucan:{n:'Croupier Lucan',c:'#2a7a5a',i:'L'},vessa:{n:'The Dice Queen',c:'#e8b84a',i:'V'}
 };
 
@@ -1116,6 +1117,11 @@ const POR={
     body:'<rect x="66" y="108" width="34" height="24" rx="2" fill="#efe3c4" transform="rotate(-10 83 120)"/><path d="M72 114l22-4M73 120l22-4M74 126l16-3" stroke="#8a7a5a" stroke-width="1.2" transform="rotate(-10 83 120)"/>',
     front:'<path d="M34 52C34 36 44 30 50 32M86 52C86 36 76 30 70 32" stroke="#6a5a4a" stroke-width="6" fill="none" stroke-linecap="round"/><g stroke="#2a1a12" stroke-width="2" fill="none"><circle cx="49" cy="62" r="7"/><circle cx="71" cy="62" r="7"/><path d="M56 62h8"/></g><path d="M46 84l4 1" stroke="#2a1a3a" stroke-width="2" stroke-linecap="round"/>',
     mouth:'M54 77q6 3 12 0'},
+  cog:{bg:'#c89a5a',skin:'#e3b994',skinD:'#c0946e',hair:'#e8e4dc',cloth:'#4a3a2a',
+    back:'<g fill="none" stroke="#8a6a3a" stroke-width="3"><circle cx="20" cy="30" r="10"/><circle cx="100" cy="40" r="8"/></g><g fill="#8a6a3a"><circle cx="20" cy="30" r="3"/><circle cx="100" cy="40" r="2.5"/></g>',
+    body:'<circle cx="60" cy="122" r="7" fill="none" stroke="#e8c06a" stroke-width="2.4"/><circle cx="60" cy="122" r="2" fill="#e8c06a"/>',
+    front:'<path d="M32 56C30 40 40 36 46 40M88 56C90 40 80 36 74 40" stroke="#e8e4dc" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="38" r="9" fill="#bfe4ff" stroke="#8a6a3a" stroke-width="2.4" opacity=".9"/><path d="M50 92q10 8 20 0" stroke="#e8e4dc" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    mouth:'M54 78q6 3 12 0'},
   lark:{bg:'#9fd8ff',skin:'#f0caa8',skinD:'#d0a484',hair:'#e8c06a',cloth:'#c43a3a',cheek:'#e98a7a',
     back:'<path d="M30 56q-6 24 2 40M90 56q6 24-2 40" stroke="#e8c06a" stroke-width="10" fill="none" stroke-linecap="round"/>',
     body:'<path d="M26 104q34 18 68 0l-4-6q-30 14-60 0Z" fill="#f4f1ec"/><path d="M60 110l-6 10h12Z" fill="#f4f1ec"/>',
@@ -1551,11 +1557,27 @@ const KD=[
      ['narr',"Across the city, masks slip off and clatter onto bridges and into canals. Somewhere, a gondolier reads the name on his oar and laughs."],
      ['seraphine',"Take my sigil, Majesty. And tell Coralie... no. I'll tell her myself. I'll go and see that lemon tree."]]}
   ]},
- {id:'ti',title:'The Clockwork Abbey',ready:true,
+ {id:'ti',title:'The Clockwork Abbey',ready:true,curvy:true,
+  terrain:`<ellipse cx="50" cy="46" rx="45" ry="43" fill="#e8c06a" opacity=".035"/>
+   <ellipse cx="50" cy="46" rx="45" ry="43" fill="none" stroke="#e8c06a" stroke-width="1.4" opacity=".16"/>
+   <line x1="50.0" y1="10.0" x2="50.0" y2="3.0" stroke="#e8c06a" stroke-width="1.6" opacity=".28"/>
+   <line x1="69.0" y1="14.8" x2="72.5" y2="8.8" stroke="#e8c06a" stroke-width="0.7" opacity=".28"/>
+   <line x1="82.9" y1="28.0" x2="89.0" y2="24.5" stroke="#e8c06a" stroke-width="0.7" opacity=".28"/>
+   <line x1="88.0" y1="46.0" x2="95.0" y2="46.0" stroke="#e8c06a" stroke-width="1.6" opacity=".28"/>
+   <line x1="82.9" y1="64.0" x2="89.0" y2="67.5" stroke="#e8c06a" stroke-width="0.7" opacity=".28"/>
+   <line x1="69.0" y1="77.2" x2="72.5" y2="83.2" stroke="#e8c06a" stroke-width="0.7" opacity=".28"/>
+   <line x1="50.0" y1="82.0" x2="50.0" y2="89.0" stroke="#e8c06a" stroke-width="1.6" opacity=".28"/>
+   <line x1="31.0" y1="77.2" x2="27.5" y2="83.2" stroke="#e8c06a" stroke-width="0.7" opacity=".28"/>
+   <line x1="17.1" y1="64.0" x2="11.0" y2="67.5" stroke="#e8c06a" stroke-width="0.7" opacity=".28"/>
+   <line x1="12.0" y1="46.0" x2="5.0" y2="46.0" stroke="#e8c06a" stroke-width="1.6" opacity=".28"/>
+   <line x1="17.1" y1="28.0" x2="11.0" y2="24.5" stroke="#e8c06a" stroke-width="0.7" opacity=".28"/>
+   <line x1="31.0" y1="14.8" x2="27.5" y2="8.8" stroke="#e8c06a" stroke-width="0.7" opacity=".28"/>
+   <line x1="50" y1="46" x2="26" y2="46" stroke="#e8c06a" stroke-width="2.4" stroke-linecap="round" opacity=".16"/>
+   <line x1="50" y1="46" x2="50" y2="14" stroke="#e8c06a" stroke-width="1.2" stroke-linecap="round" opacity=".16"/>`,
   teaser:"At the Clockwork Abbey the same day happens again and again, under the eye of Brother Hours, Guardian of Time. Win back the five runes of Time and set the great clock moving again.",
   done:[['wren',"Four Guardians. And tomorrow is going to be tomorrow. I'd almost forgotten that was a gift."],['hours',"Majesty. Down on the coast, in Port Gilt, the Dice Queen has wagered the whole harbour, and she never loses. The Fortune runes answer to her now."],['king',"Then we go to Port Gilt."],['hours',"Take your time on the climb. I mean that kindly. There's plenty of it again."],['hours',"One more thing. In every tomorrow my clocks have shown me, your scribe stands just behind you, where you can't see. I'm sure it means nothing."],['wren',"Old clocks, Majesty. They run a little strange after a month stuck at midnight."]],
   nodes:[
-   {id:'gate',x:4,y:58,short:'The Abbey Gate',kind:'story',name:'The Abbey Gate',links:['bakehouse'],
+   {id:'gate',x:50,y:86,short:'The Abbey Gate',kind:'story',name:'The Abbey Gate',links:['bakehouse'],
     blurb:"An abbey where the bells ring the same hour forever.",
     intro:[
      ['narr',"The Clockwork Abbey sits in a green valley, its great clock tower visible for miles. As you reach the gate, the bells ring nine."],
@@ -1563,7 +1585,7 @@ const KD=[
      ['wren',"Brother Hours. Guardian of Time. He kept the abbey's great clock, and the clock kept the kingdom's days in order. Planting, harvest, feast days."],
      ['king',"And now it's stuck at nine in the morning."],
      ['wren',"For the people inside, it's been the same morning for a month. And the abbey's guards carry Time runes. Expect moves that echo, and moves that come twice."]]},
-   {id:'bakehouse',x:16,y:40,short:'The Bakehouse',kind:'story',name:'The Bakehouse',links:['gallery','cloister','belfry'],
+   {id:'bakehouse',x:29,y:81,short:'The Bakehouse',kind:'story',name:'The Bakehouse',links:['cloister', 'belfry'],
     blurb:"A bakery that has baked the same loaf a thousand times.",reward:{gold:20,army:{p:3}},
     intro:[
      ['marta',"Come in, come in, mind the flour. I'm Sister Marta. I've baked this same loaf of bread every morning for a month. It's a very good loaf. I am so tired of it."],
@@ -1572,30 +1594,38 @@ const KD=[
      ['marta',"Then take three of my novices. Today, at least, they'll believe you. And take twenty gold. It comes back every morning, so I can hardly spend it."],
      ['narr',"Three novices join your army as pawns, with 20 gold."],
      ['wren',"A Time shrine in the whispering gallery. A sacristan guarding the cloister. And Marta says the bell-ringers have barricaded themselves in the belfry."]]},
-   {id:'gallery',x:28,y:16,short:'The Gallery',kind:'shrine',pz:'C13',name:'The Whispering Gallery',links:['scriptorium'],
+   {id:'gallery',x:8,y:46,short:'The Gallery',kind:'shrine',pz:'C13',name:'The Whispering Gallery',links:['scriptorium'],
     blurb:"A round gallery where every word comes back to you twice.",
     intro:[['wren',"Echo Strike. Whatever you say in this gallery, it says back. Whatever move you make, the rune makes again."]],
     outro:[['wren',"Echo Strike is yours. After your move, the same piece moves the same way again. It can't give checkmate on its own, but it can carry a piece a very long way."]]},
-   {id:'belfry',x:8,y:82,short:'The Belfry',kind:'battle',battle:'ti-belfry',side:true,name:'The Silent Belfry',links:[],
+   {id:'belfry',x:45,y:66,short:'The Belfry',kind:'battle',battle:'ti-belfry',side:true,name:'The Silent Belfry',links:[],
     blurb:"An optional mission: bell-ringers who cut the ropes.",reward:{gold:30,army:{p:2}},
     intro:[['marta',"The bell-ringers have cut the ropes so the hours can never be rung. Two of my novices went up to talk to them. That was this morning. Every morning."]],
     outro:[['narr',"The bell-ringers give up the tower. Marta's two novices are found asleep in the bell, very sheepish."],['marta',"They're yours, Majesty, and the ringers' poor box too. Thirty gold. They'll be ringing penance for a week."],['narr',"Two novices join your army as pawns, with 30 gold."]]},
-   {id:'cloister',x:28,y:66,short:'The Cloister',kind:'battle',battle:'ti-cloister',name:'The Looping Cloister',links:['scriptorium'],
+   {id:'cloister',x:13,y:66,short:'The Cloister',kind:'battle',battle:'ti-cloister',name:'The Looping Cloister',links:['gallery', 'workshop'],
     blurb:"A sacristan walking the same path round and round.",reward:{gold:40,army:{n:1}},
     intro:[['narr',"In the cloister a tall sacristan walks the same square path, step for step, over and over. When you come close, he turns and draws a sword."],['wren',"His runes are Time runes, Majesty. Watch for moves that happen twice."],['king',"Then we'll be waiting wherever he lands."]],
     outro:[['narr',"The sacristan stops walking, for the first time in a month, and sits down on the grass. He was a cavalry knight once, Brother Odo, before he took his vows."],['narr',"He joins your army as a knight, and gives you the cloister's alms box: 40 gold."]]},
-   {id:'scriptorium',x:40,y:42,short:'The Scriptorium',kind:'market',name:'The Scriptorium',links:['sundials','orchard'],
+   {id:'workshop',x:27,y:47,short:"Cog's Workshop",kind:'battle',battle:'ti-workshop',side:true,hidden:true,name:"Brother Cog's Workshop",links:[],
+    blurb:"An optional mission: save the clockmaker before the morning ends.",reward:{gold:50,army:{p:1,n:1}},
+    intro:[['narr',"Behind the cloister, a workshop full of springs, cogs and half-built clocks. An old monk with a magnifying glass on his forehead is barricading the door with a grandfather clock."],['cog',"Ah. Visitors. Either you're here to save me, or you're the reason I'm barricading the door. Prior Tobias wants my hands, you see. Nobody else can wind the great clock."],['wren',"Keep Brother Cog alive, Majesty. He's the bishop on d3, and they'll be coming for him, not for you."]],
+    outro:[['cog',"Still breathing. Every morning for a month I've died in this workshop, and every morning I've woken up again. It gets very tiresome."],['cog',"Take my apprentices, Majesty, and fifty gold from the clock fund. When you reach the tower, tell Brother Hours that Cog says the escapement is sticking. He'll know what I mean."],['narr',"A pawn and a knight join your army, with 50 gold."]]},
+   {id:'scriptorium',x:14,y:25,short:'The Scriptorium',kind:'market',name:'The Scriptorium',folds:[{to:'chapterhouse',hidden:'stair',kind:'clock',bend:.3}],links:['sundials'],
     blurb:"A library where one scribe remembers every repeated day.",
-    intro:[['narr',"A long room of desks and candles. At the end, a scribe surrounded by towers of paper, writing very fast."],['quill',"Ah! You're new. I'm Brother Quill. I write down everything, every day, and then I read it back the next morning. It's the only way to remember. Today is the thirty-first time I've met someone new."],['wren',"Soldiers to hire and a healer for the injured. And a very long diary."]]},
-   {id:'sundials',x:52,y:16,short:'The Sundials',kind:'shrine',pz:'C05',name:'The Twin Sundials',links:['chapterhouse'],
+    intro:[['narr',"A long room of desks and candles. At the end, a scribe surrounded by towers of paper, writing very fast."],['quill',"Ah! You're new. I'm Brother Quill. I write down everything, every day, and then I read it back the next morning. It's the only way to remember. Today is the thirty-first time I've met someone new."],['wren',"Soldiers to hire and a healer for the injured. And a very long diary.",
+     ['quill',"Before you go, Majesty. I keep two pages on my desk that I shouldn't have. One is yesterday's, which was today. The other is tomorrow's, which hasn't happened. You may read one. Only one: the ink won't stand being read twice."],
+     {choice:[
+      {t:"Read yesterday's page",reveal:'stair',say:[['narr',"Yesterday's page is a list of every footstep Brother Hours took that day. Among them, a stair that isn't on any plan: from the scriptorium, straight up to the chapter house."],['wren',"A shortcut past the sundials and the orchard. I'll mark it on the map."]]},
+      {t:"Read tomorrow's page",reveal:'workshop',say:[['narr',"Tomorrow's page has only one line on it, in a shaky hand: 'Brother Cog will not survive the morning.' Below it, a sketch of a workshop behind the cloister."],['quill',"Brother Cog! The clockmaker. He's the only one who knows how to set the great clock moving. If the Prior's men find him..."],['wren',"Then we find him first, Majesty."]]}]}]]},
+   {id:'sundials',x:30,y:10,short:'The Sundials',kind:'shrine',pz:'C05',name:'The Twin Sundials',links:['orchard'],
     blurb:"Two sundials whose shadows point to two different hours.",
     intro:[['wren',"Double Time. Two sundials, two hours at once: the rune gives you two moves in a single turn."]],
     outro:[['wren',"Double Time is yours. Take one extra move this turn, but you skip your next draw. Empowered, you don't even pay for it."]]},
-   {id:'orchard',x:52,y:68,short:'The Orchard',kind:'battle',battle:'ti-orchard',name:'The Orchard of Hours',links:['chapterhouse'],
+   {id:'orchard',x:50,y:6,short:'The Orchard',kind:'battle',battle:'ti-orchard',name:'The Orchard of Hours',links:['chapterhouse'],
     blurb:"An orchard where the same apple falls every minute.",reward:{gold:60,army:{b:1}},
     intro:[['narr',"In the orchard the same red apple falls from the same branch, again and again. The gardeners turn from their work, and pick up their hoes like spears."],['wren',"Hold on until the bell rings, Majesty. Whatever bell rings, in this place."]],
     outro:[['narr',"The bell rings ten, for the first time in a month. The gardeners drop their hoes. Among them is Father Benedikt, the abbey's old confessor, who had been pruning the same tree for weeks."],['narr',"He joins your army as a bishop, and gives you the orchard's harvest money: 60 gold."]]},
-   {id:'chapterhouse',x:63,y:42,short:'The Chapter House',kind:'story',name:'The Chapter House',links:['well','works','crypt'],
+   {id:'chapterhouse',x:70,y:10,short:'The Chapter House',kind:'story',name:'The Chapter House',links:['well'],
     blurb:"A choir practising the same hymn, for the four hundredth time.",
     intro:[
      ['narr',"In the chapter house a choir of children is singing. They reach the end of the hymn, and begin it again. And again."],
@@ -1605,27 +1635,27 @@ const KD=[
      {choice:[
       {t:"Bring her along, as your timekeeper",army:{p:1},say:[['lark',"Four hundred and thirteen! No. No more hymns. Let's go."],['narr',"Lark joins your army as a pawn. She marches in perfect time."]]},
       {t:"Ask her to lead the choir in a new hymn, for the abbey",gold:25,say:[['narr',"Lark leads the choir in a hymn nobody has heard before. For a moment the whole abbey stops to listen. The monks fill a collection plate with 25 gold, and Lark presses it into your hands."]]}]},
-     ['wren',"Three ways on: the Backward Well, the Clockworks, or the Crypt of Saints. The clock tower is beyond them all."]]},
-   {id:'well',x:74,y:16,short:'The Well',kind:'shrine',pz:'C02',name:'The Backward Well',links:['pendulum'],
+     ['wren',"From here the way runs on round the clock face: the Backward Well, the Clockworks, the Crypt of Saints, and the Still Pendulum. The tower stands at the centre of it all, like the pin the hands turn on."]]},
+   {id:'well',x:86,y:25,short:'The Well',kind:'shrine',pz:'C02',name:'The Backward Well',links:['works'],
     blurb:"A well where the water flows up, into the bucket.",
     intro:[['wren',"Rewind. Drop a stone in this well and it jumps back into your hand. The rune does the same for your opponent's moves."]],
     outro:[['wren',"Rewind is yours. A reaction: when your opponent moves, undo it. Their move is wasted. Use it when they've done something you really can't allow."]]},
-   {id:'works',x:76,y:70,short:'The Clockworks',kind:'battle',battle:'ti-works',name:'The Clockworks',links:['pendulum'],
+   {id:'works',x:92,y:46,short:'The Clockworks',kind:'battle',battle:'ti-works',name:'The Clockworks',links:['crypt'],
     blurb:"The machinery of the great clock, and the monks who guard it.",reward:{gold:80,army:{r:1}},
     intro:[['tobias',"Halt. You are not on the schedule. Everything in this abbey is on the schedule. Nine o'clock: you do not exist. Brothers, correct the error."],['king',"Prior, your schedule has been the same nine o'clock for a month."],['tobias',"And it has been perfectly kept. Brothers!"]],
     outro:[['tobias',"Not on the schedule. None of this was on the schedule."],['tobias',"Brother Hours made the schedule after the eclipse. One morning, perfect, forever. He said if nothing new ever happens, nothing terrible can either."],['narr',"Prior Tobias joins your army with the abbey's great clockwork cart, as a rook, and the Clockworks' maintenance fund: 80 gold."]]},
-   {id:'crypt',x:84,y:44,short:'The Crypt',kind:'shrine',pz:'C24',name:'The Crypt of Saints',links:['pendulum'],
+   {id:'crypt',x:86,y:66,short:'The Crypt',kind:'shrine',pz:'C24',name:'The Crypt of Saints',links:['pendulum'],
     blurb:"A crypt where the saints sleep, and one of them is always about to wake.",
     intro:[['wren',"Resurrection. The rarest Time rune. It doesn't stop time, it gives back what time took."]],
     outro:[['wren',"Resurrection is yours. Your last lost piece returns to your back rank, or a pawn to your second rank, instead of your move. Time takes everything, eventually. This is how you take something back."]]},
-   {id:'pendulum',x:90,y:24,short:'The Pendulum',kind:'shrine',pz:'C16',name:'The Still Pendulum',links:['clock'],reward:{gold:30},
+   {id:'pendulum',x:70,y:81,short:'The Pendulum',kind:'shrine',pz:'C16',name:'The Still Pendulum',links:['clock'],reward:{gold:30},
     blurb:"A great pendulum frozen at the very top of its swing.",
     intro:[
      ['narr',"In a high room hangs a pendulum as tall as a tree, frozen at the very top of its swing, as if it had changed its mind."],
      ['wren',"Temporal Anchor. The ancient rune of Time. It holds your opponent still for a whole turn."],
      ['quill',"(from a page pinned to the wall) Brother Hours wrote here, before the eclipse: 'A clock is not a cage. It's a promise that tomorrow will come.' I copied it out so he would see it every morning. — Q."]],
     outro:[['wren',"Temporal Anchor is yours. That's all five. Before your opponent moves, cast it: they cannot move until your next turn."],['narr',"Under the pendulum, a box of 30 gold, and a brass key, very old, which nobody seems to own."]]},
-   {id:'clock',x:97,y:52,short:'The Clock Tower',kind:'boss',battle:'ti-boss',name:'The Clock Tower',links:[],needsShrines:true,
+   {id:'clock',x:50,y:46,short:'The Clock Tower',kind:'boss',battle:'ti-boss',name:'The Clock Tower',links:[],needsShrines:true,
     blurb:"Brother Hours waits at the top of the clock tower.",
     intro:[
      ['narr',"At the top of the tower, among enormous turning gears, a small monk stands beside the clock face, an hourglass in his hands. The hands of the clock point to nine."],
@@ -1640,11 +1670,16 @@ const KD=[
      ['hours',"Ten o'clock. I'd forgotten ten o'clock. It's... it's a very nice hour, isn't it?"],
      ['hours',"Take my sigil, Majesty. And go on into tomorrow. I'll follow you, a little slower."]]}
   ]},
- {id:'fo',title:'Port Gilt',ready:true,
+ {id:'fo',title:'Port Gilt',ready:true,curvy:true,
+  terrain:`<path d="M-2 -2 H102 V22 C90 30 80 24 72 28 S56 34 46 26 S28 30 20 26 S6 30 -2 24 Z" fill="#2a6a9a" opacity=".2"/>
+   <path d="M-2 24 C6 30 20 26 20 26 S28 30 46 26 S56 34 72 28 C80 24 90 30 102 22" fill="none" stroke="#8ad0ff" stroke-width=".5" stroke-dasharray="2 1.5" opacity=".4"/>
+   <g stroke="#c9a14a" stroke-width="1.6" opacity=".22" stroke-linecap="round"><path d="M10 30V18"/><path d="M34 32V22"/><path d="M64 32V16"/></g>
+   <g fill="#8ad0ff" opacity=".18"><path d="M80 10l3-2 3 2z"/><path d="M44 8l3-2 3 2z"/><path d="M90 16l2-1.5 2 1.5z"/></g>
+   <path d="M-2 62 C20 56 30 70 50 62 S80 52 102 62" fill="none" stroke="#e8c06a" stroke-width="5" opacity=".06" stroke-linecap="round"/>`,
   teaser:"In Port Gilt every game is rigged so that the House always wins, and the House is the Dice Queen, Guardian of Fortune. Win back the five runes of Fortune and break her winning streak.",
   done:[['vessa',"Majesty! Wake up. Wren is gone. Your rune purse too, and my Fortune runes with it."],['pell',"A black carriage left by the inland road an hour ago, Majesty, driving hard."],['king',"Wren. Wren was with me from the very first day, in the ashes of Ember Watch."],['vessa',"Then Wren was playing a long game, and you were the pieces. Every Guardian you freed was another purse of runes, carried right into the traitor's hands."],['king',"But Varrick Morne broke the Great Rune."],['vessa',"And who put that hammer of black glass in his hand, do you suppose? Morne was a pawn, Majesty. Just like you were, from the Marches all the way to my table."],['king',"Inland. The carriage went toward Brannoch."],['vessa',"Then so do we. I owe you a debt, and the House always pays its debts. We start again: no runes, no army. Just like the first day. But this time you have someone at your back who knows how a cheat thinks."]],
   nodes:[
-   {id:'gate',x:4,y:58,short:'The Gilded Gate',kind:'story',name:'The Gilded Gate',links:['quay'],
+   {id:'gate',x:4,y:70,short:'The Gilded Gate',kind:'story',name:'The Gilded Gate',links:['quay'],
     blurb:"A harbour town where the cobbles are paved with lost bets.",
     intro:[
      ['narr',"The road comes down out of the hills to the sea, and to Port Gilt: a crowded harbour of painted houses, gambling dens and gold-leafed signs. Not one ship is moving."],
@@ -1653,7 +1688,7 @@ const KD=[
      ['king',"And now?"],
      ['wren',"Now every game in Port Gilt is rigged, Majesty, and the House always wins. Her people carry Fortune runes. Expect them never to run out of tricks."],
      ['wren',"Five more, and your purse will hold every school from the Marches to the sea. Twenty-five runes in one little bag. Imagine what someone could do with all that."]]},
-   {id:'quay',x:16,y:40,short:'The Quay',kind:'story',name:'The Quay',links:['fountain','tables','galley'],
+   {id:'quay',x:14,y:52,short:'The Quay',kind:'story',name:'The Quay',links:['galley', 'tables', 'fountain'],
     blurb:"A quay full of ships that may not sail.",reward:{gold:20,army:{p:3}},
     intro:[
      ['pell',"Majesty! Harbourmaster Pell. Forty years I've sent ships out of this harbour, and for a month I've sent out none. Every ship in Port Gilt has been wagered to the House, and lost."],
@@ -1662,30 +1697,43 @@ const KD=[
      ['pell',"Then take three of my dockhands. They're sick of sitting on their hands. And twenty gold from the harbour box, before the House wins that too."],
      ['narr',"Three dockhands join your army as pawns, with 20 gold."],
      ['wren',"A Fortune shrine at the old wishing fountain. Card sharps running the tables on the quay. And Pell says the House keeps its debtors chained in a galley in the outer harbour."]]},
-   {id:'fountain',x:28,y:16,short:'The Fountain',kind:'shrine',pz:'C39',name:'The Wishing Fountain',links:['pawnshop'],
+   {id:'wheel',x:34,y:20,short:'The Wheel',kind:'event',name:'The Wheel of Fortune',folds:[{to:'lighthouse',hidden:'sandbar',kind:'water',bend:-.15}],links:['cove'],
+    blurb:"A great roulette wheel at the end of the pier. Nobody has ever beaten it.",
+    intro:[
+     ['narr',"At the end of the pier stands a roulette wheel as tall as a mast, red and black, spinning on its own. A crowd of sailors watches it with empty pockets."],
+     ['pell',"The House's wheel, Majesty. One copper a spin. It never pays. But the croupier who spins it owes me a favour, and I think tonight he might be clumsy."],
+     ['wren',"One spin, Majesty. Red or black?"],
+     {choice:[
+      {t:"Red",gold:40,reveal:'cove',say:[['narr',"The wheel slows, wobbles, and stops on red. The crowd gasps. The croupier hands you forty gold, and while he counts it out he whispers: the smugglers in the cove under the cliffs know a way into the House."],['wren',"Forty gold, and a hidden cove. I'll mark it on the map."]]},
+      {t:"Black",reveal:'sandbar',say:[['narr',"The wheel stops on black. Instead of coins, the croupier pushes a folded fishing chart across the table, and winks. It shows a sandbar that rises out of the bay at low tide, from this pier straight to the lighthouse."],['wren',"A road across the water! That could save us the whole of the market district."]]}]}]},
+   {id:'cove',x:22,y:6,short:"Smugglers' Cove",kind:'battle',battle:'fo-cove',side:true,hidden:true,name:"The Smugglers' Cove",links:[],
+    blurb:"An optional mission: smugglers who run cargo past the House.",reward:{gold:50,army:{r:1}},
+    intro:[['narr',"Under the cliffs, a cave full of barrels and rowing boats. The smugglers have bet their cargo on the House's games and lost it all, and now they work for the House to pay the debt."],['wren',"Clear them out, Majesty. All of them. Then nobody here owes the House anything."]],
+    outro:[['narr',"The last smuggler throws down her cutlass and laughs. Her name is Captain Rosk, and she has wanted to quit the House for a month."],['narr',"She joins your army as a rook, and opens a barrel full of coins the House never counted: 50 gold."]]},
+   {id:'fountain',x:24,y:84,short:'The Fountain',kind:'shrine',pz:'C39',name:'The Wishing Fountain',links:['pawnshop'],
     blurb:"A fountain where every coin you throw comes back twice.",
     intro:[['wren',"Windfall. Throw one coin into this fountain and two come back up. The rune does the same with runes."]],
     outro:[['wren',"Windfall is yours. Before you move, draw two runes. Empowered, three. Then make your move knowing what you hold."]]},
-   {id:'galley',x:8,y:82,short:'The Galley',kind:'battle',battle:'fo-galley',side:true,name:"The Debtors' Galley",links:[],
+   {id:'galley',x:10,y:16,short:'The Galley',kind:'battle',battle:'fo-galley',side:true,name:"The Debtors' Galley",links:[],
     blurb:"An optional mission: rowers chained to a ship that never sails.",reward:{gold:30,army:{p:2}},
     intro:[['pell',"The House chains its debtors to the oars of that galley. They row nowhere, all day, to pay off what they owe. Two of my own nephews are down there."]],
     outro:[['narr',"The chains come off, and the rowers climb out blinking into the sun. Pell's two nephews hug him so hard he drops his hat."],['pell',"They're yours, Majesty, and the galley's strongbox too. Thirty gold. Rowing money, they called it."],['narr',"Two sailors join your army as pawns, with 30 gold."]]},
-   {id:'tables',x:28,y:66,short:'The Tables',kind:'battle',battle:'fo-tables',name:'The Card Tables',links:['pawnshop'],
+   {id:'tables',x:28,y:48,short:'The Tables',kind:'battle',battle:'fo-tables',name:'The Card Tables',links:['pawnshop', 'wheel'],
     blurb:"Card sharps who never lose a hand.",reward:{gold:40,army:{n:1}},
     intro:[['narr',"Along the quay, card sharps sit at little tables under striped awnings, calling out to anyone who passes. The cards in their hands seem to change while you watch."],['wren',"Fortune runes, Majesty. They're drawing whatever they need."],['king',"Then we'll take the tables before they draw it."]],
     outro:[['narr',"The sharps flee into the crowd. One gambler stays behind at an empty table: Sir Garrick, a knight who lost his horse here at cards a month ago, and has been trying to win it back ever since."],['narr',"He wins it back from the sharps' table, joins your army as a knight, and hands you their winnings: 40 gold."]]},
-   {id:'pawnshop',x:40,y:42,short:'The Pawnshop',kind:'market',name:"Bertolt's Pawnshop",links:['dicepit','auction'],
+   {id:'pawnshop',x:40,y:64,short:'The Pawnshop',kind:'market',name:"Bertolt's Pawnshop",links:['dicepit', 'auction'],
     blurb:"A shop full of everything Port Gilt has lost.",
     intro:[['narr',"A narrow shop stacked to the ceiling with anchors, fiddles, wedding rings and ships in bottles, every one with a little paper ticket."],['bertolt',"Welcome, welcome. Bertolt, pawnbroker. Everything here was pawned to pay a bet. I keep it all safe, in case its owners ever win again. They haven't yet."],['wren',"Soldiers to hire and a healer for the injured. And a very sad collection of tickets."]]},
-   {id:'dicepit',x:52,y:16,short:'The Dice Pit',kind:'shrine',pz:'C40',name:'The Dice Pit',links:['lighthouse'],
+   {id:'dicepit',x:44,y:86,short:'The Dice Pit',kind:'shrine',pz:'C40',name:'The Dice Pit',links:['auction'],
     blurb:"A sunken pit where sailors once threw everything on one roll.",
     intro:[['wren',"Gamble. Sailors used to come down here to throw their whole purse on a single roll of the dice. The rune throws away your whole hand instead."]],
     outro:[['wren',"Gamble is yours. Before you move, discard your hand and draw that many runes, plus one. A bad hand is only bad until you throw it in."]]},
-   {id:'auction',x:52,y:68,short:'The Auction',kind:'battle',battle:'fo-auction',name:'The Auction House',links:['lighthouse'],
+   {id:'auction',x:54,y:46,short:'The Auction',kind:'battle',battle:'fo-auction',name:'The Auction House',links:['lighthouse'],
     blurb:"An auction where everything is for sale, including you.",reward:{gold:60,army:{b:1}},
     intro:[['narr',"In the Auction House the auctioneer is selling the harbour bell, the chapel's candlesticks, and, lot forty-two, the harbour chaplain himself. When you walk in, he points his hammer at you."],['wren',"Hold on until the hammer falls, Majesty. They'll throw everything they have at you."]],
     outro:[['narr',"The hammer falls, and nobody bids. Lot forty-two climbs down from the stage: Father Anselm, the harbour chaplain, who has been for sale for a month and is very glad to be nobody's."],['narr',"He joins your army as a bishop, and gives you the auction's takings: 60 gold."]]},
-   {id:'lighthouse',x:63,y:42,short:'The Lighthouse',kind:'story',name:'The Dark Lighthouse',links:['toll','vault','tower'],
+   {id:'lighthouse',x:66,y:14,short:'The Lighthouse',kind:'story',name:'The Dark Lighthouse',links:['toll', 'tower'],
     blurb:"A lighthouse that has not been lit since the eclipse.",
     intro:[
      ['narr',"At the end of the mole stands the lighthouse, dark. On its steps a girl in a red cap is throwing dice against the wall, and writing the numbers down in chalk."],
@@ -1695,27 +1743,27 @@ const KD=[
      {choice:[
       {t:"Bring her along, to count the odds",army:{p:1},say:[['dot',"Nine hundred and thirteen. That's the last one. Let's go."],['narr',"Dot joins your army as a pawn. She knows exactly how unlikely everything is."]]},
       {t:"Help her light the lighthouse again",gold:25,say:[['narr',"You climb the stairs together and light the great lamp. Out at sea, every waiting ship sees it. The harbour cheers, and the fishermen take up a collection of 25 gold, which Dot presses into your hands."]]}]},
-     ['wren',"Three ways on: the Toll Bridge, the Counting House, or the Debtors' Tower. The House of Chance is beyond them all."]]},
-   {id:'toll',x:74,y:16,short:'The Toll Bridge',kind:'shrine',pz:'C41',name:'The Toll Bridge',links:['beach'],
+     ['wren',"Two ways on from the lighthouse: the Toll Bridge along the cliffs to the Wreckers' Beach, or down to the Debtors' Tower and the Counting House. The House of Chance waits at the end of the harbour, and it wants all five runes before it lets us in."]]},
+   {id:'toll',x:80,y:40,short:'The Toll Bridge',kind:'shrine',pz:'C41',name:'The Toll Bridge',links:['beach'],
     blurb:"A bridge where every crossing pays the House.",
     intro:[['wren',"Tithe. Every cart that crosses this bridge pays the House a coin. The rune makes every capture pay you."]],
     outro:[['wren',"Tithe is yours. Cast it before your move: this turn, each capture draws you a rune. Make your captures count twice."]]},
-   {id:'vault',x:76,y:70,short:'The Counting House',kind:'battle',battle:'fo-vault',name:'The Counting House',links:['beach'],
+   {id:'vault',x:74,y:80,short:'The Counting House',kind:'battle',battle:'fo-vault',name:'The Counting House',links:['house'],
     blurb:"The House's vault, and the croupier who guards it.",reward:{gold:80,army:{r:1}},
     intro:[['lucan',"Bonsoir, Majesty. Croupier Lucan, at your service. Every wager in Port Gilt ends up here, in my vault. And the House, I'm afraid, does not give refunds."],['king',"Your House cheats, Lucan."],['lucan',"The House is careful. There's a difference. Gentlemen! Place your bets."]],
     outro:[['lucan',"Well. The odds were... not what I calculated."],['lucan',"She told us after the eclipse: luck is cruel, so there will be no more luck. The House wins, always, and keeps everything safe. No one in Port Gilt can ever lose again. Of course, no one can ever win either."],['narr',"Croupier Lucan joins your army with the House's armoured strongbox cart, as a rook, and the vault's float: 80 gold."]]},
-   {id:'tower',x:84,y:44,short:"The Debtors' Tower",kind:'shrine',pz:'C15',name:"The Debtors' Tower",links:['beach'],
+   {id:'tower',x:66,y:52,short:"The Debtors' Tower",kind:'shrine',pz:'C15',name:"The Debtors' Tower",links:['vault'],
     blurb:"A tower where every debt is written on the walls.",
     intro:[['wren',"Knight's Debt. This tower is covered in every debt ever owed in Port Gilt. The rune keeps its own account: every knight you lose is paid back in runes."]],
     outro:[['wren',"Knight's Debt is yours. Cast it once and it lasts all game: whenever you lose a knight, draw two runes. Empowered, your bishops count too. A loss is never only a loss."]]},
-   {id:'beach',x:90,y:24,short:"The Wreckers' Beach",kind:'shrine',pz:'C42',name:"The Wreckers' Beach",links:['house'],reward:{gold:30},
+   {id:'beach',x:92,y:20,short:"The Wreckers' Beach",kind:'shrine',pz:'C42',name:"The Wreckers' Beach",links:['house'],reward:{gold:30},
     blurb:"A beach where the sea gives back what it took.",
     intro:[
      ['narr',"Below the cliffs is a long grey beach, strewn with driftwood, barrels and the ribs of old wrecks. The tide gives things back here, sometimes."],
      ['wren',"Scavenge. The rarest Fortune rune. It doesn't make new luck; it finds what you threw away."],
      ['narr',"A ship's figurehead lies half buried in the sand, a woman with dice in her crown. Someone has carved into it, long before the eclipse: 'Fortune favours the bold. Never the careful.'"]],
     outro:[['wren',"Scavenge is yours. That's all five. Before you move, take the top rune of your discard pile back into your hand. Nothing you lose is gone for good."],['narr',"In the wreck of a rowing boat, a purse of 30 gold, and a single die, worn smooth, that rolls a different number every time."]]},
-   {id:'house',x:97,y:52,short:'The House of Chance',kind:'boss',battle:'fo-boss',name:'The House of Chance',links:[],needsShrines:true,
+   {id:'house',x:94,y:58,short:'The House of Chance',kind:'boss',battle:'fo-boss',name:'The House of Chance',links:[],needsShrines:true,
     blurb:"The Dice Queen waits at her table in the House of Chance.",
     intro:[
      ['narr',"The House of Chance is a palace of red velvet and gold. Every table is full, and every player is losing. At the great table at the centre, a woman in a crown of gold and dice is shuffling a deck of runes."],

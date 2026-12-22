@@ -1046,14 +1046,18 @@ public class Engine {
                 .say("The Guardian of Binding faces you with his army (all of it on Hard). His own runes fled him, so he fights with the twisted Space runes the traitor gave him: your runes. He is still bound to Binding at heart, so they are never empowered for him.", "Bind his best pieces before they can jump. Root and Silence are your answers to his tricks.");
 
             // ===== Chapter 4: The Clockwork Abbey (Time), a mirror match =====
-            B("ti-cloister", "ti", "easy").t("The Looping Cloister").goal("take:c8", 25)
-                .board("kg8 rc8 pa7 pb7 pc7 pf7 pg7 ph7").opp("C13").deck("C05")
-                .text("Capture the sacristan's rook on c8 within 25 turns.")
-                .say("A sacristan has walked the cloister for a month, always on the same path, and he guards it with his life. His runes are Time runes: a move of his may echo, or come twice.", "Echo Strike repeats a move. Before you leave a piece in his rook's path, look two squares further down the line.");
-            B("ti-belfry", "ti", "easy").t("The Silent Belfry").goal("take:a8,d6", 22)
+            B("ti-cloister", "ti", "easy").t("The Looping Cloister").goal("reach:c3>e8,f8,g8,h8", 18)
+                .board("Nc3 kc8 rd8 bd6 pa7 pb7 pc7 pe6 pf7").opp("C13").deck("C05")
+                .text("Lead the knight on c3 out of the loop: bring it to e8, f8, g8 or h8 within 18 turns. If it is captured, you lose.")
+                .say("A sacristan has walked the cloister for a month, always on the same path, and so has everyone who followed him in. One of them is your knight. Break the loop: get him to the far corner of the cloister.", "Echo Strike repeats a move, so his rook can cover two lines in one turn. Plan your knight's route two jumps ahead.");
+            B("ti-belfry", "ti", "easy").t("The Silent Belfry").goal("rout", 26)
                 .board("kg8 ra8 bd6 pf6 ph6").opp("C02").deck("C05")
-                .text("Capture the rook on a8 and the bishop on d6 within 22 turns.")
+                .text("Drive every bell-ringer out of the tower: capture every enemy piece except the king within 26 turns.")
                 .say("Two bell-ringers hold the belfry, and they've cut the bell ropes so the hours can never be rung. Take back the tower.", "They can Rewind one of your moves. Don't throw everything into a single blow.");
+            B("ti-workshop", "ti", "medium").t("Brother Cog's Workshop").goal("survive:d3", 14)
+                .board("Bd3 kg8 rf8 nc6 ne5 pf7 pg7 ph7").opp("C05").deck("C13")
+                .text("Keep Brother Cog, your bishop on d3, alive for 14 turns, and don't get checkmated.")
+                .say("Prior Tobias's men want the clockmaker, not you. Every morning for a month, they've found him.", "Double Time lets a knight jump twice in one turn. Keep Cog out of reach of two jumps, or keep him guarded.");
             B("ti-orchard", "ti", "easy").t("The Orchard of Hours").goal("survive", 12)
                 .board("ke8 qd8 nb8 rh8").opp("C05").deck("C13")
                 .text("Hold out in the orchard: don't get checkmated for 12 turns.")
@@ -1080,6 +1084,10 @@ public class Engine {
                 .board("ke8 qd8 ng8 ra8").opp("C40").deck("C07", "C13")
                 .text("Hold out at the auction: don't get checkmated for 12 turns.")
                 .say("At the Auction House everything is for sale, including you. The auctioneer's men come for you with everything they have. Hold out until the hammer falls.", "Gamble lets them trade a weak hand for a strong one. Keep your king covered, and don't count on them running out of runes.");
+            B("fo-cove", "fo", "medium").t("The Smugglers' Cove").goal("rout", 26)
+                .board("kh8 nb6 nd4 bf5 pa5 pg6").opp("C41").deck("C39")
+                .text("Clear out the smugglers: capture every enemy piece except the king within 26 turns.")
+                .say("The smugglers owe the House everything they have, and they fight like it. Tithe pays them a fresh rune for every piece they capture.", "Don't trade pieces cheaply: every capture feeds their hand. Go after the knights first: once they're gone, the rest can't run far.");
             B("fo-vault", "fo", "medium").t("The Counting House").goal("mate", 44)
                 .board("kg8 rf8 nc6 pa7 pb7 pc7 pd6 pf7 pg7 ph7").opp("C39").deck("C42", "C25", "C01")
                 .text("Checkmate Croupier Lucan within 44 turns.")
