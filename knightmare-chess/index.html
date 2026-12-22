@@ -3936,10 +3936,10 @@ function renderDraft(){
   const owner=sc=>D.w.includes(sc)?'w':D.b.includes(sc)?'b':null;
   const n=D.war?5:Math.max(D.steps.filter(x=>x.who==='w'&&x.act==='pick').length,1);
   box.innerHTML=`<h2 class="lh">${D.war?'War':'Alliance '+n+'v'+n}: the draft</h2>
-    <p class="muted" style="margin:0">Each school you pick brings its five runes to your deck.${D.war?' Every school you pick hands its opposite school to your opponent.':' Banned schools are out of the game.'}</p>
+    <p class="muted" style="margin:0">Each school you pick brings its five runes to your deck.${D.war?' Every school you pick hands its opposite school to your opponent.':' Banned schools are out of the game, and a team can't hold two opposite schools.'}</p>
     <div class="dsteps">${D.steps.map((x,j)=>`<span class="${j<D.i?'done':j===D.i?'now':''}">${who(x.who)} ${x.act}s</span>`).join('')}</div>
     <p>${V.waiting?'Waiting for a second player to join.':cur?`<b>${who(cur.who)}</b> ${cur.act==='ban'?'bans':'picks'} a school${myTurn?' — your choice':' …'}`:''}</p>
-    <div class="dsch">${Object.keys(SCH).map(sc=>{const o=owner(sc),b=D.bans.includes(sc);return `<button type="button" style="--c:${SCH[sc].c}" class="${b?'ban':o?(o===me||(!V.hotseat&&o===V.you)?'mine':'theirs'):''}" data-draft="${sc}" ${b||o||!myTurn?'disabled':''}>${glyph(sc,26)}<span>${SCH[sc].n}<small>${b?'banned':o?'picked by '+who(o):'opposite of '+SCH[OPP[sc]].n}</small></span></button>`}).join('')}</div>
+    <div class="dsch">${Object.keys(SCH).map(sc=>{const o=owner(sc),b=D.bans.includes(sc);return `<button type="button" style="--c:${SCH[sc].c}" class="${b?'ban':o?(o===me||(!V.hotseat&&o===V.you)?'mine':'theirs'):''}" data-draft="${sc}" ${b||o||!myTurn||!(D.ok||[]).includes(sc)?'disabled':''}>${glyph(sc,26)}<span>${SCH[sc].n}<small>${b?'banned':o?'picked by '+who(o):!b&&!o&&cur&&!(D.ok||[]).includes(sc)?'your team has its opposite':'opposite of '+SCH[OPP[sc]].n}</small></span></button>`}).join('')}</div>
     <p class="muted" style="margin:0">${who('w')}: ${D.w.map(x=>SCH[x].n).join(', ')||'nothing yet'} · ${who('b')}: ${D.b.map(x=>SCH[x].n).join(', ')||'nothing yet'}</p>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-draft]');if(b&&!b.disabled)act('draft',{school:b.dataset.draft})});

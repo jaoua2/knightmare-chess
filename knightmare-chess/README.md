@@ -147,7 +147,7 @@ Your deck and attuned school are chosen in the *Your runes* box on the first pag
 
 ### Alliance and War
 
-Two more table rules, for a bot or a human opponent (on two devices or pass-and-play). Instead of a deck, the players draft whole schools: each school picked brings its five runes to that player's deck. Banned schools are out of the game. Attunement is not used.
+Two more table rules, for a bot or a human opponent (on two devices or pass-and-play). Instead of a deck, the players draft whole schools: each school picked brings its five runes to that player's deck. Banned schools are out of the game. In Alliance a team can't pick two opposite schools (for example Destruction and Protection), unless nothing else is left. Attunement is not used.
 
 - **Alliance 2v2** (two schools each, 10 runes): White bans; Black bans and picks; White picks; Black bans; White picks and bans; Black picks.
 - **Alliance 3v3** (three schools each, 15 runes): the 2v2 order, then White picks, then Black picks.
