@@ -274,8 +274,8 @@ public class Engine {
                     case "alliance2": plan = "wB bB bP wP bB wP wB bP"; break;
                     case "alliance3": plan = "wB bB bP wP bB wP wB bP wP bP"; break;
                     case "alliance4": plan = "wB bB bP wP wP bP bP wP wP bP"; break;
-                    // War: all ten schools. White's first pick sends its opposite to Black; White gets the last school by default
-                    default: plan = "wP bP bP wP wP bP wP bP"; break;
+                    // War: all ten schools. Every pick sends its opposite school to the other player: White 1, Black 2, White 1, Black 1
+                    default: plan = "wP bP bP wP bP"; break;
                 }
                 for (String t : plan.split(" ")) steps.add(new String[]{t.substring(0, 1), t.charAt(1) == 'B' ? "ban" : "pick"});
             }
@@ -288,9 +288,8 @@ public class Engine {
                 if (sc == null || !SCHOOLS.containsKey(sc)) return "Choose a school";
                 if (taken(sc)) return "That school is already taken";
                 if (st[1].equals("ban")) bans.add(sc); else (who == 'w' ? w : b).add(sc);
-                if (war && i == 0) { String o = OPPOSITE.get(sc); if (!taken(o)) b.add(o); }   // its opposite goes to Black
+                if (war) { String o = OPPOSITE.get(sc); if (!taken(o)) (who == 'w' ? b : w).add(o); }   // its opposite goes to the other player
                 i++;
-                if (war && done()) for (String x : SCHOOLS.keySet()) if (!taken(x)) w.add(x);   // the last school goes to White
                 return null;
             }
             List<String> deck(char who) {
@@ -311,7 +310,7 @@ public class Engine {
                 if (!"hard".equals(bot)) { Collections.shuffle(pref); }
                 String pick = null; for (String x : pref) if (!draft.taken(x)) { pick = x; break; }
                 draft.apply('b', pick);
-                g.log(name[1] + (draft.steps.get(draft.i - 1)[1].equals("ban") ? " bans " : " picks ") + SCHOOLS.get(pick), 'b');
+                g.log(name[1] + (draft.steps.get(draft.i - 1)[1].equals("ban") ? " bans " : " picks ") + SCHOOLS.get(pick) + (draft.war ? " (" + SCHOOLS.get(OPPOSITE.get(pick)) + " goes to " + name[0] + ")" : ""), 'b');
             }
             if (draft != null && draft.done()) beginDrafted();
         }
@@ -433,7 +432,7 @@ public class Engine {
                 if (!type.equals("draft")) return "Draft your schools first";
                 char who = hotseat ? draft.steps.get(draft.i)[0].charAt(0) : Game.col(s);
                 String e = draft.apply(who, p.get("school"));
-                if (e == null) { String[] st = draft.steps.get(draft.i - 1); g.log(name[Game.ix(who)] + (st[1].equals("ban") ? " bans " : " picks ") + SCHOOLS.get(p.get("school")) + (draft.war && draft.i == 1 ? " (" + SCHOOLS.get(OPPOSITE.get(p.get("school"))) + " goes to " + name[1] + ")" : ""), who); botDraft(); }
+                if (e == null) { String[] st = draft.steps.get(draft.i - 1); g.log(name[Game.ix(who)] + (st[1].equals("ban") ? " bans " : " picks ") + SCHOOLS.get(p.get("school")) + (draft.war ? " (" + SCHOOLS.get(OPPOSITE.get(p.get("school"))) + " goes to " + name[1 - Game.ix(who)] + ")" : ""), who); botDraft(); }
                 return e;
             }
             String err;

@@ -495,7 +495,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
         <label><input type="radio" name="dm" value="alliance2"> Alliance 2v2 <span class="muted">draft two schools each, with bans; you play with their ten runes</span></label>
         <label><input type="radio" name="dm" value="alliance3"> Alliance 3v3 <span class="muted">three schools each, fifteen runes</span></label>
         <label><input type="radio" name="dm" value="alliance4"> Alliance 4v4 <span class="muted">four schools each, twenty runes</span></label>
-        <label><input type="radio" name="dm" value="war"> War <span class="muted">all ten schools split five and five: your first pick hands its opposite to your opponent</span></label>
+        <label><input type="radio" name="dm" value="war"> War <span class="muted">all ten schools split five and five: every pick hands its opposite school to your opponent</span></label>
         <label><input type="checkbox" id="att"> Attunement <span class="muted">each player picks a school: its runes are always empowered, its opposite's never</span></label>
       </fieldset>
       <fieldset class="opp" id="loadout">
@@ -3936,7 +3936,7 @@ function renderDraft(){
   const owner=sc=>D.w.includes(sc)?'w':D.b.includes(sc)?'b':null;
   const n=D.war?5:Math.max(D.steps.filter(x=>x.who==='w'&&x.act==='pick').length,1);
   box.innerHTML=`<h2 class="lh">${D.war?'War':'Alliance '+n+'v'+n}: the draft</h2>
-    <p class="muted" style="margin:0">Each school you pick brings its five runes to your deck.${D.war?' Your first pick hands its opposite school to your opponent, and the last school goes to White.':' Banned schools are out of the game.'}</p>
+    <p class="muted" style="margin:0">Each school you pick brings its five runes to your deck.${D.war?' Every school you pick hands its opposite school to your opponent.':' Banned schools are out of the game.'}</p>
     <div class="dsteps">${D.steps.map((x,j)=>`<span class="${j<D.i?'done':j===D.i?'now':''}">${who(x.who)} ${x.act}s</span>`).join('')}</div>
     <p>${V.waiting?'Waiting for a second player to join.':cur?`<b>${who(cur.who)}</b> ${cur.act==='ban'?'bans':'picks'} a school${myTurn?' — your choice':' …'}`:''}</p>
     <div class="dsch">${Object.keys(SCH).map(sc=>{const o=owner(sc),b=D.bans.includes(sc);return `<button type="button" style="--c:${SCH[sc].c}" class="${b?'ban':o?(o===me||(!V.hotseat&&o===V.you)?'mine':'theirs'):''}" data-draft="${sc}" ${b||o||!myTurn?'disabled':''}>${glyph(sc,26)}<span>${SCH[sc].n}<small>${b?'banned':o?'picked by '+who(o):'opposite of '+SCH[OPP[sc]].n}</small></span></button>`}).join('')}</div>

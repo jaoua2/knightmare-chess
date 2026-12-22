@@ -152,7 +152,7 @@ Two more table rules, for a bot or a human opponent (on two devices or pass-and-
 - **Alliance 2v2** (two schools each, 10 runes): White bans; Black bans and picks; White picks; Black bans; White picks and bans; Black picks.
 - **Alliance 3v3** (three schools each, 15 runes): the 2v2 order, then White picks, then Black picks.
 - **Alliance 4v4** (four schools each, 20 runes): White bans; Black bans and picks; White picks two; Black picks two; White picks two; Black picks.
-- **War** (all ten schools, five each, 25 runes): White picks one and its opposite goes to Black; Black picks two; White picks two; Black picks one; White picks one; Black picks one; White gets the last school.
+- **War** (all ten schools, five each, 25 runes): every pick sends its opposite school to the other player, so there are five choices: White picks one, Black picks two, White picks one, Black picks the last pair.
 
 The draft screen shows every step, whose choice it is, and which schools are banned or taken. The bot drafts too: the Hard bot prefers the strongest schools, the others choose more loosely.
 
