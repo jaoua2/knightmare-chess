@@ -230,6 +230,7 @@ public class Engine {
         Game g = new Game();
         final String[] tok = new String[2];
         final String[] name = new String[2];
+        final String[] title = new String[2], skin = new String[2];   // bragging rights earned in the Kingdom, shown to the opponent
         final List<Client> clients = new CopyOnWriteArrayList<>();
         int scheduledWin = -1;
         String bot = null;
@@ -262,9 +263,10 @@ public class Engine {
 
         synchronized Map<String, Object> join(String nm, String token, String botLevel, boolean pass, String nm2, Map<String, String> p) {
             lastActive = System.currentTimeMillis();
+            String ttl = clip(p.getOrDefault("title", "")), sk = "radiance".equals(p.get("skin")) ? "radiance" : null;
             if (hotseat && token != null && token.equals(tok[0])) return om("token", tok[0], "seat", "hotseat");
             for (int i = 0; i < 2; i++)
-                if (token != null && token.equals(tok[i])) { name[i] = nm; return om("token", tok[i], "seat", Game.cs(Game.col(i))); }
+                if (token != null && token.equals(tok[i])) { name[i] = nm; title[i] = ttl.isEmpty() ? null : ttl; skin[i] = sk; return om("token", tok[i], "seat", Game.cs(Game.col(i))); }
             boolean fresh = tok[0] == null && tok[1] == null;
             if (fresh && p.get("puzzle") != null) {
                 pz = Adventure.ALL.get(p.get("puzzle"));
@@ -313,7 +315,7 @@ public class Engine {
                 seatDeck.set(1, mode.equals("decks") ? randomDeck() : mode.equals("boss") ? bossPool : null);
                 seatSchool[1] = attuneOn ? favouriteSchool(seatDeck.get(1)) : null;
             }
-            tok[free] = UUID.randomUUID().toString(); name[free] = nm;
+            tok[free] = UUID.randomUUID().toString(); name[free] = nm; title[free] = ttl.isEmpty() ? null : ttl; skin[free] = sk;
             if (tok[0] != null && tok[1] != null) startGame();
             else g.log(nm + " sits down as " + Game.cn(Game.col(free)), Game.col(free));
             return om("token", tok[free], "seat", Game.cs(Game.col(free)));
@@ -432,6 +434,9 @@ public class Engine {
             Map<String, Object> names = new HashMap<>(), on = new HashMap<>();
             for (int i = 0; i < 2; i++) { names.put(Game.cs(Game.col(i)), name[i]); on.put(Game.cs(Game.col(i)), online(i)); }
             v.put("names", names);
+            Map<String, Object> titles = new HashMap<>(), skins = new HashMap<>();
+            for (int i = 0; i < 2; i++) { titles.put(Game.cs(Game.col(i)), title[i]); skins.put(Game.cs(Game.col(i)), skin[i]); }
+            v.put("titles", titles); v.put("skins", skins);
             v.put("online", on);
             v.put("waiting", tok[0] == null || tok[1] == null);
             v.put("reactSeconds", REACT_SECONDS);
@@ -777,7 +782,8 @@ public class Engine {
         // the bot gets a step weaker on Easy and a step stronger on Hard
         static String level(Adventure.Puzzle b, String diff) {
             int i = Arrays.asList(LEVELS).indexOf(b.level);
-            if ("easy".equals(diff)) i--; else if ("hard".equals(diff)) i++;
+            if ("easy".equals(diff)) i--; else if ("hard".equals(diff) || "nightmare".equals(diff)) i++;
+            if (b.chapter.equals("dk")) i = 2;   // the Dark King is always the hard bot
             return LEVELS[Math.max(0, Math.min(2, i))];
         }
 
@@ -814,7 +820,7 @@ public class Engine {
         static final String FULL_ARMY = "ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7";
         static boolean guardian(Adventure.Puzzle b) { return b.rune.endsWith("-boss"); }
         static String enemy(Adventure.Puzzle b, String diff) {
-            if (!"hard".equals(diff) || !guardian(b)) return b.board;
+            if (!("hard".equals(diff) || "nightmare".equals(diff)) || !guardian(b)) return b.board;
             StringBuilder sb = new StringBuilder(FULL_ARMY);
             for (String t : b.board.trim().split("\\s+")) if (!t.isEmpty() && Character.isUpperCase(t.charAt(0))) sb.append(' ').append(t);
             return sb.toString();
@@ -832,6 +838,25 @@ public class Engine {
             q.oppHand = new ArrayList<>(b.oppHand); q.oppDeck = new ArrayList<>(b.oppDeck);
             List<String> r = new ArrayList<>();
             for (String id : runes) if (CARDS.containsKey(id) && !r.contains(id)) r.add(id);
+            if (b.chapter.equals("dk") || "nightmare".equals(diff)) {
+                // the Dark King and Nightmare: no shrines, no compensation. Runes are set here.
+                r.clear(); List<String> foeRunes = new ArrayList<>();
+                if (b.chapter.equals("dk")) {
+                    // you hold every rune in the kingdom; he holds all but the ancients (in Nightmare, those too)
+                    for (CardDef C : CARDS.values()) { r.add(C.id()); if (!"ancient".equals(C.rarity()) || "nightmare".equals(diff)) foeRunes.add(C.id()); }
+                } else {
+                    // a Nightmare Guardian: you hold only his own school's runes, he holds every rune of the stolen school, attuned to it
+                    String stolen = OPPOSITE.get(b.chapter);
+                    for (CardDef C : CARDS.values()) { if (C.school().equals(b.chapter)) r.add(C.id()); if (C.school().equals(stolen)) foeRunes.add(C.id()); }
+                    q.oppAttune = stolen; q.attune = b.chapter;
+                }
+                Collections.shuffle(foeRunes); q.oppHand = new ArrayList<>(foeRunes.subList(0, Math.min(3, foeRunes.size())));
+                q.oppDeck = new ArrayList<>(foeRunes.subList(q.oppHand.size(), foeRunes.size()));
+                Collections.shuffle(r);
+                q.hand = new ArrayList<>(r.subList(0, Math.min(5, r.size()))); q.deck = new ArrayList<>(r.subList(q.hand.size(), r.size()));
+                q.aid = "nightmare".equals(diff) ? (b.chapter.equals("dk") ? "Nightmare: the Dark King holds the ancient runes too." : "Nightmare: the Guardian is attuned to the stolen school. You are attuned to their own.") : null;
+                return q;
+            }
             if (b.allRunes) {
                 // the Dice Queen's last game: you bring every rune you have gathered, and so does she
                 r.clear();
@@ -1052,6 +1077,90 @@ public class Engine {
                 .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C01").deck("C07", "C12")
                 .text("Checkmate Old Thorn. There is no turn limit.")
                 .say("The Guardian of Binding faces you with his army (all of it on Hard). His own runes fled him, so he fights with the twisted Space runes the traitor gave him: your runes. He is still bound to Binding at heart, so they are never empowered for him.", "Bind his best pieces before they can jump. Root and Silence are your answers to his tricks.");
+
+            // ===== Chapter 8: The Observatory (Sight). Seer Ilen holds the twisted Transformation runes =====
+            B("si-switchback", "si", "easy").t("The Switchback").goal("take:d5", 24)
+                .board("kg8 nd5 pg7 ph7").opp("C06").deck("C22")
+                .text("Capture the masked sentry (the knight on d5) within 24 turns.")
+                .say("A sentry in a silver mask guards the mountain road. Since the traitor's gift reached the Observatory, everyone on the mountain fights with your twisted Transformation runes.", "Petrify can turn one of your pieces to stone for good. Don't send your best piece in alone.");
+            B("si-orrery", "si", "easy").t("The Great Orrery").goal("reach:e1>d5,e5", 18)
+                .board("kg8 rb8 nf6 pa7 pg7 ph7").opp("C17").deck("C06")
+                .text("Walk your king to the centre of the star map, d5 or e5, within 18 turns. Don't get checkmated on the way.")
+                .say("The floor of the orrery is a map of the sky, and the great machine only turns when a king stands at its centre. Ilen's astronomers will not make it easy.", "Your king is the piece that must travel. Clear the way with the rest, and watch for Shadow Clones appearing next to his path.");
+            B("si-library", "si", "easy").t("The Star Library").goal("rout", 28)
+                .board("kh8 nc6 pa6 ph6").opp("C06").deck("C21")
+                .text("Clear the library: capture every enemy piece except the king within 28 turns.")
+                .say("The librarians have rewritten every star chart to show the same ending, and they defend their lies with stolen runes.", "Mimic lets a piece copy another's moves for good, and Illusion lets a pawn move like a queen for a turn. Chase the knight down first.");
+            B("si-pilgrims", "si", "medium").t("The Pilgrims' Stair").goal("survive", 12)
+                .board("ke8 qd8 nb8 rh8 pd7 pe7").opp("C06").deck("C17", "C21")
+                .text("Hold the stair: don't get checkmated for 12 turns.")
+                .say("Ilen's pilgrims come down the last stair in a flood, every one of them sure they have seen how this ends.", "Illusion lets a pawn move like a queen for a turn. Keep your king away from open lines.");
+            B("si-vision", "si", "easy").t("The Vision in the Stone").goal("queen", 18)
+                .board("kh8 ng6 pe6 pf7 pb6").opp("C20").deck("C06")
+                .text("Make the vision come true: get one of your pawns to the far side of the board within 18 turns.")
+                .say("The stone showed you a pawn crowned on the far side of a board, and a queen where a pawn had been. Ilen's watchers want that future smashed.", "Wild Growth can turn their pawn into something far worse. Win the race, or stop their pawns first.");
+            B("si-boss", "si", "hard").t("The Observatory").goal("mate", 0).oppAttune("si")
+                .board("ke8 qd8 rh8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7").opp("C22").deck("C06", "C17", "C21")
+                .text("Checkmate Seer Ilen. There is no turn limit.")
+                .say("The Guardian of Sight faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Transformation runes the traitor gave her: your runes. She is still bound to Sight at heart, so they are never empowered for her.", "Revelation ends her Transformation tricks, and Unveil shows you what she is holding. See her plan before she makes it.");
+
+            // ===== Chapter 9: The Crimson Fields (Blood). Marshal Vey holds the twisted Fortune runes =====
+            B("bl-ford", "bl", "easy").t("The Red Ford").goal("take:c5,f5", 22)
+                .board("kg8 nc5 nf5 pf7 pg7 ph7").opp("C39").deck("C41")
+                .text("Capture both outriders (the knights on c5 and f5) within 22 turns.")
+                .say("Two outriders hold the ford across the river. On the Crimson Fields every soldier carries your twisted Fortune runes now, and luck has made them reckless.", "Tithe pays them a rune for every capture. Don't offer cheap trades.");
+            B("bl-trench", "bl", "easy").t("The Long Trench").goal("rout", 26)
+                .board("kg8 rd8 pc6 pd6 pe6 pf6").opp("C41").deck("C40")
+                .text("Take the trench: capture every enemy piece except the king within 26 turns.")
+                .say("A line of red-sashed soldiers has held the same trench for a month. They don't remember why. They only remember that they mustn't leave it.", "Their pawns stand shoulder to shoulder. Break the chain from the side, where only one of them guards another.");
+            B("bl-standard", "bl", "medium").t("The Lost Standard").goal("reach:h3>h8,g8", 18)
+                .board("Rh3 kb8 rc8 bg7 ne5 pa7 pb7 pf6").opp("C42").deck("C39")
+                .text("Carry the standard: bring your rook on h3 to h8 or g8 within 18 turns. If it is captured, you lose.")
+                .say("Somewhere in no man's land lies the old banner both armies fought under, before the war split them in two. Carry it to the hill, and both sides will see it.", "Their bishop watches h8 and their rook watches the back rank. Block one, chase the other.");
+            B("bl-hospital", "bl", "easy").t("The Field Hospital").goal("survive:e3", 12)
+                .board("Ne3 kg8 qd8 rf8 nc6 pf7 pg7 ph7").opp("C40").deck("C41")
+                .text("Protect the surgeon, your knight on e3, for 12 turns, and don't get checkmated.")
+                .say("Raiders are coming for the field hospital, and for Surgeon Ada, who has been patching up both armies for a month without asking whose side anyone was on.", "Gamble can hand them a whole new set of runes at once. Keep the surgeon guarded twice.");
+            B("bl-deserters", "bl", "medium").t("The Deserters' Camp").goal("take:a8,h8", 26)
+                .board("kg8 ra8 rh8 pa7 pf7 pg7 ph7").opp("C15").deck("C39")
+                .text("Capture both deserter captains (the rooks on a8 and h8) within 26 turns.")
+                .say("Deserters from both armies have dug in together in the old quarry, and they have their own captains now.", "Knight's Debt can leave you owing them a piece. Take the rooks before the debt comes due.");
+            B("bl-boss", "bl", "hard").t("The Marshal's Hill").goal("mate", 0).oppAttune("bl")
+                .board("ke8 qd8 ra8 rh8 nb8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C40").deck("C39", "C41", "C42", "C15")
+                .text("Checkmate Marshal Vey. There is no turn limit.")
+                .say("The Guardian of Blood faces you with his army (all of it on Hard). His own runes fled him, so he fights with the twisted Fortune runes the traitor gave him: your runes. He is still bound to Blood at heart, so they are never empowered for him.", "Fortune refills his hand, again and again. Make every one of your sacrifices count for more than a card.");
+
+            // ===== Chapter 10: The Hollow Throne (Void). Warden Nera holds the twisted Time runes, and Varrick Morne holds the throne =====
+            B("vo-avenue", "vo", "easy").t("The Avenue of Kings").goal("rout", 28)
+                .board("kh8 nc6 bf5 pa6").opp("C13").deck("C05")
+                .text("Clear the avenue: capture every enemy piece except the king within 28 turns.")
+                .say("The great avenue of Highmere is lined with the statues of your ancestors, and Morne's guards hold it. They carry your twisted Time runes.", "Echo Strike lets a piece move twice the same way. Count every line two steps further.");
+            B("vo-archive", "vo", "easy").t("The Burning Archive").goal("survive", 12)
+                .board("ke8 qd8 ra8 nb8 pd7 pe7").opp("C05").deck("C13", "C02")
+                .text("Hold the archive: don't get checkmated for 12 turns.")
+                .say("Morne's men are burning the royal archive, page by page, and they would like to burn you with it.", "Double Time gives them two moves in a turn. Leave no square two moves away from mate.");
+            B("vo-bridge", "vo", "medium").t("The Bridge of Hours").goal("reach:d3>g8,h7", 18)
+                .board("Bd3 kb8 rc8 ne5 pa7 pb7 pf6 pg6").opp("C02").deck("C13")
+                .text("Get your bishop on d3 across the bridge, to g8 or h7, within 18 turns. If it is captured, you lose.")
+                .say("Archmage Pellam, the last of the palace's rune-scholars, is your bishop on d3. He knows the old words that open the Rune Hall, and he must reach it alive.", "Rewind can undo your best move. Have a second route ready.");
+            B("vo-treasury", "vo", "easy").t("The Royal Treasury").goal("take:b7,g7", 22)
+                .board("kd8 bb7 bg7 pc6 pf6").opp("C24").deck("C13")
+                .text("Capture the two treasury wardens (the bishops on b7 and g7) within 22 turns.")
+                .say("Two wardens guard what is left of the royal treasury. Morne has been paying his guards from it all month.", "Resurrection can bring back a warden you have already taken. Take them both, quickly.");
+            B("vo-court", "vo", "medium").t("The Chancellor's Court").goal("mate", 44)
+                .board("kg8 rf8 nd7 be7 pa7 pf7 pg7 ph7").opp("C02").deck("C05", "C24")
+                .text("Checkmate Chancellor Varrick Morne within 44 turns.")
+                .say("Varrick Morne sits on your throne, surrounded by his court. He holds Time runes he was never meant to have.", "He will Rewind your best move and Resurrect his fallen. Strike when his hand is empty.");
+            B("vo-boss", "vo", "hard").t("The Hollow Throne").goal("mate", 0).oppAttune("vo")
+                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C13").deck("C02", "C05", "C16", "C24")
+                .text("Checkmate Warden Nera. There is no turn limit.")
+                .say("The Guardian of Void faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Time runes the traitor gave her: your runes. She is still bound to Void at heart, so they are never empowered for her.", "Her Temporal Anchor can freeze you for a whole turn. Absorb and Blitz Counter are your answer: cancel the rune that matters.");
+
+            // ===== The Dark King: a bonus for winning every chapter on Hard =====
+            B("dk-boss", "dk", "hard").t("The Dark King").goal("mate", 0).oppAttune("all")
+                .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7")
+                .text("Checkmate the Dark King. There is no turn limit.")
+                .say("The traitor, at last, on a throne of black glass. A full army, every rune in the kingdom except the ancient ones, and every one of them always empowered.", "You hold every rune too, and the ancients are yours alone. Save Absorb and Blitz Counter for the runes that would end you.");
 
             // ===== Chapter 4: The Clockwork Abbey (Time), a mirror match =====
             B("ti-cloister", "ti", "easy").t("The Looping Cloister").goal("reach:c3>e8,f8,g8,h8", 18)
@@ -2402,7 +2511,7 @@ public class Engine {
             attune[0] = aw; attune[1] = ab;
             drawTo('w', 5); drawTo('b', 5);
             log("New game" + (shared() ? " with the common deck" : " with personal decks") + ". Each player holds five runes. White to play.", ' ');
-            for (int i = 0; i < 2; i++) if (attune[i] != null) log(cn(col(i)) + " is attuned to " + SCHOOLS.get(attune[i]), col(i));
+            for (int i = 0; i < 2; i++) if (attune[i] != null) log(cn(col(i)) + " is attuned to " + ("all".equals(attune[i]) ? "every school" : SCHOOLS.get(attune[i])), col(i));
         }
 
         long logSeq = 0;
@@ -2892,6 +3001,7 @@ public class Engine {
         // resonance: a rune is empowered when your last rune, cast since your previous turn began, was of the same school
         boolean resonant(char me, String id) {
             String s = CARDS.get(id).school(), a = attune[ix(me)];
+            if ("all".equals(a)) return true;   // the Dark King: every school at once
             if (a != null) { if (s.equals(a)) return true; if (s.equals(OPPOSITE.get(a))) return false; }   // Attunement
             return s.equals(runeSchool[ix(me)]) && runePly[ix(me)] >= ply - 2;
         }
@@ -3577,7 +3687,7 @@ public class Engine {
                 else if (e.until.equals("turns")) u = e.left + " turn" + (e.left > 1 ? "s" : "") + " left";
                 else if (e.until.equals("use")) u = e.left + " use" + (e.left > 1 ? "s" : "") + " left";
                 else u = "permanent";
-                fxv.add(om("id", e.card, "name", CARDS.get(e.card).name(), "s", CARDS.get(e.card).school(), "emp", e.emp, "detail", cn(e.owner) + on + " - " + u));
+                fxv.add(om("id", e.card, "name", CARDS.get(e.card).name(), "s", CARDS.get(e.card).school(), "emp", e.emp, "by", cs(e.owner), "detail", cn(e.owner) + on + " - " + u));
             }
             v.put("fx", fxv);
             List<Object> lg = new ArrayList<>();

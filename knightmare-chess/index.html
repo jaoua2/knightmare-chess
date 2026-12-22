@@ -70,6 +70,19 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .board[data-th=pr]{--lt:#eef1f5;--dk:#7d8fae;box-shadow:0 0 0 6px #1e2a44,0 0 0 7px #8fb4ff66,0 0 28px #8fb4ff33,0 24px 60px #0009}
 .board[data-th=pr] .pc.w{color:#ffffff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #8fb4ff66,0 3px 4px #0006}
 .board[data-th=pr] .pc.b{color:#0e1626;text-shadow:0 0 1px #8fb4ff,0 0 3px #8fb4ff99,0 3px 4px #0006}
+.board[data-th=si]{--lt:#d8deec;--dk:#3a4668;box-shadow:0 0 0 6px #0c1020,0 0 0 7px #c8d4f066,0 0 28px #c8d4f033,0 24px 60px #0009}
+.board[data-th=si] .pc.w{color:#fbfcff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #c8d4f088,0 3px 4px #0006}
+.board[data-th=si] .pc.b{color:#10142a;text-shadow:0 0 1px #c8d4f0,0 0 3px #c8d4f099,0 3px 4px #0006}
+.board[data-th=si] .sq.d:not(.last):not(.chk){background:radial-gradient(circle at 30% 30%,#e8eeff33 0 1px,transparent 2px),radial-gradient(circle at 70% 65%,#e8eeff22 0 1px,transparent 2px),var(--dk)}
+.board[data-th=bl]{--lt:#e8d0c4;--dk:#7a2030;box-shadow:0 0 0 6px #1a0608,0 0 0 7px #e0485866,0 0 28px #e0485833,0 24px 60px #0009}
+.board[data-th=bl] .pc.w{color:#fff6f2;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #e0485866,0 3px 4px #0006}
+.board[data-th=bl] .pc.b{color:#1a0608;text-shadow:0 0 1px #e04858,0 0 3px #e0485899,0 3px 4px #0006}
+.board[data-th=vo]{--lt:#cfc8dc;--dk:#2a2238;box-shadow:0 0 0 6px #08060c,0 0 0 7px #9a7aff66,0 0 28px #9a7aff33,0 24px 60px #0009}
+.board[data-th=vo] .pc.w{color:#f6f2ff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #9a7aff66,0 3px 4px #0006}
+.board[data-th=vo] .pc.b{color:#08060c;text-shadow:0 0 1px #9a7aff,0 0 3px #9a7aff99,0 3px 4px #0006}
+.board[data-th=dk]{--lt:#b8b0c0;--dk:#1a1420;box-shadow:0 0 0 6px #000,0 0 0 7px #8a2aff88,0 0 36px #8a2aff55,0 24px 60px #000c}
+.board[data-th=dk] .pc.w{color:#fff8e8;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 8px #e8c06a88,0 3px 4px #0006}
+.board[data-th=dk] .pc.b{color:#050308;text-shadow:0 0 1px #8a2aff,0 0 4px #8a2affcc,0 3px 4px #0006}
 .board[data-th=bi]{--lt:#d9d2a8;--dk:#4e6a3a;box-shadow:0 0 0 6px #2a1a0c,0 0 0 7px #6ad48a66,0 0 28px #6ad48a33,0 24px 60px #0009}
 .board[data-th=bi] .pc.w{color:#fbf6e8;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #6ad48a66,0 3px 4px #0006}
 .board[data-th=bi] .pc.b{color:#1a140a;text-shadow:0 0 1px #6ad48a,0 0 3px #6ad48a99,0 3px 4px #0006}
@@ -126,6 +139,13 @@ section h2 small{font:400 15px 'Alegreya Sans',sans-serif;color:var(--mute)}
 .reso b{font-family:Cinzel,serif}
 .sq .pit{position:absolute;inset:8%;border-radius:22%;background:radial-gradient(circle at 50% 45%,#000 0%,#0c0712 55%,#3fd5e8 140%);box-shadow:inset 0 0 0 2px #3fd5e8aa}
 .opph{display:flex;flex-wrap:wrap;gap:6px}
+.radiant .card,.card.radiant{box-shadow:0 0 0 1px #e8c06a99,0 0 16px #9a7affaa,0 0 4px #e8c06a;animation:radiance 2.6s ease-in-out infinite}
+@keyframes radiance{0%,100%{box-shadow:0 0 0 1px #e8c06a99,0 0 14px #9a7aff99,0 0 3px #e8c06a}50%{box-shadow:0 0 0 1px #e8c06a,0 0 26px #b98cffdd,0 0 8px #ffe2a0}}
+.fx li.radiant b{text-shadow:0 0 8px #b98cff,0 0 2px #ffe2a0}.oppback-radiant i{box-shadow:0 0 12px #9a7aff,0 0 3px #e8c06a}
+.ttl{font-style:italic;color:#e8c06a;font-weight:600}
+.epi{margin-top:18px;display:grid;gap:14px}.epi .chap{--c:#9a7aff}.epi .nm{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.epi .nm .btn small{display:block;font-size:11px;opacity:.8}
+.sig{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5a4a6a,#0c0810);border:1px solid #9a7aff;color:#d8c8ff;font-size:13px;margin-right:4px}
+@media (prefers-reduced-motion: reduce){.radiant .card,.card.radiant{animation:none}}
 .opph span{font-size:14px;padding:3px 10px;border-radius:999px;border:1px solid var(--c);color:var(--ink)}
 .card .cn{font:600 17px/1.15 Cinzel,Georgia,serif;color:var(--c)}
 .card .cx{font-size:14px;line-height:1.35}
@@ -247,6 +267,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 @keyframes foldmv{to{stroke-dashoffset:-11}}
 .kmap path.fold.water{stroke:#6ac8ff;stroke-width:.8;stroke-dasharray:2.4 1.2;opacity:.85}
 .kmap path.fold.clock{stroke:#e8c06a;stroke-dasharray:1.6 .8;opacity:.9}
+.kmap path.fold.blood{stroke:#e04858;stroke-dasharray:1.2 1;opacity:.9}
 .kmap path.fold.mirror{stroke:#e8e0ff;stroke-dasharray:.4 .9;opacity:.9}
 @media(prefers-reduced-motion:reduce){.kmap path.fold{animation:none}}
 .kmap .terr{pointer-events:none}
@@ -663,6 +684,7 @@ let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('
 function flash(n,who){const f=$('flash');$('flashN').textContent=n;$('flashP').textContent=who;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 
 async function post(url,data){
+  if(url==='/api/join'){const b=brag();data=Object.assign({},data,b.title?{title:b.title}:{},b.skin?{skin:'radiance'}:{})}
   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data)});
   return r.json();
 }
@@ -835,9 +857,11 @@ function backupCode(){const p=prog(),k=kload();let b=0n;
   for(const[id,st]of Object.entries(p.solved))b|=BigInt(Math.min(3,st))<<BigInt(2*rix(id));PATH.forEach((s,j)=>{if(p.boss[s])b|=1n<<BigInt(100+j)});
   KD.forEach((c,i)=>{const d=KDIFF.indexOf(k.won[c.id]||'');if(d>0)b|=BigInt(d)<<BigInt(110+2*i)});if(k.prologue)b|=1n<<134n;
   for(const[id,st]of Object.entries(p.practice||{})){const m=/^C(\d\d)-([123])$/.exec(id);if(m&&st)b|=BigInt(Math.min(3,st))<<BigInt(140+2*((+m[1]-1)*3+(+m[2]-1)))}
-  const body=enc(b,88);return 'B-'+grp(body+chk(body))}
-function parseBackupCode(t){const c=clean(t);if(c.length!==90||c[0]!=='B')return null;const body=c.slice(1,89);if(chk(body)!==c[89])return null;const b=dec(body);if(b==null)return null;
-  const o={solved:{},boss:{},practice:{},won:{},prologue:!!((b>>134n)&1n)};
+  if(k.dk)b|=1n<<135n;if(k.nmdk)b|=1n<<136n;['pr','bi','si','bl','vo'].forEach((c,j)=>{if(k.nm&&k.nm[c])b|=1n<<BigInt(440+j)});
+  const body=enc(b,89);return 'B-'+grp(body+chk(body))}
+function parseBackupCode(t){const c=clean(t);if((c.length!==90&&c.length!==91)||c[0]!=='B')return null;const L=c.length-2,body=c.slice(1,1+L);if(chk(body)!==c[1+L])return null;const b=dec(body);if(b==null)return null;
+  const o={solved:{},boss:{},practice:{},won:{},prologue:!!((b>>134n)&1n),dk:!!((b>>135n)&1n),nmdk:!!((b>>136n)&1n),nm:{}};
+  ['pr','bi','si','bl','vo'].forEach((c,j)=>{if((b>>BigInt(440+j))&1n)o.nm[c]=1});
   for(let i=0;i<50;i++){const st=Number((b>>BigInt(2*i))&3n);if(st)o.solved[rid(i)]=st}PATH.forEach((s,j)=>{if((b>>BigInt(100+j))&1n)o.boss[s]=1});
   KD.forEach((c,i)=>{const d=Number((b>>BigInt(110+2*i))&3n);if(d)o.won[c.id]=KDIFF[d]});
   for(let i=0;i<150;i++){const st=Number((b>>BigInt(140+2*i))&3n);if(st)o.practice[rid(Math.floor(i/3))+'-'+(i%3+1)]=st}return o}
@@ -845,7 +869,7 @@ function parseBackupCode(t){const c=clean(t);if(c.length!==90||c[0]!=='B')return
 function restoreCode(t){const o=parseBackupCode(t)||parseProgressCode(t);if(!o)return false;const p=prog();
   for(const[id,st]of Object.entries(o.solved))p.solved[id]=Math.max(p.solved[id]||0,st);for(const s of Object.keys(o.boss))p.boss[s]=1;
   for(const[id,st]of Object.entries(o.practice||{}))p.practice[id]=Math.max(p.practice[id]||0,st);saveProg(p);
-  if(o.won){const k=kload();for(const[id,d]of Object.entries(o.won))if(KDIFF.indexOf(d)>KDIFF.indexOf(k.won[id]||''))k.won[id]=d;if(o.prologue)k.prologue=true;rebuildWon(k);k.mig1=1;ksave(k)}return true}
+  if(o.won){const k=kload();for(const[id,d]of Object.entries(o.won))if(KDIFF.indexOf(d)>KDIFF.indexOf(k.won[id]||''))k.won[id]=d;if(o.prologue)k.prologue=true;if(o.dk)k.dk=1;if(o.nmdk)k.nmdk=1;if(o.nm&&Object.keys(o.nm).length)k.nm=Object.assign(k.nm||{},o.nm);rebuildWon(k);k.mig1=1;ksave(k)}return true}
 const backupPanel=()=>`<section class="panel codes"><h2 class="lh" style="font-size:20px">Back up your progress</h2>
   <p class="muted" style="margin:0">Your progress is saved on this device only, and uninstalling the app deletes it. This code holds your Rune Trials, practice stars and every Kingdom chapter you have won. Keep a copy somewhere safe, and paste it here on a new device or after reinstalling.</p>
   <div class="row"><input readonly data-bkcode aria-label="Your backup code" value="${backupCode()}"><button class="btn" type="button" data-bk="copy">Copy</button></div>
@@ -898,7 +922,7 @@ function advRender(){
 function leaveGame(){if(es)es.close();es=null;V=null;PZ=null;BOSS=null;KB=null;$('gameView').hidden=true;$('who').innerHTML='';$('phases').innerHTML='';$('pzBox').hidden=true}
 function showGame(){for(const v of ['lobbyView','advView','builderView','kingdomView'])$(v).hidden=true;$('gameView').hidden=false;connect();window.scrollTo(0,0)}
 // which school's look the board takes: the chapter of a battle or shrine, or the school of a Rune Trial
-function boardTheme(){if(KB){const c=chapterOf(KB.ch);return c&&!c.lessons?KB.ch:''}if(PZ){if(PZ.kn&&PZ.kn.ch){const c=chapterOf(PZ.kn.ch);return c&&!c.lessons?PZ.kn.ch:''}const C=CATBY[String(PZ.id||'').split('-')[0]];return C?C.school:''}return ''}
+function boardTheme(){if(KB&&KB.th)return KB.th;if(KB){const c=chapterOf(KB.ch);return c&&!c.lessons?KB.ch:''}if(PZ){if(PZ.kn&&PZ.kn.ch){const c=chapterOf(PZ.kn.ch);return c&&!c.lessons?PZ.kn.ch:''}const C=CATBY[String(PZ.id||'').split('-')[0]];return C?C.school:''}return ''}
 async function startPuzzle(id,kn){
   const p=prog(),pr=ADV&&ADV.practice?Object.values(ADV.practice).flat().find(x=>x.id===id):null;
   if(pr){if(!kn&&!p.solved[pr.base]){toast('Win this rune first');return}}
@@ -942,6 +966,9 @@ const CAST={
   nadira:{n:'Nadira',c:'#e8b04a',i:'N'},ama:{n:'Ama',c:'#7fd6e0',i:'A'},varn:{n:'Captain Varn',c:'#c9a14a',i:'V'},oru:{n:'Oru the Wayfarer',c:'#3fd5e8',i:'O'},
   lio:{n:'Lio',c:'#5ab0c8',i:'L'},coralie:{n:'Coralie',c:'#c86bd8',i:'C'},fennick:{n:'Fennick',c:'#e0a040',i:'F'},harlequin:{n:'The Harlequin',c:'#e0284f',i:'H'},seraphine:{n:'Seraphine, the Mirror Duchess',c:'#b57bff',i:'S'},
   hilde:{n:'Hilde',c:'#c4452a',i:'H'},tamsin:{n:'Tamsin',c:'#e8a05a',i:'T'},fern:{n:'Fern',c:'#f2c46d',i:'F'},bracken:{n:'Sir Bracken',c:'#6a8a4a',i:'B'},thorn:{n:'Old Thorn',c:'#dcebf5',i:'T'},
+  ilen:{n:'Seer Ilen',c:'#e8eeff',i:'I'},moss:{n:'Moss',c:'#9ad46a',i:'M'},oswin:{n:'Oswin',c:'#d9a066',i:'O'},halvard:{n:'Halvard',c:'#8ab0d8',i:'H'},corin:{n:'Corin',c:'#c0c8e0',i:'C'},
+  vey:{n:'Marshal Vey',c:'#e04858',i:'V'},hob:{n:'Sergeant Hob',c:'#e8e0d8',i:'H'},wynn:{n:'Corporal Wynn',c:'#c84a4a',i:'W'},ada:{n:'Surgeon Ada',c:'#f0b0a0',i:'A'},
+  nera:{n:'Warden Nera',c:'#9a7aff',i:'N'},morne:{n:'Varrick Morne',c:'#9a9aa8',i:'M'},pellam:{n:'Archmage Pellam',c:'#c8b8ff',i:'P'},bet:{n:'Old Bet',c:'#d8a8c8',i:'B'},
   marta:{n:'Sister Marta',c:'#e8c06a',i:'M'},quill:{n:'Brother Quill',c:'#8a6a4a',i:'Q'},cog:{n:'Brother Cog',c:'#c89a5a',i:'C'},lark:{n:'Lark',c:'#9fd8ff',i:'L'},tobias:{n:'Prior Tobias',c:'#b08a4a',i:'T'},hours:{n:'Brother Hours',c:'#f2c46d',i:'H'},
   pell:{n:'Harbourmaster Pell',c:'#4a6a9a',i:'P'},dot:{n:'Dot',c:'#e85a4a',i:'D'},bertolt:{n:'Bertolt the Pawnbroker',c:'#5a8a5a',i:'B'},lucan:{n:'Croupier Lucan',c:'#2a7a5a',i:'L'},vessa:{n:'The Dice Queen',c:'#e8b84a',i:'V'}
 };
@@ -1122,6 +1149,54 @@ const POR={
     body:'<circle cx="60" cy="122" r="7" fill="none" stroke="#e8c06a" stroke-width="2.4"/><circle cx="60" cy="122" r="2" fill="#e8c06a"/>',
     front:'<path d="M32 56C30 40 40 36 46 40M88 56C90 40 80 36 74 40" stroke="#e8e4dc" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="38" r="9" fill="#bfe4ff" stroke="#8a6a3a" stroke-width="2.4" opacity=".9"/><path d="M50 92q10 8 20 0" stroke="#e8e4dc" stroke-width="5" fill="none" stroke-linecap="round"/>',
     mouth:'M54 78q6 3 12 0'},
+  ilen:{bg:'#a8b8e8',skin:'#e8d0c4',skinD:'#c8aca0',hair:'#d8dcea',cloth:'#4a5068',
+    back:'<path d="M30 56q-8 40 4 70M90 56q8 40-4 70" stroke="#d8dcea" stroke-width="12" fill="none" stroke-linecap="round"/>',
+    body:'<g fill="#e8eeff"><circle cx="40" cy="120" r="1.6"/><circle cx="76" cy="116" r="2"/><circle cx="88" cy="128" r="1.4"/></g>',
+    front:'<path d="M33 60C28 34 44 24 60 24C78 24 92 34 87 60C82 46 74 40 60 40C46 40 38 46 33 60Z" fill="#d8dcea"/><rect x="38" y="54" width="44" height="11" rx="5" fill="#2a2e44"/><path d="M40 59h40" stroke="#8a90b8" stroke-width="1"/>',
+    mouth:'M54 77q6 2 12 0'},
+  moss:{bg:'#9ad46a',skin:'#f0caa8',skinD:'#d0a484',hair:'#7a4a2a',cloth:'#6a8a4a',cheek:'#e98a7a',
+    back:'<path d="M32 50q-12 10-10 30M88 50q12 10 10 30" stroke="#7a4a2a" stroke-width="9" fill="none" stroke-linecap="round"/>',
+    front:'<path d="M33 60C28 34 44 24 60 24C78 24 92 34 87 60C80 44 70 38 60 44C50 38 40 44 33 60Z" fill="#7a4a2a"/>',
+    mouth:'M52 74q8 7 16 0'},
+  oswin:{bg:'#d9a066',skin:'#e3b994',skinD:'#c0946e',hair:'#8a8a8a',cloth:'#6a4a3a',wide:true,
+    front:'<path d="M36 50C36 34 46 28 60 28C74 28 84 34 84 50C78 42 70 40 60 40C50 40 42 42 36 50Z" fill="#8a8a8a"/><path d="M46 84q14 10 28 0q-4 14-14 14q-10 0-14-14Z" fill="#8a8a8a"/>',
+    mouth:'M54 79q6 3 12 0'},
+  halvard:{bg:'#8ab0d8',skin:'#e7c09c',skinD:'#c79a74',hair:'#4a3a2a',cloth:'#3a4a5a',
+    front:'<path d="M34 52C34 34 46 28 60 28C74 28 86 34 86 52C80 42 70 38 60 38C50 38 40 42 34 52Z" fill="#4a3a2a"/><g stroke="#c9a14a" stroke-width="1.6" fill="#bfe4ff" fill-opacity=".35"><circle cx="49" cy="61" r="7"/><circle cx="71" cy="61" r="7"/><circle cx="46" cy="32" r="5"/><circle cx="58" cy="30" r="5"/><circle cx="70" cy="31" r="5"/></g><path d="M56 61h8" stroke="#c9a14a" stroke-width="1.6"/>',
+    mouth:'M54 78q6 3 12 0'},
+  corin:{bg:'#c0c8e0',skin:'#ecd2bc',skinD:'#ccae98',hair:'#2a2a3a',cloth:'#5a6080',
+    front:'<path d="M33 58C30 36 44 26 60 26C76 26 90 36 87 58C82 44 72 38 60 40C48 38 38 44 33 58Z" fill="#2a2a3a"/>',
+    mouth:'M54 77q6 2 12 0'},
+  vey:{bg:'#e04858',skin:'#d9b08c',skinD:'#b08a68',hair:'#2a1a1a',cloth:'#8a2030',wide:true,
+    body:'<path d="M60 96V140" stroke="#e8e0d8" stroke-width="30"/><path d="M60 96V140" stroke="#8a2030" stroke-width="2"/><g fill="#e8c06a"><circle cx="30" cy="106" r="3"/><circle cx="90" cy="106" r="3"/></g>',
+    front:'<path d="M34 54C34 34 46 28 60 28C74 28 86 34 86 54C80 42 70 38 60 38C50 38 40 42 34 54Z" fill="#2a1a1a"/><path d="M44 86q16-6 32 0" stroke="#2a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M76 50l6 16" stroke="#e8d0c0" stroke-width="1.6" opacity=".8"/>',
+    mouth:'M54 79q6 1 12 0'},
+  hob:{bg:'#e8e0d8',skin:'#d9a57e',skinD:'#b08060',hair:'#9a9a9a',cloth:'#c8c0b8',wide:true,
+    front:'<path d="M36 50C38 36 48 32 60 32C72 32 82 36 84 50C78 44 70 42 60 42C50 42 42 44 36 50Z" fill="#9a9a9a"/><path d="M46 82q14 6 28 0" stroke="#9a9a9a" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="82" y="56" width="6" height="12" fill="#d9a57e"/>',
+    mouth:'M54 79q6 2 12 0'},
+  wynn:{bg:'#c84a4a',skin:'#ecd2bc',skinD:'#ccae98',hair:'#a85a2a',cloth:'#7a2a2a',cheek:'#e98a7a',
+    front:'<path d="M33 58C30 34 44 26 60 26C76 26 90 34 87 58C82 44 72 38 60 40C48 38 38 44 33 58Z" fill="#a85a2a"/>',
+    mouth:'M53 76q7 4 14 0'},
+  ada:{bg:'#f0b0a0',skin:'#c88a62',skinD:'#a86a48',hair:'#1a1210',cloth:'#e8e0d8',
+    back:'<circle cx="60" cy="30" r="14" fill="#1a1210"/>',
+    body:'<path d="M54 116h12M60 110v12" stroke="#c84a4a" stroke-width="4"/>',
+    front:'<path d="M33 60C28 36 44 26 60 26C78 26 92 36 87 60C82 46 74 40 60 40C46 40 38 46 33 60Z" fill="#1a1210"/>',
+    mouth:'M54 77q6 3 12 0'},
+  nera:{bg:'#9a7aff',skin:'#e8d8e0',skinD:'#c8b0c0',hair:'#0c0a12',cloth:'#141018',glow:'#c8b8ff',
+    back:'<path d="M28 56q-10 44 4 80M92 56q10 44-4 80" stroke="#0c0a12" stroke-width="14" fill="none" stroke-linecap="round"/>',
+    body:'<circle cx="60" cy="118" r="6" fill="none" stroke="#9a7aff" stroke-width="2"/>',
+    front:'<path d="M33 62C28 32 44 22 60 22C78 22 92 32 87 62C84 44 74 36 60 36C46 36 36 44 33 62Z" fill="#0c0a12"/><path d="M60 22v10" stroke="#9a7aff" stroke-width="2"/>',
+    mouth:'M54 77q6 0 12 0'},
+  morne:{bg:'#9a9aa8',skin:'#e0ccbc',skinD:'#c0a898',hair:'#6a6a72',cloth:'#3a3a44',
+    body:'<path d="M34 104q26 16 52 0" stroke="#c9a14a" stroke-width="3" fill="none"/><circle cx="60" cy="116" r="5" fill="#c9a14a"/>',
+    front:'<path d="M36 48C36 34 46 28 60 28C74 28 84 34 84 48C78 40 70 38 60 38C50 38 42 40 36 48Z" fill="#6a6a72"/><path d="M48 84l12 10 12-10" stroke="#6a6a72" stroke-width="3" fill="none"/>',
+    mouth:'M53 78q7-2 14 0'},
+  pellam:{bg:'#c8b8ff',skin:'#e7c09c',skinD:'#c79a74',hair:'#f0f0f4',cloth:'#4a3a7a',wide:true,
+    front:'<path d="M30 46L60 6L90 46Z" fill="#4a3a7a"/><path d="M32 46h56" stroke="#c9a14a" stroke-width="3"/><path d="M40 80q20 40 40 0" fill="#f0f0f4"/>',
+    mouth:'M54 78q6 2 12 0'},
+  bet:{bg:'#d8a8c8',skin:'#e3b994',skinD:'#c0946e',hair:'#d8d8d8',cloth:'#7a4a6a',cheek:'#e98a7a',
+    front:'<path d="M28 62C26 28 46 18 60 18C76 18 96 28 92 62C88 40 76 32 60 32C44 32 32 40 28 62Z" fill="#7a4a6a"/><path d="M40 44q20-8 40 0" stroke="#d8d8d8" stroke-width="5" fill="none"/>',
+    mouth:'M53 77q7 4 14 0'},
   lark:{bg:'#9fd8ff',skin:'#f0caa8',skinD:'#d0a484',hair:'#e8c06a',cloth:'#c43a3a',cheek:'#e98a7a',
     back:'<path d="M30 56q-6 24 2 40M90 56q6 24-2 40" stroke="#e8c06a" stroke-width="10" fill="none" stroke-linecap="round"/>',
     body:'<path d="M26 104q34 18 68 0l-4-6q-30 14-60 0Z" fill="#f4f1ec"/><path d="M60 110l-6 10h12Z" fill="#f4f1ec"/>',
@@ -2005,9 +2080,307 @@ const KD=[
      ['narr',"The twisted Space runes go dark in his branches. He hands them down to you: your own runes, grey and silent."],['thorn',"Yours, I think. Asleep, under the same curse as the fire. They'll wake when every rune in the kingdom is gathered again, and not a day before. Not even for you."],
      ['thorn',"Take my sigil, Majesty. I've held on to enough."]]}
   ]},
- {id:'si',title:'The Observatory',against:'tr',teaser:"Seer Ilen can see everything that will happen, and can no longer do anything about it."},
- {id:'bl',title:'The Crimson Fields',against:'fo',teaser:"Two armies bound by blood oaths to Marshal Vey, fighting a war nobody remembers starting."},
- {id:'vo',title:'The Hollow Throne',against:'ti',teaser:"Varrick Morne waits in the capital, and so does whatever he let in."}
+ {id:'si',title:'The Observatory',against:'tr',ready:true,curvy:true,
+  terrain:`<path d="M-2 92 L20 70 L34 78 L52 52 L64 60 L80 30 L90 38 L104 10 V104 H-2Z" fill="#7a8aa8" opacity=".07"/>
+   <path d="M6 84 C30 92 60 90 80 76 S96 60 90 54 S70 60 64 60 S40 64 44 60 S20 70 16 44 S30 38 38 40 S80 44 86 36 S80 18 66 18 S44 24 40 20 S20 30 18 26 S10 12 10 10" fill="none" stroke="#c8d4f0" stroke-width="4" stroke-linecap="round" opacity=".08"/>
+   <g fill="#e8eeff"><circle cx="8" cy="30" r=".5" opacity=".6"/><circle cx="26" cy="8" r=".6" opacity=".7"/><circle cx="48" cy="4" r=".4" opacity=".5"/><circle cx="58" cy="30" r=".5" opacity=".6"/><circle cx="76" cy="8" r=".7" opacity=".7"/><circle cx="96" cy="26" r=".5" opacity=".5"/><circle cx="92" cy="6" r=".4" opacity=".6"/><circle cx="30" cy="50" r=".4" opacity=".4"/><circle cx="72" cy="50" r=".4" opacity=".4"/><circle cx="50" cy="74" r=".4" opacity=".3"/></g>
+   <path d="M26 8 L48 4 L58 30 M76 8 L92 6 L96 26" fill="none" stroke="#e8eeff" stroke-width=".25" opacity=".35"/>`,
+  teaser:"Seer Ilen, Guardian of Sight, once saw every ending. Now the traitor's twisted Transformation runes show her only false ones, and everyone on her mountain sees what they fear most. Win back the five runes of Sight and show her an ending that can still change.",
+  done:[['vessa',"Eight Guardians. Two to go, and then the traitor. And for the first time since Port Gilt, I'm not afraid of what comes next."],['ilen',"Majesty. I have seen where the traitor waits, but you aren't ready for that road yet. First, the Crimson Fields, east of here. Marshal Vey has been fighting the same war for a month, and he doesn't remember why. The Blood runes are his."],['king',"Then we go to the Crimson Fields."],['ilen',"Go carefully. I won't tell you how it ends. I've learned that's the kindest thing a seer can do."]],
+  nodes:[
+   {id:'foot',x:5,y:84,short:'The Mountain Foot',kind:'story',name:'The Foot of the Mountain',links:['village'],
+    blurb:"A road that climbs to the stars, and a mountain that watches you climb it.",
+    intro:[
+     ['narr',"The Observatory sits on the highest peak in the kingdom, a white dome against the stars. The road to it winds back and forth up the mountain like a dropped ribbon."],
+     ['vessa',"Seer Ilen. Guardian of Sight. Her telescopes could see a ship leave harbour a week before it sailed. Kings came to her before every war, and most of them went home and didn't fight it."],
+     ['king',"And now?"],
+     ['vessa',"Now the traitor's carriage has been up this road too, and it left your Transformation runes behind. Everything on that mountain wears a mask now, Majesty. Even the future."]]},
+   {id:'village',x:28,y:88,short:"Goatherd's Village",kind:'story',name:"The Goatherds' Village",links:['starwell','switchback'],
+    blurb:"A village of goatherds who no longer dare look up.",reward:{gold:20,army:{p:2}},
+    intro:[
+     ['narr',"A cluster of stone houses clings to the mountainside. The goatherds walk with their eyes on the ground. Nobody here looks at the sky any more."],
+     ['moss',"Don't look up, mister! If you look at the stars, you see the bad ending. Everyone does. Mine's a wolf. Gran's is the roof falling in. I'm Moss, by the way."],
+     ['king',"What do the stars show you, Moss, if you don't look at the bad ending?"],
+     ['moss',"...I don't know. Nobody's tried. Can I come and see?"],
+     ['narr',"Moss and her big brother join your army as pawns. Gran gives you 20 gold, wrapped in a goat-hair cloth, and tells you to bring them back by supper."],
+     ['vessa',"A Sight shrine at the old star well. And a masked sentry guarding the first switchback."]]},
+   {id:'starwell',x:52,y:88,short:'The Star Well',kind:'shrine',pz:'C35',name:'The Star Well',links:['rest'],
+    blurb:"A well so deep that at noon it shows the stars.",
+    intro:[['vessa',"Oracle. Look into the well and you see the next three things that will happen. Ilen used to draw water here every morning, just to know what the day would bring."]],
+    outro:[['vessa',"Oracle is yours. Look at the top three runes of the deck, keep one, and send the others to the bottom. A seer's rune: you choose your luck instead of waiting for it."]]},
+   {id:'switchback',x:78,y:76,short:'The Switchback',kind:'battle',battle:'si-switchback',name:'The Switchback',links:['rest'],
+    blurb:"A masked sentry on the first bend of the road.",reward:{gold:40,army:{n:1}},
+    intro:[['narr',"At the first bend of the road a sentry in a silver mask sits on a black horse. The mask has no face painted on it at all."],['narr',"\u201cTurn back,\u201d he says. \u201cI have seen how this ends for you.\u201d"],['king',"So have I. Differently."]],
+    outro:[['narr',"The silver mask cracks in two. Under it is a young man with a frightened, ordinary face. His name is Corin, and he was Ilen's apprentice."],['narr',"\u201cI saw you fall from the mountain,\u201d he says. \u201cEvery night. I'm glad it was wrong.\u201d He joins your army as a knight, with 40 gold from the toll box."]]},
+   {id:'rest',x:92,y:56,short:'The Last Lantern',kind:'inn',name:'The Last Lantern',links:['chapel'],
+    blurb:"A pilgrims' inn halfway up the mountain, with one lantern always burning.",
+    again:"You rest by the fire at the Last Lantern. Everyone who was hurt is rested and ready.",
+    intro:[
+     ['narr',"Halfway up the mountain, a long low inn with a single lantern in the window. Oswin the innkeeper is polishing glasses that are already clean."],
+     ['oswin',"Pilgrims used to stop here on the way up to have their futures read. Now they stop on the way down, and drink until they forget them."],
+     ['oswin',"Sit, sit. Your wounded can sleep by the fire, free. A king who's still climbing is good for business."]]},
+   {id:'chapel',x:68,y:58,short:'The Glass Chapel',kind:'shrine',pz:'C36',name:'The Glass Chapel',links:['fork'],
+    blurb:"A chapel with walls of clear glass, so that nothing in it can be hidden.",
+    intro:[['vessa',"Unveil. In a chapel made of glass, you can't hide what you're holding. Ilen built it so that kings could see each other's hands before they made a treaty."]],
+    outro:[['vessa',"Unveil is yours. Until your next turn you see every rune your opponent holds. A gambler would give her right hand for that. I'd know."]]},
+   {id:'fork',x:44,y:60,short:'The Fork of Futures',kind:'event',name:'The Fork of Futures',folds:[{to:'mirrorlake',hidden:'skyway',kind:'mirror',bend:.25}],links:['orrery','vision'],
+    blurb:"Two standing stones where the road splits, and each one shows a different future.",
+    intro:[
+     ['narr',"Where the road splits, two tall stones stand on either side, polished like mirrors. In each one you see yourself, a little further up the mountain, doing something you haven't done yet."],
+     ['moss',"Gran says you can only look into one. If you look into both, they argue."],
+     {choice:[
+      {t:"Look into the left stone",reveal:'vision',say:[['narr',"In the left stone you see a small battle on a ledge below the road, and a pawn crowned on the far side of a board. A future someone is trying very hard to stop."],['vessa',"A side path down to that ledge. I'll mark it, Majesty."]]},
+      {t:"Look into the right stone",reveal:'skyway',say:[['narr',"In the right stone you see yourself crossing a rope bridge high over the valley, from this fork straight to the Mirror Lake near the summit."],['moss',"The old skyway! Gran said it fell down years ago. It hasn't, it's just been hiding."],['vessa',"A shortcut to the top. That could save us the whole middle of the mountain."]]}]}]},
+   {id:'vision',x:22,y:70,short:'The Ledge',kind:'battle',battle:'si-vision',side:true,hidden:true,name:'The Vision in the Stone',links:[],
+    blurb:"An optional mission: make the stone's vision come true.",reward:{gold:50,army:{p:1,b:1}},
+    intro:[['narr',"On a narrow ledge below the road, Ilen's watchers stand around a chessboard carved into the rock. They have been playing the same game for a month, making sure that one pawn never reaches the far side."],['vessa',"Then let's get it there, Majesty."]],
+    outro:[['narr',"The pawn reaches the far side, and the carved queen that replaces it glows for a moment like a star. The watchers lower their masks and look up at the sky for the first time in weeks."],['narr',"One of them, Sister Aud, the Observatory's oldest astronomer, joins your army as a bishop. Another joins as a pawn. They give you 50 gold from the watchers' purse."]]},
+   {id:'orrery',x:16,y:42,short:'The Orrery',kind:'battle',battle:'si-orrery',name:'The Great Orrery',links:['grinder'],
+    blurb:"A great brass model of the heavens, stopped dead.",reward:{gold:50,army:{b:1}},
+    intro:[['narr',"In a round hall cut into the rock, a brass model of the sky as big as a house stands still. Its planets hang motionless on their arms."],['corin',"The orrery only turns when a king stands at the centre of the star map. Ilen used to joke that it was the only thing in the world that needed a king."],['vessa',"Then walk to the middle of the floor, Majesty. Carefully. Her astronomers are waiting in the shadows."]],
+    outro:[['narr',"You step onto the centre of the star map. With a long groan, the orrery starts to turn. The planets swing round, and for a moment the whole hall is full of moving light."],['narr',"An astronomer in a long coat comes out of the shadows, unmasked. Master Halloran joins your army as a bishop, and gives you 50 gold from the orrery's repair fund."]]},
+   {id:'grinder',x:38,y:40,short:"The Lens Grinder",kind:'market',name:"Halvard's Lens Shop",links:['pool','library'],
+    blurb:"A shop full of lenses, and a man who can see through all of them.",
+    intro:[['narr',"A narrow shop full of lenses: big ones, small ones, lenses for telescopes and lenses for spectacles. Behind the counter, a man with five pairs of glasses pushed up on his head."],['halvard',"Halvard. Lenses, spectacles, telescopes, soldiers. The last two by special arrangement. The mountain's been quiet for business since nobody wants to look at anything."],['halvard',"And I patch up wounded. Lens-grinders have very steady hands."]]},
+   {id:'pool',x:62,y:40,short:'The Unmasking Pool',kind:'shrine',pz:'C37',name:'The Unmasking Pool',links:['veil'],
+    blurb:"A still pool where no disguise survives its reflection.",
+    intro:[['vessa',"Revelation. In this pool, every mask shows the face underneath it. It's the rune that undoes Transformation. Of course it fled here: the runes Ilen holds now would never let her near it."]],
+    outro:[['vessa',"Revelation is yours. Your opponent's shadow clones vanish, and their Transformation effects end. On this mountain, that's the rune of truth."]]},
+   {id:'library',x:86,y:36,short:'The Star Library',kind:'battle',battle:'si-library',name:'The Star Library',links:['veil'],
+    blurb:"A library of star charts, every one rewritten.",reward:{gold:60,army:{r:1}},
+    intro:[['narr',"Shelves of star charts climb to the ceiling. Every chart has been scratched out and redrawn to show the same ending: the dome cracked, the telescope fallen, the sky gone dark."],['narr',"The librarians turn from their work. Their masks are made of folded paper."],['vessa',"Clear them out, Majesty. All of them. Then someone can draw the sky the way it is."]],
+    outro:[['narr',"The paper masks fall to the floor. The chief librarian, Brother Fenwick, picks up a blank chart and a pen, and for the first time in a month he draws the sky the way it really is."],['narr',"The library's great brass telescope, mounted on wheels, joins your army as a rook. Fenwick gives you 60 gold from the library fines box."]]},
+   {id:'veil',x:66,y:18,short:'The Veil Falls',kind:'shrine',pz:'C38',name:'The Veil Falls',links:['mirrorlake'],
+    blurb:"A waterfall so fine it looks like a curtain of silk.",
+    intro:[['vessa',"Pierce the Veil. Behind this waterfall is a cave nobody can see from outside. The rune finds the way through anything that protects."]],
+    outro:[['vessa',"Pierce the Veil is yours. This turn your pieces may capture pieces protected by Armor of Fate, Sanctuary or Guardian. Ysolde would hate it. Good."]]},
+   {id:'mirrorlake',x:40,y:20,short:'The Mirror Lake',kind:'shrine',pz:'C09',name:'The Mirror Lake',links:['pilgrims'],reward:{gold:30},
+    blurb:"A lake near the summit, so still that it holds a second sky.",
+    intro:[
+     ['narr',"Near the summit lies a small lake, perfectly still, holding a second sky in it. In the reflection, the dome of the Observatory is whole and lit, the way it used to be."],
+     ['vessa',"Mirror Move. Whatever your opponent does, you answer in kind. Ilen's rune, the one she was proudest of."],
+     ['moss',"Look, mister. In the water, I'm not a wolf's dinner. I'm standing on the top of the mountain."]],
+    outro:[['vessa',"Mirror Move is yours. That's all five. When your opponent moves, one of your pieces copies the move."],['narr',"On the shore, someone has left a pair of spectacles with cracked lenses, folded very neatly, and a purse of 30 gold."]]},
+   {id:'pilgrims',x:20,y:26,short:"The Pilgrims' Stair",kind:'battle',battle:'si-pilgrims',name:"The Pilgrims' Stair",links:['dome'],
+    blurb:"The last stair to the dome, and the pilgrims who guard it.",reward:{gold:60,army:{q:1}},
+    intro:[['narr',"The last stair is lined with pilgrims, hundreds of them, kneeling with their eyes shut. As you climb, they stand, and turn, and come down at you."],['vessa',"Hold the stair, Majesty, until they see sense. They're frightened, not wicked."]],
+    outro:[['narr',"One by one the pilgrims open their eyes. Among them is a tall woman in a battered crown: Queen Maren of the hill country, who came up the mountain a month ago to have her future read and never went home."],['narr',"\u201cI saw my kingdom burn,\u201d she says. \u201cIt hasn't. Let me fight for one that might.\u201d Queen Maren joins your army as a queen, with 60 gold."]]},
+   {id:'dome',x:8,y:8,short:'The Observatory',kind:'boss',battle:'si-boss',name:'The Observatory',links:[],needsShrines:true,
+    blurb:"Seer Ilen waits under the great dome, at the eye of the telescope.",
+    intro:[
+     ['narr',"The dome is cracked, and through the crack the stars shine down on an enormous telescope. A woman in a grey robe sits at its eyepiece, a blindfold over her eyes."],
+     ['ilen',"You came. Of course you came. I watched you come a thousand times. You lose, Majesty. In every one of them, you lose."],
+     ['king',"Seer Ilen. Take off the blindfold."],
+     ['ilen',"On the night of the eclipse I saw every ending of the world at once, and none of them could be changed. Then the carriage came, with gifts. Masks. They showed me endings even worse than the true ones, and my own runes fled me. Now I wear this, so I don't have to look."],
+     ['moss',"I looked! I'm not a wolf's dinner! The stars changed!"],
+     ['ilen',"...Then show me, Majesty. Show me an ending that can change."]],
+    outro:[
+     ['narr',"The blindfold slips from Seer Ilen's eyes. She looks up through the cracked dome, and for a long time she says nothing at all."],
+     ['ilen',"They're moving. The stars. I'd forgotten that they move. I'd forgotten that anything did."],
+     ['narr',"The twisted Transformation runes go dark in her hands. She gives them to you: your own runes, grey and silent."],
+     ['ilen',"Yours. Asleep, like the others. I can see the day they wake: when every rune in the kingdom is gathered again. It's closer than you think."],
+     ['ilen',"Corin. Moss. All of you on the stairs. I'm sorry. I showed you the worst of yourselves and called it the future. Take my sigil, Majesty. And go and change something."]]}
+  ]},
+ {id:'bl',title:'The Crimson Fields',against:'fo',ready:true,curvy:true,
+  terrain:`<path d="M-2 30 L8 26 L14 32 L22 27 L30 33 L40 28 L50 34 L60 27 L70 33 L80 28 L90 33 L102 28" fill="none" stroke="#e04858" stroke-width="2.2" opacity=".2" stroke-linejoin="round"/>
+   <path d="M-2 68 L8 64 L14 70 L22 65 L30 71 L40 66 L50 72 L60 65 L70 71 L80 66 L90 71 L102 66" fill="none" stroke="#e8e0d8" stroke-width="2.2" opacity=".16" stroke-linejoin="round"/>
+   <g fill="#e04858" opacity=".22"><circle cx="12" cy="46" r=".9"/><circle cx="22" cy="52" r=".7"/><circle cx="36" cy="44" r=".8"/><circle cx="58" cy="50" r=".9"/><circle cx="64" cy="44" r=".7"/><circle cx="78" cy="52" r=".8"/><circle cx="20" cy="92" r=".8"/><circle cx="30" cy="88" r=".7"/><circle cx="70" cy="90" r=".9"/></g>
+   <path d="M-2 50 C20 40 30 58 50 48 S80 40 102 50" fill="none" stroke="#6a8ac8" stroke-width="3" opacity=".14"/>`,
+  teaser:"Marshal Vey, Guardian of Blood, bound two armies to the kingdom with blood oaths. Since the eclipse they have been fighting each other, and since the traitor gave him your twisted Fortune runes, every battle is a throw of the dice. Win back the five runes of Blood and end a war nobody remembers starting.",
+  done:[['vessa',"Nine Guardians. One more, and then the traitor. Majesty, I know where we're going next. We both do."],['vey',"Highmere. The capital. Varrick Morne sits on your throne, and Warden Nera, Guardian of Void, sits in the dark under it. The traitor gave her your Time runes. The Void runes are hers."],['king',"Then we go home."],['vey',"I'll send both my armies with you. One army, now. It always should have been."]],
+  nodes:[
+   {id:'farm',x:4,y:48,short:'The Burned Farm',kind:'story',name:'The Burned Farm',links:['whitecamp'],
+    blurb:"A farm on the edge of the battlefield, burned by both sides.",
+    intro:[
+     ['narr',"The Crimson Fields were the kingdom's breadbasket once. Now they are mud, wire and trenches, and the poppies grow so thick the ground looks wounded."],
+     ['vessa',"Marshal Vey. Guardian of Blood. He swore two armies to the crown with blood oaths: the Red Sashes and the White. They were meant to stand side by side forever."],
+     ['king',"And now they stand facing each other."],
+     ['vessa',"For a month. Nobody remembers why. And the traitor's carriage came this way too, Majesty. Fortune runes, mine and yours, twisted. Now every charge across those fields is a gamble, and the dice are loaded against everyone."]]},
+   {id:'whitecamp',x:18,y:66,short:'The White Trenches',kind:'story',name:'The White Trenches',folds:[{to:'trench',hidden:'sap',kind:'blood',bend:-.2}],links:['ford','poppy','deserters'],
+    blurb:"The trenches of the White Sashes, and an old sergeant who remembers peace.",reward:{gold:20,army:{p:2}},
+    intro:[
+     ['narr',"The white trenches are deep and wet. Soldiers in white sashes sleep standing up. An old sergeant with one ear is boiling tea on a candle."],
+     ['hob',"Sergeant Hob. Thirty years in the Marshal's service, and I'll tell you what I tell the young ones: I don't know why we're fighting, and neither does anyone over there."],
+     ['hob',"Two of my lads would follow a king, if he's going somewhere other than over the top. And here's twenty in back pay that nobody's had the heart to spend."],
+     ['hob',"One more thing. You can't cross the fields without a sash. Red or white, the guns don't care which, but the men do."],
+     {choice:[
+      {t:"Wear the white sash, like Hob's men",reveal:'sap',say:[['hob',"Good. Then I'll show you something only the Whites know. We dug a sap tunnel under no man's land, months ago, before all this. It comes up behind the Red lines, by the long trench."],['vessa',"A tunnel under the whole battlefield. I'll mark it, Majesty."]]},
+      {t:"Wear the red sash, to walk among the other side",reveal:'deserters',say:[['narr',"You tie on the red sash. A Red corporal on patrol mistakes you for one of his own and falls into step beside you."],['wynn',"Corporal Wynn. You heard about the quarry? Deserters from both sides, dug in together. Got their own captains now. Somebody ought to talk sense into them, or something louder."],['vessa',"A camp of deserters, in the old quarry. I'll mark that, Majesty."]]}]},
+     ['vessa',"A Blood shrine in the poppies. And the ford across the river is held by two outriders."]]},
+   {id:'deserters',x:36,y:84,short:"The Quarry",kind:'battle',battle:'bl-deserters',side:true,hidden:true,name:"The Deserters' Camp",links:[],
+    blurb:"An optional mission: deserters from both armies, dug in together.",reward:{gold:50,army:{p:1,r:1}},
+    intro:[['narr',"In the old quarry, red sashes and white sashes sit around the same fires. They have stopped fighting each other, and started fighting everyone else."],['wynn',"Their captains are the trouble. Take the captains, and the rest will listen."]],
+    outro:[['narr',"The two deserter captains throw down their swords. One wore red and one wore white, and it turns out they're sisters."],['narr',"They join your army, one as a rook, the other as a pawn, and empty the quarry's stolen pay chest: 50 gold."]]},
+   {id:'poppy',x:8,y:84,short:'The Poppy Shrine',kind:'shrine',pz:'C46',name:'The Poppy Shrine',links:['hospital'],
+    blurb:"A shrine in a field of poppies, where soldiers leave what they can't carry.",
+    intro:[['vessa',"Sacrifice. The first rune of Blood, and the simplest: give up something small for something you need. Soldiers used to leave a button here before a battle, for luck."]],
+    outro:[['vessa',"Sacrifice is yours. Destroy one of your own pawns, and draw two runes. Pawns are brave, Majesty. Spend them wisely."]]},
+   {id:'ford',x:30,y:50,short:'The Red Ford',kind:'battle',battle:'bl-ford',name:'The Red Ford',links:['redcamp'],
+    blurb:"Two outriders holding the only ford across the river.",reward:{gold:40,army:{n:1}},
+    intro:[['narr',"The river runs red with the clay of the fields. At the ford, two outriders sit their horses in the water, one on each bank, dice clicking in their gloved hands."],['king',"Let us cross."],['narr',"\u201cRoll for it,\u201d says one of them, and throws."]],
+    outro:[['narr',"The outriders drop their dice in the river. One of them, a young woman called Kestrel, looks at her red sash as if she's never seen it before."],['narr',"\u201cI used to carry messages between the two camps,\u201d she says. \u201cBefore. Let me carry yours.\u201d She joins your army as a knight, with 40 gold."]]},
+   {id:'redcamp',x:42,y:22,short:'The Red Lines',kind:'story',name:'The Red Lines',links:['oath','hospital'],
+    blurb:"The trenches of the Red Sashes, exactly like the White ones.",
+    intro:[
+     ['narr',"The red trenches are exactly like the white ones: deep, wet, and full of tired people. A Red officer is boiling tea on a candle."],
+     ['wynn',"You crossed the ford? Nobody crosses the ford. Are you from the Marshal?"],
+     ['king',"I'm here to end this. Do you remember why you're fighting?"],
+     ['wynn',"...The Whites started it. I think. Or we did. It was dark, the night of the eclipse. Somebody shouted, and the Marshal said hold the line, and we've been holding it ever since."],
+     ['vessa',"There's a Blood shrine at the Oath Stone, behind their lines. And the field hospital is down in the valley between the two camps."]]},
+   {id:'oath',x:58,y:8,short:'The Oath Stone',kind:'shrine',pz:'C47',name:'The Oath Stone',links:['trench'],
+    blurb:"The stone where both armies swore their blood oath, side by side.",
+    intro:[['vessa',"Blood Pact. This is where the Red and White Sashes cut their palms and swore to the crown, together. The rune is the oath: give up a strong piece, and raise up a small one."]],
+    outro:[['vessa',"Blood Pact is yours. Destroy one of your knights or bishops, and one of your pawns becomes a queen. A terrible bargain, until it isn't."]]},
+   {id:'hospital',x:48,y:70,short:'The Field Hospital',kind:'market',name:'The Field Hospital',links:['martyr','raid'],
+    blurb:"A hospital tent in the valley, treating both sides.",
+    intro:[['narr',"In the valley between the trenches stands a great tent with a red cross on one side and a white cross on the other. Inside, a woman in a stained apron is stitching up a Red soldier on one cot and a White soldier on the next."],['ada',"Surgeon Ada. I don't do sides, I do stitches. I'll heal your wounded, and I've a few soldiers here who are well enough to fight and sick of fighting for nothing."],['ada',"And if you're heading east, the raiders have been coming for my tent at night. Somebody wants me gone. I can't think why. I've saved half of them."]]},
+   {id:'raid',x:62,y:84,short:'The Hospital Raid',kind:'battle',battle:'bl-hospital',name:'The Hospital Raid',links:['mill'],
+    blurb:"Raiders coming for the surgeon in the night.",reward:{gold:50,army:{b:1}},
+    intro:[['narr',"Night. Torches come over the rise towards the hospital tent. Surgeon Ada keeps working by lamplight and doesn't even look up."],['vessa',"Protect the surgeon, Majesty. She's the knight on e3. She won't leave her patients, so we'll have to hold them off around her."]],
+    outro:[['narr',"The raiders scatter. In the morning, their leader turns out to be a chaplain who was paid in Fortune runes to burn the tent, and who has been crying about it all night."],['narr',"Father Aldo joins your army as a bishop, to make amends. Ada presses 50 gold on you from the hospital fund, and won't hear a word about it."]]},
+   {id:'martyr',x:66,y:62,short:'The Unknown Soldier',kind:'shrine',pz:'C48',name:'The Tomb of the Unknown Soldier',links:['mill'],
+    blurb:"A grave with no name, where both armies leave flowers.",
+    intro:[['vessa',"Martyr. Nobody knows whose side this soldier was on. Both armies leave flowers here anyway. The rune makes every loss cost the enemy something."]],
+    outro:[['vessa',"Martyr is yours. When enemy pieces capture yours this turn, each of them is rooted for its next turn. Every fallen piece holds the line one turn longer."]]},
+   {id:'trench',x:72,y:30,short:'The Long Trench',kind:'battle',battle:'bl-trench',name:'The Long Trench',links:['price'],
+    blurb:"The longest trench on the field, held by men who've forgotten why.",reward:{gold:60,army:{r:1}},
+    intro:[['narr',"The long trench zigzags across the whole field. The Red soldiers in it have dug in so deep they've forgotten what the sky looks like."],['vessa',"Take the trench, Majesty. All of it. Then the field is open, and both armies can see each other's faces."]],
+    outro:[['narr',"The trench falls quiet. The Red soldiers climb out, blinking, and see the White soldiers climbing out of their trench across the field, blinking back."],['narr',"Somebody waves. Somebody waves back. The trench's old siege cannon, dragged out of the mud, joins your army as a rook, with 60 gold from the officers' mess."]]},
+   {id:'mill',x:86,y:74,short:'The Broken Windmill',kind:'inn',name:'The Broken Windmill',links:['standard'],
+    blurb:"A windmill with one sail left, where both sides drink.",
+    again:"You rest in the Broken Windmill. Everyone who was hurt is rested and ready.",
+    intro:[['narr',"A windmill with one sail left, standing in no man's land. Inside, Red and White soldiers drink at the same tables and pretend not to notice."],['hob',"Neutral ground, this. Always has been. Rest your wounded here, Majesty. Nobody fights in the windmill. It's the only rule both sides still remember."]]},
+   {id:'price',x:84,y:12,short:'The Weighing Stone',kind:'shrine',pz:'C49',name:'The Weighing Stone',links:['frenzy'],
+    blurb:"A great stone scale, balanced for a month on nothing at all.",
+    intro:[['vessa',"Blood Price. A stone scale where the old marshals weighed every battle before they fought it. What you lose must be worth what you take."]],
+    outro:[['vessa',"Blood Price is yours. Destroy one of your pieces, then an enemy piece of equal or lower value. Fair, in its way. Vey always liked fair."]]},
+   {id:'standard',x:80,y:46,short:'The Lost Standard',kind:'battle',battle:'bl-standard',name:'The Lost Standard',links:['hill'],
+    blurb:"The old banner both armies once fought under, lying in no man's land.",reward:{gold:60,army:{q:1}},
+    intro:[['narr',"In the middle of no man's land lies a banner, half buried in the mud: red and white, quartered, with the crown in the middle. The standard both armies carried, before."],['hob',"If both sides saw that flying on the Marshal's hill... Majesty, they'd remember."],['vessa',"Then carry it, Majesty. Your rook on h3 holds the standard. Get it up the hill."]],
+    outro:[['narr',"The old standard goes up on the hill. Across the whole field, soldiers stop. Then a drummer in a red sash starts to play, and a drummer in a white sash joins him."],['narr',"General Sabine, who commanded the Reds and the Whites together before the war, steps out of the crowd and salutes. She joins your army as a queen, with 60 gold."]]},
+   {id:'frenzy',x:95,y:24,short:'The Drum Tower',kind:'shrine',pz:'C50',name:'The Drum Tower',links:['hill'],reward:{gold:30},
+    blurb:"A tower where the war drums have beaten for a month without stopping.",
+    intro:[
+     ['narr',"In the tower, a great war drum beats on its own, faster and faster, the beat that sends soldiers over the top."],
+     ['vessa',"Frenzy. The last rune of Blood. Give up a pawn, and move again, at once. It's the rune of the charge."]],
+    outro:[['vessa',"Frenzy is yours. That's all five. Destroy one of your pawns, and take an extra move this turn."],['narr',"The drum falls silent. Under it, in a soldier's tin, someone has left 30 gold and a letter home that was never sent."]]},
+   {id:'hill',x:94,y:58,short:"The Marshal's Hill",kind:'boss',battle:'bl-boss',name:"The Marshal's Hill",links:[],needsShrines:true,
+    blurb:"Marshal Vey watches both his armies from the hill.",
+    intro:[
+     ['narr',"On the hill above the battlefield stands a tall man in a coat that was red on one side and white on the other, before the mud. He watches both armies through a spyglass, and rolls a pair of dice in his other hand."],
+     ['vey',"Majesty. You've come to inspect the troops. They're holding the line. Both lines. Exactly as ordered."],
+     ['king',"Marshal Vey. They're your soldiers. All of them."],
+     ['vey',"On the night of the eclipse I felt my oath break. Half my soldiers in one camp, half in the other, and every one of them bound to me by blood. I gave the only order I could: hold the line. Then a carriage came, with dice. And my own runes left me."],
+     ['vey',"Now every charge is a gamble. Someone must win, eventually. That's how dice work."],
+     ['hob',"Marshal. It's Hob. Thirty years, sir. Come down off the hill."],
+     ['vey',"...Show me, Majesty, that a sacrifice can mean more than a throw of the dice."]],
+    outro:[
+     ['narr',"The dice fall from Marshal Vey's hand and roll away down the hill. He doesn't look at how they land."],
+     ['vey',"One army. It was always one army. What have I done to them?"],
+     ['narr',"The twisted Fortune runes go dark in his coat. He hands them to you: your own runes, and Vessa's, grey and silent."],
+     ['vessa',"Mine. Asleep, like all the others. Nine schools gathered, Majesty. Only the last one left."],
+     ['vey',"Hob. Wynn. All of you, both sides. I'm sorry. I held you to an oath I'd forgotten the meaning of. Take my sigil, Majesty. And take my soldiers, both colours. They'll march with you to Highmere."]]}
+  ]},
+ {id:'vo',title:'The Hollow Throne',against:'ti',ready:true,curvy:true,
+  terrain:`<path d="M51.0 10.9 L60.9 38.4 M62.9 44.2 L74.8 77.5 M73.2 78.6 L47.4 61.6 M42.0 58.0 L10.9 37.4 M11.5 35.6 L43.3 35.6 M50.0 35.6 L88.5 35.6 M89.1 37.4 L63.4 54.4 M58.0 58.0 L26.8 78.6 M25.2 77.5 L35.0 50.0 M37.1 44.2 L49.0 10.9" fill="none" stroke="#9a7aff" stroke-width="1.6" opacity=".22" stroke-linecap="round"/>
+   <ellipse cx="50" cy="48" rx="46" ry="42" fill="none" stroke="#9a7aff" stroke-width=".4" stroke-dasharray="1 2" opacity=".3"/>
+   <ellipse cx="50" cy="48" rx="9" ry="8" fill="#9a7aff" opacity=".07"/>
+   <g fill="#c8b8ff" opacity=".35"><path d="M44 40l2-3 1 4z"/><path d="M57 42l3 1-2 2z"/><path d="M46 57l2 3-3-1z"/><path d="M55 55l1 3-3-1z"/></g>`,
+  teaser:"Home. Varrick Morne sits on your throne in Highmere, and under it, in the Rune Hall where the Great Rune broke, Warden Nera, Guardian of Void, holds the night of the eclipse still with your twisted Time runes. Win back the five runes of Void, and gather every rune in the kingdom.",
+  done:[['vessa',"Ten Guardians. Every rune in the kingdom, gathered. Your old runes are awake, Majesty. I can feel mine, warm in your purse again."],['nera',"The Great Rune is still broken, Majesty. Ten schools can hold it together for a while. Not forever. Not while the one who broke it walks free."],['king',"Wren."],['vessa',"Somewhere out there, on a throne of black glass, the traitor is waiting. And if you're as good as I think you are, Majesty, one day that door will open for you."]],
+  nodes:[
+   {id:'gate',x:57,y:86,short:'The Broken Gate',kind:'story',name:'The Broken Gate of Highmere',links:['avenue'],
+    blurb:"The gate of your own capital, standing open and unguarded.",
+    intro:[
+     ['narr',"Highmere. The gate you ran through on the night of the eclipse is still standing open. Nobody has closed it. Nobody has come in or out."],
+     ['narr',"Inside, the city is grey. Not ruined: grey, as if someone had wiped the colour off it. A fountain hangs in the air, mid-splash."],
+     ['vessa',"Warden Nera. Guardian of Void. She kept the Rune Hall, under the palace, and the Great Rune in it. Void is the school that cancels, Majesty. She was the kingdom's last defence against any rune gone wrong."],
+     ['king',"And the traitor gave her my Time runes."],
+     ['vessa',"So she's holding it. The night of the eclipse, the moment it all went wrong, held still so it can never finish happening. And Varrick Morne sits on your throne above her."]]},
+   {id:'avenue',x:42,y:70,short:'The Avenue of Kings',kind:'battle',battle:'vo-avenue',name:'The Avenue of Kings',links:['ash','market'],
+    blurb:"The great avenue, lined with your ancestors, held by Morne's guards.",reward:{gold:40,army:{p:2,n:1}},
+    intro:[['narr',"The Avenue of Kings runs straight to the palace, lined with the statues of your ancestors. Morne's guards have hung grey banners over every face."],['vessa',"Clear the avenue, Majesty. All of them. Your grandmother is under one of those banners."]],
+    outro:[['narr',"You pull the grey banner off your grandmother's statue. She is holding a sword in one hand and a chess piece in the other, exactly as you remember."],['narr',"Two of the palace's old footmen, who had been hiding in the statues' shadows, join your army as pawns, with the captain of the guard's horse. 40 gold is found in the guardhouse."]]},
+   {id:'ash',x:20,y:80,short:'The Ash Fountain',kind:'shrine',pz:'C18',name:'The Ash Fountain',links:['market'],
+    blurb:"A fountain frozen mid-splash, full of grey ash.",
+    intro:[['vessa',"Dispel Mist. The Void rune that clears the air: every lasting effect, gone. This fountain used to wash the city every morning."]],
+    outro:[['vessa',"Dispel Mist is yours. Remove every lasting effect on the board, yours and your opponent's. Empowered, only theirs. A clean slate."]]},
+   {id:'market',x:30,y:52,short:'The Last Market',kind:'market',name:'The Last Market',folds:[{to:'court',hidden:'kingsway',kind:'mirror',bend:.3}],links:['unravel','archive','treasury'],
+    blurb:"The only stall still open in Highmere.",
+    intro:[
+     ['narr',"In the great market square of Highmere, every stall is shut but one. Behind it sits a very old woman wrapped in shawls, selling candles."],
+     ['bet',"Old Bet. I've kept this stall for sixty years, Majesty, and I'm not shutting it for a chancellor. I'll heal your wounded, and there are a few in this city who'd fight for their king."],
+     ['bet',"And I know things. Sixty years of gossip. One thing for free, mind, for a king who came home."],
+     {choice:[
+      {t:"Ask her the way into the palace",reveal:'kingsway',say:[['bet',"The Kingsway. A passage your great-great-grandfather built so he could sneak out to this market for sausages. It runs from behind my stall straight to the throne room."],['vessa',"A secret passage right into Morne's court. I'll mark it on the map, Majesty."]]},
+      {t:"Ask her where Morne keeps the gold",reveal:'treasury',say:[['bet',"In the royal treasury, of course, under the north wall. He's been paying his guards from it all month. Two wardens. Bishops, both of them. Shameful."],['vessa',"Your own gold, paying the men who stole your throne. I'll mark it, Majesty."]]}]}]},
+   {id:'treasury',x:16,y:16,short:'The Treasury',kind:'battle',battle:'vo-treasury',side:true,hidden:true,name:'The Royal Treasury',links:[],
+    blurb:"An optional mission: your own gold, guarded by Morne's wardens.",reward:{gold:80,army:{r:1}},
+    intro:[['narr',"The treasury vault stands open, half empty. Two wardens in grey robes are counting out the last of the crown's gold into sacks marked with Morne's seal."],['vessa',"Take back what's yours, Majesty."]],
+    outro:[['narr',"The wardens drop the sacks and flee. Among the gold you find the old royal war wagon, its wheels wrapped in sacking, ready to be driven out of the city."],['narr',"The war wagon joins your army as a rook, with 80 gold of your own money."]]},
+   {id:'unravel',x:8,y:36,short:"The Weaver's Loom",kind:'shrine',pz:'C44',name:"The Weaver's Loom",links:['archive'],
+    blurb:"A great loom in the weavers' hall, its threads all pulled loose.",
+    intro:[['vessa',"Unravel. Pull one thread and the whole spell comes apart. The weavers of Highmere wove the palace tapestries on this loom, and every one of them told the story of a rune."]],
+    outro:[['vessa',"Unravel is yours. Remove every effect on one piece: a shadow clone vanishes, a chasm closes. Sometimes one thread is all that matters."]]},
+   {id:'archive',x:38,y:32,short:'The Archive',kind:'battle',battle:'vo-archive',name:'The Burning Archive',links:['null'],
+    blurb:"The royal archive, burning page by page.",reward:{gold:50,army:{b:1}},
+    intro:[['narr',"Smoke pours out of the royal archive. Inside, Morne's men are feeding the kingdom's records to a bonfire, one book at a time: laws, treaties, the names of every king and queen."],['pellam',"Majesty! Thank the Guardians. I'm Pellam, the last archmage of the Rune Hall. They're burning everything about the Great Rune. Everything about how to mend it."],['vessa',"Hold them off, Majesty, until the fire's out."]],
+    outro:[['narr',"The bonfire hisses out under a bucket chain of librarians. Half the books are ash. Half are not."],['pellam',"Enough. There's enough left. I can mend it, Majesty, the Great Rune, if I can reach the Rune Hall. If."],['narr',"Archmage Pellam joins your army as a bishop. The librarians press 50 gold on you from the archive's copying fund."]]},
+   {id:'null',x:50,y:8,short:'The Silent Belfry',kind:'shrine',pz:'C43',name:'The Belfry of Silence',links:['bridge'],
+    blurb:"The palace belfry, whose bell rang once on the night of the eclipse, and never again.",
+    intro:[['vessa',"Null Field. No rune may be cast, by anyone. The palace bell rang it once, on the night of the eclipse, and every rune in the city fell silent. Too late."]],
+    outro:[['vessa',"Null Field is yours. No one may cast runes until the end of your opponent's next turn. Empowered, only your opponent is silenced."]]},
+   {id:'bridge',x:62,y:32,short:'The Bridge of Hours',kind:'battle',battle:'vo-bridge',name:'The Bridge of Hours',links:['blitz','inn'],
+    blurb:"The bridge to the palace, where time runs strangely.",reward:{gold:60,army:{p:2}},
+    intro:[['narr',"The Bridge of Hours crosses the palace moat. Halfway across, the clocks on its towers stop, and so does the water below."],['pellam',"The Rune Hall is beyond the bridge. They will not want me to reach it. I'm sorry, Majesty, I'm a very slow walker."],['vessa',"Then we'll walk with you. Get Pellam across, Majesty: he's your bishop on d3."]],
+    outro:[['narr',"Pellam reaches the far end of the bridge, puffing, and leans on the palace wall. Behind you, the clocks on the towers start ticking again."],['narr',"Two of the bridge guards, who never much liked the chancellor, lay down their halberds and join your army as pawns. Their toll box holds 60 gold."]]},
+   {id:'blitz',x:92,y:36,short:"The Herald's Tower",kind:'shrine',pz:'C08',name:"The Herald's Tower",links:['inn'],
+    blurb:"The tower where the heralds cried every proclamation, and could unsay them.",
+    intro:[['vessa',"Blitz Counter. The heralds of Highmere had a saying: a proclamation isn't law until nobody shouts it down. The rune shouts it down."]],
+    outro:[['vessa',"Blitz Counter is yours. When your opponent casts a rune, cancel it. The rune of the last word."]]},
+   {id:'inn',x:70,y:54,short:'The Crown and Anchor',kind:'inn',name:'The Crown and Anchor',links:['absorb','court'],
+    blurb:"The oldest tavern in Highmere, with your portrait on the sign.",
+    again:"You rest at the Crown and Anchor. Everyone who was hurt is rested and ready.",
+    intro:[['narr',"The Crown and Anchor's sign still has your portrait on it, a little faded. Someone has kept it polished."],['narr',"The landlord, a huge man called Tobin, takes one look at you, sits down hard, and pours you a drink on the house. Your wounded sleep upstairs, free."]]},
+   {id:'absorb',x:76,y:82,short:'The Empty Vault',kind:'shrine',pz:'C45',name:'The Empty Vault',links:['court'],reward:{gold:30},
+    blurb:"A vault under the palace that has never held anything, and never will.",
+    intro:[
+     ['narr',"Under the palace there is a vault with nothing in it. Not even dust. The air feels thin, as if the room were hungry."],
+     ['vessa',"Absorb. The ancient rune of Void. It doesn't just cancel your enemy's rune. It eats it, and gives it to you."]],
+    outro:[['vessa',"Absorb is yours. That's all five. When your opponent casts a rune, cancel it, and take it into your hand."],['narr',"In the empty vault there is, after all, one thing: a purse of 30 gold, and a note in Nera's hand. 'For the king, when he comes home.'"]]},
+   {id:'court',x:88,y:64,short:"The Throne Room",kind:'battle',battle:'vo-court',name:"The Chancellor's Court",links:['hall'],
+    blurb:"Varrick Morne, on your throne.",reward:{gold:80,army:{q:1}},
+    intro:[
+     ['narr',"The throne room. Grey light, grey banners, and on your throne, a thin grey man in a chancellor's chain, holding an hourglass that never runs out."],
+     ['morne',"Majesty. You're late. I've kept your seat warm for a month. Well. Kept it."],
+     ['king',"Varrick Morne. You broke the Great Rune."],
+     ['morne',"I saved the kingdom from it! It was poisoning everything, the scribe said. Ten Guardians, ten schools, all that power in one stone. Too dangerous. Someone had to be brave."],
+     ['vessa',"The scribe."],
+     ['morne',"...Checkmate me, then. If you can. I have the Time runes now. I'll rewind you as often as I like."]],
+    outro:[
+     ['narr',"The hourglass falls from Varrick Morne's hand and breaks on the steps of the throne. For a moment he looks very small."],
+     ['morne',"A scribe. A young scribe, in a hood. Wren. Wren brought me the hammer, and the plans, and the reasons. So many reasons. Wren said I'd be remembered as the man who saved the kingdom."],
+     ['king',"You'll be remembered as the man who believed Wren. So will I."],
+     ['narr',"Morne's guards lay down their arms. The queen's old champion, Dame Rosamund, steps out from among them, where she'd been forced to stand guard over her own throne, and kneels to you. She joins your army as a queen, with 80 gold from the chancellor's private chest."]]},
+   {id:'hall',x:50,y:48,short:'The Rune Hall',kind:'boss',battle:'vo-boss',name:'The Rune Hall',links:[],needsShrines:true,
+    blurb:"Under the throne, the Rune Hall, where the eclipse never ended.",
+    intro:[
+     ['narr',"Under the throne, the Rune Hall. In the middle of the floor, the Great Rune hangs in the air in a thousand pieces, every shard frozen mid-fall. Moonlight comes through the roof, the moonlight of the eclipse, still."],
+     ['narr',"Among the shards stands a woman in black, perfectly still, an hourglass in each hand."],
+     ['nera',"Don't move, Majesty. If anything moves, it finishes breaking. I've held this moment for a month. I can hold it for ever."],
+     ['king',"Warden Nera. Let it finish. Let us start mending."],
+     ['nera',"The scribe brought me your Time runes and told me I could stop the breaking. Only stop it. Never undo it. My own runes fled me the moment I agreed. Void doesn't hold things, Majesty. It lets them go. I forgot."],
+     ['pellam',"Warden, it's me, Pellam. I can mend it. But only if it's allowed to fall."],
+     ['nera',"...Then show me, Majesty, that letting the worst moment end is better than keeping it forever."]],
+    outro:[
+     ['narr',"The hourglasses slip from Warden Nera's hands. Above you, a thousand shards of the Great Rune finish falling, and ring on the stone floor like bells."],
+     ['narr',"The moonlight of the eclipse goes out. Real morning comes in through the roof, grey and then gold."],
+     ['nera',"It's over. The eclipse is over. A month too late, but over."],
+     ['narr',"The twisted Time runes go dark in her hands. She gives them to you, grey and silent, and you lay them in your purse beside the others: Destruction, Space, Transformation, Time, Fortune, and the five schools you won again. Every rune in the kingdom, in one place."],
+     ['narr',"For a moment nothing happens. Then, one by one, the grey runes in your purse begin to glow."],
+     ['vessa',"The curse. It's breaking. Majesty, they're waking up. All of them."],
+     ['nera',"Take my sigil, Majesty, and the Void with it. I'll help Pellam with the pieces. It will take years. But it will finish."]]}
+  ]},
 ];
 
 
@@ -2028,6 +2401,11 @@ const CF={
   twig:{skin:'#8a6a4a',hair:'#5a7a3a',robe:'#5a4a2a',robeD:'#3e3220',trim:'#9aba6a',head:'helm',plate:'#6a5a3a',weapon:'spear',metal:'#9aba6a',big:.58},
   hours:{skin:'#e7c09c',hair:'#9a9aa8',robe:'#6a6a7a',robeD:'#4a4a58',trim:'#c9a14a',cape:'#5a5a68',head:'tonsure',weapon:'hourglass',long:true,big:.96},
   novice:{skin:'#e8c3a0',hair:'#5a3b2a',robe:'#6a5a4a',robeD:'#4a3e32',trim:'#e8d8c0',head:'helm',plate:'#8a7a6a',weapon:'spear',metal:'#c9ced8',big:.62},
+  ilen:{skin:'#e8d0c4',hair:'#d8dcea',longHair:true,robe:'#4a5068',robeD:'#30344a',trim:'#c8d4f0',cape:'#3a4058',head:'hood',weapon:'staff',long:true,big:.98},
+  vey:{skin:'#d9b08c',hair:'#2a1a1a',robe:'#8a2030',robeD:'#5a1420',trim:'#e8e0d8',plate:'#e8e0d8',cape:'#e8e0d8',head:'helm',weapon:'spear',shield:'round',metal:'#d0c8c0',big:1.06},
+  nera:{skin:'#e8d8e0',hair:'#0c0a12',longHair:true,robe:'#141018',robeD:'#08060c',trim:'#9a7aff',cape:'#1a1420',head:'crown',gold:'#9a7aff',weapon:'hourglass',long:true,big:1},
+  redsash:{skin:'#e8c3a0',hair:'#3b2a22',robe:'#8a2030',robeD:'#5a1420',trim:'#e04858',head:'helm',plate:'#9a8a80',weapon:'spear',metal:'#c9ced8',big:.62},
+  whitesash:{skin:'#d9a57e',hair:'#6a4a2a',robe:'#d8d0c8',robeD:'#a8a098',trim:'#f4f0ec',head:'helm',plate:'#9a8a80',weapon:'spear',metal:'#c9ced8',big:.62},
   wren:{skin:'#f1d2b6',hair:'#23383d',robe:'#2f5d63',robeD:'#1e4044',trim:'#5fd1c0',head:'hood',weapon:'staff',big:.8},
   vessa:{skin:'#c88a62',hair:'#2a1418',longHair:true,robe:'#1e1620',robeD:'#120c14',trim:'#e8c06a',cape:'#c9962e',head:'crown',gold:'#e8c06a',weapon:'cards',long:true,big:1.02},
   sailor:{skin:'#d9a57e',hair:'#6a4a2a',robe:'#2a3a5a',robeD:'#1a2640',trim:'#eeeae2',head:'hood',weapon:'spear',metal:'#c9ced8',big:.62},
@@ -2227,6 +2605,32 @@ const CBG={
     if(S.road>0){c.fillStyle=`rgba(120,86,56,${.55*S.road})`;c.beginPath();c.moveTo(-300,404);c.lineTo(1100,404);c.lineTo(1100,424);c.lineTo(-300,424);c.fill();c.strokeStyle=`rgba(255,240,210,${.5*S.road})`;c.lineWidth=2;c.setLineDash([18,14]);c.beginPath();c.moveTo(-300,414);c.lineTo(1100,414);c.stroke();c.setLineDash([])}
     c.restore();
     if(Math.random()<.6*S.dt*60)S.spawn({x:840,y:300+Math.random()*150,vx:-140-Math.random()*90,vy:(Math.random()-.5)*12,l:4+Math.random()*2,r:1+Math.random()*1.4,c:k>.5?'#fff3d6':'#f2c08a',k:'spark',drag:1})},
+  observatory(c,S,T){const k=S.calm;
+    let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,c_mix('#04060f','#1a2448',k));g.addColorStop(.8,c_mix('#141a34','#6a7aa8',k));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
+    for(let i=0;i<70;i++){const x=(i*137.5)%900-50,y=(i*71.3)%260,tw=.5+.5*Math.sin(T*(1+i%5)+i);c.globalAlpha=(.3+.7*tw)*(1-k*.4);c.fillStyle='#e8eeff';c.fillRect(x,y,i%7?1.5:2.5,i%7?1.5:2.5)}c.globalAlpha=1;
+    if(k>0){c.save();c.globalAlpha=k*.5;c.strokeStyle='#e8eeff';c.lineWidth=1;c.beginPath();c.moveTo(120,60);c.lineTo(200,40);c.lineTo(260,90);c.lineTo(330,70);c.moveTo(560,50);c.lineTo(620,90);c.lineTo(700,60);c.stroke();c.restore()}
+    S.cam1(.4);c.fillStyle=c_mix('#0a0c18','#2a3050',k);c.beginPath();c.moveTo(-200,360);c.lineTo(150,250);c.lineTo(300,320);c.lineTo(520,210);c.lineTo(760,330);c.lineTo(1000,260);c.lineTo(1000,450);c.lineTo(-200,450);c.fill();c.restore();
+    S.cam1(.8);c.fillStyle=c_mix('#cfd6ea','#f4f6ff',k);c.beginPath();c.arc(400,300,190,Math.PI,0);c.fill();c.fillStyle=c_mix('#06080f','#2a3460',k);c.fillRect(380,110,40,190);
+    c.save();c.translate(400,300);c.rotate(-.7+k*.2);c.fillStyle=c_mix('#8a8ea8','#c9a14a',k);c.fillRect(-10,-230,26,170);c.fillRect(-16,-240,38,20);c.restore();
+    if(k<1){c.strokeStyle=`rgba(10,12,24,${.7*(1-k)})`;c.lineWidth=2;c.beginPath();c.moveTo(300,170);c.lineTo(330,220);c.lineTo(310,260);c.stroke()}c.restore();
+    S.cam1(1);g=c.createLinearGradient(0,380,0,460);g.addColorStop(0,c_mix('#2a2e44','#5a6488',k));g.addColorStop(1,c_mix('#0a0c18','#1a2040',k));c.fillStyle=g;c.fillRect(-300,388,1400,200);c.restore();
+    if(Math.random()<.15*S.dt*60)S.spawn({x:Math.random()*800,y:-10,vx:30,vy:60,l:2,r:1.2,c:'#e8eeff',k:'spark',drag:1})},
+  fields(c,S,T){const k=S.calm;
+    let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,c_mix('#3a0a10','#8ab0d8',k));g.addColorStop(.7,c_mix('#8a2a20','#f0d0a0',k));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
+    const sg=c.createRadialGradient(560,300,4,560,300,140);sg.addColorStop(0,c_mix('#ff6a40','#fff0c0',k));sg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=sg;c.fillRect(380,150,360,300);
+    S.cam1(.35);c.fillStyle=c_mix('#2a0a0c','#5a6a3a',k);c.beginPath();c.moveTo(-200,330);for(let x=-200;x<=1000;x+=60)c.lineTo(x,320+Math.sin(x*.02)*14);c.lineTo(1000,450);c.lineTo(-200,450);c.fill();
+    c.strokeStyle=c_mix('#1a0608','#4a5a2a',k);c.lineWidth=3;c.beginPath();for(let x=-200;x<=1000;x+=24){c.moveTo(x,330);c.lineTo(x+12,318)}c.stroke();c.restore();
+    S.cam1(.7);for(const[x,col]of[[110,'#e04858'],[690,'#e8e0d8']]){c.strokeStyle='#3a2a20';c.lineWidth=4;c.beginPath();c.moveTo(x,388);c.lineTo(x,200);c.stroke();c.fillStyle=col;c.beginPath();c.moveTo(x,204);for(let i=0;i<=8;i++)c.lineTo(x+i*10,214+Math.sin(T*4+i*.8)*6*(1-k*.6));c.lineTo(x+80,254);for(let i=8;i>=0;i--)c.lineTo(x+i*10,254+Math.sin(T*4+i*.8)*6*(1-k*.6));c.fill()}c.restore();
+    S.cam1(1);g=c.createLinearGradient(0,380,0,460);g.addColorStop(0,c_mix('#3a1210','#4a5a2a',k));g.addColorStop(1,c_mix('#120404','#1a2410',k));c.fillStyle=g;c.fillRect(-300,388,1400,200);
+    for(let i=0;i<40;i++){const x=(i*97)%1100-150,y=396+(i*13)%40;c.fillStyle=c_mix('#a01828','#e04858',k);c.beginPath();c.arc(x,y,3,0,7);c.fill()}c.restore();
+    if(k<.5&&Math.random()<.3*S.dt*60)S.spawn({x:Math.random()*800,y:460,vx:0,vy:-30,l:3,r:8,c:'rgba(60,40,40,.4)',k:'smoke',drag:1})},
+  hall(c,S,T){const k=S.calm;
+    let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,c_mix('#06040c','#3a3050',k));g.addColorStop(.85,c_mix('#1a1428','#c8b090',k));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
+    const mg=c.createRadialGradient(400,-40,10,400,-40,360);mg.addColorStop(0,k<.5?'rgba(200,184,255,.5)':`rgba(255,226,170,${.7*k})`);mg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=mg;c.fillRect(0,-60,800,420);
+    S.cam1(.6);for(let i=0;i<5;i++){const x=40+i*180;c.fillStyle=c_mix('#14101e','#6a5a6a',k);c.fillRect(x,60,46,330);c.fillRect(x-10,50,66,16)}c.restore();
+    S.cam1(.85);for(let i=0;i<26;i++){const a=i*2.4,r=40+(i%7)*18,fall=S.road;let x=400+Math.cos(a)*r*1.6,y=170+Math.sin(a)*r*.7;y+=fall*(380-y)*(.6+.4*((i*7)%5)/5);
+      c.save();c.translate(x,y);c.rotate(a+T*.05*(1-fall));c.fillStyle=k>.5?c_mix('#9a7aff','#e8c06a',k):'#9a7aff';c.globalAlpha=.85;c.shadowColor='#9a7aff';c.shadowBlur=12*(1-fall);c.beginPath();c.moveTo(0,-9);c.lineTo(6,0);c.lineTo(0,10);c.lineTo(-5,2);c.fill();c.restore()}c.restore();
+    S.cam1(1);for(let r=0;r<3;r++)for(let i=-8;i<24;i++){c.fillStyle=(i+r)%2?c_mix('#1a1426','#5a4a48',k):c_mix('#2e2640','#9a8a80',k);c.beginPath();const y0=388+r*26,y1=y0+26,sk=(r*26)*.4;c.moveTo(i*56-sk-40,y0);c.lineTo(i*56+56-sk-40,y0);c.lineTo(i*56+56-sk-50,y1);c.lineTo(i*56-sk-50,y1);c.fill()}c.restore()},
   keep(c,S,T){const k=S.gate;
     let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,'#0b1024');g.addColorStop(.8,c_mix('#22305a','#7a6a8a',S.calm*.7));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
     S.cam1(.05);for(let i=0;i<40;i++){const x=(i*137)%800,y=(i*71)%200;c.fillStyle=`rgba(255,255,255,${.3+.3*Math.sin(T*2+i)})`;c.fillRect(x,y,2,2)}c.fillStyle='#e8eefc';c.beginPath();c.arc(640,80,26,0,7);c.fill();c.fillStyle='#0b1024';c.beginPath();c.arc(652,74,24,0,7);c.fill();c.restore();
@@ -2588,6 +2992,93 @@ const CINE={
     tw3.forEach(a=>tw(a,{alpha:0},1600));tw(kn,{a:0},1400);tw(wolf,{a:0},1400);tw(ice,{w:0},1400);
     tw(K,{armF:22,aW:165},800);
     tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1400)}},
+  si:{bg:'observatory',title:'The Observatory',boss:'ilen',free:'Seer Ilen is free',run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
+    const put=(a,x)=>{a.x=x;a.px=x};put(B,620);B.armF=30;B.aW=160;const taint=c_taint(X,B,'#b98cff');taint.a=1;
+    say("The Observatory. Seer Ilen waits under the cracked dome, blindfolded, wrapped in stolen masks.");
+    await tw(K,{x:200},2200,c_EASE.io);await wait(300);
+    say("\u201cYou lose, Majesty. In every ending I've seen, you lose.\u201d");await wait(1400);
+    say("She raises her staff, and a second king steps out of the dark: your own shadow, wearing your crown.");
+    const ghost=addActor('king',520,-1);ghost.alpha=0;tw(ghost,{alpha:.45},700);burst(520,300,24,'#b98cff',{});
+    await wait(900);rune('C37');sigil('C37',K);
+    say("Revelation. The mask falls away, and the shadow with it.");
+    await tw(ghost,{alpha:0},600);burst(520,300,30,'#e8eeff',{shard:1});shake(6);await wait(1200);
+    say("She tries to read your next move in the stars.");
+    tw(B,{armF:160,aW:175},500,c_EASE.out);rune('C36');sigil('C36',K);
+    const eye={a:0,draw(c,T){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.strokeStyle='#e8eeff';c.shadowColor='#c8d4f0';c.shadowBlur=18;c.lineWidth=3;c.beginPath();c.ellipse(K.x,120,46,20,0,0,7);c.stroke();c.fillStyle='#c8d4f0';c.beginPath();c.arc(K.x,120,9,0,7);c.fill();c.restore()}};ent(eye);
+    await tw(eye,{a:1},500);say("Unveil. But it is you who sees her hand, every rune of it.");await wait(1400);tw(eye,{a:0},500);
+    say("She casts again, and her pawn rises up as a queen.");rune('C06');
+    const pq={x:B.x-70,y:392,a:0,s:.6,draw(c){c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.scale(this.s,this.s);c.fillStyle='#2a2040';c.strokeStyle='#b98cff';c.lineWidth=3;c.beginPath();c.moveTo(-20,0);c.lineTo(20,0);c.lineTo(14,-50);c.lineTo(24,-80);c.lineTo(8,-66);c.lineTo(0,-90);c.lineTo(-8,-66);c.lineTo(-24,-80);c.lineTo(-14,-50);c.closePath();c.fill();c.stroke();c.restore()}};ent(pq);
+    await tw(pq,{a:1,s:1},600,c_EASE.out);await wait(500);
+    rune('C09');sigil('C09',K,1.2);
+    const mq={x:K.x+70,y:392,a:0,s:.6,draw(c){c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.scale(-this.s,this.s);c.fillStyle='#f4f6ff';c.strokeStyle='#c8d4f0';c.lineWidth=3;c.beginPath();c.moveTo(-20,0);c.lineTo(20,0);c.lineTo(14,-50);c.lineTo(24,-80);c.lineTo(8,-66);c.lineTo(0,-90);c.lineTo(-8,-66);c.lineTo(-24,-80);c.lineTo(-14,-50);c.closePath();c.fill();c.stroke();c.restore()}};ent(mq);
+    await tw(mq,{a:1,s:1},600,c_EASE.out);say("Mirror Move. Whatever she does, you answer in kind.");
+    tw(mq,{x:B.x-130},900,c_EASE.io);await tw(pq,{x:B.x-110},900,c_EASE.io);burst(B.x-120,340,30,'#e8eeff',{shard:1});shake(10);tw(pq,{a:0},300);tw(mq,{a:0},600);await wait(1300);
+    say("The king walks up to the Seer, and takes off her blindfold.");
+    await tw(K,{x:B.x-120},1500,c_EASE.io);await tw(K,{armF:70,aW:150},500,c_EASE.out);
+    await tw(B,{crouch:1,lean:8,headDown:12,armF:10,aW:40},1000,c_EASE.io);
+    say("The twisted Transformation runes fall away, and Ilen's own silver light returns.");await c_cleanse(X,B,taint,'#b98cff','#e8eeff');
+    say("Through the cracked dome, the stars start to move again.");
+    tw(K,{armF:22,aW:165},800);tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1400)}},
+  bl:{bg:'fields',title:"The Marshal's Hill",boss:'vey',free:'Marshal Vey is free',run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
+    const put=(a,x)=>{a.x=x;a.px=x};put(B,620);B.armF=26;B.aW=170;const taint=c_taint(X,B,'#e8c06a');taint.a=1;
+    const R=[0,1].map(i=>addActor('redsash',-120-i*50,1)),Wt=[0,1].map(i=>addActor('whitesash',900+i*50,-1));
+    say("The Crimson Fields. Marshal Vey watches from his hill, dice in hand, while his two armies face each other below.");
+    R.forEach((a,i)=>tw(a,{x:250+i*44},2400,c_EASE.io));Wt.forEach((a,i)=>tw(a,{x:520-i*44},2400,c_EASE.io));await tw(K,{x:150},2400,c_EASE.io);
+    say("\u201cHold the line,\u201d he says. \u201cBoth lines.\u201d He throws the dice, and both armies charge.");
+    const dice=[0,1].map(i=>ent({x:B.x-30+i*20,y:250,r:0,a:1,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.rotate(this.r);c.fillStyle='#f4ece0';c.fillRect(-9,-9,18,18);c.fillStyle='#8a2030';c.beginPath();c.arc(0,0,2.5,0,7);c.fill();c.restore()}}));
+    dice.forEach((d,i)=>{tw(d,{x:400+i*20,y:392,r:6},900,c_EASE.in)});await wait(900);shake(6);
+    R.forEach((a,i)=>tw(a,{x:360+i*20,lean:14},500,c_EASE.out));await Promise.all(Wt.map((a,i)=>tw(a,{x:430-i*20,lean:14},500,c_EASE.out)));
+    rune('C48');sigil('C48',K);say("Martyr. Every soldier who strikes is held where they stand.");
+    const vines=ent({a:0,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.strokeStyle='#e04858';c.shadowColor='#e04858';c.shadowBlur=12;c.lineWidth=3;for(const a of[...R,...Wt]){c.beginPath();c.ellipse(a.x,388,24,6,0,0,7);c.stroke()}c.restore()}});
+    await tw(vines,{a:1},500);await wait(1400);
+    say("Vey's dice turn up a fresh hand of runes.");rune('C40');tw(B,{armF:150,aW:170},400,c_EASE.out);burst(B.x,240,20,'#e8c06a',{});await wait(1000);
+    rune('C49');sigil('C49',K,1.2);say("Blood Price. The king gives up a pawn, and the Marshal's dice crack in two.");
+    dice.forEach(d=>{burst(d.x,385,14,'#f4ece0',{shard:1});d.a=0});shake(8);await wait(1200);
+    rune('C47');sigil('C47',K);say("Blood Pact. The old standard rises: red and white, quartered, with the crown in the middle.");
+    const flag=ent({x:K.x+40,h:0,draw(c,T){if(this.h<=0)return;c.save();c.strokeStyle='#3a2a20';c.lineWidth=4;c.beginPath();c.moveTo(this.x,392);c.lineTo(this.x,392-this.h);c.stroke();const y=392-this.h;const cols=['#e04858','#e8e0d8','#e8e0d8','#e04858'];for(let i=0;i<4;i++){c.fillStyle=cols[i];c.fillRect(this.x+(i%2)*36,y+(i>1?24:0)+Math.sin(T*4+i)*2,36,24)}c.fillStyle='#e8c06a';c.beginPath();c.arc(this.x+36,y+24,8,0,7);c.fill();c.restore()}});
+    await tw(flag,{h:200},1200,c_EASE.out);await wait(600);
+    say("Below the hill, both armies lower their spears.");tw(vines,{a:0},800);R.forEach(a=>tw(a,{lean:0},600));Wt.forEach(a=>tw(a,{lean:0},600));await wait(1400);
+    say("The king climbs the hill, and holds out his hand to the Marshal.");
+    await tw(K,{x:B.x-120},1500,c_EASE.io);await tw(K,{armF:70,aW:150},500,c_EASE.out);
+    await tw(B,{crouch:1,lean:8,headDown:12,armF:10,aW:40},1000,c_EASE.io);
+    say("The twisted dice-runes go dark, and the Marshal's own crimson light returns.");await c_cleanse(X,B,taint,'#e8c06a','#e04858');
+    say("One army. It always was.");
+    tw(K,{armF:22,aW:165},800);tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1400)}},
+  vo:{bg:'hall',title:'The Rune Hall',boss:'nera',free:'The kingdom is whole again',run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
+    const put=(a,x)=>{a.x=x;a.px=x};put(B,620);B.armF=40;B.aW=130;const taint=c_taint(X,B,'#f2c46d');taint.a=1;
+    say("The Rune Hall. The Great Rune hangs in a thousand pieces in the air, and Warden Nera holds them there with stolen Time.");
+    await tw(K,{x:200},2400,c_EASE.io);await wait(300);
+    say("\u201cDon't move, Majesty. If anything moves, it finishes breaking.\u201d");await wait(1400);
+    say("She turns her hourglass, and holds the king still.");rune('C16');
+    const ice={a:0,draw(c,T){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.strokeStyle='#f2c46d';c.shadowColor='#f2c46d';c.shadowBlur=16;c.lineWidth=2;for(let i=0;i<3;i++){c.beginPath();c.arc(K.x,300,60+i*14+Math.sin(T*3+i)*3,0,7);c.stroke()}c.restore()}};ent(ice);
+    await tw(ice,{a:1},500);await wait(600);
+    rune('C08');sigil('C08',K,1.1);say("Blitz Counter. The spell is cancelled before it can close.");
+    burst(K.x,300,30,'#9a7aff',{shard:1});await tw(ice,{a:0},300);shake(6);await wait(1100);
+    say("She calls her fallen guards back from yesterday.");rune('C24');tw(B,{armF:160,aW:175},500,c_EASE.out);
+    const g=[0,1].map(i=>{const a=addActor('soldier',560-i*50,-1);a.alpha=0;tw(a,{alpha:.8},700);return a});burst(530,330,24,'#f2c46d',{});await wait(1100);
+    rune('C45');sigil('C45',K,1.3);say("Absorb. The rune is swallowed whole, and the guards go back to yesterday where they belong.");
+    const hole={r:0,a:1,draw(c){c.save();c.globalAlpha=this.a;c.fillStyle='#000';c.shadowColor='#9a7aff';c.shadowBlur=30;c.beginPath();c.arc(530,300,this.r,0,7);c.fill();c.restore()}};ent(hole);
+    await tw(hole,{r:60},500,c_EASE.out);g.forEach(a=>tw(a,{alpha:0},400));await tw(hole,{r:0},500,c_EASE.in);hole.dead=1;await wait(900);
+    rune('C43');sigil('C43',K);say("Null Field. Every rune in the hall falls silent at once.");
+    flashS('#9a7aff',.35);tw(B,{armF:26,aW:170},600);await wait(1300);
+    say("The king walks up to the Warden, and holds out his hand.");
+    await tw(K,{x:B.x-120},1500,c_EASE.io);await tw(K,{armF:70,aW:150},500,c_EASE.out);
+    await tw(B,{crouch:1,lean:8,headDown:12,armF:10,aW:40},1000,c_EASE.io);
+    say("The stolen Time runes go dark. Nera lets go, and the shards of the Great Rune finish falling.");await c_cleanse(X,B,taint,'#f2c46d','#9a7aff');
+    tw(S,{road:1},1600,c_EASE.in);await wait(1500);shake(10);burst(400,388,40,'#9a7aff',{shard:1});
+    say("The eclipse is over. Morning comes in through the roof.");tw(S,{calm:1},3000);tw(K,{armF:22,aW:165},800);await wait(1600);
+    // the curse breaks: every rune in the kingdom, gathered, wakes
+    say("Every rune in the kingdom is gathered in one place. One by one, the grey runes in the king's purse begin to glow.");
+    const cols=['de','pr','sp','bi','ti','vo','tr','si','fo','bl'].map(x=>SCH[x].c);
+    const ring=ent({a:0,draw(c,T){if(this.a<=0)return;c.save();c.globalAlpha=this.a;for(let i=0;i<10;i++){const an=T*.8+i*Math.PI/5,x=K.x+Math.cos(an)*90,y=260+Math.sin(an)*36;c.shadowColor=cols[i];c.shadowBlur=20;c.fillStyle=cols[i];c.beginPath();c.arc(x,y,7,0,7);c.fill()}c.restore()}});
+    await tw(ring,{a:1},1600);for(let i=0;i<30;i++)spawn({x:K.x+(Math.random()-.5)*160,y:300,vx:(Math.random()-.5)*40,vy:-80-Math.random()*60,l:1.6,r:2.5,c:cols[i%10],k:'spark',drag:1});
+    say("The curse is broken. Your old runes are awake.");await tw(B,{calm:1},2400);await wait(1500);
+    // far away, someone notices
+    const sh={a:0,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.fillStyle='#000';c.translate(760,388);c.beginPath();c.ellipse(0,-120,30,120,0,0,7);c.fill();c.beginPath();c.moveTo(-14,-226);c.quadraticCurveTo(-30,-270,-10,-290);c.quadraticCurveTo(-18,-260,-2,-236);c.moveTo(14,-226);c.quadraticCurveTo(30,-270,10,-290);c.quadraticCurveTo(18,-260,2,-236);c.fill();c.strokeStyle='#000';c.lineWidth=5;c.beginPath();c.moveTo(20,-20);c.quadraticCurveTo(70,10,60,-40);c.stroke();c.restore()}};ent(sh);
+    await tw(sh,{a:.55},1400);say("Far away, on a throne of black glass, a shadow with horns turns its head.");await wait(2200);await tw(sh,{a:0},1200);await wait(600)}},
   fo:{bg:'casino',title:'The House of Chance',boss:'vessa',free:'Betrayed',run:async(X)=>{
     const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
     const put=(a,x)=>{a.x=x;a.px=x};
@@ -2779,6 +3270,51 @@ const CINE={
     tw(S,{clock:2},3000,c_EASE.io);tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1300)}}
 };
 
+
+// ===== After the last chapter: the Dark King, Nightmare, and the bragging rights they earn =====
+const NM_CH=['pr','bi','si','bl','vo'];
+const NM_TITLE={pr:'Wallbreaker',bi:'Thornwalker',si:'Starblind',bl:'Bloodsworn',vo:'Voidtouched'};
+const NM_WHO={pr:'Dame Ysolde',bi:'Old Thorn',si:'Seer Ilen',bl:'Marshal Vey',vo:'Warden Nera'};
+const ALL_CH=['de','sp','tr','ti','fo','pr','bi','si','bl','vo'];
+function titlesOf(k){const t=[];if(k.dk)t.push("Kingslayer");for(const c of NM_CH)if(k.nm&&k.nm[c])t.push(NM_TITLE[c]);if(k.nm&&NM_CH.every(c=>k.nm[c]))t.push('Nightwalker');if(k.nmdk)t.push('Dark Radiant');return t}
+function brag(){try{const k=kload(),t=titlesOf(k);return{title:t.includes(k.title)?k.title:'',skin:!!(k.nmdk&&k.skin)}}catch(_){return{}}}
+const SPECIAL_START={
+  dk:[['narr',"Every chapter won on Hard. Somewhere on the edge of the kingdom, a door of black glass that has never opened before swings wide."],['vessa',"Majesty. This is it. Wren's throne. Everything you have, against everything the traitor stole and kept."],['narr',"On a throne of black glass sits a slight figure in a scribe's hood. When it stands, its shadow on the wall has horns."],['wren',"You came all this way. I'm touched, Majesty. Truly. Now let me show you what a king looks like."]],
+  nmdk:[['narr',"Five Nightmares broken. The door of black glass opens a second time, and what waits behind it has stopped pretending to be a scribe."],['wren',"Every rune, Majesty. The ancient ones too, this time. Let's see how bright your crown shines in the dark."]],
+  pr:[['narr',"Nightmare. The traitor's curse runs deeper here than you ever saw: Dame Ysolde stands in her keep, fully corrupted, every stolen Destruction rune burning in her hands and answering her."]],
+  bi:[['narr',"Nightmare. In the Heartwood, Old Thorn has given himself to the stolen Space runes completely. The forest folds around him like a fist."]],
+  si:[['narr',"Nightmare. Under the cracked dome, Seer Ilen wears every stolen mask at once, and every one of them is the face of your defeat."]],
+  bl:[['narr',"Nightmare. On the Marshal's hill, Vey throws the stolen dice, and they always come up exactly as he likes."]],
+  vo:[['narr',"Nightmare. In the Rune Hall, Warden Nera holds the stolen hourglasses, and time obeys her utterly."]]};
+const SPECIAL_END={
+  dk:[['narr',"The Dark King falls to one knee on the black glass. The horned shadow on the wall flickers, and is only a scribe's shadow again."],['wren',"...Well played, Majesty. Well played. But a pawn can always come back, if it reaches the far side."],['narr',"Wren is gone in a swirl of black ash. Behind the throne, five doors you have never seen before glow with a deep obsidian light. Nightmare is open."]],
+  nm:[['narr',"The Nightmare breaks. The Guardian's eyes clear, and they press something cold into your hand: a sigil of polished obsidian, and a name the bards will use for you from now on."]],
+  nmdk:[['narr',"The Dark King's last rune shatters, and every one of your runes catches the light at once: gold and violet, glowing like the Great Rune itself."],['vessa',"Look at them, Majesty. Everyone who plays against you will see that glow, and know exactly what you did."],['narr',"Dark Radiance is yours. Your titles and your glowing runes are shown to every opponent you face."]]};
+function startSpecial(kind,ch){
+  const k=kload(),battle=kind==='nm'?(KD.find(c=>c.id===ch).nodes.find(n=>n.kind==='boss').battle):'dk-boss',diff=kind==='dk'?'hard':'nightmare';
+  const c=kind==='nm'?ch:'vo',node=chapterOf(c).nodes.find(n=>n.kind==='boss').id;
+  (async()=>{try{const name=$('nm').value.trim()||'Player';room='adv-'+Math.random().toString(36).slice(2,10);
+    const r=await post('/api/join',{room,name,battle,army:'q1r2b2n2p8',runes:'',diff});if(r.error){toast(r.error);return}
+    token=r.token;KB={ch:c,node,replay:true,applied:false,special:kind,th:kind==='nm'?ch:'dk'};PZ=null;BOSS=null;showGame()}catch(_){toast('Could not reach the server')}})();
+}
+function specialWon(kb){const k=kload();if(kb.special==='dk')k.dk=1;else if(kb.special==='nm'){k.nm=k.nm||{};k.nm[kb.ch]=1}else if(kb.special==='nmdk'){k.nmdk=1;k.skin=true}ksave(k)}
+function epilogueHTML(k){
+  if(!k.won.vo)return '';
+  const hard=ALL_CH.filter(c=>k.won[c]==='hard').length,nm=k.nm||{},nmAll=NM_CH.every(c=>nm[c]),t=titlesOf(k);
+  let dk;
+  if(hard<10)dk=`<p class="muted">Somewhere at the edge of the kingdom there is a door of black glass. It opens only for a king who has won every chapter on Hard. (${hard} of 10 won on Hard.)</p>`;
+  else dk=`<p>The traitor waits on a throne of black glass: a full army, every rune but the ancients, every school always empowered. You bring a full army and every rune in the kingdom.</p>${k.dk?'<p class="muted">Defeated. You are the Kingslayer.</p>':''}<div class="acts"><button class="btn pri" data-k="dk">${k.dk?'Face the Dark King again':'Challenge the Dark King'}</button></div>`;
+  let nmh='';
+  if(k.dk){
+    nmh=`<section class="chap" style="--c:#5a3a8a"><h3>${glyph('vo',34)}<span><small>Nightmare · for the very few</small>The Obsidian Doors</span>${nmAll?'<em>✓</em>':''}</h3>
+      <p>The Guardians of the second half, fully corrupted: attuned to the school the traitor gave them, full army against full army. You bring only their own five runes, attuned to their school. Each one you break gives you an obsidian sigil and a title.</p>
+      <div class="nm">${NM_CH.map(c=>`<button class="btn${nm[c]?'':' pri'}" data-k="nm" data-ch="${c}">${nm[c]?'<span class="sig">◆</span>':''}${esc(NM_WHO[c])}<small>${nm[c]?'Title: '+NM_TITLE[c]:'Nightmare'}</small></button>`).join('')}</div>
+      ${nmAll?`<p class="muted" style="margin-top:10px">All five broken: you are the Nightwalker.</p><div class="acts"><button class="btn pri" data-k="nmdk">${k.nmdk?'Face the Nightmare Dark King again':'Face the Nightmare Dark King'}</button></div>`:''}
+      ${k.nmdk?`<div class="acts" style="margin-top:10px"><button class="btn" data-k="skin" aria-pressed="${k.skin?'true':'false'}">Dark Radiance: ${k.skin?'on':'off'}</button><span class="muted">Your runes glow gold and violet, for you and your opponents.</span></div>`:''}</section>`}
+  const tsel=t.length?`<section class="chap" style="--c:#e8c06a"><h3>${glyph('fo',34)}<span><small>Bragging rights</small>Your titles</span></h3><p>Opponents in multiplayer games see your title next to your name${k.nmdk?', and your runes glow if Dark Radiance is on':''}.</p>
+    <p><select data-k="title" onchange="this.click()"><option value="">No title</option>${t.map(x=>`<option${k.title===x?' selected':''}>${esc(x)}</option>`).join('')}</select></p></section>`:'';
+  return `<div class="epi"><section class="chap${hard<10?' locked':''}" style="--c:#8a2aff"><h3>${glyph('vo',34)}<span><small>Bonus · after Chapter 10</small>The Dark King</span>${k.dk?'<em>✓</em>':''}</h3>${dk}</section>${nmh}${tsel}</div>`;
+}
 let cineStop=null;
 function playCine(id,done){
   const C=CINE[id];if(!C){if(done)done();return}
@@ -2892,7 +3428,7 @@ function kRender(){
       else if(c.lessons)body=`<p>${esc(c.teaser)}</p>${won?'<p class="muted">Completed.</p>':''}<div class="acts"><button class="btn pri" data-k="begin" data-ch="${c.id}" data-diff="easy">${won?'Take the lessons again':'Start the lessons'}</button></div>`;
       else body=`<p>${esc(c.teaser)}</p>${won?`<p class="muted">Completed on ${won}.</p>${CINE[c.id]?`<button class="btn" data-k="cine" data-ch="${c.id}">Watch the ending</button>`:''}`:''}<p class="muted" style="margin-top:8px">Choose a difficulty:</p>
         <div class="diffs">${[['easy','Easy','Captured pieces return after each battle.'],['medium','Medium','Captured pieces are injured: they sit out the next battle, or heal at an inn.'],['hard','Hard','Captured pieces are lost for good. Stronger bots.']].map(([d,n,t])=>`<button class="diff" data-k="begin" data-ch="${c.id}" data-diff="${d}"><b>${n}</b><small>${t}</small></button>`).join('')}</div>`;
-      return `<section class="chap ${open&&c.ready?'':'locked'}" style="--c:${s.c}"><h3>${glyph(c.id,34)}<span><small>Chapter ${i} · ${c.lessons?'For beginners':s.n}${c.against?' · against '+(SCH[c.against]||{n:''}).n:''}</small>${esc(c.title)}</span>${won?'<em>✓</em>':''}</h3>${body}</section>`}).join('')}</div>${backupPanel()}`;
+      return `<section class="chap ${open&&c.ready?'':'locked'}" style="--c:${s.c}"><h3>${glyph(c.id,34)}<span><small>Chapter ${i} · ${c.lessons?'For beginners':s.n}${c.against?' · against '+(SCH[c.against]||{n:''}).n:''}</small>${esc(c.title)}</span>${won?'<em>✓</em>':''}</h3>${body}</section>`}).join('')}</div>${epilogueHTML(k)}${backupPanel()}`;
 }
 function kMapView(k){
   const c=chapterOf(KV.ch),st=k.ch[c.id],s=SCH[c.id]||XSCH[c.id],b=$('kBody');
@@ -3141,6 +3677,11 @@ document.addEventListener('click',e=>{
   if(a==='notyet'){KV.prep=null;kRender();return}
   if(a==='buy'){const k=kload(),st=k.ch[KV.ch],t=b.dataset.t;if(st.gold<PRICES[t]||count(st.army)>=23)return;st.gold-=PRICES[t];st.army[t]=(st.army[t]||0)+1;ksave(k);toast(`A ${PIECE[t].toLowerCase()} joins your army`);kRender();return}
   if(a==='heal'){const k=kload(),st=k.ch[KV.ch],n=count(st.injured);if(!n||st.gold<n*HEAL)return;st.gold-=n*HEAL;st.injured={};ksave(k);toast('Your wounded are back on their feet');kRender();return}
+  if(a==='back'&&KB&&KB.special){leaveGame();KV={view:'chapters'};openKingdom();if(KB.won)playScene(SPECIAL_END[KB.special]||[],()=>kRender());return}
+  if(a==='retry'&&KB&&KB.special){const s=KB.special,ch=KB.ch;leaveGame();startSpecial(s,ch);return}
+  if(a==='dk'||a==='nm'||a==='nmdk'){const s=a,ch=b.dataset.ch;playScene(SPECIAL_START[s==='nm'?ch:s]||[],()=>startSpecial(s,ch));return}
+  if(a==='title'){const k=kload();k.title=b.value||'';ksave(k);toast(k.title?'You are now known as '+k.title:'No title shown');return}
+  if(a==='skin'){const k=kload();k.skin=!k.skin;ksave(k);kRender();return}
   if(a==='back'){const ctx=KB||PZ&&PZ.kn;if(!ctx)return;
     if(KB&&!KB.applied&&V&&V.puzzle){KB.applied=true;KB.won=false;applyBattle(false,V.puzzle.lost||[])}
     kReturn(ctx,KB?KB.won:!!(PZ&&V&&V.puzzle&&V.puzzle.state==='won'));return}
@@ -3345,15 +3886,15 @@ function advBanner(){
   }
   if(V.puzzle&&V.puzzle.battle&&KB){
     const z=V.puzzle,c=chapterOf(KB.ch),n=nodeOf(c,KB.node),k=SCH[KB.ch]||XSCH[KB.ch];
-    if(z.state&&!KB.applied){KB.applied=true;KB.won=z.state==='won';applyBattle(KB.won,z.lost||[])}
+    if(z.state&&!KB.applied){KB.applied=true;KB.won=z.state==='won';applyBattle(KB.won,z.lost||[]);if(KB.special&&KB.won)specialWon(KB)}
     const st=kload().ch[KB.ch]||{diff:'easy'},lost=(z.lost||[]).map(t=>SYM[t]).join(' ');
     if(chapterOf(KB.ch).lessons)st.diff='easy';
     const fate={easy:'They will be back after the battle.',medium:'They are injured and will sit out the next battle.',hard:'They are lost for good.'}[st.diff];
     let res='';
-    if(z.state==='won')res=`<p class="res won">Victory!</p>${KB.replay?'<p class="muted">A replay: no rewards and no losses.</p>':''}`;
+    if(z.state==='won')res=`<p class="res won">Victory!</p>${KB.replay&&!KB.special?'<p class="muted">A replay: no rewards and no losses.</p>':''}`;
     else if(z.state==='lost')res=`<p class="res lost">Defeat.</p><p>${esc(V.over||'')}</p>`;
     pb.innerHTML=`<h2>${glyph(KB.ch,30)}${esc(z.title)}<small>${k.n} · ${esc(z.level)} bot${z.state?'':` · turn ${z.turn}${z.turns?` of ${z.turns}`:''}`}</small></h2>
-      <p class="goal">${esc(z.goal)}</p><p>${esc(z.intro)}</p>${z.aid?`<p class="aid">${esc(z.aid)}</p>`:''}${KB.replay&&!z.state?'<p class="muted">A replay: no rewards and no losses.</p>':''}${KB.hint?`<p class="hint">${esc(z.hint)}</p>`:''}
+      <p class="goal">${esc(z.goal)}</p><p>${esc(z.intro)}</p>${z.aid?`<p class="aid">${esc(z.aid)}</p>`:''}${KB.replay&&!z.state&&!KB.special?'<p class="muted">A replay: no rewards and no losses.</p>':''}${KB.hint?`<p class="hint">${esc(z.hint)}</p>`:''}
       ${lost?`<p>Fallen: <span class="army" style="display:inline-flex;font-size:22px">${lost}</span>${KB.replay?'':' '+fate}</p>`:''}${res}
       <div class="acts">${z.state==='won'?'<button class="btn pri" data-k="back">Back to the map</button>':''}${z.state==='lost'?'<button class="btn pri" data-k="retry">Fight again</button>':''}${!z.state&&!KB.hint?'<button class="btn" data-k="khint">Advice</button>':''}${!z.state?'<button class="btn" data-k="back">Retreat to the map</button>':z.state==='lost'?'<button class="btn" data-k="back">Back to the map</button>':''}</div>`;
     pb.hidden=false;return;
@@ -3475,13 +4016,14 @@ function render(){
   $('deck').textContent=`${V.shared?'Common deck':'Your deck'} ${V.deck} · discard ${V.discard}`;
   $('hand').innerHTML=seated?(V.hand.map(x=>cardHTML(x,V.discarding&&myTurn())).join('')||'<p class="muted">No runes in hand.</p>'):'<p class="muted">Hands are hidden from spectators.</p>';
   const o=seated?opp(me):c;
-  $('oppTitle').textContent=seated?`${V.names[o]||'Opponent'} (${CN[o]})`:`${CN[c]} to play`;
+  $('oppTitle').textContent=seated?`${V.names[o]||'Opponent'}${V.titles&&V.titles[o]?', '+V.titles[o]:''} (${CN[o]})`:`${CN[c]} to play`;
+  $('hand').classList.toggle('radiant',!!(seated&&V.skins&&V.skins[me]));$('oppBack').classList.toggle('oppback-radiant',!!(seated&&V.skins&&V.skins[o]));
   const at=seated&&V.attune&&V.attune[me];
   $('reso').innerHTML=(at?`Attuned to <b style="color:${SCH[at].c}">${SCH[at].n}</b>: those runes are always empowered, <b style="color:${SCH[OPP[at]].c}">${SCH[OPP[at]].n}</b> runes never are. `:'')+(seated&&V.resonance[me]?`Resonance: <b style="color:${SCH[V.resonance[me]].c}">${SCH[V.resonance[me]].n}</b> — your next ${SCH[V.resonance[me]].n} rune is empowered.`:'');
   if(V.oppHand){$('oppBack').innerHTML='<div class="opph">'+V.oppHand.map(x=>`<span style="--c:${(SCH[x.school]||SCH.vo).c}">${esc(x.name)}</span>`).join('')+'</div>';}
   else $('oppBack').innerHTML=seated?(Array(V.handCount[o]).fill('<i></i>').join('')||'<span class="muted">No cards</span>'):['w','b'].map(x=>`${CN[x]}: ${V.handCount[x]} cards`).join(' · ');
 
-  $('fx').innerHTML=V.fx.length?V.fx.map(e=>`<li>${e.id?rglyph(e.id,20):glyph(e.s,20)}<b style="color:${(SCH[e.s]||SCH.vo).c}">${esc(e.name)}${e.emp?' ✦':''}</b><span>${esc(e.detail)}</span></li>`).join(''):'<li class="muted">None — this is plain chess for now.</li>';
+  $('fx').innerHTML=V.fx.length?V.fx.map(e=>`<li${V.skins&&V.skins[e.by]?' class="radiant"':''}>${e.id?rglyph(e.id,20):glyph(e.s,20)}<b style="color:${(SCH[e.s]||SCH.vo).c}">${esc(e.name)}${e.emp?' ✦':''}</b><span>${esc(e.detail)}</span></li>`).join(''):'<li class="muted">None — this is plain chess for now.</li>';
   $('log').innerHTML=V.log.map(l=>`<li class="${esc(l.c)}">${esc(l.t)}${l.d?`<small class="ld">${esc(l.d)}</small>`:''}</li>`).join('');
 }
 }
