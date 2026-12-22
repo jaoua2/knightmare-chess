@@ -851,6 +851,10 @@ public class Engine {
                 // the second half: your old runes were stolen, so only the chapter's own school can make up the difference
                 if (upto < SECOND_HALF) for (CardDef C : CARDS.values()) { int i = ORDER.indexOf(C.school()); if (i >= 0 && i < upto && !r.contains(C.id())) older.add(C.id()); }
                 Collections.shuffle(older); pool.addAll(older);
+                // prefer runes your army can actually use (no Phase Shift for an army without bishops, rooks or queens)
+                q.hand = new ArrayList<>(); q.deck = new ArrayList<>();
+                Game tg = null; try { tg = start(q); } catch (RuntimeException ex) { tg = null; }
+                if (tg != null) { final Game t0 = tg; pool.sort(Comparator.comparingInt(id -> t0.targetCombos(id, 'w').isEmpty() ? 1 : 0)); }
                 for (String id : pool) { if (extra.size() >= Math.min(5, (deficit + 3) / 4)) break; extra.add(id); }
                 r.addAll(extra);
             }
