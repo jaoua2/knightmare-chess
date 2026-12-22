@@ -474,6 +474,8 @@ public class Engine {
             Puzzle say(String i, String h) { intro = i; hint = h; return this; }
             String oppAttune = null;
             Puzzle oppAttune(String a) { oppAttune = a; return this; }
+            boolean allRunes = false;   // all against all: both sides hold every rune of the first five schools
+            Puzzle allRunes() { allRunes = true; return this; }
             Puzzle dummy() { dummy = true; return this; }
             Puzzle text(String g) { goalText = g; return this; }
             String school() { return CARDS.containsKey(rune) ? CARDS.get(rune).school() : base != null ? CARDS.get(base).school() : chapter; }
@@ -744,6 +746,7 @@ public class Engine {
         static final String[] LEVELS = {"easy", "medium", "hard"};
         // the Kingdom's chapter order: five mirror chapters, then five where you face the opposite school
         static final List<String> ORDER = listOf("de", "sp", "tr", "ti", "fo", "pr", "bi", "si", "bl", "vo");
+        static final int SECOND_HALF = 5;   // chapters from here on start after the traitor stole your runes
         static final int MAX_ARMY = 23;   // a full army is 15 pieces besides the king; extras stand on the third rank
         static final Map<String, Adventure.Puzzle> LESSONS = new LinkedHashMap<>();
         static Adventure.Puzzle L(String id) { Adventure.Puzzle p = new Adventure.Puzzle(id); p.chapter = "k0"; LESSONS.put(id, p); return p; }
@@ -811,6 +814,13 @@ public class Engine {
             q.oppHand = new ArrayList<>(b.oppHand); q.oppDeck = new ArrayList<>(b.oppDeck);
             List<String> r = new ArrayList<>();
             for (String id : runes) if (CARDS.containsKey(id) && !r.contains(id)) r.add(id);
+            if (b.allRunes) {
+                // the Dice Queen's last game: you bring every rune you have gathered, and so does she
+                r.clear();
+                for (CardDef C : CARDS.values()) { int i = ORDER.indexOf(C.school()); if (i >= 0 && i <= ORDER.indexOf(b.chapter)) r.add(C.id()); }
+                q.oppHand = new ArrayList<>(); q.oppDeck = new ArrayList<>(r); Collections.shuffle(q.oppDeck);
+                q.oppAttune = "hard".equals(diff) ? b.chapter : null;   // on Hard she is attuned to Fortune; nobody else is
+            }
             // outnumbered? runes make up for it: extra runes of the school, a full opening hand, then attunement
             int deficit = material(foe, false) - material(q.board, true);
             List<String> extra = new ArrayList<>();
@@ -820,7 +830,8 @@ public class Engine {
                 for (CardDef C : CARDS.values()) if (C.school().equals(b.chapter) && !r.contains(C.id())) pool.add(C.id());
                 Collections.shuffle(pool);
                 List<String> older = new ArrayList<>();
-                for (CardDef C : CARDS.values()) { int i = ORDER.indexOf(C.school()); if (i >= 0 && i < upto && !r.contains(C.id())) older.add(C.id()); }
+                // the second half: your old runes were stolen, so only the chapter's own school can make up the difference
+                if (upto < SECOND_HALF) for (CardDef C : CARDS.values()) { int i = ORDER.indexOf(C.school()); if (i >= 0 && i < upto && !r.contains(C.id())) older.add(C.id()); }
                 Collections.shuffle(older); pool.addAll(older);
                 for (String id : pool) { if (extra.size() >= Math.min(5, (deficit + 3) / 4)) break; extra.add(id); }
                 r.addAll(extra);
@@ -829,7 +840,7 @@ public class Engine {
             int opening = deficit >= 4 ? 5 : 3;
             q.hand = new ArrayList<>(r.subList(0, Math.min(opening, r.size())));
             q.deck = new ArrayList<>(r.subList(q.hand.size(), r.size()));
-            if (deficit >= 8 && CARDS.values().stream().anyMatch(C -> C.school().equals(b.chapter))) q.attune = b.chapter;
+            if (deficit >= 8 && !b.allRunes && CARDS.values().stream().anyMatch(C -> C.school().equals(b.chapter))) q.attune = b.chapter;
             List<String> aid = new ArrayList<>();
             if (!extra.isEmpty()) aid.add(extra.size() + " extra rune" + (extra.size() > 1 ? "s" : ""));
             if (deficit >= 4) aid.add("a full opening hand");
@@ -940,7 +951,7 @@ public class Engine {
             B("pr-boss", "pr", "hard").t("Ysolde's Keep").goal("mate", 0).oppAttune("pr")
                 .board("ke8 qd8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C19").deck("C25", "C27", "C26", "C28")
                 .text("Checkmate Dame Ysolde. There is no turn limit.")
-                .say("The Guardian of Protection faces you with her army (all of it on Hard). Her own runes left her, so she fights with the fire she took from Kaelor. She is still bound to Protection at heart, so that fire is never empowered for her.", "Vengeance answers every loss. Make sure each capture you make is worth what it might cost you.");
+                .say("The Guardian of Protection faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Destruction runes the traitor gave her: your runes. She is still bound to Protection at heart, so they are never empowered for her.", "Vengeance answers every loss. Make sure each capture you make is worth what it might cost you.");
 
             // ===== Chapter 3: The Folding Wastes (Space) =====
             B("sp-raiders", "sp", "easy").t("The Sand-Raiders").goal("take:e6", 25)
@@ -1006,7 +1017,7 @@ public class Engine {
             B("bi-boss", "bi", "hard").t("The Heartwood").goal("mate", 0).oppAttune("bi")
                 .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C01").deck("C07", "C12")
                 .text("Checkmate Old Thorn. There is no turn limit.")
-                .say("The Guardian of Binding faces you with his army (all of it on Hard). His own runes left him, so he fights with the runes of Space he took from Oru. He is still bound to Binding at heart, so they are never empowered for him.", "Bind his best pieces before they can jump. Root and Silence are your answers to his tricks.");
+                .say("The Guardian of Binding faces you with his army (all of it on Hard). His own runes fled him, so he fights with the twisted Space runes the traitor gave him: your runes. He is still bound to Binding at heart, so they are never empowered for him.", "Bind his best pieces before they can jump. Root and Silence are your answers to his tricks.");
 
             // ===== Chapter 4: The Clockwork Abbey (Time), a mirror match =====
             B("ti-cloister", "ti", "easy").t("The Looping Cloister").goal("take:c8", 25)
@@ -1048,9 +1059,9 @@ public class Engine {
                 .text("Checkmate Croupier Lucan within 44 turns.")
                 .say("Croupier Lucan guards the House's vault, where every wager in Port Gilt ends up. His Fortune runes keep his hand full, and he holds a Meteor and a Warp Step he won at the tables.", "He can take back a rune he has used. Trade off his best pieces, and keep your king away from the centre squares a Meteor can reach.");
             B("fo-boss", "fo", "hard").t("The House of Chance").goal("mate", 0)
-                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C40").deck("C39", "C41", "C15", "C42", "C25", "C07", "C13")
+                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C40").deck("C39", "C41", "C15", "C42", "C25", "C07", "C13").allRunes()
                 .text("Checkmate the Dice Queen. There is no turn limit.")
-                .say("The Guardian of Fortune faces you with her army (all of it on Hard), every rune of her school, and the best runes she has won at her tables.", "Her runes refill her hand all game long. Take pieces she needs, and when she gambles, remember she may be holding anything.");
+                .say("All against all: you play with every rune you have gathered, from Destruction to Fortune, and so does the Dice Queen. Nobody is attuned, except on Hard, where she is attuned to Fortune and you are not. She faces you with her army (all of it on Hard).", "Both decks hold the same runes, so count what has been played. When she gambles or scavenges, she may be holding anything.");
 
             // ===== Chapter 1: The Ashen Marches (Destruction) =====
             B("de-b1", "de", "easy").t("The Old Stone Bridge").goal("queen", 20)

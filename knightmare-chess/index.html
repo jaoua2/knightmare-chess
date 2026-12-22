@@ -1536,7 +1536,7 @@ const KD=[
   ]},
  {id:'fo',title:'Port Gilt',ready:true,
   teaser:"In Port Gilt every game is rigged so that the House always wins, and the House is the Dice Queen, Guardian of Fortune. Win back the five runes of Fortune and break her winning streak.",
-  done:[['wren',"Five Guardians freed. Half the kingdom's runes are back where they belong, and Port Gilt's ships are putting out to sea."],['vessa',"Majesty, a parting tip, free of charge. Three days inland, Dame Ysolde has walled up Brannoch. And for a month she's been buying every Destruction rune that comes through my port. She pays in shields."],['king',"Then we go to Brannoch."],['vessa',"I'd bet on you, Majesty. Honestly, this time."]],
+  done:[['wren',"Majesty! Can you hear me? She's gone. And your rune purse with her: every rune you've won since the Marches."],['pell',"A black carriage left by the inland road an hour ago, Majesty, driving hard."],['king',"Inland. Toward Brannoch."],['wren',"A Guardian, a traitor. Whatever she wants with your runes, it won't be anything good. We start again, Majesty. No runes, no army. Just like the first day."]],
   nodes:[
    {id:'gate',x:4,y:58,short:'The Gilded Gate',kind:'story',name:'The Gilded Gate',links:['quay'],
     blurb:"A harbour town where the cobbles are paved with lost bets.",
@@ -1621,11 +1621,11 @@ const KD=[
      ['narr',"The Dice Queen's dice slip from her fingers and roll across the table. For the first time in a month, they don't come up six."],
      ['narr',"All over the House, cards come up wrong and dice come up ones. Somebody wins a hand. Somebody shouts. Out in the harbour, a ship raises its sail."],
      ['vessa',"I lost. I'd forgotten what that feels like. It's terrible. It's wonderful."],
-     ['vessa',"Take my sigil, Majesty. And let them sail. The sea will take some of them, and that's the bet sailors make. It was never mine to take away."]]}
+     ['vessa',"Take my sigil, Majesty. Come closer. I won't bite."]]}
   ]},
  {id:'pr',title:'The Shield City',against:'de',ready:true,
-  teaser:"Dame Ysolde, Guardian of Protection, has sealed Brannoch so tightly that no one may leave, and armed her guards with the Destruction runes she gathered after the eclipse. Win back the five runes of Protection, and turn them against the fire you know so well.",
-  done:[['wren',"Six Guardians freed. And now a city full of people who remember what it's like to walk out of a gate."],['ysolde',"Majesty. North of here, in Rootdeep Forest, Old Thorn has bound everything so tightly that nothing grows and nothing leaves. The Binding runes are his."],['king',"Then we go to the forest. Will you come?"],['ysolde',"Brannoch needs its Guardian. But my shield goes with you."]],
+  teaser:"Dame Ysolde, Guardian of Protection, has sealed Brannoch so tightly that no one may leave. And the traitor has given her your stolen Destruction runes, twisted to bend her mind. Win back the five runes of Protection: only her own runes can bring her back.",
+  done:[['wren',"Five Guardians freed, and one traitor loose. And now a city full of people who remember what it's like to walk out of a gate."],['ysolde',"Majesty. North of here, in Rootdeep Forest, Old Thorn has bound everything so tightly that nothing grows and nothing leaves. The Binding runes are his."],['king',"Then we go to the forest. Will you come?"],['ysolde',"Brannoch needs its Guardian. But my shield goes with you."]],
   nodes:[
    {id:'road',x:4,y:58,short:'The Wall Road',kind:'story',name:'The Wall Road',links:['camp'],
     blurb:"The road west, ending at a wall with no door.",
@@ -1634,8 +1634,8 @@ const KD=[
      ['wren',"Ysolde did this. The Shield-Mother. When the Great Rune broke, she must have felt every person in her city at once, and every way they could be hurt."],
      ['king',"So she shut them in."],
      ['wren',"And everyone else out. Look at the tents along the wall, Majesty. Families who were out at market that night. They've been waiting outside their own city for a month."],
-     ['wren',"There's something else. Kaelor's sigil is burning hot. After the eclipse the Destruction runes scattered west, and Ysolde gathered every one she could find, so nobody could use them on her city."],
-     ['wren',"Then she started studying them. Night after night, they say, to know the fire better than Kaelor ever did. And the more she learned, the more her own shield-runes slipped away from her. Runes don't share a heart, Majesty. Her guards fight with fire now, because it's all she has left."]]},
+     ['wren',"There's something else. Kaelor's sigil is burning hot. The families say a black carriage came up the coast road two days ago, and its rider handed a purse through Ysolde's wall."],
+     ['wren',"Destruction runes, Majesty. Yours. The traitor twisted them before giving them away: they bend the mind of whoever holds them. Ysolde's own shield-runes couldn't bear it. They fled her, and came to rest in the shrines. Only her own runes can call her back."]]},
    {id:'camp',x:16,y:40,short:'The Tent Camp',kind:'story',name:'The Tent Camp',links:['watchful','gate','walls'],
     blurb:"Hundreds of families, camped outside their own city.",reward:{gold:20,army:{p:3}},
     intro:[
@@ -1705,7 +1705,7 @@ const KD=[
     intro:[
      ['ysolde',"So. The king who walks through walls. I felt every one of them open, you know. Every gate you forced is a wound."],
      ['king',"Your city isn't a wound, Ysolde. It's a city. People are meant to come and go."],
-     ['ysolde',"People are meant to live! On the night of the eclipse, I heard them all, every voice in Brannoch, afraid at once. I will never let that happen again. Never."],['ysolde',"My shields? They left me long before you came. I sat up every night with Kaelor's fire, learning every flame of it, so it could never surprise me. And one by one, my own runes fell away like dead leaves."],
+     ['ysolde',"People are meant to live! On the night of the eclipse, I heard them all, every voice in Brannoch, afraid at once. I will never let that happen again. Never."],['ysolde',"My shields? They left me. They didn't like the gift. A gift from a friend, a Guardian like me: fire, to keep my city safe. It whispers, Majesty. It says the wall is not high enough yet. And one by one, my own runes fell away like dead leaves."],
      ['ysolde',"Fire is all I have now. It doesn't love me, and it never quite obeys. But it will be enough. Let's see if it burns you."],
      ['corvin',"My lady. They are afraid now. Every day. They're just too quiet for you to hear it."],
      ['ysolde',"...Then prove me wrong, King of Elderhaven. Break my shield, if you can."]],
@@ -1713,14 +1713,15 @@ const KD=[
      ['narr',"The great shield of Brannoch lies on the floor in two pieces. Ysolde looks at it for a long time."],
      ['ysolde',"It was never meant to be a wall. It was meant to stand in front of them. Not around them."],
      ['narr',"Across the city, shutters open. Somebody laughs, loudly, in the street, and nobody tells them to stop."],
-     ['ysolde',"I studied Kaelor's fire so long that I forgot what my own shield was for. Thank you, Majesty. You've given me back my senses, as well as my city."],
+     ['ysolde',"That fire whispered in my head until I forgot what my own shield was for. My own runes called me back. Thank you, Majesty. You've given me back my senses, as well as my city."],
      ['ysolde',"Corvin. I put fire in your soldiers' hands and stood them in front of doors. Tell them I'm sorry. Tell the families in the tents that I'm sorry, every one of them."],
      ['corvin',"You can tell them yourself, my lady. The gates are open."],
-     ['ysolde',"Take my sigil, Majesty. And thank you for breaking it."]]}
+     ['narr',"The twisted fire-runes go dark and cold in her hands. She gives them back to you: your own Destruction runes, grey as stones."],
+     ['ysolde',"They're yours, Majesty. Whatever the traitor did to them, they won't wake for you yet. Take my sigil too. And thank you for breaking it."]]}
   ]},
  {id:'bi',title:'Rootdeep Forest',against:'sp',ready:true,
-  teaser:"Old Thorn, Guardian of Binding, has bound Rootdeep Forest so tightly that nothing grows and nothing leaves, and bound the runes of Space to his forest so that no one can travel away from it. Win back the five runes of Binding, and hold still the tricks you learned from Oru.",
-  done:[['wren',"Seven Guardians. Three to go, Majesty. And listen: birds."],['thorn',"King of Elderhaven. On the mountain to the north, Seer Ilen watches everything that will happen from the Observatory, and can no longer do anything about it. The Sight runes are hers."],['king',"Then we go to the Observatory."],['thorn',"Be kind to her. She has seen every ending, and believes none of them can be changed. Show her one that can."]],
+  teaser:"Old Thorn, Guardian of Binding, has bound Rootdeep Forest so tightly that nothing grows and nothing leaves. And the traitor has given him your stolen Space runes, twisted to bend his mind. Win back the five runes of Binding: only his own runes can call him back.",
+  done:[['wren',"Six Guardians freed. Three to go, Majesty, and then the traitor. And listen: birds."],['thorn',"King of Elderhaven. On the mountain to the north, Seer Ilen watches everything that will happen from the Observatory, and can no longer do anything about it. The Sight runes are hers."],['king',"Then we go to the Observatory."],['thorn',"Be kind to her. She has seen every ending, and believes none of them can be changed. Show her one that can."]],
   nodes:[
    {id:'edge',x:4,y:58,short:'The Forest Edge',kind:'story',name:'The Edge of Rootdeep',links:['lodge'],
     blurb:"A forest that has grown into a wall.",
@@ -1729,8 +1730,8 @@ const KD=[
      ['narr',"Nothing moves. A sparrow sits frozen on a branch, mid-song. A falling leaf hangs in the air, an inch from the ground."],
      ['wren',"Old Thorn. Guardian of Binding. He keeps the oaths of the kingdom, and the roots of its oldest trees. He was old when my grandmother was young."],
      ['king',"And now he's tied the forest in a knot."],
-     ['wren',"And Majesty, it's worse than frost. He took the runes of Space from Oru and bound them to the forest. Then he studied them, night and day, to learn how things slip away, so that he could stop them."],
-     ['wren',"The more he learned of Space, the more his own Binding runes slipped loose from his roots. Now everything in Rootdeep jumps and folds like the roads in the Wastes, and his own runes are scattered in the shrines."],
+     ['wren',"And Majesty, it's worse than frost. Ysolde's guards saw the black carriage go north. Old Thorn has been given your Space runes, twisted like the fire was."],
+     ['wren',"They whisper to him that everything will leave him in the end. His own Binding runes couldn't bear it: they slipped loose from his roots and lie scattered in the shrines. Now everything in Rootdeep jumps and folds like the roads in the Wastes."],
      ['wren',"There's a woodcutters' lodge nearby. If anybody can cut a way in, it's them."]]},
    {id:'lodge',x:16,y:40,short:'The Lodge',kind:'story',name:"The Woodcutters' Lodge",links:['oak','thicket','stream'],
     blurb:"A lodge of woodcutters whose axes won't cut.",reward:{gold:20,army:{p:3}},
@@ -1802,15 +1803,16 @@ const KD=[
      ['king',"Old Thorn. Let the forest go."],
      ['thorn',"On the night of the eclipse I felt it all slipping. Every oath, every root, every year I'd kept. So I held on. If nothing moves, nothing can be lost. Surely you understand that?"],
      ['fern',"The bees miss you."],
-     ['thorn',"...The bees. My runes? They let go of me. I spent every night with Oru's runes, learning how things fold away and vanish, so I could stop them. And while I studied leaving, my own roots left me."],
-     ['thorn',"So I'll fight you with what I took. It never answers me fully. But it is what I have. Show me, King of Elderhaven, that letting go is worth what it costs."]],
+     ['thorn',"...The bees. My runes? They let go of me. A gift came, in a black carriage: runes of Space, so that nothing could ever leave me again. They whisper, King of Elderhaven. They whisper all night. And while they whispered, my own roots let go."],
+     ['thorn',"So I'll fight you with what I was given. It never answers me fully. But it is what I have. Show me, King of Elderhaven, that letting go is worth what it costs."]],
     outro:[
      ['narr',"The frost in Old Thorn's eyes melts, and runs down his bark like tears. Around the Heartwood, roots loosen, and branches stretch with a long, creaking sigh."],
      ['narr',"The falling leaf at the forest's edge finishes falling. The sparrow finishes its song. In the clearing, a dozen hives empty at once, and the air fills with bees."],
      ['thorn',"Oh. Oh, I'd forgotten how loud it is. How lovely and loud."],
-     ['thorn',"I studied leaving so long I forgot how to keep anything properly. Thank you, King of Elderhaven, for waking an old tree."],
+     ['thorn',"Those runes whispered about leaving until I forgot how to keep anything properly. My own roots called me back. Thank you, King of Elderhaven, for waking an old tree."],
      ['thorn',"Sir Bracken. I made you and your knights swear oaths no one should keep. I release you from every one of them, and I'm sorry. Hilde, your axes will bite again. Forgive an old fool."],
      ['bracken',"Forgiven, my lord. It's good to have you back."],
+     ['narr',"The twisted Space runes go dark in his branches. He hands them down to you: your own runes, grey and silent."],['thorn',"Yours, I think. Asleep. Whatever wakes them, it isn't me."],
      ['thorn',"Take my sigil, Majesty. I've held on to enough."]]}
   ]},
  {id:'si',title:'The Observatory',against:'tr',teaser:"Seer Ilen can see everything that will happen, and can no longer do anything about it."},
@@ -1978,6 +1980,14 @@ const CBG={
     // a roulette wheel on the wall, and red curtains
     const rw=(x,y,r)=>{c.save();c.translate(x,y);c.rotate(G*1.6);for(let i=0;i<18;i++){c.fillStyle=i%2?'#1a0a10':(i===0?'#2a8a5a':'#a8282e');c.beginPath();c.moveTo(0,0);c.arc(0,0,r,i*Math.PI/9,(i+1)*Math.PI/9);c.fill()}c.fillStyle='#c9a14a';c.beginPath();c.arc(0,0,r*.28,0,7);c.fill();c.restore();c.strokeStyle='#c9a14a';c.lineWidth=5;c.beginPath();c.arc(x,y,r,0,7);c.stroke()};
     rw(80,150,70);rw(720,150,70);
+    const sh=S.sh;if(sh&&sh.a>0){c.save();c.globalAlpha=sh.a;c.fillStyle='#0a0206';c.translate(sh.x,392);const z=1.9,sw=Math.sin(T*3)*10;c.scale(z,z);
+      c.beginPath();c.moveTo(-30,0);c.lineTo(-20,-110);c.quadraticCurveTo(0,-128,20,-110);c.lineTo(30,0);c.fill();
+      c.beginPath();c.arc(0,-136,17,0,7);c.fill();
+      c.beginPath();c.moveTo(-10,-148);c.quadraticCurveTo(-34,-162,-26,-196);c.quadraticCurveTo(-24,-168,-2,-152);c.fill();
+      c.beginPath();c.moveTo(10,-148);c.quadraticCurveTo(34,-162,26,-196);c.quadraticCurveTo(24,-168,2,-152);c.fill();
+      c.strokeStyle='#0a0206';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(22,-30);c.quadraticCurveTo(70,-10+sw,78,-60+sw);c.stroke();
+      c.beginPath();c.moveTo(78,-60+sw);c.lineTo(70,-72+sw);c.lineTo(90,-70+sw);c.closePath();c.fill();
+      c.lineWidth=9;c.beginPath();c.moveTo(-18,-100);c.lineTo(-44,-60);c.stroke();c.restore()}
     c.fillStyle=c_mix('#6a0a1a','#8a2a2a',k);for(const x of[-40,820]){c.beginPath();c.moveTo(x,-40);c.quadraticCurveTo(x+60,200,x+20,420);c.lineTo(x+90,420);c.quadraticCurveTo(x+70,200,x+120,-40);c.fill()}
     c.restore();
     S.cam1(1);g=c.createLinearGradient(0,388,0,460);g.addColorStop(0,c_mix('#3a1418','#5a3428',k));g.addColorStop(1,c_mix('#1a080c','#2a1810',k));c.fillStyle=g;c.fillRect(-300,388,1400,200);
@@ -2387,7 +2397,7 @@ const CINE={
     tw3.forEach(a=>tw(a,{alpha:0},1600));tw(kn,{a:0},1400);tw(wolf,{a:0},1400);tw(ice,{w:0},1400);
     tw(K,{armF:22,aW:165},800);
     tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1400)}},
-  fo:{bg:'casino',title:'The House of Chance',boss:'vessa',free:'The Dice Queen is free',run:async(X)=>{
+  fo:{bg:'casino',title:'The House of Chance',boss:'vessa',free:'Betrayed',run:async(X)=>{
     const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
     const put=(a,x)=>{a.x=x;a.px=x};
     // a rune card in flight: cream face, gold edge, a coloured gem
@@ -2464,13 +2474,33 @@ const CINE={
     hand.forEach(h=>tw(h,{a:0},700).then(()=>h.dead=1));
     await wait(1300);
     await tw(K,{x:B.x-90,armF:22,aW:165,lean:0},1400,c_EASE.io);
-    B.headGone=1;burst(B.x-10,330,22,'#f4ece0',{fall:1});
-    say("The Dice Queen opens her hand. Her runes flutter to the floor.");
     tw(big,{a:0},800).then(()=>big.dead=1);
     tw(B,{glow:0},400);await tw(B,{crouch:1,lean:8,headDown:12,armF:10,aW:40},900,c_EASE.io);
     tw(cam,{z:1,x:400,y:225},1400,c_EASE.io);tw(N,{crouch:0,lean:0,alpha:1},900);
-    say("Out in the harbour, a ship raises its sail.");
-    S.spin=.2;tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1300)}},
+    say("The Dice Queen kneels, and holds out her sigil.");tw(S,{calm:.45},2000);
+    await wait(1200);await tw(K,{armF:80,aW:120,lean:6},600,c_EASE.io);
+    // the cheap shot
+    flashS('#3a0a2a',.6);B.glowC='#8a2aff';B.glow=1;shake(16);burst(K.x+10,300,34,'#8a2aff',{});hit(K,1);
+    tw(B,{crouch:0,lean:-14,headDown:0,armF:160,aW:170},180,c_EASE.out);
+    await tw(K,{x:K.x-110,lean:-50,crouch:1,armF:20,aW:150},420,c_EASE.out);
+    say("A cheap shot. She tears the rune purse from the king's belt.");
+    const purse=ent({x:K.x+14,y:330,a:1,follow:0,tick(){if(this.follow)this.x=B.x-6},draw(c){c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.shadowColor='#e8c06a';c.shadowBlur=18;c.fillStyle='#6a3a1a';c.beginPath();c.ellipse(0,6,14,16,0,0,7);c.fill();c.fillStyle='#4a2810';c.fillRect(-8,-12,16,6);c.shadowBlur=0;c.fillStyle='#e8c06a';for(let i=0;i<3;i++){c.beginPath();c.arc(-6+i*6,-14-(i%2)*4,3,0,7);c.fill()}c.restore()}});
+    await tw(purse,{x:B.x-20,y:250},500,c_EASE.out);
+    tw(S,{calm:0},1600);S.spin=2.5;
+    say("She laughs. All over the House, the dice come up six again.");
+    await tw(purse,{x:B.x-6,y:300},300);await wait(900);
+    // she walks out, and her shadow on the wall is not a queen's
+    S.sh={x:760,a:0};B.face=-1;
+    say("She walks out of the House of Chance with every rune the king carried.");
+    const out=tw(B,{x:-160,glow:.4},6200,c_EASE.io),walkSh=tw(S.sh,{x:-120},6200,c_EASE.io);
+    tw(S.sh,{a:.85},1200);
+    purse.follow=1;
+    await wait(1900);say("Her shadow on the wall is not a queen's.");
+    await out;await walkSh;purse.dead=1;tw(S.sh,{a:0},600);
+    await wait(500);
+    tw(N,{x:K.x+50},900,c_EASE.io);await tw(K,{crouch:.4,lean:-20},900,c_EASE.io);
+    say("The traitor is gone.");
+    await wait(2200)}},
   ti:{bg:'clocktower',title:'The Clock Tower',boss:'hours',free:'Brother Hours is free',run:async(X)=>{
     const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
     const put=(a,x)=>{a.x=x;a.px=x};
