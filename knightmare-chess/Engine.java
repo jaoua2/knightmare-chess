@@ -274,8 +274,8 @@ public class Engine {
                     case "alliance2": plan = "wB bB bP wP bB wP wB bP"; break;
                     case "alliance3": plan = "wB bB bP wP bB wP wB bP wP bP"; break;
                     case "alliance4": plan = "wB bB bP wP wP bP bP wP wP bP"; break;
-                    // War: all ten schools. Every pick sends its opposite school to the other player: White 1, Black 2, White 1, Black 1
-                    default: plan = "wP bP bP wP bP"; break;
+                    // War: all twelve schools. Every pick sends its opposite school to the other player: White 1, Black 2, White 2, Black 1
+                    default: plan = "wP bP bP wP wP bP"; break;
                 }
                 for (String t : plan.split(" ")) steps.add(new String[]{t.substring(0, 1), t.charAt(1) == 'B' ? "ban" : "pick"});
             }
@@ -557,7 +557,7 @@ public class Engine {
     // ---------------- Adventure: one puzzle per rune, school by school ----------------
     static class Adventure {
         // the order the schools are discovered in, from simple to tricky
-        static final List<String> PATH = listOf("de", "pr", "sp", "tr", "bi", "ti", "bl", "fo", "si", "vo");
+        static final List<String> PATH = listOf("de", "pr", "sp", "tr", "bi", "ti", "bl", "fo", "si", "vo", "dm", "nc");
         static final Map<String, Puzzle> ALL = new LinkedHashMap<>();
         // the bot each school's boss battle is played against
         static String bossLevel(String school) { int i = PATH.indexOf(school); return i < 3 ? "easy" : i < 7 ? "medium" : "hard"; }
@@ -580,6 +580,8 @@ public class Engine {
             Puzzle attune(String a) { attune = a; return this; }
             Puzzle say(String i, String h) { intro = i; hint = h; return this; }
             String oppAttune = null;
+            String fallen = "";   // pieces already lost before the puzzle starts: "P N" for White's, "p q" for Black's (the last is the most recent)
+            Puzzle fallen(String f) { fallen = f; return this; }
             Puzzle oppAttune(String a) { oppAttune = a; return this; }
             boolean allRunes = false;   // all against all: both sides hold every rune of the first five schools
             Puzzle allRunes() { allRunes = true; return this; }
@@ -653,6 +655,7 @@ public class Engine {
             Collections.reverse(dw); Collections.reverse(db);   // listed top first; cards are drawn from the end
             g.decks = Game.two(dw, db); g.discards = Game.two(new ArrayList<>(p.discard), new ArrayList<>());
             g.attune[0] = p.attune; g.attune[1] = p.oppAttune; g.dummy = p.dummy;
+            for (String f : p.fallen.trim().split("\\s+")) if (f.length() == 1) { char c = Character.isUpperCase(f.charAt(0)) ? 'w' : 'b', t = Character.toLowerCase(f.charAt(0)); g.cap.get(Game.ix(c)).add(t); g.lastLost[Game.ix(c)] = t; }
             g.script = p.script;
             if (p.script.isEmpty()) { g.turn = 'w'; g.pzTurns = 1; } else { g.turn = 'b'; g.pzTurns = 0; }
             g.phase = p.script.isEmpty() ? "before" : "draw";
@@ -870,7 +873,7 @@ public class Engine {
         }
         static final String[] LEVELS = {"easy", "medium", "hard"};
         // the Kingdom's chapter order: five mirror chapters, then five where you face the opposite school
-        static final List<String> ORDER = listOf("de", "sp", "tr", "ti", "fo", "pr", "bi", "si", "bl", "vo");
+        static final List<String> ORDER = listOf("de", "sp", "tr", "ti", "fo", "pr", "bi", "si", "bl", "vo", "dm", "nc");
         static final int SECOND_HALF = 5;   // chapters from here on start after the traitor stole your runes
         static final int MAX_ARMY = 23;   // a full army is 15 pieces besides the king; extras stand on the third rank
         static final Map<String, Adventure.Puzzle> LESSONS = new LinkedHashMap<>();
@@ -1258,6 +1261,58 @@ public class Engine {
                 .text("Checkmate Warden Nera. There is no turn limit.")
                 .say("The Guardian of Void faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Time runes the traitor gave her: your runes. She is still bound to Void at heart, so they are never empowered for her.", "Her Temporal Anchor can freeze you for a whole turn. Absorb and Blitz Counter are your answer: cancel the rune that matters.");
 
+            // ===== Chapter 11: The Court of Strings (Dominion), a mirror match against Queen Marisande =====
+            B("dm-gate", "dm", "easy").t("The Marionette Gate").goal("take:d5", 22)
+                .board("kg8 nd5 pf7 pg7 ph7").opp("C51").deck("C54")
+                .text("Capture the gate puppet (the knight on d5) within 22 turns.")
+                .say("A puppet knight on strings guards the gate of the Court. Marisande's servants fight with Dominion runes: they can move your pieces as if they were theirs.", "Charm can walk one of your pawns or knights out of place. Keep them guarded, so a charmed piece doesn't leave a hole.");
+            B("dm-ballroom", "dm", "easy").t("The Endless Ball").goal("survive", 12)
+                .board("ke8 qd8 nb8 rh8 pd7 pe7").opp("C54").deck("C51")
+                .text("Keep dancing: don't get checkmated for 12 turns.")
+                .say("The dancers of the Endless Ball have been dancing for a thousand years. They don't want you to stop either.", "Mass Hysteria swaps two of their pieces at once. A defender can become an attacker in a single turn.");
+            B("dm-strings", "dm", "medium").t("Cutting the Strings").goal("reach:e4>c8,d8,e8,f8", 18)
+                .board("Ne4 kb8 rh8 bg7 pa7 pb7 pf6").opp("C53").deck("C51")
+                .text("Bring your knight on e4 to c8, d8, e8 or f8 within 18 turns. If it is captured, you lose.")
+                .say("High above the stage, the strings of every puppet in the Court are tied to one great beam. Your knight is Pip, the puppet boy you cut loose, and he knows the way up.", "Puppet can drag your knight backwards. Have two ways to the top.");
+            B("dm-puppets", "dm", "easy").t("The Puppet Guard").goal("rout", 26)
+                .board("kh8 nc6 pa6 pg6").opp("C52").deck("C51")
+                .text("Cut every puppet loose: capture every enemy piece except the king within 26 turns.")
+                .say("The Queen's guard are puppets on golden strings, and they never tire.", "Turncoat can steal a pawn or knight that stands next to two of their pieces. Don't crowd them.");
+            B("dm-mirror", "dm", "easy").t("The Hall of Strings").goal("queen", 18)
+                .board("kh8 ng6 pe6 pf7").opp("C51").deck("C54")
+                .text("Get one of your pawns to the far side of the board within 18 turns.")
+                .say("In the Hall of Strings the dancers' strings hang down to the floor. Walk a pawn through them to the far wall, and every string in the hall snaps.", "Charm can push your pawn the wrong way. Keep two pawns running.");
+            B("dm-boss", "dm", "hard").t("The Puppet Throne").goal("mate", 0)
+                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C51").deck("C52", "C53", "C54", "C55")
+                .text("Checkmate Queen Marisande. There is no turn limit.")
+                .say("The Queen of Strings faces you with her army (all of it on Hard), and every rune of Dominion.", "She can take your pieces from you. Keep your king's neighbours few and well guarded, and save Crown of Command for when her queen comes close.");
+
+            // ===== Chapter 12: The Barrowlands (Necromancy), a mirror match against the Bone Abbot =====
+            B("nc-graveyard", "nc", "easy").t("The Restless Graveyard").goal("take:c6,f6", 26)
+                .board("kg8 nc6 nf6 pg7").opp("C57").deck("C56")
+                .text("Lay the two grave knights to rest (the knights on c6 and f6) within 26 turns.")
+                .say("Two dead knights ride between the gravestones. The Abbot's servants fight with Necromancy: their dead come back, and walls of bone rise out of the ground.", "Bone Wall can block your attack for three turns. Go around it, or wait it out.");
+            B("nc-ossuary", "nc", "easy").t("The Ossuary").goal("survive", 12)
+                .board("ke8 qd8 rh8 nb8 pd7 pe7").opp("C56").deck("C57")
+                .text("Hold out among the bones: don't get checkmated for 12 turns.")
+                .say("The walls of the ossuary are made of skulls, and the skulls are watching.", "Every pawn that falls, on either side, can rise again for them. Don't feed them pawns.");
+            B("nc-crypt", "nc", "easy").t("The Crypt of Kings").goal("rout", 26)
+                .board("kh8 nd6 pa6 pg6").opp("C58").deck("C57")
+                .text("Clear the crypt: capture every enemy piece except the king within 26 turns.")
+                .say("Kings of the old Barrow Kingdom lie here, and the Abbot has woken their guards.", "Soul Harvest turns their captures into new pawns. Trade nothing you don't have to.");
+            B("nc-procession", "nc", "medium").t("The Funeral Procession").goal("mate", 34)
+                .board("kg8 rf8 nd7 pa7 pb7 pf7 pg7 ph7").opp("C59").deck("C56", "C57")
+                .text("Checkmate the Sexton of the Dead within 34 turns.")
+                .say("A procession of the dead winds through the Barrowlands, led by the Sexton, who has buried the same coffin every night for a thousand years.", "Army of the Dead can fill their second rank with pawns in a single turn. Strike before the dead close ranks.");
+            B("nc-lantern", "nc", "easy").t("The Ghost Lantern").goal("reach:d3>g8,h7", 18)
+                .board("Bd3 kb8 rc8 ne5 pa7 pb7 pf6").opp("C57").deck("C56")
+                .text("Carry the ghost lantern: bring your bishop on d3 to g8 or h7 within 18 turns. If it is captured, you lose.")
+                .say("Widow Ash's lantern can light the way out of the Barrowlands for every lost soul, if someone carries it to the top of the old watchtower.", "Bone Wall can close the bishop's diagonal. Keep a second line ready.");
+            B("nc-boss", "nc", "hard").t("The Bone Cathedral").goal("mate", 0)
+                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C57").deck("C56", "C58", "C59", "C60")
+                .text("Checkmate the Bone Abbot. There is no turn limit.")
+                .say("The Bone Abbot faces you with his army (all of it on Hard), and every rune of Necromancy.", "Everything you lose, he can raise against you. Lose as little as you can, and win quickly.");
+
             // ===== The Dark King: a bonus for winning every chapter on Hard =====
             B("dk-boss", "dk", "hard").t("The Dark King").goal("mate", 0).oppAttune("all")
                 .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7")
@@ -1592,12 +1647,12 @@ public class Engine {
                 .say("Black is nearly out of moves. Warp Step is third in your deck.", "Cast the rune, push the pawn, and let Black take the knight. Then a pawn that jumps like a knight.");
             X("C15", 3).t("The Bishop's Debt").goal("mate", 2).board("Kf1 Pe6 Ba6 Bh2 ka8 pa7 pb7 pb6").deck("C31", "C14", "C01", "C32").attune("fo")
                 .say("You are attuned to Fortune: an empowered Knight's Debt also pays out when you lose a bishop. You have no knight this time.", "The same trap as before, with a bishop as the bait.");
-            X("C42", 1).t("Second Chances").goal("mate", 2).board("Kf1 Rd4 Rh5 kb8 ba4").deck("C31", "C14").discard("C05")
-                .say("Scavenge takes the top rune of your discard pile back into your hand before you move. Double Time lies there.", "Take it back, then rook to the seventh. Next turn, two moves in one.");
-            X("C42", 2).t("Beachcombing").goal("mate", 2).board("Ka1 Re5 Rb7 kc8").deck("C31", "C14").discard("C14", "C01")
-                .say("Warp Step is on top of your discard pile.", "Take it back, then rook to e7. A rook that jumps like a knight still reaches the back rank.");
-            X("C42", 3).t("Dig Deeper").goal("mate", 2).board("Kc1 Rb1 Rb7 Rf2 ke8 pd7 pd6").deck("C31", "C14").discard("C07", "C35").attune("fo")
-                .say("You are attuned to Fortune: an empowered Scavenge takes the top two runes. Oracle is on top; Phase Shift is just under it.", "Dig two deep, then check from b8. Then the other rook jumps along the first rank.");
+            X("C42", 1).t("Two at Once").goal("mate", 1).board("ke8 Kg2 bg5 Bd4 Rd6 Be6").hand("C42", "C01", "C23").deck("C31").attune("fo")
+                .say("Empowered Overflow lets you cast two more runes this turn. Warp Step and Chasm are in your hand.", "Close a door, then jump the rook to the back rank.");
+            X("C42", 2).t("Every Door Shut").goal("mate", 1).board("ka8 Kg2 pb6 pb7 pg6 bf7 Bg4 Rb1 Be2").hand("C42", "C01", "C23").deck("C31").attune("fo")
+                .say("Two runes in one turn again: Warp Step and Chasm.", "The king's last square is b8. Shut it, then the rook jumps close.");
+            X("C42", 3).t("Flood Tide").goal("mate", 1).board("kb8 Ka2 pb7 Nb4 Na1 Qc6").hand("C42", "C23", "C01").deck("C31").attune("fo")
+                .say("Overflow, Chasm and Warp Step. A queen that jumps like a knight can reach the back rank.", "Shut the king's corner first, then jump.");
         }
         static void define() {
             // ===== Destruction =====
@@ -1727,6 +1782,49 @@ public class Engine {
                 .say("Resurrection: your last lost piece returns to an empty square on your back rank, instead of your move.",
                      "Your rook is gone and your king is in check. Bring it back where the king can protect it.");
             // ===== Blood =====
+            // ===== Dominion =====
+            P("C51").t("The Charmed Pawn").goal("survive", 1)
+                .board("Ka3 Pa2 Pb2 kh8 bc6 nd4 pc5 pb5").script("move b5 b4")
+                .say("Charm: instead of your move, move an enemy pawn or knight that stands next to one of your pieces, using its own moves. It can't capture.",
+                     "The pawn that checks you stands right next to your king. Send it on its way.");
+            P("C52").t("A Change of Heart").goal("survive", 1)
+                .board("Kh1 Rg1 Pg2 Ph2 ka8 nd3").script("move d3 f2")
+                .say("Turncoat: instead of your move, an enemy pawn or knight standing next to two or more of your pieces joins your army.",
+                     "A smothered king. But the knight that smothers it is surrounded by your pieces.");
+            P("C53").t("Strings Attached").goal("take:d8", 2)
+                .board("kc7 Kc2 pd6 pb6 qd8 Qa5")
+                .say("Puppet: instead of your move, move any enemy piece except the king, using its own moves. Win the queen on d8 within two turns.",
+                     "Their king stands between your queen and theirs. Pull away the pawn that shields it.");
+            P("C54").t("Panic in the Ranks").goal("mate", 1)
+                .board("kh8 Ka2 pg6 ph7 ng7 Rh3 Rd3 Bc7")
+                .say("Mass Hysteria: before your move, two enemy pieces standing next to each other swap places.",
+                     "The knight guards the back rank. Swap it with its neighbour.");
+            P("C55").t("The Crown Commands").goal("survive", 1)
+                .board("Kh1 Pg2 Ph2 kh8 qe3 bc5").script("move e3 g1")
+                .say("Crown of Command: instead of your move, an enemy piece next to your king joins your army. It works even when you are in check.",
+                     "Checkmate? Not while the queen giving it is standing next to your king.");
+            // ===== Necromancy =====
+            P("C56").t("Out of the Grave").goal("survive", 1)
+                .board("Kh1 Pa3 kb8 rg7 rc8").script("move c8 h8").fallen("P")
+                .say("Raise Dead: instead of your move, a fallen pawn (yours or your opponent's) rises as your pawn on your second rank. One of your pawns has already fallen.",
+                     "The rook checks you down the h-file. Put something in its way.");
+            P("C57").t("A Wall of Bone").goal("mate", 1)
+                .board("kg8 Kg2 pf6 ph7 pg7 bb7 Bg1 Qc6")
+                .say("Bone Wall: before your move, raise a pawn of bone on your half of the board. It can't move, but it blocks.",
+                     "Your queen wants e8, but the bishop guards it. Block the bishop's line.");
+            P("C58").t("Harvest Time").goal("survive", 1)
+                .board("Kh1 Ph2 Pg3 Nc6 ka8 ra2 rf8 bb5 pe5")
+                .say("Soul Harvest: this turn, every enemy piece you capture rises as your pawn on your second rank. Black threatens Rf1, and checkmate.",
+                     "The rook on a2 keeps your king off g2. A new pawn on your second rank would stand in its way.");
+            P("C59").t("They Rise").goal("survive", 1)
+                .board("Ke1 kh8 bb6 rd8 pg3 nd4 bh3").script("move b6 a5").fallen("P P p")
+                .say("Army of the Dead: instead of your move, up to three fallen pawns rise as your pawns on your second rank, from the centre out. Three pawns have fallen.",
+                     "The bishop checks you through d2. The dead fill the second rank from the centre.");
+            P("C60").t("The Robber's Due").goal("survive", 1)
+                .board("Kg1 Pf2 Pg2 Ph2 kh8 ra8").script("move a8 a1").fallen("n")
+                .say("Grave Robber: instead of your move, the last piece your opponent lost rises on your side, on your back rank. Black lost a knight earlier.",
+                     "A back-rank check. Their own dead knight can block it.");
+            // ===== Blood =====
             P("C46").t("A Pawn's Price").goal("mate", 1)
                 .board("Kc1 Ne1 Rd1 Pd4 Bc4 Ph6 kh8 ph7 pa7")
                 .say("Sacrifice: destroy one of your pawns and draw 2 runes.",
@@ -1760,10 +1858,10 @@ public class Engine {
                 .board("Ke1 Pb2 Be6 Ph6 Ne3 kh8 ph7 pa7 pd5").deck("C31", "C06", "C14")
                 .say("Tithe: this turn, draw a rune whenever you capture. The rune you need is the second one down.",
                      "Capture something this turn.");
-            P("C42").t("Scavenger").goal("mate", 2)
-                .board("Ke1 Pb2 Bc4 Ph6 kh8 ph7 pa7").deck("C31", "C14").discard("C06")
-                .say("Scavenge: before your move, take the top rune of your discard pile into your hand. An Illusion lies there.",
-                     "What you threw away can still win.");
+            P("C42").t("Overflowing").goal("mate", 1).attune("fo")
+                .board("kf8 Kh2 pg6 bf7 ng8 Bc4 Rg5").hand("C42", "C01", "C23").deck("C31")
+                .say("Overflow: you may cast two runes on your next turn. You are attuned to Fortune, so it is empowered: cast two more runes this very turn. You hold Warp Step and Chasm as well.",
+                     "One rune lets the rook jump. The other closes the king's last door.");
             P("C15").t("A Knight's Debt").goal("mate", 2)
                 .board("Ke1 Na4 Pa6 Pb2 Bd5 Ph6 kh8 ph7 pa7").deck("C31", "C06", "C14")
                 .say("Knight's Debt: from now on, whenever one of your knights is lost, draw 2 runes. The rune you need is the second one down.",
@@ -1976,9 +2074,12 @@ public class Engine {
                 case "C29": return 50;  case "C30": return 40;  case "C31": return 40;  case "C32": return 45;
                 case "C33": return 30;  case "C34": return 60;  case "C35": return -10; case "C36": return -5;
                 case "C37": return 15;  case "C38": return 25;  case "C39": return -30; case "C40": return -5;
-                case "C41": return 25;  case "C42": return -10; case "C43": return 50;  case "C44": return 30;
+                case "C41": return 25;  case "C42": return 40; case "C43": return 50;  case "C44": return 30;
                 case "C45": return 140; case "C46": return 0;   case "C47": return 120; case "C48": return 35;
                 case "C49": return 110; case "C50": return 60;
+                case "C51": return 70;  case "C52": return 140; case "C53": return 100; case "C54": return 40;
+                case "C55": return 200; case "C56": return 60;  case "C57": return 30;  case "C58": return 40;
+                case "C59": return 120; case "C60": return 220;
                 default: return 30;
             }
         }
@@ -2303,12 +2404,12 @@ public class Engine {
     static {
         SCHOOLS.put("tr", "Transformation"); SCHOOLS.put("sp", "Space"); SCHOOLS.put("ti", "Time"); SCHOOLS.put("de", "Destruction");
         SCHOOLS.put("pr", "Protection"); SCHOOLS.put("bi", "Binding"); SCHOOLS.put("si", "Sight"); SCHOOLS.put("fo", "Fortune");
-        SCHOOLS.put("vo", "Void"); SCHOOLS.put("bl", "Blood");
+        SCHOOLS.put("vo", "Void"); SCHOOLS.put("bl", "Blood"); SCHOOLS.put("dm", "Dominion"); SCHOOLS.put("nc", "Necromancy");
     }
 
     static final Map<String, String> OPPOSITE = new HashMap<>();
     static {
-        String[][] pairs = {{"de", "pr"}, {"sp", "bi"}, {"ti", "vo"}, {"tr", "si"}, {"fo", "bl"}};
+        String[][] pairs = {{"de", "pr"}, {"sp", "bi"}, {"ti", "vo"}, {"tr", "si"}, {"fo", "bl"}, {"dm", "nc"}};
         for (String[] x : pairs) { OPPOSITE.put(x[0], x[1]); OPPOSITE.put(x[1], x[0]); }
     }
 
@@ -2486,9 +2587,9 @@ public class Engine {
         card("C41", "fo", "common", "Tithe", "you", "before", "This turn",
             "This turn, draw a card whenever you capture.",
             "This turn, draw two cards whenever you capture.");
-        card("C42", "fo", "rare", "Scavenge", "you", "before", "Instant",
-            "Take the top card of the discard pile into your hand.",
-            "Take the top two cards of the discard pile into your hand.");
+        card("C42", "fo", "rare", "Overflow", "you", "before", "Next turn",
+            "On your next turn you may cast two runes instead of one.",
+            "Cast two more runes this turn.");
         // ---- Void ----
         card("C08", "vo", "rare", "Blitz Counter", "opp", "react", "Instant",
             "Cancel the rune your opponent just cast.",
@@ -2524,14 +2625,48 @@ public class Engine {
             "Destroy one of your pawns: take one extra move this turn.",
             "Destroy one of your pawns: take one extra move this turn, and draw a card.", "Choose the pawn to sacrifice.");
     }
+    static {
+        // ---- Dominion: bend the enemy's pieces to your will ----
+        card("C51", "dm", "common", "Charm", "you", "instead", "Instant",
+            "Instead of your move, move an enemy pawn or knight that stands next to one of your pieces, using its own moves. It can't capture.",
+            "Move the charmed piece, then make your move as usual.", "Choose the enemy pawn or knight to charm.", "Choose where it goes.");
+        card("C52", "dm", "rare", "Turncoat", "you", "instead", "Permanent",
+            "Instead of your move, an enemy pawn or knight that stands next to two or more of your pieces joins your army for good.",
+            "Bishops can turn too, and then you make your move as usual.", "Choose the enemy piece to turn.");
+        card("C53", "dm", "rare", "Puppet", "you", "instead", "Instant",
+            "Instead of your move, move any enemy piece except the king, using its own moves. It can't capture.",
+            "Move the puppet, then make your move as usual.", "Choose the enemy piece to move.", "Choose where it goes.");
+        card("C54", "dm", "common", "Mass Hysteria", "you", "before", "Instant",
+            "Two enemy pieces standing next to each other (not the king) swap places.",
+            "Two enemy pieces up to two squares apart (not the king) swap places.", "Choose the first enemy piece.", "Choose the piece it swaps with.");
+        card("C55", "dm", "ancient", "Crown of Command", "you", "instead", "Permanent",
+            "Instead of your move, an enemy piece next to your king (not their king) joins your army. It can get you out of check, even out of checkmate.",
+            "The piece giving check joins you from wherever it stands, or any enemy piece next to your king; then make your move as usual.", "Choose the enemy piece to command.");
+        // ---- Necromancy: the dead of both sides answer to you ----
+        card("C56", "nc", "common", "Raise Dead", "you", "instead", "Instant",
+            "Instead of your move, a fallen pawn, yours or your opponent's, rises as your pawn on an empty square of your second rank.",
+            "Raise it, then make your move as usual.", "Choose where the pawn rises.");
+        card("C57", "nc", "common", "Bone Wall", "you", "before", "3 turns",
+            "Raise a pawn of bone on an empty square of your half of the board. It can't move or capture, but it blocks, and it can be captured. It crumbles after three turns.",
+            "Raise it on any empty square except the first and last ranks; it stands for five turns.", "Choose where the wall rises.");
+        card("C58", "nc", "common", "Soul Harvest", "you", "before", "This turn",
+            "This turn, every enemy piece you capture rises again as your pawn on your second rank (if there is room).",
+            "This turn, every enemy piece you capture rises again as your pawn, and you draw a card for each.");
+        card("C59", "nc", "rare", "Army of the Dead", "you", "instead", "Instant",
+            "Instead of your move, up to three fallen pawns, yours or your opponent's, rise as your pawns on your second rank.",
+            "Up to four rise, and then you make your move as usual.");
+        card("C60", "nc", "ancient", "Grave Robber", "you", "instead", "Instant",
+            "Instead of your move, the last piece your opponent lost rises on your side, on your back rank (a pawn on your second rank).",
+            "Take the strongest piece your opponent has lost, then make your move as usual.", "Choose where it rises.");
+    }
     // runes whose own action changes the board: under the Checkmate Rule they may never give checkmate directly
     static final Set<String> DIRECT = setOf("C02", "C04", "C08", "C09", "C12", "C13", "C17", "C18", "C19", "C20", "C21", "C22", "C24", "C25",
-            "C26", "C28", "C37", "C44", "C45", "C46", "C47", "C49", "C50");
+            "C26", "C28", "C37", "C44", "C45", "C46", "C47", "C49", "C50", "C51", "C52", "C53", "C54", "C55", "C56", "C57", "C59", "C60");
     // runes Temporal Anchor stops, because they change the board
     static final Set<String> BOARD_CHANGING = setOf("C02", "C04", "C05", "C09", "C12", "C13", "C17", "C19", "C20", "C21", "C22", "C23", "C24",
-            "C25", "C26", "C28", "C37", "C44", "C46", "C47", "C49", "C50");
+            "C25", "C26", "C28", "C37", "C44", "C46", "C47", "C49", "C50", "C51", "C52", "C53", "C54", "C55", "C56", "C57", "C59", "C60");
     // instead-of-move runes that, when empowered, still let you move
-    static final Set<String> EMP_KEEPS_MOVE = setOf("C10", "C12", "C24", "C47", "C49");
+    static final Set<String> EMP_KEEPS_MOVE = setOf("C10", "C12", "C24", "C47", "C49", "C51", "C52", "C53", "C55", "C56", "C59", "C60");
 
     static class Game {
         static final Map<Character, String> NAMES = new HashMap<>();
@@ -2570,6 +2705,7 @@ public class Engine {
         List<List<Character>> cap = listOf(new ArrayList<>(), new ArrayList<>());
         boolean[] capThis = new boolean[2], skipDraw = new boolean[2]; String[] capBy = {"", ""};
         boolean card, react, extra, discarding, moved;
+        int castsLeft = 1; int[] nextCasts = new int[2];   // Overflow: more than one rune in a turn
         String bonus = null; int bonusLeft = 0;   // Empower: the piece that may take bonus steps, and how many
         Snap undo, cardSnap;
         Snap rescueSnap;                         // the board before a move that left the king in check (taken back if the rescue fails)
@@ -2626,6 +2762,7 @@ public class Engine {
         // ----- effects -----
         Fx fxOn(String card, String id) { for (Fx e : fx) if (e.card.equals(card) && id.equals(e.target)) return e; return null; }
         boolean has(String card, String id) { return fxOn(card, id) != null; }
+        boolean held(Piece p) { return has("C32", p.id) || p.id.startsWith("bone"); }   // rooted, or a wall of bone
         boolean anyFx(String card) { for (Fx e : fx) if (e.card.equals(card)) return true; return false; }
         Fx owned(String card, char owner) { for (Fx e : fx) if (e.card.equals(card) && e.owner == owner) return e; return null; }
         boolean fxOwnedBy(String card, char owner) { return owned(card, owner) != null; }
@@ -2692,6 +2829,7 @@ public class Engine {
         void pieceMoves(int q, Piece p, boolean useFx, List<Mv> out) {
             if (p.t == 'h') return;
             if (useFx && has("C32", p.id)) return;   // Root
+            if (p.id.startsWith("bone")) return;   // a wall of bone never moves
             Fx warp = useFx ? fxOn("C01", p.id) : null;
             boolean ill = useFx && p.t == 'p' && has("C06", p.id);
             // Frozen Tide stops pawns, but a later Illusion on a pawn wins (last continuing effect played takes precedence)
@@ -2902,7 +3040,7 @@ public class Engine {
         // Pieces held by Temporal Anchor or Root, and pawns under Frozen Tide, threaten nothing.
         boolean attackedNow(Piece[] n, int sq, char by) {
             if (anchored(by)) return false;
-            return attacked(n, sq, by, !frozen(by), p -> has("C32", p.id));
+            return attacked(n, sq, by, !frozen(by), p -> held(p));
         }
 
         // ----- deck -----
@@ -2943,7 +3081,7 @@ public class Engine {
             for (Fx e : fx) n.fx.add(e.copy());
             n.ep = ep == null ? null : ep.clone(); n.lastMv = lastMv == null ? null : lastMv.clone(); n.lastBy = lastBy.clone();
             n.cap = copyCap(); n.capThis = capThis.clone(); n.capBy = capBy.clone(); n.skipDraw = skipDraw.clone();
-            n.card = card; n.react = react; n.extra = extra; n.discarding = discarding; n.moved = moved; n.bonus = bonus; n.bonusLeft = bonusLeft;
+            n.castsLeft = castsLeft; n.nextCasts = nextCasts.clone(); n.card = card; n.react = react; n.extra = extra; n.discarding = discarding; n.moved = moved; n.bonus = bonus; n.bonusLeft = bonusLeft;
             n.undo = copySnap(undo); n.cardSnap = copySnap(cardSnap); n.rescueSnap = copySnap(rescueSnap); n.lastCard = lastCard;
             n.runeSchool = runeSchool.clone(); n.runePly = runePly.clone(); n.lastLost = lastLost.clone();
             n.pickBy = pickBy; n.pickCards = pickCards == null ? null : new ArrayList<>(pickCards); n.pickCount = pickCount; n.pickResume = pickResume;
@@ -2973,6 +3111,13 @@ public class Engine {
         // a piece leaves the board (captured or destroyed)
         void lose(Piece t) {
             if (t == null || t.t == 'h') return;
+            if (t.id.startsWith("bone")) { removeFxOn(t.id); return; }
+            Fx sh = owned("C58", opp(t.c));
+            if (sh != null) {   // Soul Harvest: the fallen rise again for the harvester
+                char me = opp(t.c); int q = freeOnRow(me, me == 'w' ? 6 : 1);
+                if (q >= 0) { Piece r = new Piece("r" + (++clones), 'p', me); r.moved = true; B[q] = r; log("Soul Harvest: the fallen " + NAMES.get(t.t).toLowerCase() + " rises as a pawn on " + sqn(q), me); }
+                if (sh.emp) drawTo(me, 1);
+            }
             cap.get(ix(t.c)).add(t.t); capThis[ix(t.c)] = true; removeFxOn(t.id);
             if (!t.clone) lastLost[ix(t.c)] = t.t;
             Fx d = owned("C15", t.c);
@@ -2992,6 +3137,7 @@ public class Engine {
         }
 
         void syncTerrain() {
+            for (int q = 0; q < 64; q++) if (B[q] != null && B[q].id.startsWith("bone") && fxOn("C57", B[q].id) == null) B[q] = null;   // the bone wall crumbles
             for (int q = 0; q < 64; q++) if (B[q] != null && B[q].t == 'h') {
                 String hid = B[q].id; boolean live = false;
                 for (Fx e : fx) if (hid.equals(e.target)) live = true;
@@ -3123,6 +3269,22 @@ public class Engine {
             if (!(p.t == 'p' || p.t == 'n' || (e && p.t == 'b'))) return -1;
             return immune(p) ? -1 : lb.to;
         }
+        // the first empty square of a row, from the centre out
+        int freeOnRow(char me, int row) { for (int f : new int[]{3, 4, 2, 5, 1, 6, 0, 7}) if (B[row * 8 + f] == null) return row * 8 + f; return -1; }
+        // where a piece of the opponent's could go under someone else's control: its own moves, no captures, no castling or promotion
+        List<Integer> puppetDests(int q) {
+            List<Mv> ms = new ArrayList<>(); Piece p = B[q]; if (p == null) return new ArrayList<>();
+            pieceMoves(q, p, false, ms);
+            List<Integer> out = new ArrayList<>();
+            for (Mv m : ms) if (m.from == q && B[m.to] == null && m.castle == 0 && m.ep < 0 && !m.promo && !out.contains(m.to)) out.add(m.to);
+            return out;
+        }
+        int nextTo(char me, int q) { int n = 0; for (int x = 0; x < 64; x++) if (own(me, x) && dist(x, q) == 1) n++; return n; }
+        List<Character> fallen(char c) { return cap.get(ix(c)); }
+        boolean anyFallenPawn() { return fallen('w').contains('p') || fallen('b').contains('p'); }
+        char strongestLost(char c) { char best = 0; for (char t : fallen(c)) if (best == 0 || worth(t) > worth(best)) best = t; return best; }
+        char robbed(char me, boolean e) { return e ? strongestLost(opp(me)) : lastLost[ix(opp(me))]; }
+        boolean checking(char me, int q) { if (B[q] == null || !inCheck(me)) return false; Piece[] n = B.clone(); n[q] = null; return !attackedNow(n, kingSq(n, me), opp(me)); }
         boolean revealable(char me, boolean e) {
             for (int q = 0; q < 64; q++) if (B[q] != null && B[q].clone && B[q].c == opp(me)) return true;
             for (Fx f : fx) if (f.owner == opp(me)) { String s = CARDS.get(f.card).school(); if (s.equals("tr") || (e && s.equals("sp"))) return true; }
@@ -3168,6 +3330,35 @@ public class Engine {
                 case "C32": return foe(me, q) && !typ(q, "k");
                 case "C44": return B[q] != null && (B[q].clone || anyFxOn(B[q].id));
                 case "C46": case "C50": return own(me, q) && typ(q, "p") && safeRemove(me, q);
+                case "C51":
+                    if (step == 0) return foe(me, q) && typ(q, "pn") && !immune(B[q]) && nextTo(me, q) > 0 && !puppetDests(q).isEmpty();
+                    return puppetDests(pk.get(0)).contains(q);
+                case "C53":
+                    if (step == 0) return foe(me, q) && !typ(q, "k") && !immune(B[q]) && !puppetDests(q).isEmpty();
+                    return puppetDests(pk.get(0)).contains(q);
+                case "C52": return foe(me, q) && typ(q, e ? "pnb" : "pn") && !immune(B[q]) && nextTo(me, q) >= 2;
+                case "C54": {
+                    if (!foe(me, q) || typ(q, "k") || immune(B[q])) return false;
+                    if (step == 0) { for (int x = 0; x < 64; x++) if (x != q && targetOk(id, 1, me, x, listOf(q))) return true; return false; }
+                    int a = pk.get(0);
+                    if (q == a || dist(q, a) > (e ? 2 : 1)) return false;
+                    // a pawn may not be swapped onto the first or last rank
+                    if (B[a].t == 'p' && ((q >> 3) == 0 || (q >> 3) == 7)) return false;
+                    if (B[q].t == 'p' && ((a >> 3) == 0 || (a >> 3) == 7)) return false;
+                    return true;
+                }
+                case "C55": {
+                    if (!foe(me, q) || typ(q, "k") || immune(B[q])) return false;
+                    int k = -1; for (int x = 0; x < 64; x++) if (B[x] != null && B[x].c == me && B[x].t == 'k') k = x;
+                    return (k >= 0 && dist(q, k) == 1) || (e && checking(me, q));
+                }
+                case "C56": return B[q] == null && (q >> 3) == (me == 'w' ? 6 : 1);
+                case "C57": {
+                    if (B[q] != null || (q >> 3) == 0 || (q >> 3) == 7) return false;
+                    if (e) return true;
+                    int r = q >> 3; return me == 'w' ? r >= 4 : r <= 3;
+                }
+                case "C60": { char t = robbed(me, e); return B[q] == null && t != 0 && (q >> 3) == (me == 'w' ? (t == 'p' ? 6 : 7) : (t == 'p' ? 1 : 0)); }
                 case "C47":
                     if (step == 0) return own(me, q) && typ(q, "nb") && safeRemove(me, q);
                     return own(me, q) && typ(q, "p");
@@ -3213,7 +3404,8 @@ public class Engine {
                 case "C31": return fxOwnedBy("C31", me) ? "Your ward is already up" : "";
                 case "C35": return deckOf(me).size() + (shared() ? discOf(me).size() : 0) > 0 ? "" : "The deck is empty";
                 case "C37": return revealable(me, e) ? "" : "Your opponent has nothing to reveal";
-                case "C42": return discOf(me).isEmpty() ? "Your discard pile is empty" : "";
+                case "C56": case "C59": return anyFallenPawn() ? "" : "No pawn has fallen yet, on either side";
+                case "C60": return robbed(me, e) != 0 ? "" : "Your opponent has not lost a piece yet";
                 default: return "";
             }
         }
@@ -3230,7 +3422,7 @@ public class Engine {
             } else {
                 if (!active) return "Cast on your own turn";
                 if (winOpen) return "Waiting for your opponent to respond";
-                if (card) return "One rune per turn - already cast";
+                if (card) return castsLeft < 0 ? "No more runes this turn" : "One rune per turn - already cast";
                 if (C.moment().equals("after")) { if (!phase.equals("after")) return "Cast after your move"; }
                 else if (!phase.equals("before")) return phase.equals("draw") ? "Draw or skip the draw first" : "Cast before your move";
             }
@@ -3348,10 +3540,40 @@ public class Engine {
                 }
                 case "C41": put(id, me, "turn", null, 0); return "captures pay a tithe";
                 case "C42": {
-                    int want = e ? 2 : 1, got = 0;
-                    List<String> dp = discOf(me);
-                    for (int i = dp.size() - 2; i >= 0 && got < want; i--) { String x = dp.remove(i); hands.get(ix(me)).add(x); got++; }
-                    return cn(me) + " takes " + got + " card" + (got == 1 ? "" : "s") + " from the discard pile";
+                    if (e) { castsLeft += 2; card = false; return cn(me) + " may cast two more runes this turn"; }
+                    nextCasts[ix(me)]++; return cn(me) + " may cast two runes next turn";
+                }
+                case "C51": case "C53": {
+                    Piece p = B[q0]; String d = pieceAt(q0); B[q1] = p; B[q0] = null; p.moved = true;
+                    return d + " is moved to " + sqn(q1);
+                }
+                case "C52": case "C55": {
+                    Piece p = B[q0]; String d = pieceAt(q0); removeFxOn(p.id); p.c = me; if (p.t == 'p') p.moved = true;
+                    return d + " joins " + cn(me);
+                }
+                case "C54": { Piece a = B[q0]; B[q0] = B[q1]; B[q1] = a; return "the pieces on " + sqn(q0) + " and " + sqn(q1) + " swap places"; }
+                case "C56": {
+                    if (!fallen(me).remove((Character) 'p')) fallen(opp(me)).remove((Character) 'p');
+                    Piece r = new Piece("r" + (++clones), 'p', me); r.moved = true; B[q0] = r; return "a fallen pawn rises on " + sqn(q0);
+                }
+                case "C57": {
+                    Piece w = new Piece("bone" + (++clones), 'p', me); w.moved = true; B[q0] = w;
+                    put(id, me, "turns", w.id, e ? 5 : 3); return "a wall of bone rises on " + sqn(q0);
+                }
+                case "C58": put(id, me, "turn", null, 0); return "the fallen will rise for " + cn(me);
+                case "C59": {
+                    int n = 0, want = e ? 4 : 3, row = me == 'w' ? 6 : 1;
+                    while (n < want) {
+                        int q = freeOnRow(me, row); if (q < 0) break;
+                        if (!fallen(me).remove((Character) 'p') && !fallen(opp(me)).remove((Character) 'p')) break;
+                        Piece r = new Piece("r" + (++clones), 'p', me); r.moved = true; B[q] = r; n++;
+                    }
+                    return n + " fallen pawn" + (n == 1 ? " rises" : "s rise");
+                }
+                case "C60": {
+                    char rt = robbed(me, e); fallen(opp(me)).remove((Character) rt); if (lastLost[ix(opp(me))] == rt) lastLost[ix(opp(me))] = 0;
+                    Piece r = new Piece("r" + (++clones), rt, me); r.moved = true; B[q0] = r;
+                    return "the fallen " + NAMES.get(rt).toLowerCase() + " rises for " + cn(me) + " on " + sqn(q0);
                 }
                 case "C43": put(id, me, "oppTurn", null, 1); return e ? cn(opp(me)) + " cannot cast runes" : "no one may cast runes";
                 case "C44": {
@@ -3510,6 +3732,7 @@ public class Engine {
             fx.removeIf(e -> { if (e.until.equals("ownerStart") && e.owner == c) { e.left--; return e.left <= 0; } return false; });
             syncTerrain();
             if (puzzle && c == 'w') pzTurns++;
+            castsLeft = 1 + nextCasts[ix(c)]; nextCasts[ix(c)] = 0;
             card = react = extra = moved = false; bonus = null; bonusLeft = 0; capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null; cardSnap = null; rescueSnap = null; lastCard = null; phase = "draw";
             boolean check = inCheck(c);
             if (!check && gen(c, false).isEmpty()) { over = "Stalemate - the game is drawn"; log(over, ' '); return; }
@@ -3557,7 +3780,7 @@ public class Engine {
             syncTerrain();
             if (active) {
                 if (!id.equals("C08") && !id.equals("C45")) { cardSnap = before; lastCard = id; }
-                card = true;
+                castsLeft--; card = castsLeft <= 0;
                 if (C.moment().equals("instead") && !(emp && EMP_KEEPS_MOVE.contains(id))) phase = "after";
                 if (pickCards != null && (sim || trial)) autoPick();
                 if (pickCards != null) { pickResume = true; return; }
@@ -3637,7 +3860,7 @@ public class Engine {
                         ward.left--; if (ward.left <= 0) fx.remove(ward);
                         hands.get(ix(me)).remove(id); discOf(me).add(id); castRune(me, id);
                         log(cn(me) + " casts " + C.name() + " - " + cn(opp(me)) + "'s Ward blocks it", me); withText(C);
-                        if (active) card = true; else { react = true; if (winOpen) closeWindow(); }
+                        if (active) { castsLeft--; card = castsLeft <= 0; } else { react = true; if (winOpen) closeWindow(); }
                         return null;
                     }
                     if (!trial) {
@@ -3650,7 +3873,7 @@ public class Engine {
                             hands.get(ix(me)).remove(id); discOf(me).add(id); castRune(me, id);
                             int k = drawTo(me, 1);
                             log(cn(me) + " casts " + C.name() + " - it would give checkmate directly, so it has no effect" + (k > 0 ? "; " + cn(me) + " draws a new rune" : ""), me); withText(C);
-                            if (active) card = true; else { react = true; if (winOpen) closeWindow(); }
+                            if (active) { castsLeft--; card = castsLeft <= 0; } else { react = true; if (winOpen) closeWindow(); }
                             mateCheck();
                             return null;
                         }

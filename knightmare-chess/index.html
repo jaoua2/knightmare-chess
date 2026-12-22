@@ -80,6 +80,12 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .board[data-th=vo]{--lt:#cfc8dc;--dk:#2a2238;box-shadow:0 0 0 6px #08060c,0 0 0 7px #9a7aff66,0 0 28px #9a7aff33,0 24px 60px #0009}
 .board[data-th=vo] .pc.w{color:#f6f2ff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #9a7aff66,0 3px 4px #0006}
 .board[data-th=vo] .pc.b{color:#08060c;text-shadow:0 0 1px #9a7aff,0 0 3px #9a7aff99,0 3px 4px #0006}
+.board[data-th=dm]{--lt:#f4e8c4;--dk:#8a6a1a;box-shadow:0 0 0 6px #1a1206,0 0 0 7px #ffd23f66,0 0 28px #ffd23f33,0 24px 60px #0009}
+.board[data-th=dm] .pc.w{color:#fffaf0;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #ffd23f66,0 3px 4px #0006}
+.board[data-th=dm] .pc.b{color:#1a1206;text-shadow:0 0 1px #ffd23f,0 0 3px #ffd23f99,0 3px 4px #0006}
+.board[data-th=nc]{--lt:#d8dcd0;--dk:#2a4a40;box-shadow:0 0 0 6px #060e0c,0 0 0 7px #5fe3b466,0 0 28px #5fe3b433,0 24px 60px #0009}
+.board[data-th=nc] .pc.w{color:#f6fff8;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #5fe3b466,0 3px 4px #0006}
+.board[data-th=nc] .pc.b{color:#060e0c;text-shadow:0 0 1px #5fe3b4,0 0 3px #5fe3b499,0 3px 4px #0006}
 .board[data-th=dk]{--lt:#b8b0c0;--dk:#1a1420;box-shadow:0 0 0 6px #000,0 0 0 7px #8a2aff88,0 0 36px #8a2aff55,0 24px 60px #000c}
 .board[data-th=dk] .pc.w{color:#fff8e8;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 8px #e8c06a88,0 3px 4px #0006}
 .board[data-th=dk] .pc.b{color:#050308;text-shadow:0 0 1px #8a2aff,0 0 4px #8a2affcc,0 3px 4px #0006}
@@ -490,12 +496,12 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
       </fieldset>
       <fieldset class="opp">
         <legend>Table rules</legend>
-        <label><input type="radio" name="dm" value="common" checked> Common deck <span class="muted">everyone draws from all 50 runes</span></label>
+        <label><input type="radio" name="dm" value="common" checked> Common deck <span class="muted">everyone draws from all 60 runes</span></label>
         <label><input type="radio" name="dm" value="decks"> Personal decks <span class="muted">each player brings their own 20-rune deck</span></label>
         <label><input type="radio" name="dm" value="alliance2"> Alliance 2v2 <span class="muted">draft two schools each, with bans; you play with their ten runes</span></label>
         <label><input type="radio" name="dm" value="alliance3"> Alliance 3v3 <span class="muted">three schools each, fifteen runes</span></label>
         <label><input type="radio" name="dm" value="alliance4"> Alliance 4v4 <span class="muted">four schools each, twenty runes</span></label>
-        <label><input type="radio" name="dm" value="war"> War <span class="muted">all ten schools split five and five: every pick hands its opposite school to your opponent</span></label>
+        <label><input type="radio" name="dm" value="war"> War <span class="muted">all twelve schools split six and six: every pick hands its opposite school to your opponent</span></label>
         <label><input type="checkbox" id="att"> Attunement <span class="muted">each player picks a school: its runes are always empowered, its opposite's never</span></label>
       </fieldset>
       <fieldset class="opp" id="loadout">
@@ -515,13 +521,13 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
     <section class="panel advcta">
       <div class="orb" id="kOrb"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 72V34L36 50L50 22L64 50L80 34V72Z M20 84H80" fill="none" stroke="#f2c46d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
       <h2 class="lh">Kingdom</h2>
-      <p>The story campaign. Start each chapter as a lone king, raise an army, and free the ten Guardians.</p>
+      <p>The story campaign. Start each chapter as a lone king, raise an army, and free the Guardians, and face the forbidden schools.</p>
       <div class="row"><span class="muted" id="kCount"></span><button class="btn pri" type="button" data-go="kingdom" id="kGo">Enter the kingdom</button></div>
     </section>
     <section class="panel advcta">
       <div class="orb" id="advOrb"></div>
       <h2 class="lh">Rune Trials</h2>
-      <p>The 50 rune puzzles on their own. Each rune is learned by solving a puzzle that needs it.</p>
+      <p>The 60 rune puzzles on their own. Each rune is learned by solving a puzzle that needs it.</p>
       <div class="row"><div class="bar"><i id="advBar" style="width:0"></i></div><span class="muted" id="advCount"></span><button class="btn" type="button" data-go="adventure" id="advGo">Open the trials</button></div>
     </section>
     <section class="panel">
@@ -667,13 +673,15 @@ const SCH={
  si:{n:'Sight',c:'#F06BD8',g:'M10 50L50 24L90 50L50 76Z M50 8V24 M50 76V92 M50 41L59 50L50 59L41 50Z'},
  fo:{n:'Fortune',c:'#2FBF71',g:'M36 92V8 M36 44L72 20 M36 66L72 42'},
  vo:{n:'Void',c:'#A7A3B8',g:'M22 22H78V78H22Z M12 88L88 12'},
- bl:{n:'Blood',c:'#E0284F',g:'M20 16H80L50 60Z M50 60V92 M36 80H64'}};
+ bl:{n:'Blood',c:'#E0284F',g:'M20 16H80L50 60Z M50 60V92 M36 80H64'},
+ dm:{n:'Dominion',c:'#FFD23F',g:'M18 44L28 16L50 32L72 16L82 44Z M30 44V72 M50 44V88 M70 44V72 M22 94H78'},
+ nc:{n:'Necromancy',c:'#5FE3B4',g:'M50 10C26 10 18 30 22 50C24 62 32 66 34 76H66C68 66 76 62 78 50C82 30 74 10 50 10Z M38 44h1 M62 44h1 M42 76V92 M50 76V92 M58 76V92'}};
 const RING={common:'',rare:'<circle cx="50" cy="50" r="46" fill="none" stroke="#f2c46d" stroke-width="4"/>',ancient:'<circle cx="50" cy="50" r="46" fill="none" stroke="#f2c46d" stroke-width="4"/><circle cx="50" cy="50" r="37" fill="none" stroke="#f2c46d" stroke-width="3"/>'};
-const RG={C06:'M28 42L33 18L50 32L67 18L72 42Z M50 50A9 9 0 1 1 49.9 50 M36 90H64L58 68H42Z',C20:'M50 92V30 M50 62Q30 58 24 38Q44 40 50 54 M50 48Q70 44 76 24Q56 26 50 40 M38 92H62 M40 20L50 8L60 20',C17:'M38 18L58 50L38 82L18 50Z M62 18L82 50L62 82L42 50Z',C21:'M16 30Q50 16 84 30Q82 70 50 86Q18 70 16 30Z M28 44L42 48 M72 44L58 48 M38 66Q50 74 62 66',C22:'M24 18H76L86 82H14Z M42 18L50 42L38 58L46 82 M68 38L56 52L64 64',C01:'M30 88V28H64 M52 16L64 28L52 40 M20 88H40',C07:'M10 50H84 M70 36L84 50L70 64 M42 18V38 M42 62V82',C12:'M16 32H80 M66 18L80 32L66 46 M84 68H20 M34 54L20 68L34 82',C03:'M50 92V38 M28 60L50 38L72 60 M28 34L50 12L72 34',C23:'M12 24H88 M12 76H88 M52 24L40 40L60 52L44 76',C02:'M78 52A28 28 0 1 1 50 24 M50 24L38 12 M50 24L38 36 M50 38V52L62 60',C05:'M16 22L44 50L16 78 M50 22L78 50L50 78',C13:'M18 84L56 20 M42 84L80 20 M66 84L86 50',C16:'M50 22V88 M50 22A8 8 0 1 1 49.9 22 M34 38H66 M18 60Q22 88 50 88Q78 88 82 60 M12 68L18 58L28 66 M72 66L82 58L88 68',C24:'M50 46V92 M30 62H70 M50 46Q28 32 38 18Q50 6 62 18Q72 32 50 46',C19:'M16 84L74 26 M64 14L86 36 M84 84L26 26 M14 36L36 14',C25:'M30 72A12 12 0 1 1 29.9 72 M40 60L82 18 M28 56L60 24 M46 78L78 46',C26:'M50 8V92 M50 18Q82 22 86 50Q82 78 50 82 M30 28L40 50L28 72',C27:'M24 30A10 10 0 1 1 23.9 30 M76 30A10 10 0 1 1 75.9 30 M50 74A10 10 0 1 1 49.9 74 M31 38L44 64 M69 38L56 64 M34 30H66',C28:'M50 92Q22 86 24 58Q26 42 40 30Q40 50 50 52Q44 30 58 8Q62 32 74 44Q86 62 76 80Q68 92 50 92Z M50 92Q40 82 46 70Q52 76 56 68Q62 82 50 92',C11:'M22 72V44Q22 16 50 16Q78 16 78 44V72 M22 72H42V54H58V72H78 M50 16V42',C04:'M34 14H82V46Q82 72 58 88Q34 72 34 46Z M8 28L26 46L8 64',C29:'M14 78H86 M22 78V48Q50 18 78 48V78 M50 78V56 M40 64H60 M50 10V22 M44 16H56',C30:'M14 30V14H30 M70 14H86V30 M86 70V86H70 M30 86H14V70 M34 64L37 38L50 50L63 38L66 64Z',C31:'M34 88V50 M34 52V22 M46 48V14 M58 48V16 M70 56V30 M34 88H64L78 58',C10:'M50 8V92 M14 29L86 71 M14 71L86 29 M40 14L50 24L60 14 M40 86L50 76L60 86',C14:'M26 88V42H74V88 M26 42V24H36V32H46V24H54V32H64V24H74V42 M12 18L88 94',C32:'M50 8V54 M50 54Q28 62 20 90 M50 54V92 M50 54Q72 62 80 90 M36 28H64',C33:'M12 28L50 76L88 28 M28 28V48 M50 28V76 M72 28V48 M12 28H88',C34:'M12 50Q50 24 88 50Q50 76 12 50 M12 50H88 M34 40V60 M50 38V62 M66 40V60',C09:'M50 8V92 M40 30H16L26 20 M16 30L26 40 M60 70H84L74 60 M84 70L74 80',C35:'M18 32H58V88H18Z M30 20H70V76 M42 8H82V64',C36:'M8 50Q50 12 92 50Q50 88 8 50Z M50 38A12 12 0 1 1 49.9 38',C37:'M50 34A16 16 0 1 1 49.9 34 M50 6V18 M50 82V94 M6 50H18 M82 50H94 M19 19L27 27 M73 73L81 81 M81 19L73 27 M19 81L27 73',C38:'M14 86L86 14 M66 14H86V34 M12 40Q28 30 44 44Q60 58 78 48 M12 60Q28 50 40 60',C15:'M28 90H72 M36 90L40 66Q26 62 24 52L46 30L50 14L58 26Q78 34 74 58Q72 76 66 90 M54 40h1',C39:'M30 22A10 10 0 1 1 29.9 22 M70 40A10 10 0 1 1 69.9 40 M42 74A10 10 0 1 1 41.9 74 M12 8L22 16 M84 66L92 74',C40:'M18 18H82V82H18Z M34 34h1 M66 34h1 M50 50h1 M34 66h1 M66 66h1',C41:'M22 24Q50 12 78 24Q50 36 22 24 M22 24V40Q50 52 78 40V24 M22 50V64Q50 76 78 64V50 M22 72V84Q50 96 78 84V72',C42:'M62 8V54Q62 82 40 82Q20 82 20 62 M20 62L10 72 M20 62L30 72 M50 8H74',C08:'M62 8L36 50H64L38 92 M12 12L88 88',C18:'M12 30Q28 20 44 30Q60 40 76 30 M12 50Q30 40 46 50Q62 60 88 50 M24 70Q40 60 56 70Q72 80 88 70',C43:'M50 16A34 34 0 1 1 49.9 16 M24 76L76 24',C44:'M50 50m-6 0a6 6 0 1 1 12 0a14 14 0 1 1 -28 0a22 22 0 1 1 44 0 M72 50Q78 78 92 88',C45:'M10 10L38 38 M90 10L62 38 M10 90L38 62 M90 90L62 62 M38 22V38H22 M62 22V38H78 M38 78V62H22 M62 78V62H78',C46:'M50 10Q78 48 78 64A28 28 0 0 1 22 64Q22 48 50 10Z M38 66Q40 78 52 80',C47:'M24 12H76Q76 50 50 58Q24 50 24 12Z M50 58V86 M32 90H68 M36 26H64',C48:'M50 8V22 M28 22H72 M42 22V70L50 92L58 70V22',C49:'M50 12V88 M30 88H70 M16 28H84 M16 28L6 54H26Z M84 28L74 54H94Z',C50:'M22 12Q32 50 18 88 M46 12Q56 50 42 88 M70 12Q80 50 66 88'};
+const RG={C06:'M28 42L33 18L50 32L67 18L72 42Z M50 50A9 9 0 1 1 49.9 50 M36 90H64L58 68H42Z',C20:'M50 92V30 M50 62Q30 58 24 38Q44 40 50 54 M50 48Q70 44 76 24Q56 26 50 40 M38 92H62 M40 20L50 8L60 20',C17:'M38 18L58 50L38 82L18 50Z M62 18L82 50L62 82L42 50Z',C21:'M16 30Q50 16 84 30Q82 70 50 86Q18 70 16 30Z M28 44L42 48 M72 44L58 48 M38 66Q50 74 62 66',C22:'M24 18H76L86 82H14Z M42 18L50 42L38 58L46 82 M68 38L56 52L64 64',C01:'M30 88V28H64 M52 16L64 28L52 40 M20 88H40',C07:'M10 50H84 M70 36L84 50L70 64 M42 18V38 M42 62V82',C12:'M16 32H80 M66 18L80 32L66 46 M84 68H20 M34 54L20 68L34 82',C03:'M50 92V38 M28 60L50 38L72 60 M28 34L50 12L72 34',C23:'M12 24H88 M12 76H88 M52 24L40 40L60 52L44 76',C02:'M78 52A28 28 0 1 1 50 24 M50 24L38 12 M50 24L38 36 M50 38V52L62 60',C05:'M16 22L44 50L16 78 M50 22L78 50L50 78',C13:'M18 84L56 20 M42 84L80 20 M66 84L86 50',C16:'M50 22V88 M50 22A8 8 0 1 1 49.9 22 M34 38H66 M18 60Q22 88 50 88Q78 88 82 60 M12 68L18 58L28 66 M72 66L82 58L88 68',C24:'M50 46V92 M30 62H70 M50 46Q28 32 38 18Q50 6 62 18Q72 32 50 46',C19:'M16 84L74 26 M64 14L86 36 M84 84L26 26 M14 36L36 14',C25:'M30 72A12 12 0 1 1 29.9 72 M40 60L82 18 M28 56L60 24 M46 78L78 46',C26:'M50 8V92 M50 18Q82 22 86 50Q82 78 50 82 M30 28L40 50L28 72',C27:'M24 30A10 10 0 1 1 23.9 30 M76 30A10 10 0 1 1 75.9 30 M50 74A10 10 0 1 1 49.9 74 M31 38L44 64 M69 38L56 64 M34 30H66',C28:'M50 92Q22 86 24 58Q26 42 40 30Q40 50 50 52Q44 30 58 8Q62 32 74 44Q86 62 76 80Q68 92 50 92Z M50 92Q40 82 46 70Q52 76 56 68Q62 82 50 92',C11:'M22 72V44Q22 16 50 16Q78 16 78 44V72 M22 72H42V54H58V72H78 M50 16V42',C04:'M34 14H82V46Q82 72 58 88Q34 72 34 46Z M8 28L26 46L8 64',C29:'M14 78H86 M22 78V48Q50 18 78 48V78 M50 78V56 M40 64H60 M50 10V22 M44 16H56',C30:'M14 30V14H30 M70 14H86V30 M86 70V86H70 M30 86H14V70 M34 64L37 38L50 50L63 38L66 64Z',C31:'M34 88V50 M34 52V22 M46 48V14 M58 48V16 M70 56V30 M34 88H64L78 58',C10:'M50 8V92 M14 29L86 71 M14 71L86 29 M40 14L50 24L60 14 M40 86L50 76L60 86',C14:'M26 88V42H74V88 M26 42V24H36V32H46V24H54V32H64V24H74V42 M12 18L88 94',C32:'M50 8V54 M50 54Q28 62 20 90 M50 54V92 M50 54Q72 62 80 90 M36 28H64',C33:'M12 28L50 76L88 28 M28 28V48 M50 28V76 M72 28V48 M12 28H88',C34:'M12 50Q50 24 88 50Q50 76 12 50 M12 50H88 M34 40V60 M50 38V62 M66 40V60',C09:'M50 8V92 M40 30H16L26 20 M16 30L26 40 M60 70H84L74 60 M84 70L74 80',C35:'M18 32H58V88H18Z M30 20H70V76 M42 8H82V64',C36:'M8 50Q50 12 92 50Q50 88 8 50Z M50 38A12 12 0 1 1 49.9 38',C37:'M50 34A16 16 0 1 1 49.9 34 M50 6V18 M50 82V94 M6 50H18 M82 50H94 M19 19L27 27 M73 73L81 81 M81 19L73 27 M19 81L27 73',C38:'M14 86L86 14 M66 14H86V34 M12 40Q28 30 44 44Q60 58 78 48 M12 60Q28 50 40 60',C15:'M28 90H72 M36 90L40 66Q26 62 24 52L46 30L50 14L58 26Q78 34 74 58Q72 76 66 90 M54 40h1',C39:'M30 22A10 10 0 1 1 29.9 22 M70 40A10 10 0 1 1 69.9 40 M42 74A10 10 0 1 1 41.9 74 M12 8L22 16 M84 66L92 74',C40:'M18 18H82V82H18Z M34 34h1 M66 34h1 M50 50h1 M34 66h1 M66 66h1',C41:'M22 24Q50 12 78 24Q50 36 22 24 M22 24V40Q50 52 78 40V24 M22 50V64Q50 76 78 64V50 M22 72V84Q50 96 78 84V72',C42:'M24 30H76L70 76H30Z M24 30Q30 14 40 22Q46 8 56 20Q66 10 76 30 M16 52Q8 62 14 74 M84 52Q92 62 86 74 M38 90H62',C51:'M50 34A12 12 0 1 1 49.9 34 M50 46V72 M34 56H66 M40 92L50 72L60 92 M20 8Q50 26 80 8 M30 14V40 M70 14V40',C52:'M22 30A12 12 0 1 1 21.9 30 M78 30A12 12 0 1 1 77.9 30 M22 42V70 M78 42V70 M34 56H66 M58 46L68 56L58 66',C53:'M14 10H86 M30 10V34 M50 10V26 M70 10V34 M50 26A10 10 0 1 1 49.9 26 M50 46V70 M30 34L42 52 M70 34L58 52 M40 92L50 70L60 92',C54:'M16 30H58 M46 18L58 30L46 42 M84 70H42 M54 58L42 70L54 82 M76 18A8 8 0 1 1 75.9 18 M24 82A8 8 0 1 1 23.9 82',C55:'M18 50L28 22L50 38L72 22L82 50Z M18 50H82 M50 50V92 M34 74H66 M50 8V18',C56:'M50 92V44 M34 60L50 44L66 60 M22 92H78 M36 20Q50 6 64 20Q72 34 50 36Q28 34 36 20Z',C57:'M14 88H86 M22 88V36H78V88 M22 52H78 M22 70H78 M40 36V52 M60 52V70 M40 70V88',C58:'M20 20Q60 18 80 50Q60 82 20 80 M20 20L32 36 M50 50A8 8 0 1 1 49.9 50 M32 64L44 58',C59:'M20 92V58 M50 92V48 M80 92V58 M20 58A8 8 0 1 1 19.9 58 M50 48A8 8 0 1 1 49.9 48 M80 58A8 8 0 1 1 79.9 58 M10 92H90',C60:'M30 30A20 18 0 1 1 70 30Q72 46 62 52V62H38V52Q28 46 30 30Z M42 30h1 M58 30h1 M22 92L78 70 M22 70L78 92',C08:'M62 8L36 50H64L38 92 M12 12L88 88',C18:'M12 30Q28 20 44 30Q60 40 76 30 M12 50Q30 40 46 50Q62 60 88 50 M24 70Q40 60 56 70Q72 80 88 70',C43:'M50 16A34 34 0 1 1 49.9 16 M24 76L76 24',C44:'M50 50m-6 0a6 6 0 1 1 12 0a14 14 0 1 1 -28 0a22 22 0 1 1 44 0 M72 50Q78 78 92 88',C45:'M10 10L38 38 M90 10L62 38 M10 90L38 62 M90 90L62 62 M38 22V38H22 M62 22V38H78 M38 78V62H22 M62 78V62H78',C46:'M50 10Q78 48 78 64A28 28 0 0 1 22 64Q22 48 50 10Z M38 66Q40 78 52 80',C47:'M24 12H76Q76 50 50 58Q24 50 24 12Z M50 58V86 M32 90H68 M36 26H64',C48:'M50 8V22 M28 22H72 M42 22V70L50 92L58 70V22',C49:'M50 12V88 M30 88H70 M16 28H84 M16 28L6 54H26Z M84 28L74 54H94Z',C50:'M22 12Q32 50 18 88 M46 12Q56 50 42 88 M70 12Q80 50 66 88'};
 // each rune's own sigil, in its school's colour, with its rarity rings
 const rglyph=(id,size)=>{const c=CATBY[id];if(!c||!RG[id])return glyph(c?c.school:'vo',size,c&&c.rarity);const k=SCH[c.school]||SCH.vo,r=c.rarity!=='common';return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${RING[c.rarity]||''}<path d="${RG[id]}" fill="none" stroke="${k.c}" stroke-width="${r?9:8}" stroke-linecap="round" stroke-linejoin="round" ${r?'transform="translate(50 50) scale(.72) translate(-50 -50)"':''}/></svg>`};
 // small particle shapes for each school, used when a rune is revealed
-const SPARK={de:'M0 -6Q5 0 0 6Q-5 0 0 -6Z',pr:'M-5 -5H5V1L0 6L-5 1Z',ti:'M-4 -5H4L-4 5H4Z',sp:'M0 -6L6 0L0 6L-6 0Z',tr:'M0 -6L1.8 -1.8L6 0L1.8 1.8L0 6L-1.8 1.8L-6 0L-1.8 -1.8Z',bi:'M0 -6V6M-5 -3L5 3M-5 3L5 -3',si:'M-6 0Q0 -5 6 0Q0 5 -6 0Z',fo:'M0 -5A5 5 0 1 1 -.1 -5Z',vo:'M-4 -4H4V4H-4Z',bl:'M0 -6Q5 1 0 6Q-5 1 0 -6Z'};
+const SPARK={de:'M0 -6Q5 0 0 6Q-5 0 0 -6Z',pr:'M-5 -5H5V1L0 6L-5 1Z',ti:'M-4 -5H4L-4 5H4Z',sp:'M0 -6L6 0L0 6L-6 0Z',tr:'M0 -6L1.8 -1.8L6 0L1.8 1.8L0 6L-1.8 1.8L-6 0L-1.8 -1.8Z',bi:'M0 -6V6M-5 -3L5 3M-5 3L5 -3',si:'M-6 0Q0 -5 6 0Q0 5 -6 0Z',fo:'M0 -5A5 5 0 1 1 -.1 -5Z',vo:'M-4 -4H4V4H-4Z',bl:'M0 -6Q5 1 0 6Q-5 1 0 -6Z',dm:'M-6 2L-3 -5L0 0L3 -5L6 2Z',nc:'M0 -6C-5 -6 -6 -1 -4 2V5H4V2C6 -1 5 -6 0 -6Z'};
 const XSCH={k0:{n:'Lessons',c:'#F2C46D',g:'M20 72V34L36 50L50 22L64 50L80 34V72Z M20 86H80'}};
 const glyph=(s,size,rar)=>{const k=SCH[s]||XSCH[s]||SCH.vo;return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${rar?RING[rar]||'':''}<path d="${k.g}" fill="none" stroke="${k.c}" stroke-width="${rar&&rar!=='common'?9:8}" stroke-linecap="round" stroke-linejoin="round" ${rar&&rar!=='common'?'transform="translate(50 50) scale(.72) translate(-50 -50)"':''}/></svg>`};
 const MOMENT={before:'Before move',after:'After move',instead:'Instead of move',react:'Reaction'};
@@ -761,7 +769,7 @@ $('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-room]');
 loadRooms();setInterval(loadRooms,3000);
 
 /* ---------- decks ---------- */
-const OPP={de:'pr',pr:'de',sp:'bi',bi:'sp',ti:'vo',vo:'ti',tr:'si',si:'tr',fo:'bl',bl:'fo'};
+const OPP={de:'pr',pr:'de',sp:'bi',bi:'sp',ti:'vo',vo:'ti',tr:'si',si:'tr',fo:'bl',bl:'fo',dm:'nc',nc:'dm'};
 const PRESETS=[
  {name:'Timekeeper',cards:'C02,C05,C13,C16,C24,C08,C18,C44,C14,C15,C39,C40,C41,C42,C11,C30,C31,C01,C03,C23'.split(',')},
  {name:'Warlord',cards:'C19,C25,C26,C27,C28,C11,C04,C29,C30,C31,C46,C47,C48,C49,C50,C01,C03,C06,C32,C41'.split(',')},
@@ -803,7 +811,7 @@ function canAdd(id){
 }
 function renderBuilder(){
   const s=deckStats(B.cards),UN=unlockedSet();
-  $('bLocked').textContent=UN.size>=50?'You have discovered every rune.':`You have discovered ${UN.size} of 50 runes.`+(UN.size<20?' A deck needs 20, so keep going in the Adventure. Common-deck tables use all 50 runes anyway.':' Undiscovered runes are greyed out.');
+  $('bLocked').textContent=UN.size>=60?'You have discovered every rune.':`You have discovered ${UN.size} of 60 runes.`+(UN.size<20?' A deck needs 20, so keep going in the Adventure. Common-deck tables use all 60 runes anyway.':' Undiscovered runes are greyed out.');
   $('bStats').innerHTML=[['Runes',s.n,20,s.n===20],['Points',s.pts,30,s.pts<=30],['Ancients',s.anc,2,s.anc<=2]].map(([l,v,m,g])=>`<div class="${g?'good':v>m?'bad':''}"><b>${v}/${m}</b><small>${l}</small></div>`).join('');
   $('bName').value=B.name;
   $('bDecks').innerHTML=decks().map(d=>`<button data-load="${esc(d.name)}" class="${d.name===B.name?'on':''}">${esc(d.name)}</button>`).join('')+'<button data-load="">+ New deck</button>';
@@ -852,32 +860,40 @@ addEventListener('popstate',()=>{
 
 /* ---------- codes: decks and progress, so they can move between devices ---------- */
 const A32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const PATH=['de','pr','sp','tr','bi','ti','bl','fo','si','vo'];
+const PATH=['de','pr','sp','tr','bi','ti','bl','fo','si','vo','dm','nc'];
 function enc(b,len){let t='';for(let i=0;i<len;i++){t=A32[Number(b&31n)]+t;b>>=5n}return t}
 function dec(t){let b=0n;for(const ch of t){const v=A32.indexOf(ch);if(v<0)return null;b=(b<<5n)|BigInt(v)}return b}
 function chk(t){let x=7;for(const ch of t)x=(x*31+A32.indexOf(ch)+1)%32;return A32[x]}
 const grp=t=>t.match(/.{1,5}/g).join('-');
 const rix=id=>parseInt(id.slice(1),10)-1, rid=i=>'C'+String(i+1).padStart(2,'0');
 function clean(t){return String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
-function deckCode(cards){let b=0n;for(const id of cards)b|=1n<<BigInt(rix(id));const body=enc(b,10);return 'D-'+grp(body+chk(body))}
-function parseDeckCode(t){const c=clean(t);if(c.length!==12||c[0]!=='D')return null;const body=c.slice(1,11);if(chk(body)!==c[11])return null;const b=dec(body);if(b==null)return null;const out=[];for(let i=0;i<50;i++)if((b>>BigInt(i))&1n)out.push(rid(i));return out.length?out:null}
-function progressCode(p){let b=0n;for(const[id,st]of Object.entries(p.solved))b|=BigInt(Math.min(3,st))<<BigInt(2*rix(id));PATH.forEach((s,j)=>{if(p.boss[s])b|=1n<<BigInt(100+j)});const body=enc(b,22);return 'P-'+grp(body+chk(body))}
-function parseProgressCode(t){const c=clean(t);if(c.length!==24||c[0]!=='P')return null;const body=c.slice(1,23);if(chk(body)!==c[23])return null;const b=dec(body);if(b==null)return null;
-  const p={v:1,solved:{},boss:{}};for(let i=0;i<50;i++){const st=Number((b>>BigInt(2*i))&3n);if(st)p.solved[rid(i)]=st}PATH.forEach((s,j)=>{if((b>>BigInt(100+j))&1n)p.boss[s]=1});return p}
+function deckCode(cards){let b=0n;for(const id of cards)b|=1n<<BigInt(rix(id));const body=enc(b,12);return 'D-'+grp(body+chk(body))}
+function parseDeckCode(t){const c=clean(t);if((c.length!==12&&c.length!==14)||c[0]!=='D')return null;const L=c.length-2,body=c.slice(1,1+L);if(chk(body)!==c[1+L])return null;const b=dec(body);if(b==null)return null;const out=[];for(let i=0;i<60;i++)if((b>>BigInt(i))&1n)out.push(rid(i));return out.length?out:null}
+function progressCode(p){let b=0n;for(const[id,st]of Object.entries(p.solved))b|=BigInt(Math.min(3,st))<<BigInt(2*rix(id));PATH.forEach((s,j)=>{if(p.boss[s])b|=1n<<BigInt(120+j)});const body=enc(b,27);return 'P-'+grp(body+chk(body))}
+function parseProgressCode(t){const c=clean(t);if((c.length!==24&&c.length!==29)||c[0]!=='P')return null;const old=c.length===24,L=c.length-2,body=c.slice(1,1+L);if(chk(body)!==c[1+L])return null;const b=dec(body);if(b==null)return null;
+  const p={v:1,solved:{},boss:{}};for(let i=0;i<(old?50:60);i++){const st=Number((b>>BigInt(2*i))&3n);if(st)p.solved[rid(i)]=st}PATH.forEach((s,j)=>{if(old&&j>=10)return;if((b>>BigInt((old?100:120)+j))&1n)p.boss[s]=1});return p}
 
 /* a full backup: Rune Trials, practice stars and the Kingdom (chapters won, and on which difficulty) */
 const KDIFF=['','easy','medium','hard'];
 function backupCode(){const p=prog(),k=kload();let b=0n;
-  for(const[id,st]of Object.entries(p.solved))b|=BigInt(Math.min(3,st))<<BigInt(2*rix(id));PATH.forEach((s,j)=>{if(p.boss[s])b|=1n<<BigInt(100+j)});
-  KD.forEach((c,i)=>{const d=KDIFF.indexOf(k.won[c.id]||'');if(d>0)b|=BigInt(d)<<BigInt(110+2*i)});if(k.prologue)b|=1n<<134n;
-  for(const[id,st]of Object.entries(p.practice||{})){const m=/^C(\d\d)-([123])$/.exec(id);if(m&&st)b|=BigInt(Math.min(3,st))<<BigInt(140+2*((+m[1]-1)*3+(+m[2]-1)))}
-  if(k.dk)b|=1n<<135n;if(k.nmdk)b|=1n<<136n;['pr','bi','si','bl','vo'].forEach((c,j)=>{if(k.nm&&k.nm[c])b|=1n<<BigInt(440+j)});
-  const body=enc(b,89);return 'B-'+grp(body+chk(body))}
-function parseBackupCode(t){const c=clean(t);if((c.length!==90&&c.length!==91)||c[0]!=='B')return null;const L=c.length-2,body=c.slice(1,1+L);if(chk(body)!==c[1+L])return null;const b=dec(body);if(b==null)return null;
-  const o={solved:{},boss:{},practice:{},won:{},prologue:!!((b>>134n)&1n),dk:!!((b>>135n)&1n),nmdk:!!((b>>136n)&1n),nm:{}};
-  ['pr','bi','si','bl','vo'].forEach((c,j)=>{if((b>>BigInt(440+j))&1n)o.nm[c]=1});
-  for(let i=0;i<50;i++){const st=Number((b>>BigInt(2*i))&3n);if(st)o.solved[rid(i)]=st}PATH.forEach((s,j)=>{if((b>>BigInt(100+j))&1n)o.boss[s]=1});
-  KD.forEach((c,i)=>{const d=Number((b>>BigInt(110+2*i))&3n);if(d)o.won[c.id]=KDIFF[d]});
+  // layout: rune trials 0-119, guardians 120-131, chapters 140+, prologue 170, Dark King 171-177, practice 180-539
+  for(const[id,st]of Object.entries(p.solved))b|=BigInt(Math.min(3,st))<<BigInt(2*rix(id));PATH.forEach((s,j)=>{if(p.boss[s])b|=1n<<BigInt(120+j)});
+  KD.forEach((c,i)=>{const d=KDIFF.indexOf(k.won[c.id]||'');if(d>0)b|=BigInt(d)<<BigInt(140+2*i)});if(k.prologue)b|=1n<<170n;
+  if(k.dk)b|=1n<<171n;if(k.nmdk)b|=1n<<172n;['pr','bi','si','bl','vo'].forEach((c,j)=>{if(k.nm&&k.nm[c])b|=1n<<BigInt(173+j)});
+  for(const[id,st]of Object.entries(p.practice||{})){const m=/^C(\d\d)-([123])$/.exec(id);if(m&&st)b|=BigInt(Math.min(3,st))<<BigInt(180+2*((+m[1]-1)*3+(+m[2]-1)))}
+  const body=enc(b,109);return 'B-'+grp(body+chk(body))}
+function parseBackupCode(t){const c=clean(t);if((c.length!==90&&c.length!==91&&c.length!==111)||c[0]!=='B')return null;const L=c.length-2,body=c.slice(1,1+L);if(chk(body)!==c[1+L])return null;const b=dec(body);if(b==null)return null;
+  const bit=n=>!!((b>>BigInt(n))&1n),o={solved:{},boss:{},practice:{},won:{},nm:{}};
+  if(c.length===111){
+    for(let i=0;i<60;i++){const st=Number((b>>BigInt(2*i))&3n);if(st)o.solved[rid(i)]=st}PATH.forEach((s,j)=>{if(bit(120+j))o.boss[s]=1});
+    KD.forEach((ch,i)=>{const d=Number((b>>BigInt(140+2*i))&3n);if(d)o.won[ch.id]=KDIFF[d]});o.prologue=bit(170);o.dk=bit(171);o.nmdk=bit(172);
+    ['pr','bi','si','bl','vo'].forEach((ch,j)=>{if(bit(173+j))o.nm[ch]=1});
+    for(let i=0;i<180;i++){const st=Number((b>>BigInt(180+2*i))&3n);if(st)o.practice[rid(Math.floor(i/3))+'-'+(i%3+1)]=st}return o}
+  // older, shorter codes: 50 runes and 10 chapters
+  o.prologue=bit(134);o.dk=bit(135);o.nmdk=bit(136);
+  for(let i=0;i<50;i++){const st=Number((b>>BigInt(2*i))&3n);if(st)o.solved[rid(i)]=st}PATH.slice(0,10).forEach((s,j)=>{if(bit(100+j))o.boss[s]=1});
+  KD.slice(0,11).forEach((ch,i)=>{const d=Number((b>>BigInt(110+2*i))&3n);if(d)o.won[ch.id]=KDIFF[d]});
+  if(c.length===91)['pr','bi','si','bl','vo'].forEach((ch,j)=>{if(bit(440+j))o.nm[ch]=1});else{o.dk=false;o.nmdk=false}
   for(let i=0;i<150;i++){const st=Number((b>>BigInt(140+2*i))&3n);if(st)o.practice[rid(Math.floor(i/3))+'-'+(i%3+1)]=st}return o}
 // restore merges: nothing you already have is lost, and a chapter keeps its hardest win
 function restoreCode(t){const o=parseBackupCode(t)||parseProgressCode(t);if(!o)return false;const p=prog();
@@ -908,9 +924,9 @@ function nextStep(p){if(!ADV)return null;for(let i=0;i<ADV.path.length;i++){cons
 function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
 function advCta(){
   const p=prog(),n=Object.keys(p.solved).length,nx=ADV?nextStep(p):null;
-  $('advBar').style.width=(n*2)+'%';$('advCount').textContent=`${n}/50 runes`;
+  $('advBar').style.width=(n/60*100)+'%';$('advCount').textContent=`${n}/60 runes`;
   $('advGo').textContent=n?(nx?'Continue the trials':'Revisit the trials'):'Open the trials';
-  const kk=kload(),kw=Object.keys(kk.won).filter(x=>x!=="k0").length;$('kCount').textContent=kw?`${kw}/10 Guardians freed`:Object.keys(kk.ch).length?'Journey under way':'';$('kGo').textContent=Object.keys(kk.ch).length?'Continue the story':'Enter the kingdom';
+  const kk=kload(),kw=Object.keys(kk.won).filter(x=>x!=="k0").length;$('kCount').textContent=kw?`${kw}/12 chapters won`:Object.keys(kk.ch).length?'Journey under way':'';$('kGo').textContent=Object.keys(kk.ch).length?'Continue the story':'Enter the kingdom';
   const s=nx&&nx.pz?ADV.puzzles.find(z=>z.id===nx.pz).school:nx&&nx.boss?nx.boss:'vo';$('advOrb').innerHTML=glyph(s,40);
 }
 function openAdventure(noPush){
@@ -921,7 +937,7 @@ function openAdventure(noPush){
 function advRender(){
   if(!ADV){$('aMap').innerHTML='<p class="muted">This server has no adventure. Update it to the latest version.</p>';return}
   const p=prog(),n=Object.keys(p.solved).length,nb=ADV.path.filter(s=>p.boss[s]).length,st=Object.values(p.solved).reduce((a,b)=>a+b,0);
-  $('aStats').innerHTML=[['Runes',n,50],['Guardians',nb,10],['Stars',st,150]].map(([l,v,m])=>`<div class="${v===m?'good':''}"><b>${v}/${m}</b><small>${l}</small></div>`).join('');
+  $('aStats').innerHTML=[['Runes',n,60],['Guardians',nb,12],['Stars',st,180]].map(([l,v,m])=>`<div class="${v===m?'good':''}"><b>${v}/${m}</b><small>${l}</small></div>`).join('');
   $('aMap').innerHTML=ADV.path.map((s,i)=>{
     const k=SCH[s],open=schoolOpen(p,i),list=bySchool(s),done=list.filter(z=>p.solved[z.id]).length,bd=!!p.boss[s],bo=bossOpen(p,s);
     const nodes=list.map(z=>{const sv=p.solved[z.id],av=open&&puzzleOpen(p,z.id);
@@ -930,7 +946,7 @@ function advRender(){
     const boss=`<button class="node boss ${bd?'done':bo?'open':'locked'}" data-boss="${s}"${bd||bo?'':' aria-disabled="true"'}><b>Guardian</b><small>${bd?'Defeated · play again':bo?'Beat the '+esc(ADV.boss[s])+' bot with the runes you know':'Solve all five puzzles first'}</small></button>`;
     return `<section class="school ${open?'':'locked'}" style="--c:${k.c}"><h3>${glyph(s,30)}${k.n}<small>${open?done+'/5 runes'+(bd?' · mastered':''):'Opens when the previous guardian falls'}</small></h3><div class="nodes">${nodes}${boss}</div></section>`}).join('');
   $('aBackup').innerHTML=backupPanel();
-  $('pAll').textContent=armAdv==='all'?'Click again to unlock all 50 runes':'Unlock everything (for testing)';
+  $('pAll').textContent=armAdv==='all'?'Click again to unlock all 60 runes':'Unlock everything (for testing)';
   $('pReset').textContent=armAdv==='reset'?'Click again to erase your progress':'Start over';
 }
 function leaveGame(){if(es)es.close();es=null;V=null;PZ=null;BOSS=null;KB=null;$('gameView').hidden=true;$('who').innerHTML='';$('phases').innerHTML='';$('pzBox').hidden=true}
@@ -983,6 +999,7 @@ const CAST={
   ilen:{n:'Seer Ilen',c:'#e8eeff',i:'I'},moss:{n:'Moss',c:'#9ad46a',i:'M'},oswin:{n:'Oswin',c:'#d9a066',i:'O'},halvard:{n:'Halvard',c:'#8ab0d8',i:'H'},corin:{n:'Corin',c:'#c0c8e0',i:'C'},
   vey:{n:'Marshal Vey',c:'#e04858',i:'V'},hob:{n:'Sergeant Hob',c:'#e8e0d8',i:'H'},wynn:{n:'Corporal Wynn',c:'#c84a4a',i:'W'},ada:{n:'Surgeon Ada',c:'#f0b0a0',i:'A'},
   nera:{n:'Warden Nera',c:'#9a7aff',i:'N'},morne:{n:'Varrick Morne',c:'#9a9aa8',i:'M'},pellam:{n:'Archmage Pellam',c:'#c8b8ff',i:'P'},bet:{n:'Old Bet',c:'#d8a8c8',i:'B'},
+  marisande:{n:'Queen Marisande',c:'#ffd23f',i:'M'},pip:{n:'Pip',c:'#d9a066',i:'P'},loretta:{n:'Madame Loretta',c:'#e88ab8',i:'L'},abbot:{n:'The Bone Abbot',c:'#5fe3b4',i:'A'},mags:{n:'Mags',c:'#a89070',i:'M'},ash:{n:'Widow Ash',c:'#9aa8a0',i:'A'},
   marta:{n:'Sister Marta',c:'#e8c06a',i:'M'},quill:{n:'Brother Quill',c:'#8a6a4a',i:'Q'},cog:{n:'Brother Cog',c:'#c89a5a',i:'C'},lark:{n:'Lark',c:'#9fd8ff',i:'L'},tobias:{n:'Prior Tobias',c:'#b08a4a',i:'T'},hours:{n:'Brother Hours',c:'#f2c46d',i:'H'},
   pell:{n:'Harbourmaster Pell',c:'#4a6a9a',i:'P'},dot:{n:'Dot',c:'#e85a4a',i:'D'},bertolt:{n:'Bertolt the Pawnbroker',c:'#5a8a5a',i:'B'},lucan:{n:'Croupier Lucan',c:'#2a7a5a',i:'L'},vessa:{n:'The Dice Queen',c:'#e8b84a',i:'V'}
 };
@@ -1211,6 +1228,27 @@ const POR={
   bet:{bg:'#d8a8c8',skin:'#e3b994',skinD:'#c0946e',hair:'#d8d8d8',cloth:'#7a4a6a',cheek:'#e98a7a',
     front:'<path d="M28 62C26 28 46 18 60 18C76 18 96 28 92 62C88 40 76 32 60 32C44 32 32 40 28 62Z" fill="#7a4a6a"/><path d="M40 44q20-8 40 0" stroke="#d8d8d8" stroke-width="5" fill="none"/>',
     mouth:'M53 77q7 4 14 0'},
+  marisande:{bg:'#ffd23f',skin:'#f4dcc8',skinD:'#d4b8a4',hair:'#c9962e',cloth:'#a07a1a',cheek:'#e98a7a',
+    back:'<path d="M28 56q-8 40 6 76M92 56q8 40-6 76" stroke="#c9962e" stroke-width="12" fill="none" stroke-linecap="round"/><g stroke="#ffd23f" stroke-width=".8" opacity=".7"><path d="M20 0V60M40 0V30M80 0V30M100 0V60"/></g>',
+    body:'<path d="M36 104q24 12 48 0" stroke="#ffd23f" stroke-width="3" fill="none"/>',
+    front:'<path d="M33 60C28 34 44 24 60 24C78 24 92 34 87 60C82 46 74 40 60 40C46 40 38 46 33 60Z" fill="#c9962e"/><path d="M38 28L44 12L52 24L60 8L68 24L76 12L82 28Z" fill="#ffd23f"/>',
+    mouth:'M53 77q7 3 14 0'},
+  pip:{bg:'#d9a066',skin:'#d9a066',skinD:'#b07a44',hair:'#6a4a2a',cloth:'#3a6a8a',cheek:'#c86a4a',
+    front:'<path d="M34 54C34 36 46 30 60 30C74 30 86 36 86 54C80 44 70 40 60 40C50 40 40 44 34 54Z" fill="#6a4a2a"/><path d="M44 82v8M76 82v8" stroke="#8a5a2a" stroke-width="2"/><path d="M60 0V30" stroke="#ffd23f" stroke-width="1"/>',
+    mouth:'M52 76q8 6 16 0'},
+  loretta:{bg:'#e88ab8',skin:'#ecd2bc',skinD:'#ccae98',hair:'#2a1a2a',cloth:'#7a2a5a',
+    back:'<circle cx="60" cy="26" r="16" fill="#2a1a2a"/>',
+    front:'<path d="M33 60C28 36 44 26 60 26C78 26 92 36 87 60C82 46 74 40 60 40C46 40 38 46 33 60Z" fill="#2a1a2a"/><path d="M60 96v30" stroke="#ffd23f" stroke-width="2" stroke-dasharray="3 2"/>',
+    mouth:'M54 77q6 3 12 0'},
+  abbot:{bg:'#5fe3b4',skin:'#e8e4d0',skinD:'#c8c4b0',hair:'#3a4a44',cloth:'#2a3430',glow:'#5fe3b4',wide:true,
+    front:'<path d="M26 70C22 30 40 14 60 14C80 14 98 30 94 70C88 44 76 34 60 34C44 34 32 44 26 70Z" fill="#2a3430"/><path d="M46 90h28" stroke="#c8c4b0" stroke-width="2"/>',
+    mouth:'M52 80q8-3 16 0'},
+  mags:{bg:'#a89070',skin:'#d9a57e',skinD:'#b08060',hair:'#d8d8d8',cloth:'#5a4a3a',wide:true,cheek:'#c87a5a',
+    front:'<path d="M30 60C26 30 44 20 60 20C76 20 94 30 90 60C86 40 76 32 60 32C44 32 34 40 30 60Z" fill="#6a5a4a"/><path d="M40 40q20-8 40 0" stroke="#d8d8d8" stroke-width="5" fill="none"/>',
+    mouth:'M53 78q7 2 14 0'},
+  ash:{bg:'#9aa8a0',skin:'#e7c09c',skinD:'#c79a74',hair:'#1a1a1a',cloth:'#1e1e22',
+    front:'<path d="M26 64C22 28 42 16 60 16C78 16 98 28 94 64C90 42 78 32 60 32C42 32 30 42 26 64Z" fill="#1a1a1a"/>',
+    mouth:'M54 78q6 1 12 0'},
   lark:{bg:'#9fd8ff',skin:'#f0caa8',skinD:'#d0a484',hair:'#e8c06a',cloth:'#c43a3a',cheek:'#e98a7a',
     back:'<path d="M30 56q-6 24 2 40M90 56q6 24-2 40" stroke="#e8c06a" stroke-width="10" fill="none" stroke-linecap="round"/>',
     body:'<path d="M26 104q34 18 68 0l-4-6q-30 14-60 0Z" fill="#f4f1ec"/><path d="M60 110l-6 10h12Z" fill="#f4f1ec"/>',
@@ -2301,7 +2339,7 @@ const KD=[
    <ellipse cx="50" cy="48" rx="9" ry="8" fill="#9a7aff" opacity=".07"/>
    <g fill="#c8b8ff" opacity=".35"><path d="M44 40l2-3 1 4z"/><path d="M57 42l3 1-2 2z"/><path d="M46 57l2 3-3-1z"/><path d="M55 55l1 3-3-1z"/></g>`,
   teaser:"Home. Varrick Morne sits on your throne in Highmere, and under it, in the Rune Hall where the Great Rune broke, Warden Nera, Guardian of Void, holds the night of the eclipse still with your twisted Time runes. Win back the five runes of Void, and gather every rune in the kingdom.",
-  done:[['vessa',"Ten Guardians. Every rune in the kingdom, gathered. Your old runes are awake, Majesty. I can feel mine, warm in your purse again."],['nera',"The Great Rune is still broken, Majesty. Ten schools can hold it together for a while. Not forever. Not while the one who broke it walks free."],['king',"Wren."],['vessa',"Somewhere out there, on a throne of black glass, the traitor is waiting. And if you're as good as I think you are, Majesty, one day that door will open for you."]],
+  done:[['vessa',"Ten Guardians. Every rune in the kingdom, gathered. Your old runes are awake, Majesty. I can feel mine, warm in your purse again."],['pellam',"Majesty! Among the shards of the Great Rune there are two runes that were never part of it. Dominion and Necromancy. The forbidden schools. Their seals were bound into the Great Rune, and when it broke..."],['nera',"The Great Rune is still broken, Majesty. Ten schools can hold it together for a while. Not forever. Not while the one who broke it walks free."],['king',"Wren."],['vessa',"Somewhere out there, on a throne of black glass, the traitor is waiting. And if you're as good as I think you are, Majesty, one day that door will open for you."]],
   nodes:[
    {id:'gate',x:57,y:86,short:'The Broken Gate',kind:'story',name:'The Broken Gate of Highmere',links:['avenue'],
     blurb:"The gate of your own capital, standing open and unguarded.",
@@ -2395,6 +2433,186 @@ const KD=[
      ['vessa',"The curse. It's breaking. Majesty, they're waking up. All of them."],
      ['nera',"Take my sigil, Majesty, and the Void with it. I'll help Pellam with the pieces. It will take years. But it will finish."]]}
   ]},
+ {id:'dm',title:'The Court of Strings',ready:true,curvy:true,
+  terrain:`<path d="M-2 2H102" stroke="#c9a14a" stroke-width="2.4" opacity=".35"/>
+   <path d="M12 2V46 M20 2V20 M28 2V70 M36 2V44 M46 2V18 M48 2V72 M56 2V46 M64 2V20 M68 2V74 M76 2V48 M84 2V20 M88 2V72 M96 2V46 M40 2V82" stroke="#ffd23f" stroke-width=".35" opacity=".35"/>
+   <g fill="#ffd23f" opacity=".08"><path d="M0 100Q20 90 30 100Z"/><path d="M70 100Q85 88 100 100Z"/></g>
+   <path d="M-2 96Q50 86 102 96" fill="none" stroke="#8a2030" stroke-width="5" opacity=".18"/>`,
+  teaser:"Among the shards of the Great Rune, Archmage Pellam found two runes that were never part of it: Dominion and Necromancy, the forbidden schools, sealed away a thousand years ago. Their seals broke with the Great Rune. Queen Marisande of the Court of Strings rules over the living like puppets. Win the five runes of Dominion and cut her strings.",
+  done:[['vessa',"Eleven. And a queen who wanted to wear a kingdom like a glove."],['marisande',"You think I'm the worst of it? Go east, into the Barrowlands. The Bone Abbot was my partner, Majesty, and he was going to raise me as his puppet the day you fell. We had a pact with your scribe: the three of us would share the kingdom. Each of us meant to rule it alone."],['king',"Then the Abbot is next."],['marisande',"Take him a message from me. Tell him I cut his strings first."]],
+  nodes:[
+   {id:'road',x:4,y:78,short:'The Silent Road',kind:'story',name:'The Silent Road',links:['village'],
+    blurb:"A road where every traveller walks in step.",
+    intro:[
+     ['narr',"Beyond the eastern hills lies a land that was not on any of your maps a month ago. The road into it is lined with people walking in perfect step, smiling, with thin golden threads rising from their wrists into the sky."],
+     ['pellam',"(in a letter) Majesty, the two runes among the shards are Dominion and Necromancy. The schools that tried to rule the world a thousand years ago. When the Great Rune broke, their seals broke with it. Their lords are awake."],
+     ['vessa',"Dominion moves the living like pieces on a board. Its queen is Marisande. And Majesty: the threads all lead to the same place, the Court of Strings. I'd bet my crown the traitor has been there."]]},
+   {id:'village',x:12,y:50,short:'The Village',kind:'story',name:'The Dancing Village',links:['musicbox','mgate'],
+    blurb:"A village that dances when the music box plays.",reward:{gold:20,army:{p:2}},
+    intro:[
+     ['narr',"In the village square, everyone is dancing the same dance to a tune nobody is playing. Two young farmers at the edge of the square have snapped their threads, and they are hiding behind a cart."],
+     ['narr',"\u201cWe broke free when we tripped,\u201d one of them whispers. \u201cTake us with you before the strings find us again.\u201d"],
+     ['narr',"Two farmers join your army as pawns, with 20 gold they had sewn into their boots."],
+     ['vessa',"A Dominion shrine in the old music box. And a puppet knight on the gate to the Court."]]},
+   {id:'musicbox',x:20,y:24,short:'Music Box',kind:'shrine',pz:'C51',name:'The Great Music Box',links:['workshop'],
+    blurb:"A music box as big as a house, playing the village's dance.",
+    intro:[['vessa',"Charm. The tune that makes a stranger take a step they didn't mean to. One of your pieces can move an enemy pawn or knight standing next to it."]],
+    outro:[['vessa',"Charm is yours. Instead of your move, move an enemy pawn or knight next to one of your pieces, using its own moves. The music stops, and the whole village sits down at once, very confused."]]},
+   {id:'mgate',x:28,y:74,short:'The Gate',kind:'battle',battle:'dm-gate',name:'The Marionette Gate',links:['workshop'],
+    blurb:"A puppet knight on golden strings guards the gate.",reward:{gold:40,army:{n:1}},
+    intro:[['narr',"A knight made of painted wood rides a wooden horse back and forth in front of the gate, jerking on its strings. When it sees you, it lowers a wooden lance."],['vessa',"Cut it loose, Majesty."]],
+    outro:[['narr',"The puppet knight's strings snap. It falls in a heap, and out of the heap climbs a real knight, very stiff, who had been sewn inside it for a month. Sir Dunstan joins your army, with 40 gold from the gate's toll box."]]},
+   {id:'workshop',x:36,y:48,short:'The Workshop',kind:'event',name:'The Puppet Workshop',folds:[{to:'inn',hidden:'catwalk',kind:'clock',bend:-.25}],links:['gallery','ballroom','mirror'],
+    blurb:"Where Marisande's puppets are made, and where one of them ran away.",
+    intro:[
+     ['narr',"A long workshop full of half-carved puppets. In the corner, a wooden boy with a cut string trailing from his wrist is hiding under a bench."],
+     ['pip',"Don't tell her I'm here! I'm Pip. I'm the Queen's favourite puppet, and I cut my own string with a carving knife. It hurt. I don't care."],
+     ['pip',"I know two secrets. You can only have one, because I'm only small."],
+     {choice:[
+      {t:"Ask about the Hall of Strings",reveal:'mirror',say:[['pip',"Under the workshop there's a hall where every puppet's string hangs down to the floor. If someone walked all the way across it, every string would snap at once."],['vessa',"A hidden hall. I'll mark it, Majesty."]]},
+      {t:"Ask about the catwalks",reveal:'catwalk',say:[['pip',"Up in the roof there are catwalks where the puppeteers walk. They go all the way to the Last Curtain without touching the ground."],['vessa',"A way over the whole Court. I'll mark it."]]}]},
+     ['vessa',"A shrine in the Laughing Gallery, and the Endless Ball, which hasn't stopped in a thousand years."]]},
+   {id:'mirror',x:38,y:88,short:'Hall of Strings',kind:'battle',battle:'dm-mirror',side:true,hidden:true,name:'The Hall of Strings',links:[],
+    blurb:"An optional mission: walk a pawn across the hall of strings.",reward:{gold:50,army:{p:1,n:1}},
+    intro:[['narr',"A dark hall where thousands of golden strings hang down from the ceiling to the floor, swaying, though there is no wind. Puppet guards stand among them."],['pip',"Get one of your pawns to the far wall. Please. Everyone's string is in here."]],
+    outro:[['narr',"Your pawn reaches the far wall, and with a sound like a harp falling downstairs, every string in the hall snaps. All over the Court, puppets sit down, and people stand up."],['narr',"Pip joins your army as a knight, very proud of his new legs, and a freed stagehand joins as a pawn. Together they find 50 gold under the stage."]]},
+   {id:'gallery',x:46,y:22,short:'The Gallery',kind:'shrine',pz:'C54',name:'The Laughing Gallery',links:['market'],
+    blurb:"A gallery of portraits that laugh at whoever walks past.",
+    intro:[['vessa',"Mass Hysteria. Every portrait in this gallery laughs, and if you listen too long you start laughing too, and then you don't know where you're standing. Two enemy pieces swap places."]],
+    outro:[['vessa',"Mass Hysteria is yours. Before your move, two enemy pieces standing next to each other swap places. A guard becomes a hole in the wall."]]},
+   {id:'ballroom',x:48,y:76,short:'The Ball',kind:'battle',battle:'dm-ballroom',name:'The Endless Ball',links:['market'],
+    blurb:"A ball that has lasted a thousand years.",reward:{gold:50,army:{b:1}},
+    intro:[['narr',"Couples in powdered wigs dance under chandeliers, round and round. As you enter, the music changes, and every dancer turns to face you."],['vessa',"Keep dancing, Majesty, until the music stops."]],
+    outro:[['narr',"The music stops. The dancers stagger, and sit down on the floor, and a few of them start to cry with relief. A bishop in a dusty mitre, who came to bless the ball a thousand years ago, joins your army, with 50 gold from the cloakroom."]]},
+   {id:'market',x:56,y:50,short:"Loretta's",kind:'market',name:"Madame Loretta's Costumes",links:['oathhall','strings'],
+    blurb:"A costume shop where the clothes still have people in them.",
+    intro:[['narr',"A shop full of costumes on stands. Some of the costumes are wearing people."],['loretta',"Madame Loretta, costumier to the Court. Since the Queen woke, I've dressed every puppet in the land, and I'm quite sick of it. I'll sell you soldiers I've freed, and stitch up your wounded. Stitching is stitching."]]},
+   {id:'oathhall',x:64,y:24,short:'Oath Hall',kind:'shrine',pz:'C52',name:'The Hall of Broken Oaths',links:['inn'],
+    blurb:"A hall hung with the banners of every army that ever changed sides.",
+    intro:[['vessa',"Turncoat. Every banner in this hall belonged to an army that went over to the other side. The rune does it one piece at a time."]],
+    outro:[['vessa',"Turncoat is yours. Instead of your move, an enemy pawn or knight next to two of your pieces joins your army for good. I'd say be careful with it, but I'm the last person to lecture anyone about changing sides."]]},
+   {id:'strings',x:68,y:78,short:'The Strings',kind:'battle',battle:'dm-strings',name:'Cutting the Strings',links:['inn'],
+    blurb:"The great beam where every string in the Court is tied.",reward:{gold:60,army:{r:1}},
+    intro:[['narr',"Above the stage of the Court's theatre hangs the great beam, where the strings of every puppet in the land are tied off like a ship's rigging."],['pip',"I can climb up there! I'm made of wood, I don't weigh anything. Just keep them off me."]],
+    outro:[['narr',"Pip reaches the beam and saws through a hundred strings with his little knife. Somewhere in the Court, a whole regiment sits down. Their siege engine, a great wooden horse, joins your army as a rook, with 60 gold."]]},
+   {id:'inn',x:76,y:52,short:'The Last Curtain',kind:'inn',name:'The Last Curtain',links:['fly','puppets'],
+    blurb:"An actors' tavern behind the theatre.",
+    again:"You rest at the Last Curtain. Everyone who was hurt is rested and ready.",
+    intro:[['narr',"Behind the theatre is a tavern for actors who don't want to be puppets any more. They have cut their strings and tied the ends in bows, like medals."],['narr',"The landlady gives your wounded the best beds, free, because it is bad luck to charge anyone who has walked out of the Court on their own feet."]]},
+   {id:'fly',x:84,y:24,short:'The Fly Loft',kind:'shrine',pz:'C53',name:'The Fly Loft',links:['crownroom'],
+    blurb:"The loft above the stage, where the puppeteers work.",
+    intro:[['vessa',"Puppet. Up here the puppeteers move every piece on the stage below. The rune lets you move any enemy piece except their king."]],
+    outro:[['vessa',"Puppet is yours. Instead of your move, move any enemy piece except the king, using its own moves. It can't capture. It doesn't need to."]]},
+   {id:'puppets',x:88,y:76,short:'The Guard',kind:'battle',battle:'dm-puppets',name:'The Puppet Guard',links:['crownroom'],
+    blurb:"The Queen's own guard, on golden strings.",reward:{gold:60,army:{q:1}},
+    intro:[['narr',"The Queen's guard stand in two rows in front of her chambers, perfectly still, on strings of real gold."],['vessa',"Every one of them, Majesty. Then the Queen has no one left to move."]],
+    outro:[['narr',"The last golden string snaps. The captain of the guard takes off her painted helmet, and she is Queen Elsabet of the hill country, who came to the Court as an ambassador a thousand years ago."],['narr',"\u201cA thousand years of standing still,\u201d she says. \u201cLet me move.\u201d Queen Elsabet joins your army as a queen, with 60 gold."]]},
+   {id:'crownroom',x:96,y:50,short:'The Crown Room',kind:'shrine',pz:'C55',name:'The Crown Room',links:['throne'],reward:{gold:30},
+    blurb:"A room where a crown floats on golden strings.",
+    intro:[
+     ['narr',"In a small round room, a golden crown floats in the air, held up by a hundred strings that go nowhere."],
+     ['vessa',"Crown of Command. The ancient rune of Dominion. Whoever wears it can tell an enemy standing next to them to kneel, and they kneel. Even one with a sword at your throat."]],
+    outro:[['vessa',"Crown of Command is yours. That's all five. Instead of your move, an enemy piece next to your king joins you. It can even get you out of checkmate."],['narr',"Under the crown's cushion: 30 gold, and a letter in a hand you know very well. It is signed W."]]},
+   {id:'throne',x:74,y:8,short:'The Puppet Throne',kind:'boss',battle:'dm-boss',name:'The Puppet Throne',links:[],needsShrines:true,
+    blurb:"Queen Marisande, on a throne hanging from golden chains.",
+    intro:[
+     ['narr',"The throne room is a stage. On a throne hanging from golden chains sits a woman in a gown of gold thread, every finger of both hands tied to a hundred strings."],
+     ['marisande',"The little king. Your scribe told me all about you. Wren said you were very easy to move."],
+     ['king',"Queen Marisande. Let your people go."],
+     ['marisande',"My people? Majesty, everyone is someone's puppet. I simply admit it. A thousand years ago we were sealed away for wanting to rule. Your scribe broke the seal for us. All we had to do was let the Guardians lose their minds, and you lose your head."],
+     ['pip',"I'm not your puppet any more!"],
+     ['marisande',"...Then dance for me, Majesty, and let's see whose strings are stronger."]],
+    outro:[
+     ['narr',"The golden strings on Marisande's fingers snap, one after another, a hundred tiny notes. Her hands fall into her lap."],
+     ['marisande',"Oh. Oh, it's so quiet. I'd forgotten my hands were mine."],
+     ['narr',"All over the Court of Strings, people stop dancing, and look at their own hands."],
+     ['marisande',"Take the Dominion runes, Majesty. They were never meant for one person. Perhaps a king who doesn't want them will use them well."]]}
+  ]},
+ {id:'nc',title:'The Barrowlands',ready:true,curvy:true,
+  terrain:`<path d="M6 14H94 M22 14V40 M40 14V40 M58 14V66 M76 14V66 M94 28V62 M22 40H76 M34 70H94" stroke="#5fe3b4" stroke-width="5" opacity=".06" stroke-linecap="round"/>
+   <path d="M0 11h12v6h-12z M16 11h12v6h-12z M34 11h12v6h-12z M16 37h12v6h-12z M52 11h12v6h-12z M34 37h12v6h-12z M52 37h12v6h-12z M70 11h12v6h-12z M70 37h12v6h-12z M88 25h12v6h-12z M0 37h12v6h-12z M88 59h12v6h-12z M70 63h12v6h-12z M52 63h12v6h-12z M28 67h12v6h-12z" fill="#5fe3b4" opacity=".04"/>
+   <g stroke="#d8d0b0" stroke-width=".6" opacity=".25" stroke-linecap="round"><path d="M12 84l6 2M14 88l3-5"/><path d="M48 88l6 2M50 92l3-5"/><path d="M86 86l6 2M88 90l3-5"/><path d="M30 26l5 2M32 30l3-5"/><path d="M66 52l5 2M68 56l3-5"/></g>`,
+  teaser:"The Bone Abbot was the other half of the traitor's pact: the lord of Necromancy, who meant to raise every fallen soldier of the war as his own army. In the Barrowlands, under the hills, the dead are already walking. Win the five runes of Necromancy, and finish what the traitor started.",
+  done:[['vessa',"Twelve. Every school there is, even the forbidden ones, and every one of them in your hands."],['abbot',"Twelve schools, and you think you've won. Wren laughed at us, you know, Marisande and me. The scribe never meant to share anything. We were the pieces too. We were always the pieces."],['king',"Where is Wren?"],['abbot',"Where the board ends. On a throne of black glass, waiting for a king good enough to deserve the last game. I hope you are, Majesty. I'd like to see that smile come off."]],
+  nodes:[
+   {id:'entrance',x:6,y:14,short:'The Gate',kind:'story',name:'The Barrow Gate',links:['hut'],
+    blurb:"A gate in a hillside, and a long way down.",
+    intro:[
+     ['narr',"The Barrowlands are low green hills, and every hill is a grave. A stone gate stands open in the biggest of them. From somewhere deep inside comes the sound of a great many feet."],
+     ['vessa',"Necromancy. The school of the dead, sealed away with Dominion a thousand years ago. Its lord is the Bone Abbot. He's raising the fallen of every battle this month, Majesty. Yours too."],
+     ['king',"Then we go down."]]},
+   {id:'hut',x:22,y:14,short:'The Hut',kind:'event',name:"The Gravedigger's Hut",folds:[{to:'market',hidden:'boneroad',kind:'mirror',bend:.25}],links:['graveyard','graves','lantern'],
+    blurb:"A hut at the top of the tunnels, and the last living gravedigger.",reward:{gold:20,army:{p:2}},
+    intro:[
+     ['narr',"Just inside the gate there is a little hut with a lantern in the window. An old woman sits outside it with a spade across her knees."],
+     ['mags',"Mags. Gravedigger. Forty years I put them down, and now they won't stay down. My two grandsons will carry spears for you, Majesty, if you'll let them. And there's twenty in it."],
+     ['mags',"I know two things about these tunnels. I'll tell you one. A gravedigger has to keep some secrets."],
+     {choice:[
+      {t:"Ask about the ghost lantern",reveal:'lantern',say:[['mags',"Widow Ash's lantern. It can light the way out for every lost soul down here, if someone carries it to the top of the old watchtower. It's in a side tunnel, guarded."],['vessa',"I'll mark it, Majesty."]]},
+      {t:"Ask about the bone road",reveal:'boneroad',say:[['mags',"There's a road built of old bones that runs straight under the hills to the Bone Market. The dead don't use it. They don't like walking on each other."],['vessa',"A shortcut past the graveyard. I'll mark it."]]}]},
+     ['narr',"Two young men with spears join your army as pawns, with 20 gold."]]},
+   {id:'lantern',x:6,y:40,short:'Lantern',kind:'battle',battle:'nc-lantern',side:true,hidden:true,name:'The Ghost Lantern',links:[],
+    blurb:"An optional mission: carry the lantern to the watchtower.",reward:{gold:50,army:{p:1,b:1}},
+    intro:[['narr',"In a side tunnel, a lantern burns with a cold green flame. The dead around it shuffle back from the light, but they won't let it leave."],['vessa',"Your bishop carries the lantern, Majesty. Get it to the top of the watchtower."]],
+    outro:[['narr',"The lantern reaches the watchtower and blazes up. All through the tunnels, the walking dead stop, look up at the light, and lie down again, peacefully."],['narr',"A chaplain who had been lost in the tunnels for a week joins your army as a bishop, and a freed miner as a pawn. They found 50 gold in an old offering box on the way."]]},
+   {id:'graveyard',x:40,y:14,short:'Graveyard',kind:'battle',battle:'nc-graveyard',name:'The Restless Graveyard',links:['wall'],
+    blurb:"Two dead knights ride between the graves.",reward:{gold:40,army:{n:1}},
+    intro:[['narr',"In a cavern full of gravestones, two knights in rusted armour ride skeletal horses in slow circles."],['vessa',"Lay them to rest, Majesty."]],
+    outro:[['narr',"The two dead knights lie down in their graves, and Mags fills them in, very carefully. A third horse, alive and terrified, comes out from behind a tomb. It joins your army as a knight, with 40 gold left on the graves as offerings."]]},
+   {id:'graves',x:22,y:40,short:'Open Graves',kind:'shrine',pz:'C56',name:'The Open Graves',links:['ossuary'],
+    blurb:"A row of graves, all of them empty.",
+    intro:[['vessa',"Raise Dead. Every grave in this row has been opened from the inside. The rune brings back one fallen pawn, from either side, as yours."]],
+    outro:[['vessa',"Raise Dead is yours. Instead of your move, a fallen pawn, yours or your opponent's, rises as your pawn on your second rank."]]},
+   {id:'wall',x:58,y:14,short:'Bone Wall',kind:'shrine',pz:'C57',name:'The Wall of Bones',links:['market'],
+    blurb:"A wall built of a thousand years of bones.",
+    intro:[['vessa',"Bone Wall. A wall that rises out of the ground where you need it, and crumbles when you don't."]],
+    outro:[['vessa',"Bone Wall is yours. Before your move, raise a pawn of bone on your half of the board. It can't move, but it blocks, until it crumbles three turns later."]]},
+   {id:'ossuary',x:40,y:40,short:'Ossuary',kind:'battle',battle:'nc-ossuary',name:'The Ossuary',links:['market'],
+    blurb:"A chamber whose walls are made of skulls.",reward:{gold:50,army:{b:1}},
+    intro:[['narr',"The walls of the ossuary are made of skulls, neatly stacked, every one of them watching you. Then the stacks start to move."],['vessa',"Hold on, Majesty, until they settle."]],
+    outro:[['narr',"The skulls settle back into their stacks. Among them you find a living man in a monk's habit, Brother Tobit, who came down to count the bones and was walled in. He joins your army as a bishop, with 50 gold from the ossuary's poor box."]]},
+   {id:'market',x:58,y:40,short:'Bone Market',kind:'market',name:'The Bone Market',links:['harvest','crypt'],
+    blurb:"A market under the hills, where the living trade with the dead.",
+    intro:[['narr',"A market in a huge cavern, lit by green candles. The stalls are kept by the living, and some of the customers are not."],['narr',"A stallholder in a very large hat sells you soldiers who have had enough of tunnels, and patches up your wounded with bandages that smell of mint."]]},
+   {id:'harvest',x:76,y:14,short:'Reaping Field',kind:'shrine',pz:'C58',name:'The Reaping Field',links:['inn'],
+    blurb:"An underground field of pale wheat that grows in the dark.",
+    intro:[['vessa',"Soul Harvest. Wheat that grows where the dead are buried. The rune makes every piece you take rise again on your side."]],
+    outro:[['vessa',"Soul Harvest is yours. This turn, every enemy piece you capture rises again as your pawn on your second rank."]]},
+   {id:'crypt',x:76,y:40,short:'The Crypt',kind:'battle',battle:'nc-crypt',name:'The Crypt of Kings',links:['inn'],
+    blurb:"The old kings of the Barrow Kingdom, and their guards.",reward:{gold:60,army:{r:1}},
+    intro:[['narr',"Stone kings lie on stone tombs, and their guards, a thousand years dead, stand up as you come in."],['vessa',"All of them, Majesty, so the kings can sleep."]],
+    outro:[['narr',"The guards lie down beside their kings. In the crypt's treasury stands an old war chariot, wheels still turning. It joins your army as a rook, with 60 gold."]]},
+   {id:'inn',x:94,y:28,short:'Wake House',kind:'inn',name:'The Wake House',links:['massgrave','procession'],
+    blurb:"Widow Ash's tavern, where the living hold wakes for the dead.",
+    again:"You rest at the Wake House. Everyone who was hurt is rested and ready.",
+    intro:[['ash',"Come in out of the dark. I'm Widow Ash. People come here to remember someone. These days they come to make sure they stay remembered, and not walking."],['ash',"Your hurt can sleep by the fire, free. Nobody pays at a wake."]]},
+   {id:'massgrave',x:94,y:62,short:'Mass Grave',kind:'shrine',pz:'C59',name:'The Mass Grave',links:['tomb'],
+    blurb:"Where the fallen of a hundred battles lie together.",
+    intro:[['vessa',"Army of the Dead. The fallen of every battle in the old wars lie here, red sashes and white, kings' men and rebels, all together. The rune raises three of them at once."]],
+    outro:[['vessa',"Army of the Dead is yours. Instead of your move, up to three fallen pawns, from either side, rise as your pawns on your second rank."]]},
+   {id:'procession',x:76,y:66,short:'Procession',kind:'battle',battle:'nc-procession',name:'The Funeral Procession',links:['tomb'],
+    blurb:"The Sexton of the Dead leads a funeral that never ends.",reward:{gold:60,army:{q:1}},
+    intro:[['narr',"A funeral procession winds through the tunnel, carrying a coffin. At its head walks the Sexton of the Dead, who has buried that coffin every night for a thousand years."],['vessa',"End it, Majesty. Checkmate the Sexton."]],
+    outro:[['narr',"The Sexton lies down beside the coffin and is still. The coffin's lid slides open, and out climbs a woman in a silver breastplate: Lady Corvina, the last queen of the Barrow Kingdom, buried alive by the Abbot a thousand years ago."],['narr',"\u201cHe owes me a crown,\u201d she says. Lady Corvina joins your army as a queen, with 60 gold from the procession's mourning purse."]]},
+   {id:'tomb',x:58,y:66,short:"Robbers' Tomb",kind:'shrine',pz:'C60',name:"The Robbers' Tomb",links:['cathedral'],reward:{gold:30},
+    blurb:"A tomb that has been robbed so many times it's become a shrine to robbing.",
+    intro:[['vessa',"Grave Robber. The ancient rune of Necromancy. It doesn't raise your dead. It raises theirs, on your side. The worst thing you can do to an enemy is to take what they lost."]],
+    outro:[['vessa',"Grave Robber is yours. That's all five. Instead of your move, the last piece your opponent lost rises on your back rank, as yours."],['narr',"In the robbed tomb, the robbers missed one purse: 30 gold, and a scribe's quill, with green ink still on the nib."]]},
+   {id:'cathedral',x:34,y:70,short:'Cathedral',kind:'boss',battle:'nc-boss',name:'The Bone Cathedral',links:[],needsShrines:true,
+    blurb:"The Bone Abbot, in a cathedral made of the dead.",
+    intro:[
+     ['narr',"The cathedral under the hills is built of bones, arch after arch of them. At its altar stands a tall figure in a monk's habit, with a face like old candle wax and very bright eyes."],
+     ['abbot',"The king who cut Marisande's strings. She always did think too much of her hands. I prefer the dead, Majesty. They don't argue."],
+     ['king',"Bone Abbot. Let them rest."],
+     ['abbot',"Rest? The war your scribe started gave me the finest army in the world. Every soldier who fell on the Crimson Fields, every guard on your palace steps. They're mine now. Wren promised me the dead, and Marisande the living, and the crown for Wren. And when you fell, I was going to raise her as my puppet."],
+     ['ash',"You raised my husband, you old ghoul. Give him back."],
+     ['abbot',"...Then come and take them back, Majesty, one by one."]],
+    outro:[
+     ['narr',"The Bone Abbot falls to his knees at his own altar. All over the cathedral, the arches of bone settle, and grow still."],
+     ['abbot',"Quiet. They're all so quiet now. I didn't know the dead could be so quiet."],
+     ['narr',"Far above, in the tunnels and the hills, the walking dead lie down where they stand. Widow Ash closes her eyes."],
+     ['abbot',"The Necromancy runes, Majesty. Take them. And bury me properly, when it's time. I'd like to stay down."]]}
+  ]},
 ];
 
 
@@ -2420,6 +2638,10 @@ const CF={
   nera:{skin:'#e8d8e0',hair:'#0c0a12',longHair:true,robe:'#141018',robeD:'#08060c',trim:'#9a7aff',cape:'#1a1420',head:'crown',gold:'#9a7aff',weapon:'hourglass',long:true,big:1},
   redsash:{skin:'#e8c3a0',hair:'#3b2a22',robe:'#8a2030',robeD:'#5a1420',trim:'#e04858',head:'helm',plate:'#9a8a80',weapon:'spear',metal:'#c9ced8',big:.62},
   whitesash:{skin:'#d9a57e',hair:'#6a4a2a',robe:'#d8d0c8',robeD:'#a8a098',trim:'#f4f0ec',head:'helm',plate:'#9a8a80',weapon:'spear',metal:'#c9ced8',big:.62},
+  marisande:{skin:'#f4dcc8',hair:'#c9962e',longHair:true,robe:'#a07a1a',robeD:'#6a5010',trim:'#ffd23f',cape:'#8a2030',head:'crown',gold:'#ffd23f',weapon:'scepter',long:true,big:1.02},
+  abbot:{skin:'#e8e4d0',hair:'#3a4a44',robe:'#2a3430',robeD:'#1a2220',trim:'#5fe3b4',cape:'#1a2622',head:'hood',weapon:'staff',long:true,big:1.1},
+  puppet:{skin:'#d9a066',hair:'#6a4a2a',robe:'#8a2030',robeD:'#5a1420',trim:'#ffd23f',head:'helm',plate:'#c9a14a',weapon:'spear',metal:'#c9a14a',big:.62},
+  skeleton:{skin:'#e8e4d0',hair:'#e8e4d0',robe:'#3a4a44',robeD:'#2a3430',trim:'#5fe3b4',head:'helm',plate:'#8a9a90',weapon:'spear',metal:'#a8b0a8',big:.62},
   wren:{skin:'#f1d2b6',hair:'#23383d',robe:'#2f5d63',robeD:'#1e4044',trim:'#5fd1c0',head:'hood',weapon:'staff',big:.8},
   vessa:{skin:'#c88a62',hair:'#2a1418',longHair:true,robe:'#1e1620',robeD:'#120c14',trim:'#e8c06a',cape:'#c9962e',head:'crown',gold:'#e8c06a',weapon:'cards',long:true,big:1.02},
   sailor:{skin:'#d9a57e',hair:'#6a4a2a',robe:'#2a3a5a',robeD:'#1a2640',trim:'#eeeae2',head:'hood',weapon:'spear',metal:'#c9ced8',big:.62},
@@ -2645,6 +2867,21 @@ const CBG={
     S.cam1(.85);for(let i=0;i<26;i++){const a=i*2.4,r=40+(i%7)*18,fall=S.road;let x=400+Math.cos(a)*r*1.6,y=170+Math.sin(a)*r*.7;y+=fall*(380-y)*(.6+.4*((i*7)%5)/5);
       c.save();c.translate(x,y);c.rotate(a+T*.05*(1-fall));c.fillStyle=k>.5?c_mix('#9a7aff','#e8c06a',k):'#9a7aff';c.globalAlpha=.85;c.shadowColor='#9a7aff';c.shadowBlur=12*(1-fall);c.beginPath();c.moveTo(0,-9);c.lineTo(6,0);c.lineTo(0,10);c.lineTo(-5,2);c.fill();c.restore()}c.restore();
     S.cam1(1);for(let r=0;r<3;r++)for(let i=-8;i<24;i++){c.fillStyle=(i+r)%2?c_mix('#1a1426','#5a4a48',k):c_mix('#2e2640','#9a8a80',k);c.beginPath();const y0=388+r*26,y1=y0+26,sk=(r*26)*.4;c.moveTo(i*56-sk-40,y0);c.lineTo(i*56+56-sk-40,y0);c.lineTo(i*56+56-sk-50,y1);c.lineTo(i*56-sk-50,y1);c.fill()}c.restore()},
+  stringhall(c,S,T){const k=S.calm;
+    let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,c_mix('#1a0a14','#3a2a20',k));g.addColorStop(.8,c_mix('#4a1424','#a07a50',k));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
+    S.cam1(.5);c.fillStyle=c_mix('#5a0e1e','#8a2030',k);for(const x of[-60,840]){c.beginPath();c.moveTo(x,-20);c.quadraticCurveTo(x+(x<0?140:-140),200,x+(x<0?40:-40),420);c.lineTo(x+(x<0?-60:60),420);c.lineTo(x+(x<0?-60:60),-20);c.fill()}
+    c.strokeStyle='#c9a14a';c.lineWidth=6;c.beginPath();c.moveTo(-100,30);c.lineTo(900,30);c.stroke();
+    for(let i=0;i<18;i++){const x=20+i*45,cut=S.road>((i*7)%10)/10;c.strokeStyle=`rgba(255,210,63,${.55*(1-k)})`;c.lineWidth=1.2;c.beginPath();c.moveTo(x,30);c.lineTo(x+Math.sin(T*1.3+i)*6,cut?120:330);c.stroke()}c.restore();
+    S.cam1(1);g=c.createLinearGradient(0,380,0,460);g.addColorStop(0,c_mix('#3a2410','#7a5a3a',k));g.addColorStop(1,c_mix('#120a06','#2a1a10',k));c.fillStyle=g;c.fillRect(-300,388,1400,200);
+    c.strokeStyle=c_mix('#5a3a1a','#9a7a4a',k);c.lineWidth=2;for(let x=-300;x<1100;x+=60){c.beginPath();c.moveTo(x,388);c.lineTo(x-30,460);c.stroke()}c.restore()},
+  barrow(c,S,T){const k=S.calm;
+    let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,c_mix('#050a08','#2a3a30',k));g.addColorStop(.85,c_mix('#12201a','#7a8a70',k));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
+    S.cam1(.55);for(let i=0;i<6;i++){const x=-20+i*170;c.strokeStyle=c_mix('#3a4a40','#b8b098',k);c.lineWidth=10;c.beginPath();c.moveTo(x,400);c.lineTo(x,150);c.quadraticCurveTo(x+85,40,x+170,150);c.stroke();
+      for(let j=0;j<6;j++){c.fillStyle=c_mix('#d8d0b0','#f4ecd8',k);c.globalAlpha=.6;c.beginPath();c.arc(x,170+j*38,6,0,7);c.fill();c.globalAlpha=1}}c.restore();
+    for(let i=0;i<5;i++){const x=120+i*150,y=90+Math.sin(T*.8+i)*10;const fg=c.createRadialGradient(x,y,0,x,y,26);fg.addColorStop(0,`rgba(95,227,180,${.6*(1-k*.5)})`);fg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=fg;c.beginPath();c.arc(x,y,26,0,7);c.fill()}
+    S.cam1(1);g=c.createLinearGradient(0,380,0,460);g.addColorStop(0,c_mix('#1a2a24','#5a5a48',k));g.addColorStop(1,c_mix('#050a08','#1a1a14',k));c.fillStyle=g;c.fillRect(-300,388,1400,200);
+    for(let i=0;i<30;i++){const x=(i*113)%1100-150,y=398+(i*17)%44;c.strokeStyle=c_mix('#a8a088','#d8d0b8',k);c.lineWidth=3;c.beginPath();c.moveTo(x-6,y);c.lineTo(x+6,y+2);c.stroke()}c.restore();
+    if(k<.5&&Math.random()<.2*S.dt*60)S.spawn({x:Math.random()*800,y:400,vx:0,vy:-25,l:3,r:2,c:'#5fe3b4',k:'spark',drag:1})},
   keep(c,S,T){const k=S.gate;
     let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,'#0b1024');g.addColorStop(.8,c_mix('#22305a','#7a6a8a',S.calm*.7));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
     S.cam1(.05);for(let i=0;i<40;i++){const x=(i*137)%800,y=(i*71)%200;c.fillStyle=`rgba(255,255,255,${.3+.3*Math.sin(T*2+i)})`;c.fillRect(x,y,2,2)}c.fillStyle='#e8eefc';c.beginPath();c.arc(640,80,26,0,7);c.fill();c.fillStyle='#0b1024';c.beginPath();c.arc(652,74,24,0,7);c.fill();c.restore();
@@ -3093,6 +3330,54 @@ const CINE={
     // far away, someone notices
     const sh={a:0,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.fillStyle='#000';c.translate(760,388);c.beginPath();c.ellipse(0,-120,30,120,0,0,7);c.fill();c.beginPath();c.moveTo(-14,-226);c.quadraticCurveTo(-30,-270,-10,-290);c.quadraticCurveTo(-18,-260,-2,-236);c.moveTo(14,-226);c.quadraticCurveTo(30,-270,10,-290);c.quadraticCurveTo(18,-260,2,-236);c.fill();c.strokeStyle='#000';c.lineWidth=5;c.beginPath();c.moveTo(20,-20);c.quadraticCurveTo(70,10,60,-40);c.stroke();c.restore()}};ent(sh);
     await tw(sh,{a:.55},1400);say("Far away, on a throne of black glass, a shadow with horns turns its head.");await wait(2200);await tw(sh,{a:0},1200);await wait(600)}},
+  dm:{bg:'stringhall',title:'The Puppet Throne',boss:'marisande',free:'The strings are cut',run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
+    const put=(a,x)=>{a.x=x;a.px=x};put(B,620);B.armF=40;B.aW=150;
+    const str=ent({a:1,draw(c,T){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.strokeStyle='#ffd23f';c.lineWidth=1;for(const a of[K,...guards]){c.beginPath();c.moveTo(a.x-8,30);c.lineTo(a.x-8+Math.sin(T*2+a.x)*3,300);c.moveTo(a.x+8,30);c.lineTo(a.x+8+Math.sin(T*2.3+a.x)*3,300);c.stroke()}c.restore()}});
+    const guards=[0,1].map(i=>addActor('puppet',520-i*60,-1));str.a=0;
+    say("The Court of Strings. Queen Marisande waits on her hanging throne, a hundred golden strings tied to her fingers.");
+    await tw(K,{x:190},2200,c_EASE.io);await wait(300);
+    say("\u201cYour scribe said you were very easy to move, Majesty.\u201d She lifts a finger, and golden strings drop onto the king.");
+    await tw(str,{a:1},700);tw(K,{lean:-12},300);await wait(500);tw(K,{lean:10},300);await wait(500);tw(K,{lean:0},300);
+    rune('C55');sigil('C55',K,1.2);say("Crown of Command. The king commands his own hands back.");
+    burst(K.x,250,26,'#ffd23f',{shard:1});shake(6);await wait(1300);
+    say("She pulls, and her puppet guards march.");guards.forEach((a,i)=>tw(a,{x:380+i*40},1100,c_EASE.io));await wait(1100);
+    rune('C54');sigil('C54',K);say("Mass Hysteria. The puppets turn on each other, tangled in their own strings.");
+    tw(guards[0],{x:420,lean:-20},400);await tw(guards[1],{x:380,lean:20},400);shake(5);burst(400,300,20,'#ffd23f',{});await wait(1100);
+    rune('C52');sigil('C52',K);say("Turncoat. One of them shrugs off its strings and steps to the king's side.");
+    guards[1].face=1;await tw(guards[1],{x:K.x+60,lean:0},900,c_EASE.io);burst(guards[1].x,300,16,'#ffd23f',{shard:1});await wait(1000);
+    say("The king walks up to the throne.");
+    await tw(K,{x:B.x-120},1500,c_EASE.io);await tw(K,{armF:70,aW:150},500,c_EASE.out);
+    tw(S,{road:1},1800,c_EASE.in);await tw(str,{a:0},1200);
+    say("Every golden string in the Court snaps at once.");shake(8);for(let i=0;i<30;i++)spawn({x:Math.random()*800,y:40+Math.random()*80,vx:0,vy:80+Math.random()*80,g:120,l:1.6,r:2,c:'#ffd23f',k:'spark',drag:1});
+    await tw(B,{crouch:1,lean:8,headDown:12,armF:10,aW:40},1000,c_EASE.io);
+    tw(guards[0],{crouch:1,alpha:.6},800);
+    say("Marisande looks at her empty hands, as if she had never seen them before.");
+    tw(K,{armF:22,aW:165},800);tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1400)}},
+  nc:{bg:'barrow',title:'The Bone Cathedral',boss:'abbot',free:'The dead are at rest',run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
+    const put=(a,x)=>{a.x=x;a.px=x};put(B,620);B.armF=26;B.aW=170;
+    say("The Bone Cathedral. The Bone Abbot raises his staff over a floor of graves.");
+    await tw(K,{x:190},2200,c_EASE.io);await wait(300);
+    say("The graves open, and the dead climb out.");
+    const dead=[0,1,2].map(i=>{const a=addActor('skeleton',470+i*45,-1);a.alpha=0;a.y=430;tw(a,{alpha:1,y:392},900);return a});burst(500,400,26,'#5fe3b4',{up:1});await wait(1200);
+    rune('C57');sigil('C57',K);say("Bone Wall. A wall of bone rises between the king and the dead.");
+    const wall=ent({h:0,draw(c){if(this.h<=0)return;c.save();c.fillStyle='#e8e4d0';for(let r=0;r<6;r++)for(let i=0;i<3;i++){const y=392-r*18;if(392-y>this.h)continue;c.beginPath();c.ellipse(K.x+70+i*14,y-8,8,9,0,0,7);c.fill()}c.restore()}});
+    await tw(wall,{h:110},700,c_EASE.out);shake(5);await wait(1100);
+    say("The dead march against it.");dead.forEach((a,i)=>tw(a,{x:330+i*30},1200,c_EASE.in));await wait(1200);
+    rune('C58');sigil('C58',K);say("Soul Harvest. Every one of them that falls rises again, on the king's side.");
+    dead.forEach((a,i)=>{burst(a.x,320,14,'#5fe3b4',{shard:1});a.face=1});shake(6);await wait(400);dead.forEach((a,i)=>tw(a,{x:K.x-60-i*30},1200,c_EASE.io));await wait(1300);
+    say("The Abbot calls the fallen of a thousand years.");tw(B,{armF:160,aW:175},500,c_EASE.out);await wait(700);
+    rune('C60');sigil('C60',K,1.3);say("Grave Robber. His own fallen champion rises, and stands with the king.");
+    const champ=addActor('skeleton',B.x-40,-1);champ.s=.9;champ.alpha=0;tw(champ,{alpha:1},500);burst(B.x-40,330,24,'#5fe3b4',{});await wait(400);champ.face=1;await tw(champ,{x:K.x+40},1200,c_EASE.io);await wait(800);
+    tw(wall,{h:0},800);
+    say("The king walks up to the altar, and holds out his hand.");
+    await tw(K,{x:B.x-120},1500,c_EASE.io);await tw(K,{armF:70,aW:150},500,c_EASE.out);
+    await tw(B,{crouch:1,lean:8,headDown:12,armF:10,aW:40},1000,c_EASE.io);
+    say("All over the Barrowlands, the dead lie down where they stand.");[...dead,champ].forEach(a=>tw(a,{alpha:0,crouch:1},1600));
+    tw(K,{armF:22,aW:165},800);tw(S,{calm:1},3000);await tw(B,{calm:1},3000);await wait(1000);
+    const sh={a:0,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.fillStyle='#000';c.translate(760,388);c.beginPath();c.ellipse(0,-120,30,120,0,0,7);c.fill();c.beginPath();c.moveTo(-14,-226);c.quadraticCurveTo(-30,-270,-10,-290);c.quadraticCurveTo(-18,-260,-2,-236);c.moveTo(14,-226);c.quadraticCurveTo(30,-270,10,-290);c.quadraticCurveTo(18,-260,2,-236);c.fill();c.restore()}};ent(sh);
+    await tw(sh,{a:.5},1200);say("On a throne of black glass, someone starts, very slowly, to clap.");await wait(2200);await tw(sh,{a:0},1000);await wait(500)}},
   fo:{bg:'casino',title:'The House of Chance',boss:'vessa',free:'Betrayed',run:async(X)=>{
     const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
     const put=(a,x)=>{a.x=x;a.px=x};
@@ -3289,7 +3574,7 @@ const CINE={
 const NM_CH=['pr','bi','si','bl','vo'];
 const NM_TITLE={pr:'Wallbreaker',bi:'Thornwalker',si:'Starblind',bl:'Bloodsworn',vo:'Voidtouched'};
 const NM_WHO={pr:'Dame Ysolde',bi:'Old Thorn',si:'Seer Ilen',bl:'Marshal Vey',vo:'Warden Nera'};
-const ALL_CH=['de','sp','tr','ti','fo','pr','bi','si','bl','vo'];
+const ALL_CH=['de','sp','tr','ti','fo','pr','bi','si','bl','vo','dm','nc'];
 function titlesOf(k){const t=[];if(k.dk)t.push("Kingslayer");for(const c of NM_CH)if(k.nm&&k.nm[c])t.push(NM_TITLE[c]);if(k.nm&&NM_CH.every(c=>k.nm[c]))t.push('Nightwalker');if(k.nmdk)t.push('Dark Radiant');return t}
 function brag(){try{const k=kload(),t=titlesOf(k);return{title:t.includes(k.title)?k.title:'',skin:!!(k.nmdk&&k.skin)}}catch(_){return{}}}
 const SPECIAL_START={
@@ -3313,10 +3598,10 @@ function startSpecial(kind,ch){
 }
 function specialWon(kb){const k=kload();if(kb.special==='dk')k.dk=1;else if(kb.special==='nm'){k.nm=k.nm||{};k.nm[kb.ch]=1}else if(kb.special==='nmdk'){k.nmdk=1;k.skin=true}ksave(k)}
 function epilogueHTML(k){
-  if(!k.won.vo)return '';
+  if(!k.won.nc)return '';
   const hard=ALL_CH.filter(c=>k.won[c]==='hard').length,nm=k.nm||{},nmAll=NM_CH.every(c=>nm[c]),t=titlesOf(k);
   let dk;
-  if(hard<10)dk=`<p class="muted">Somewhere at the edge of the kingdom there is a door of black glass. It opens only for a king who has won every chapter on Hard. (${hard} of 10 won on Hard.)</p>`;
+  if(hard<12)dk=`<p class="muted">Somewhere at the edge of the kingdom there is a door of black glass. It opens only for a king who has won every chapter on Hard. (${hard} of 12 won on Hard.)</p>`;
   else dk=`<p>The traitor waits on a throne of black glass: a full army, every rune but the ancients, every school always empowered. You bring a full army and every rune in the kingdom.</p>${k.dk?'<p class="muted">Defeated. You are the Kingslayer.</p>':''}<div class="acts"><button class="btn pri" data-k="dk">${k.dk?'Face the Dark King again':'Challenge the Dark King'}</button></div>`;
   let nmh='';
   if(k.dk){
@@ -3327,7 +3612,7 @@ function epilogueHTML(k){
       ${k.nmdk?`<div class="acts" style="margin-top:10px"><button class="btn" data-k="skin" aria-pressed="${k.skin?'true':'false'}">Dark Radiance: ${k.skin?'on':'off'}</button><span class="muted">Your runes glow gold and violet, for you and your opponents.</span></div>`:''}</section>`}
   const tsel=t.length?`<section class="chap" style="--c:#e8c06a"><h3>${glyph('fo',34)}<span><small>Bragging rights</small>Your titles</span></h3><p>Opponents in multiplayer games see your title next to your name${k.nmdk?', and your runes glow if Dark Radiance is on':''}.</p>
     <p><select data-k="title" onchange="this.click()"><option value="">No title</option>${t.map(x=>`<option${k.title===x?' selected':''}>${esc(x)}</option>`).join('')}</select></p></section>`:'';
-  return `<div class="epi"><section class="chap${hard<10?' locked':''}" style="--c:#8a2aff"><h3>${glyph('vo',34)}<span><small>Bonus · after Chapter 10</small>The Dark King</span>${k.dk?'<em>✓</em>':''}</h3>${dk}</section>${nmh}${tsel}</div>`;
+  return `<div class="epi"><section class="chap${hard<12?' locked':''}" style="--c:#8a2aff"><h3>${glyph('vo',34)}<span><small>Bonus · after Chapter 12</small>The Dark King</span>${k.dk?'<em>✓</em>':''}</h3>${dk}</section>${nmh}${tsel}</div>`;
 }
 let cineStop=null;
 function playCine(id,done){
@@ -3934,7 +4219,7 @@ function renderDraft(){
   const me=V.hotseat?(D.steps[D.i]||{}).who:V.you,cur=D.steps[D.i],myTurn=cur&&(V.hotseat||cur.who===V.you)&&!V.waiting;
   const who=x=>esc(V.names[x]||CN[x]);
   const owner=sc=>D.w.includes(sc)?'w':D.b.includes(sc)?'b':null;
-  const n=D.war?5:Math.max(D.steps.filter(x=>x.who==='w'&&x.act==='pick').length,1);
+  const n=D.war?6:Math.max(D.steps.filter(x=>x.who==='w'&&x.act==='pick').length,1);
   box.innerHTML=`<h2 class="lh">${D.war?'War':'Alliance '+n+'v'+n}: the draft</h2>
     <p class="muted" style="margin:0">Each school you pick brings its five runes to your deck.${D.war?' Every school you pick hands its opposite school to your opponent.':' Banned schools are out of the game, and a team cannot hold two opposite schools.'}</p>
     <div class="dsteps">${D.steps.map((x,j)=>`<span class="${j<D.i?'done':j===D.i?'now':''}">${who(x.who)} ${x.act}s</span>`).join('')}</div>

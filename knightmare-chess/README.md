@@ -115,7 +115,7 @@ A pawn that reaches the far side is promoted: a small window lets you choose a q
 When your move is made and you hold no rune you could still cast, your turn ends by itself. Untick *End my turn by itself* under the board to end it yourself instead.
 ### The runes
 
-Every card is a rune from one of ten schools. The school sets the card's colour and glyph, and a piece under a rune's effect glows in that colour.
+Every card is a rune from one of twelve schools. The school sets the card's colour and glyph, and a piece under a rune's effect glows in that colour.
 
 | School | What it does | Runes |
 |---|---|---|
@@ -126,9 +126,16 @@ Every card is a rune from one of ten schools. The school sets the card's colour 
 | Protection | makes pieces hard to capture | Armor of Fate, Sacrificial Shield, Sanctuary, Guardian, Ward |
 | Binding | freezes and forbids moves | Frozen Tide, Void Field, Root, Snare, Silence |
 | Sight | reveals and copies | Mirror Move, Oracle, Unveil, Revelation, Pierce the Veil |
-| Fortune | cards and draws | Knight's Debt, Windfall, Gamble, Tithe, Scavenge |
+| Fortune | cards and draws | Knight's Debt, Windfall, Gamble, Tithe, Overflow |
 | Void | cancels runes and effects | Blitz Counter, Dispel Mist, Null Field, Unravel, Absorb |
 | Blood | pay with your own pieces | Sacrifice, Blood Pact, Martyr, Blood Price, Frenzy |
+| Dominion | moves and steals enemy pieces | Charm, Turncoat, Puppet, Mass Hysteria, Crown of Command |
+| Necromancy | raises the fallen of both sides | Raise Dead, Bone Wall, Soul Harvest, Army of the Dead, Grave Robber |
+
+Dominion and Necromancy are the two forbidden schools, and each other's opposite. **Overflow** (Fortune) lets you cast two runes on your next turn; empowered, you cast two more runes this very turn. A few notes on the new runes:
+- *Crown of Command* (ancient) turns an enemy piece next to your king to your side, and can save you from checkmate. Empowered, it can take the piece giving check from anywhere.
+- *Bone Wall* raises a pawn of bone that can't move or capture but blocks, and can be captured. It crumbles after three turns.
+- *Grave Robber* (ancient) raises your opponent's last fallen piece on your side; *Army of the Dead* raises up to three fallen pawns of either side.
 
 **Resonance.** Every rune has a regular effect and a stronger *empowered* effect. A rune is empowered when the last rune you cast, on your previous turn or as a reaction since then, was of the same school. The game shows your current resonance above your hand, and empowered runes glow with an *Empowered* badge.
 
@@ -138,7 +145,7 @@ Every card is a rune from one of ten schools. The school sets the card's colour 
 
 Whoever opens a table picks its rules in the *Table rules* box:
 
-- **Common deck:** both players draw from one shared deck holding one copy of each of the 50 runes. When it runs out, the discard pile is shuffled to make a new deck.
+- **Common deck:** both players draw from one shared deck holding one copy of each of the 60 runes. When it runs out, the discard pile is shuffled to make a new deck.
 - **Personal decks:** each player brings their own 20-rune deck and has their own draw and discard piles. A personal deck is never reshuffled: once yours runs out, you stop drawing and the rest of the game is plain chess (you can still cast the runes left in your hand).
 - **Attunement** (can be added to either): each player picks a school before the game. Runes of that school are always empowered; runes of its opposite school never are. The opposite pairs are Destruction–Protection, Space–Binding, Time–Void, Transformation–Sight and Fortune–Blood.
 
@@ -152,7 +159,7 @@ Two more table rules, for a bot or a human opponent (on two devices or pass-and-
 - **Alliance 2v2** (two schools each, 10 runes): White bans; Black bans and picks; White picks; Black bans; White picks and bans; Black picks.
 - **Alliance 3v3** (three schools each, 15 runes): the 2v2 order, then White picks, then Black picks.
 - **Alliance 4v4** (four schools each, 20 runes): White bans; Black bans and picks; White picks two; Black picks two; White picks two; Black picks.
-- **War** (all ten schools, five each, 25 runes): every pick sends its opposite school to the other player, so there are five choices: White picks one, Black picks two, White picks one, Black picks the last pair.
+- **War** (all twelve schools, six each, 30 runes): every pick sends its opposite school to the other player, so there are six choices: White picks one, Black picks two, White picks two, Black picks the last pair.
 
 The draft screen shows every step, whose choice it is, and which schools are banned or taken. The bot drafts too: the Hard bot prefers the strongest schools, the others choose more loosely.
 
@@ -180,7 +187,13 @@ Open the Kingdom from the first page. In the kingdom of Elderhaven, Chancellor V
   - **Beating the Nightmare Dark King** gives the title *Dark Radiant* and the rune skin *Dark Radiance*: your rune cards glow gold and violet with a slow shimmer. It can be switched on and off below the chapter list.
   - **Bragging rights in multiplayer:** pick one of your titles below the chapter list. It follows you into every multiplayer game: the opponent sees it next to your name, and if *Dark Radiance* is on, your runes glow on their screen too (your hand's card backs and the effects you cast). Each player's device sends its title and skin when it sits down, and the server passes them to everyone at the table. Progress is saved on each device, so this is a matter of honour rather than proof.
 
-  All ten chapters are playable. The chapter screen shows which school a second-half chapter fights against, and each ending's animation uses the runes that were really fought with. Chapter 10 ends with the curse breaking: every rune in the kingdom is gathered again, and your old runes wake up.
+  **Chapters 11 and 12, the forbidden schools:** when the Great Rune is gathered again, Archmage Pellam finds two runes among its shards that were never part of it: Dominion and Necromancy, sealed away a thousand years ago for trying to rule the world. Their lords were the traitor's partners. Each meant to eliminate everyone else and then betray the other and rule alone.
+  - **11, *The Court of Strings* (Dominion):** Queen Marisande rules the living like puppets. The map hangs from a great beam like a mobile, and a freed puppet boy, Pip, offers either a hidden hall of strings or the catwalks over the Court.
+  - **12, *The Barrowlands* (Necromancy):** the Bone Abbot raises the dead under the hills. The map is a maze of catacomb tunnels, and the gravedigger Mags offers either the ghost lantern or the bone road. When he falls, the Abbot admits that Wren never meant to share anything with either of them.
+
+  Both are mirror matches: you win the school's runes at its shrines and fight its own soldiers with them. The Dark King now needs all twelve chapters won on Hard.
+
+  All twelve chapters are playable. The chapter screen shows which school a second-half chapter fights against, and each ending's animation uses the runes that were really fought with. Chapter 10 ends with the curse breaking: every rune in the kingdom is gathered again, and your old runes wake up.
 
   **Chapter 5, Port Gilt (Fortune):** every game in the harbour is rigged so the House always wins. Fortune runes only draw and recycle runes, so the Dice Queen and her croupiers also hold runes they won at their tables (a Meteor, a Warp Step, Phase Shift, Echo Strike); Fortune is how they find them. Its 15 practice puzzles are all about getting the right rune into your hand in time: draw it, gamble for it, earn it with a capture, get it back from your discard pile, or be paid it when you lose a knight.
 
@@ -213,7 +226,7 @@ Open the Kingdom from the first page. In the kingdom of Elderhaven, Chancellor V
 
 ### Rune Trials
 
-Open the Rune Trials from the first page to play the 50 rune puzzles on their own and discover the runes one at a time. Each rune has a puzzle that can only be solved with it: checkmate, win a piece, or survive your opponent's turn. The bot defends as well as it can.
+Open the Rune Trials from the first page to play the 60 rune puzzles on their own and discover the runes one at a time. Each rune has a puzzle that can only be solved with it: checkmate, win a piece, or survive your opponent's turn. The bot defends as well as it can.
 
 - The schools open in a fixed order, from simple to tricky: Destruction, Protection, Space, Transformation, Binding, Time, Blood, Fortune, Sight, Void. Inside a school, the five puzzles open one after another.
 - Solving a puzzle discovers its rune. You earn 3 stars for solving it first try with no hint, 2 after a retry, and 1 if you used the hint. You can replay any puzzle to improve your stars.
@@ -222,7 +235,7 @@ Open the Rune Trials from the first page to play the 50 rune puzzles on their ow
 
 **Practice:** once you win a rune, three practice puzzles open for it: easy, medium and hard. They are optional and earn stars. They appear under the rune in the Rune Trials, at its shrine in the Kingdom, and as a button right after you win the rune; your practice stars are shared between the two. Practice is ready for the Destruction, Protection, Space, Transformation, Binding and Time runes so far; the other schools follow.
 
-Personal decks can only use runes you have discovered, so you need 20 before you can build one. Common-deck tables, bots and pass-and-play always use all 50 runes.
+Personal decks can only use runes you have discovered, so you need 20 before you can build one. Common-deck tables, bots and pass-and-play always use all 60 runes.
 
 Every puzzle has been checked by a solver: it can be won against any defence, and it cannot be won without its rune.
 
@@ -287,7 +300,7 @@ The bot plays Black, draws, plays cards and reacts on your turn like a human wou
 
 - **Easy** looks one move ahead, often plays a random move, and plays cards at random.
 - **Medium** plays around its own hand. Every card has a "keep it for later" value, so it only spends a card when this turn gains more than saving it would. It plans whole turns (which card, when, and with which move), looks at your best reply, and counts on its own reaction cards as a safety net: a bot holding Rewind or Vengeance will accept risks a bot without them would not. With a full hand it uses cards more freely and discards its least useful ones.
-- **Hard** does all of that, then thinks about your cards too. It knows all 50 runes, remembers which have been played, and works out how likely you are to hold each unseen one. Before committing to a plan it asks what each of those cards would do to it: a Rewind on its big capture, Vengeance after a trade, a Warp Step fork on your next turn. It then weighs those risks by their odds. It looks three moves ahead rather than two and knows when an active Sacrificial Shield makes a capture a bad trade.
+- **Hard** does all of that, then thinks about your cards too. It knows all 60 runes, remembers which have been played, and works out how likely you are to hold each unseen one. Before committing to a plan it asks what each of those cards would do to it: a Rewind on its big capture, Vengeance after a trade, a Warp Step fork on your next turn. It then weighs those risks by their odds. It looks three moves ahead rather than two and knows when an active Sacrificial Shield makes a capture a bad trade.
 
 Both strategic bots see only what a human would: their own hand, the board, the effects in play and the discard pile. They never peek at your hand or at the order of the deck.
 
@@ -297,7 +310,7 @@ With the 50 runes, in bot-versus-bot test matches of six games each, Medium beat
 
 ## Files
 
-- `Engine.java` — the game itself, shared by the computer and the phone: chess rules, all 50 runes, the bots, the Rune Trials puzzles and their solver, the Kingdom's battles, tables and seats, and a small built-in web server. It is the referee: browsers only send requests, and every move and card is checked here.
+- `Engine.java` — the game itself, shared by the computer and the phone: chess rules, all 60 runes, the bots, the Rune Trials puzzles and their solver, the Kingdom's battles, tables and seats, and a small built-in web server. It is the referee: browsers only send requests, and every move and card is checked here.
 - `KnightmareServer.java` — starts the engine (the file keeps its old name so your GitHub setup still works) on your computer and runs the bot self-test.
 - `index.html` — the game page every player sees, in a browser or inside the app.
 - `android/` — the Android Studio project. Its own code is just `MainActivity.java`, which starts the engine, shows the page, and stores your progress and decks in the app.
@@ -345,7 +358,7 @@ This edition is built for one home network. To play with someone elsewhere, the 
 ## Roadmap
 
 - **Phase 3 — Rune Trials (done):** 50 puzzles, 10 guardians, progress and deck codes, decks limited to discovered runes.
-- **Kingdom (done):** all ten chapters, the Dark King and Nightmare.
+- **Kingdom (done):** all twelve chapters, the Dark King and Nightmare.
 - **Alliance and War (done):** school drafts for 2v2, 3v3, 4v4 and War.
 - **Later:** a game server on the internet. Its address goes in `HOME_SERVER` near the top of the lobby code in `index.html`; the first page then offers it with one tap.
 - **Phase 4 — Online play:** host the server on the internet, with real accounts and sign-in. Progress and decks then live on the server, so they follow you anywhere and can't be edited by hand. Today they are kept on each device, and the progress code is the way to move them.
