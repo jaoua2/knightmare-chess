@@ -976,10 +976,10 @@ public class Engine {
                 .say("The Guardian of Protection faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Destruction runes the traitor gave her: your runes. She is still bound to Protection at heart, so they are never empowered for her.", "Vengeance answers every loss. Make sure each capture you make is worth what it might cost you.");
 
             // ===== Chapter 3: The Folding Wastes (Space) =====
-            B("sp-raiders", "sp", "easy").t("The Sand-Raiders").goal("rout", 30)
-                .board("kh8 nc6 ne5 nf6").opp("C23").deck("C01")
-                .text("Unhorse the Sand-Raiders: capture all three riders within 30 turns.")
-                .say("Three Sand-Raiders ride out of the folds, on horses that can step through space itself. Unhorse every one of them.", "Knights hate being chased by pawns, and two knights guarding each other are hard to catch. Split them up.");
+            B("sp-raiders", "sp", "easy").t("The Sand-Raiders").goal("rout", 24)
+                .board("kh8 nc6 nd5 ne5 nf6").opp("C23").deck("C01")
+                .text("Unhorse the Sand-Raiders: capture all four riders within 24 turns.")
+                .say("Four Sand-Raiders ride out of the folds, on horses that can step through space itself. Unhorse every one of them.", "Knights hate being chased by pawns, and two knights guarding each other are hard to catch. Split them up.");
             B("sp-loop", "sp", "easy").t("The Looping Road").goal("reach:a3>h8", 12)
                 .board("Na3 kd8 bd6 pe6 pg6").opp("C23").deck("C23", "C23")
                 .text("Lead the scout on her camel (the knight on a3) to the end of the road on h8 within 12 turns, without losing her.")
