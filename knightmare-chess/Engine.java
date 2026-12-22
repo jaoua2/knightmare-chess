@@ -551,7 +551,11 @@ public class Engine {
             if (g.over != null) return g.over.contains("White wins") ? "won" : "lost";
             if (p.goal.startsWith("take:")) {
                 boolean all = true;
-                for (String q : p.goal.substring(5).split(",")) if (g.sqOf(pid('b', p.pieceAt(q).charAt(0), sq(q))) >= 0) all = false;
+                // a target is gone once it is captured, or no longer the piece it was (petrified, charmed, ...)
+                for (String q : p.goal.substring(5).split(",")) {
+                    char t = p.pieceAt(q).charAt(0); int at = g.sqOf(pid('b', t, sq(q)));
+                    if (at >= 0 && g.B[at].t == t && g.B[at].c == 'b') all = false;
+                }
                 if (all) return "won";
             }
             if (p.goal.equals("castle")) {
@@ -1028,7 +1032,7 @@ public class Engine {
 
             // ===== Chapter 5: Port Gilt (Fortune), a mirror match. The Dice Queen's side also holds runes she won at the tables =====
             B("fo-tables", "fo", "easy").t("The Card Tables").goal("take:c5,e5", 22)
-                .board("kg8 bc5 ne5 pf7 pg7 ph7").opp("C39").deck("C25")
+                .board("kg8 bc5 ne5 pf7 pg7 ph7").opp("C39").deck("C25", "C26")
                 .text("Drive off the two card sharps (the bishop on c5 and the knight on e5) within 22 turns.")
                 .say("Two card sharps run the tables on the quay, and they cheat with Fortune runes. Windfall fills their hands, and one of them holds a Meteor he won off a sailor.", "A sharp who draws two runes may suddenly have an answer. Attack with pawns, which cost you little to lose.");
             B("fo-galley", "fo", "easy").t("The Debtors' Galley").goal("queen", 20)
@@ -2871,9 +2875,13 @@ public class Engine {
             return out;
         }
 
+        // can c still draw a rune? (only the shared common deck is reshuffled)
+        boolean canDraw(char c) { return !deckOf(c).isEmpty() || (!discOf(c).isEmpty() && !puzzle && shared()); }
+
         String cond(String id, char me) {
             boolean e = resonant(me, id);
             switch (id) {
+                case "C39": case "C40": return canDraw(me) ? "" : "Your deck is empty: there is nothing to draw";
                 case "C02":
                     if (!moved || undo == null) return "Your opponent has not moved yet";
                     return checkOn(undo.board, turn) ? "That move got out of check, so it can't be rewound" : "";
