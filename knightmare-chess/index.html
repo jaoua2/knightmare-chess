@@ -1223,7 +1223,7 @@ const KD=[
   ]},
  {id:'de',title:'The Ashen Marches',ready:true,
   teaser:"Kaelor the Ember-Warden burns the eastern Marches. Win back the five runes of Destruction and face him in his forge.",
-  done:[['wren',"One Guardian freed. Nine to go."],['wren',"And Majesty? The Space runes have gone strange in the south. The roads there fold back on themselves. Oru the Wayfarer is lost in them, and so is anyone who follows him."]],
+  done:[['wren',"One Guardian freed. Nine to go. And five runes in your purse. Keep it close, Majesty. Very close."],['wren',"And Majesty? The Space runes have gone strange in the south. The roads there fold back on themselves. Oru the Wayfarer is lost in them, and so is anyone who follows him."]],
   nodes:[
    {id:'watch',x:4,y:60,short:"Ember Watch",kind:'story',name:'Ruins of Ember Watch',links:['emberfall'],
     blurb:"Where you woke, among the ashes of the old border tower.",
@@ -1312,6 +1312,7 @@ const KD=[
      ['narr',"The forge goes quiet. For the first time in weeks, the smoke over the Marches thins, and the stars come out."],
      ['kaelor',"The fire... it's quiet. Majesty, I don't know what I've done. I don't know if I can be forgiven."],
      ['king',"Help me find Varrick Morne. Start there."],
+     ['wren',"Morne? A little man with a big hammer, Majesty. Someone else must have handed it to him. I wouldn't waste the time chasing him. The runes matter more."],
      ['kaelor',"Then take this. My sigil. As long as you carry it, the runes of Destruction will answer to you, wherever you go."],
      ['narr',"Kaelor the Ember-Warden is free. The Ashen Marches are yours."]]}
   ]},
@@ -1552,7 +1553,7 @@ const KD=[
   ]},
  {id:'ti',title:'The Clockwork Abbey',ready:true,
   teaser:"At the Clockwork Abbey the same day happens again and again, under the eye of Brother Hours, Guardian of Time. Win back the five runes of Time and set the great clock moving again.",
-  done:[['wren',"Four Guardians. And tomorrow is going to be tomorrow. I'd almost forgotten that was a gift."],['hours',"Majesty. Down on the coast, in Port Gilt, the Dice Queen has wagered the whole harbour, and she never loses. The Fortune runes answer to her now."],['king',"Then we go to Port Gilt."],['hours',"Take your time on the climb. I mean that kindly. There's plenty of it again."]],
+  done:[['wren',"Four Guardians. And tomorrow is going to be tomorrow. I'd almost forgotten that was a gift."],['hours',"Majesty. Down on the coast, in Port Gilt, the Dice Queen has wagered the whole harbour, and she never loses. The Fortune runes answer to her now."],['king',"Then we go to Port Gilt."],['hours',"Take your time on the climb. I mean that kindly. There's plenty of it again."],['hours',"One more thing. In every tomorrow my clocks have shown me, your scribe stands just behind you, where you can't see. I'm sure it means nothing."],['wren',"Old clocks, Majesty. They run a little strange after a month stuck at midnight."]],
   nodes:[
    {id:'gate',x:4,y:58,short:'The Abbey Gate',kind:'story',name:'The Abbey Gate',links:['bakehouse'],
     blurb:"An abbey where the bells ring the same hour forever.",
@@ -1641,7 +1642,7 @@ const KD=[
   ]},
  {id:'fo',title:'Port Gilt',ready:true,
   teaser:"In Port Gilt every game is rigged so that the House always wins, and the House is the Dice Queen, Guardian of Fortune. Win back the five runes of Fortune and break her winning streak.",
-  done:[['wren',"Majesty! Can you hear me? She's gone. And your rune purse with her: every rune you've won since the Marches."],['pell',"A black carriage left by the inland road an hour ago, Majesty, driving hard."],['king',"Inland. Toward Brannoch."],['wren',"A Guardian, a traitor. Whatever she wants with your runes, it won't be anything good. We start again, Majesty. No runes, no army. Just like the first day."]],
+  done:[['vessa',"Majesty! Wake up. Wren is gone. Your rune purse too, and my Fortune runes with it."],['pell',"A black carriage left by the inland road an hour ago, Majesty, driving hard."],['king',"Wren. Wren was with me from the very first day, in the ashes of Ember Watch."],['vessa',"Then Wren was playing a long game, and you were the pieces. Every Guardian you freed was another purse of runes, carried right into the traitor's hands."],['king',"But Varrick Morne broke the Great Rune."],['vessa',"And who put that hammer of black glass in his hand, do you suppose? Morne was a pawn, Majesty. Just like you were, from the Marches all the way to my table."],['king',"Inland. The carriage went toward Brannoch."],['vessa',"Then so do we. I owe you a debt, and the House always pays its debts. We start again: no runes, no army. Just like the first day. But this time you have someone at your back who knows how a cheat thinks."]],
   nodes:[
    {id:'gate',x:4,y:58,short:'The Gilded Gate',kind:'story',name:'The Gilded Gate',links:['quay'],
     blurb:"A harbour town where the cobbles are paved with lost bets.",
@@ -1650,7 +1651,8 @@ const KD=[
      ['narr',"Coins lie in the gutters, and nobody stoops to pick them up. A fisherman sitting on a bollard tells you why: 'They belong to the House. Everything does.'"],
      ['wren',"The Dice Queen. Guardian of Fortune. She used to bless the fleet every spring, and the sailors swore she was the luckiest woman alive."],
      ['king',"And now?"],
-     ['wren',"Now every game in Port Gilt is rigged, Majesty, and the House always wins. Her people carry Fortune runes. Expect them never to run out of tricks."]]},
+     ['wren',"Now every game in Port Gilt is rigged, Majesty, and the House always wins. Her people carry Fortune runes. Expect them never to run out of tricks."],
+     ['wren',"Five more, and your purse will hold every school from the Marches to the sea. Twenty-five runes in one little bag. Imagine what someone could do with all that."]]},
    {id:'quay',x:16,y:40,short:'The Quay',kind:'story',name:'The Quay',links:['fountain','tables','galley'],
     blurb:"A quay full of ships that may not sail.",reward:{gold:20,army:{p:3}},
     intro:[
@@ -1726,21 +1728,21 @@ const KD=[
      ['narr',"The Dice Queen's dice slip from her fingers and roll across the table. For the first time in a month, they don't come up six."],
      ['narr',"All over the House, cards come up wrong and dice come up ones. Somebody wins a hand. Somebody shouts. Out in the harbour, a ship raises its sail."],
      ['vessa',"I lost. I'd forgotten what that feels like. It's terrible. It's wonderful."],
-     ['vessa',"Take my sigil, Majesty. Come closer. I won't bite."]]}
+     ['vessa',"Take my sigil, Majesty. You won it fairly, and in this town that's rarer than a ship of gold."]]}
   ]},
  {id:'pr',title:'The Shield City',against:'de',ready:true,
   teaser:"Dame Ysolde, Guardian of Protection, has sealed Brannoch so tightly that no one may leave. And the traitor has given her your stolen Destruction runes, twisted to bend her mind. Win back the five runes of Protection: only her own runes can bring her back.",
-  done:[['wren',"Five Guardians freed, and one traitor loose. And now a city full of people who remember what it's like to walk out of a gate."],['ysolde',"Majesty. North of here, in Rootdeep Forest, Old Thorn has bound everything so tightly that nothing grows and nothing leaves. The Binding runes are his."],['king',"Then we go to the forest. Will you come?"],['ysolde',"Brannoch needs its Guardian. But my shield goes with you."]],
+  done:[['vessa',"Five Guardians freed, and one traitor loose. And now a city full of people who remember what it's like to walk out of a gate."],['ysolde',"Majesty. North of here, in Rootdeep Forest, Old Thorn has bound everything so tightly that nothing grows and nothing leaves. The Binding runes are his."],['king',"Then we go to the forest. Will you come?"],['ysolde',"Brannoch needs its Guardian. But my shield goes with you."]],
   nodes:[
    {id:'road',x:4,y:58,short:'The Wall Road',kind:'story',name:'The Wall Road',links:['camp'],
     blurb:"The road west, ending at a wall with no door.",
     intro:[
      ['narr',"Three days inland from Port Gilt, the road ends at a wall. Not a gate that is shut: a wall, smooth and white, where the gate of Brannoch used to be."],
-     ['wren',"Ysolde did this. The Shield-Mother. When the Great Rune broke, she must have felt every person in her city at once, and every way they could be hurt."],
+     ['vessa',"Ysolde did this. The Shield-Mother. When the Great Rune broke, she must have felt every person in her city at once, and every way they could be hurt."],
      ['king',"So she shut them in."],
-     ['wren',"And everyone else out. Look at the tents along the wall, Majesty. Families who were out at market that night. They've been waiting outside their own city for a month."],
-     ['wren',"There's something else. Kaelor's sigil is burning hot. The families say a black carriage came up the coast road two days ago, and its rider handed a purse through Ysolde's wall."],
-     ['wren',"Destruction runes, Majesty. Yours. The traitor twisted them before giving them away: they bend the mind of whoever holds them. Ysolde's own shield-runes couldn't bear it. They fled her, and came to rest in the shrines. Only her own runes can call her back."]]},
+     ['vessa',"And everyone else out. Look at the tents along the wall, Majesty. Families who were out at market that night. They've been waiting outside their own city for a month."],
+     ['vessa',"There's something else. Kaelor's sigil is burning hot. The families say a black carriage came up the coast road two days ago, and its rider handed a purse through Ysolde's wall."],
+     ['vessa',"Destruction runes, Majesty. Yours. The traitor twisted them before giving them away: they bend the mind of whoever holds them. Ysolde's own shield-runes couldn't bear it. They fled her, and came to rest in the shrines. Only her own runes can call her back."]]},
    {id:'camp',x:16,y:40,short:'The Tent Camp',kind:'story',name:'The Tent Camp',links:['watchful','gate','walls'],
     blurb:"Hundreds of families, camped outside their own city.",reward:{gold:20,army:{p:3}},
     intro:[
@@ -1750,11 +1752,11 @@ const KD=[
      ['king',"You've been inside?"],
      ['tolliver',"Under, mostly. The old sewers still run beneath the wall. I take bread in and letters out. But the Warden's men have started guarding the tunnels too."],
      ['narr',"Three young dock-workers, tired of waiting, ask to join you. One of them hands you a purse of 20 gold, collected from the whole camp."],
-     ['wren',"There's a Protection shrine on the hill. And the outer gate is still guarded, even if it doesn't open. Or we could help with the prisoners on the walls first."]]},
+     ['vessa',"There's a Protection shrine on the hill. And the outer gate is still guarded, even if it doesn't open. Or we could help with the prisoners on the walls first."]]},
    {id:'watchful',x:28,y:16,short:'The Watchful King',kind:'shrine',pz:'C30',name:'Shrine of the Watchful King',links:['hospice'],
     blurb:"A statue of a king with his soldiers pressed close around him.",
-    intro:[['wren',"Guardian sleeps here. It keeps your pieces safe, so long as they stand by your side. It was Ysolde's favourite. It left her first, Tolliver says, and came to rest here with the statue."]],
-    outro:[['wren',"Guardian is yours. Your pieces next to your king can't be captured until your next turn. Keep your friends close, Majesty."]]},
+    intro:[['vessa',"Guardian sleeps here. It keeps your pieces safe, so long as they stand by your side. It was Ysolde's favourite. It left her first, Tolliver says, and came to rest here with the statue."]],
+    outro:[['vessa',"Guardian is yours. Your pieces next to your king can't be captured until your next turn. Keep your friends close, Majesty."]]},
    {id:'walls',x:8,y:82,short:'The Walls',kind:'battle',battle:'pr-walls',side:true,name:'The Walls',links:[],
     blurb:"An optional mission: prisoners held on the wall-walk.",reward:{gold:30,army:{p:2}},
     intro:[['tolliver',"The Warden's men caught two of my runners trying to climb the wall. They're held up on the wall-walk. If one of yours can get across the yard, we can cut them free."]],
@@ -1765,11 +1767,11 @@ const KD=[
     outro:[['narr',"The gate guard breaks. Their captain, a young knight named Ser Aldo, kneels before you."],['narr',"He was a messenger rider before the eclipse, and he'd rather ride for a king than stand in front of a wall. He joins your army as a knight, with the guard post's 40 gold."]]},
    {id:'hospice',x:40,y:42,short:'The Hospice',kind:'market',name:'Hospice of the Open Hand',links:['bell','under'],
     blurb:"A hospice built into the wall itself, half inside, half out.",
-    intro:[['maelis',"Come in, come in, mind the bandages. I'm Sister Maelis. This hospice was built into the wall, so when Ysolde sealed the city, half of it ended up outside."],['maelis',"I patch up the wounded on both sides, and I sell what the smugglers bring me. A hospice doesn't run on prayers alone, Majesty."],['wren',"Soldiers to hire and beds for the injured. Again. Every chapter of this story seems to have a shop."]]},
+    intro:[['maelis',"Come in, come in, mind the bandages. I'm Sister Maelis. This hospice was built into the wall, so when Ysolde sealed the city, half of it ended up outside."],['maelis',"I patch up the wounded on both sides, and I sell what the smugglers bring me. A hospice doesn't run on prayers alone, Majesty."],['vessa',"Soldiers to hire and beds for the injured. Everything has a price, Majesty. I'd know."]]},
    {id:'bell',x:52,y:16,short:'The Quiet Bell',kind:'shrine',pz:'C31',name:'Shrine of the Quiet Bell',links:['square'],
     blurb:"A bell that has never been rung.",
-    intro:[['wren',"Ward lives here. The bell is said to silence any fire, any blast, any ruin. It answers Destruction with nothing at all."]],
-    outro:[['wren',"Ward is yours. The next Destruction rune your opponent casts simply fails. In this city, that's worth a great deal."]]},
+    intro:[['vessa',"Ward lives here. The bell is said to silence any fire, any blast, any ruin. It answers Destruction with nothing at all."]],
+    outro:[['vessa',"Ward is yours. The next Destruction rune your opponent casts simply fails. In this city, that's worth a great deal."]]},
    {id:'under',x:52,y:68,short:'The Undercroft',kind:'battle',battle:'pr-under',name:'The Undercroft',links:['square'],
     blurb:"The old sewers beneath the wall.",reward:{gold:60,army:{b:1}},
     intro:[['tolliver',"The tunnels are our way in. The bad news: the Warden's patrol found them an hour ago. Hold the gate down there long enough, and the camp's families can get through."]],
@@ -1778,33 +1780,33 @@ const KD=[
     blurb:"The heart of Brannoch. Too quiet.",
     intro:[
      ['narr',"Inside, Brannoch is spotless. Every street is swept, every door is barred, and every window is shuttered. No one is outside."],
-     ['wren',"They're safe. Completely, perfectly safe. And completely miserable."],
+     ['vessa',"They're safe. Completely, perfectly safe. And completely miserable."],
      ['narr',"A baker's boy is standing in a doorway with a basket of bread, staring at you."],
      ['king',"Shouldn't you be inside?"],
      ['narr',"The boy says nothing. Then he holds up a loaf, and a slate with chalk letters: The Shield-Mother says talking lets in danger."],
      {choice:[
       {t:"Let him march with you, as a page",army:{p:1},say:[['narr',"The boy writes on his slate: My name is Pim. Then, after a moment: Is it allowed to talk in your army? You tell him it's compulsory."],['narr',"Pim joins your army as a pawn."]]},
       {t:"Send him to Sister Maelis, with a message for the families",gold:25,say:[['narr',"Pim runs off with your message. An hour later, he's back with a purse from the families who got home through the sewers: 25 gold, and a slate that says THANK YOU in very large letters."]]}]},
-     ['wren',"Three roads from here: the old armory, Corvin's barracks, and the cathedral. Ysolde's keep is at the top of the hill."]]},
+     ['vessa',"Three roads from here: the old armory, Corvin's barracks, and the cathedral. Ysolde's keep is at the top of the hill."]]},
    {id:'armory',x:74,y:16,short:'The Armory',kind:'shrine',pz:'C11',name:'The Armory',links:['tomb'],
     blurb:"Racks of armour that no one has worn in a hundred years.",
-    intro:[['wren',"Armor of Fate. It chooses one of your pieces and makes it untouchable. For a turn, anyway. Fate is fickle."]],
-    outro:[['wren',"Armor of Fate is yours. Pick one piece, and nothing can capture it until your next turn. Remember that it's a lend, not a gift."]]},
+    intro:[['vessa',"Armor of Fate. It chooses one of your pieces and makes it untouchable. For a turn, anyway. Fate is fickle."]],
+    outro:[['vessa',"Armor of Fate is yours. Pick one piece, and nothing can capture it until your next turn. Remember that it's a lend, not a gift."]]},
    {id:'barracks',x:76,y:70,short:"Corvin's Barracks",kind:'battle',battle:'pr-barracks',name:"Corvin's Barracks",links:['tomb'],
     blurb:"Warden Corvin's fortified barracks.",reward:{gold:80,army:{r:1}},
     intro:[['corvin',"You again. You've emptied half my tunnels and turned my gate guard."],['corvin',"Do you know why she sealed the gates? Because on the night of the eclipse, the Rune Hall's light went out and she heard a thousand people scream at once. She swore she'd never hear it again."],['king',"And now nobody screams, because nobody speaks. Is that what you're guarding, Warden?"],['corvin',"...I'm guarding my orders. Come and take them from me."]],
     outro:[['corvin',"Enough. My men are tired of guarding doors. So am I."],['corvin',"I'll take you to her. And if she won't listen to a king, maybe she'll listen to her own Warden."],['narr',"Warden Corvin joins your army. His siege tower becomes your rook, and the barracks' pay chest, 80 gold, comes with it."]]},
    {id:'cathedral',x:84,y:44,short:'The Cathedral',kind:'shrine',pz:'C29',name:'Cathedral of Rest',links:['tomb'],
     blurb:"A cathedral with every door open, the only one in the city.",
-    intro:[['wren',"Sanctuary. A circle where nothing may be harmed. Odd, isn't it? Ysolde shut every door in Brannoch except this one."]],
-    outro:[['wren',"Sanctuary is yours. Choose a square, and your pieces on it and all around it can't be captured until your next turn."]]},
+    intro:[['vessa',"Sanctuary. A circle where nothing may be harmed. Odd, isn't it? Ysolde shut every door in Brannoch except this one."]],
+    outro:[['vessa',"Sanctuary is yours. Choose a square, and your pieces on it and all around it can't be captured until your next turn."]]},
    {id:'tomb',x:90,y:24,short:'The Tomb',kind:'shrine',pz:'C04',name:'Tomb of the Shieldbearer',links:['keep'],reward:{gold:30},
     blurb:"The tomb of the first Shield-Mother of Brannoch.",
     intro:[
      ['narr',"The tomb is small and plain. The carving on it shows a woman with a broken shield, standing in front of a crowd."],
-     ['wren',"The first Shield-Mother. The story goes that she stood in the gate alone and took every blow meant for the city. Her shield broke. She didn't."],
-     ['wren',"Her rune is Sacrificial Shield. Whoever strikes at what you protect pays the same price."]],
-    outro:[['wren',"Sacrificial Shield is yours. That's all five. Now let's go and talk to the woman who forgot what that story was really about."],['narr',"In the tomb's offering box you find 30 gold, left by grateful citizens for the first Shield-Mother. Corvin says she'd have wanted it spent on getting the gates open."]]},
+     ['vessa',"The first Shield-Mother. The story goes that she stood in the gate alone and took every blow meant for the city. Her shield broke. She didn't."],
+     ['vessa',"Her rune is Sacrificial Shield. Whoever strikes at what you protect pays the same price."]],
+    outro:[['vessa',"Sacrificial Shield is yours. That's all five. Now let's go and talk to the woman who forgot what that story was really about."],['narr',"In the tomb's offering box you find 30 gold, left by grateful citizens for the first Shield-Mother. Corvin says she'd have wanted it spent on getting the gates open."]]},
    {id:'keep',x:97,y:52,short:"Ysolde's Keep",kind:'boss',battle:'pr-boss',name:"Ysolde's Keep",links:[],needsShrines:true,
     blurb:"The Guardian of Protection waits at the top of the hill.",
     intro:[
@@ -1823,22 +1825,22 @@ const KD=[
      ['corvin',"You can tell them yourself, my lady. The gates are open."],
      ['narr',"The twisted fire-runes go dark and cold in her hands. She gives them back to you: your own Destruction runes, grey as stones."],
      ['ysolde',"They're yours, Majesty. But the traitor laid a curse on them: I can feel it, like ice under the ash. They won't wake for you yet. Take my sigil too. And thank you for breaking it."],
-     ['wren',"A curse... I've read of one like it. A rune cursed away from its school can only be freed when every rune in the kingdom is gathered again, all ten schools. Until then, only a Guardian's own runes can reach them."]]}
+     ['vessa',"A curse... I've read of one like it. A rune cursed away from its school can only be freed when every rune in the kingdom is gathered again, all ten schools. Until then, only a Guardian's own runes can reach them."]]}
   ]},
  {id:'bi',title:'Rootdeep Forest',against:'sp',ready:true,
   teaser:"Old Thorn, Guardian of Binding, has bound Rootdeep Forest so tightly that nothing grows and nothing leaves. And the traitor has given him your stolen Space runes, twisted to bend his mind. Win back the five runes of Binding: only his own runes can call him back.",
-  done:[['wren',"Six Guardians freed. Three to go, Majesty, and then the traitor. And listen: birds."],['thorn',"King of Elderhaven. On the mountain to the north, Seer Ilen watches everything that will happen from the Observatory, and can no longer do anything about it. The Sight runes are hers."],['king',"Then we go to the Observatory."],['thorn',"Be kind to her. She has seen every ending, and believes none of them can be changed. Show her one that can."]],
+  done:[['vessa',"Six Guardians freed. Three to go, Majesty, and then the traitor. And listen: birds."],['thorn',"King of Elderhaven. On the mountain to the north, Seer Ilen watches everything that will happen from the Observatory, and can no longer do anything about it. The Sight runes are hers."],['king',"Then we go to the Observatory."],['thorn',"Be kind to her. She has seen every ending, and believes none of them can be changed. Show her one that can."]],
   nodes:[
    {id:'edge',x:4,y:58,short:'The Forest Edge',kind:'story',name:'The Edge of Rootdeep',links:['lodge'],
     blurb:"A forest that has grown into a wall.",
     intro:[
      ['narr',"North of Brannoch the road runs into Rootdeep Forest, and stops. The trees have grown together into a wall of trunks and roots, frosted white, although it is the middle of summer."],
      ['narr',"Nothing moves. A sparrow sits frozen on a branch, mid-song. A falling leaf hangs in the air, an inch from the ground."],
-     ['wren',"Old Thorn. Guardian of Binding. He keeps the oaths of the kingdom, and the roots of its oldest trees. He was old when my grandmother was young."],
+     ['vessa',"Old Thorn. Guardian of Binding. He keeps the oaths of the kingdom, and the roots of its oldest trees. He was old when my grandmother was dealing cards."],
      ['king',"And now he's tied the forest in a knot."],
-     ['wren',"And Majesty, it's worse than frost. Ysolde's guards saw the black carriage go north. Old Thorn has been given your Space runes, twisted like the fire was."],
-     ['wren',"They whisper to him that everything will leave him in the end. His own Binding runes couldn't bear it: they slipped loose from his roots and lie scattered in the shrines. Now everything in Rootdeep jumps and folds like the roads in the Wastes."],
-     ['wren',"There's a woodcutters' lodge nearby. If anybody can cut a way in, it's them."]]},
+     ['vessa',"And Majesty, it's worse than frost. Ysolde's guards saw the black carriage go north. Old Thorn has been given your Space runes, twisted like the fire was."],
+     ['vessa',"They whisper to him that everything will leave him in the end. His own Binding runes couldn't bear it: they slipped loose from his roots and lie scattered in the shrines. Now everything in Rootdeep jumps and folds like the roads in the Wastes."],
+     ['vessa',"There's a woodcutters' lodge nearby. If anybody can cut a way in, it's them."]]},
    {id:'lodge',x:16,y:40,short:'The Lodge',kind:'story',name:"The Woodcutters' Lodge",links:['oak','thicket','stream'],
     blurb:"A lodge of woodcutters whose axes won't cut.",reward:{gold:20,army:{p:3}},
     intro:[
@@ -1847,29 +1849,29 @@ const KD=[
      ['king',"We're going to the Heartwood to see him."],
      ['hilde',"Then take my lads. Three woodcutters, strong backs, nothing to cut. And twenty gold. We've had nothing to spend it on."],
      ['narr',"Three woodcutters join your army as pawns, with 20 gold."],
-     ['wren',"There's a Binding shrine at the Oath Oak. Poachers in the thicket to the south. And Hilde says the stream has frozen solid, with hunters camped on it."]]},
+     ['vessa',"There's a Binding shrine at the Oath Oak. Poachers in the thicket to the south. And Hilde says the stream has frozen solid, with hunters camped on it."]]},
    {id:'oak',x:28,y:16,short:'The Oath Oak',kind:'shrine',pz:'C32',name:'The Oath Oak',links:['hollow'],
     blurb:"The oak where oaths were sworn, its roots deep in the hill.",
-    intro:[['wren',"Root. The oldest Binding rune: hold one thing still, so that it can't run away from a promise. Hilde says it fell from Old Thorn's own roots, the first night he called on Space."]],
-    outro:[['wren',"Root is yours. Choose an enemy piece, but not the king, and it can't move on your opponent's next turn. Very good for holding a defender still while you strike."]]},
+    intro:[['vessa',"Root. The oldest Binding rune: hold one thing still, so that it can't run away from a promise. Hilde says it fell from Old Thorn's own roots, the first night he called on Space."]],
+    outro:[['vessa',"Root is yours. Choose an enemy piece, but not the king, and it can't move on your opponent's next turn. Very good for holding a defender still while you strike."]]},
    {id:'stream',x:8,y:82,short:'The Frozen Stream',kind:'battle',battle:'bi-stream',side:true,name:'The Frozen Stream',links:[],
     blurb:"An optional mission: hunters camped on a stream frozen in summer.",reward:{gold:30,army:{p:2}},
     intro:[['hilde',"The stream froze solid in the middle of summer, and two otter-hunters have set up camp on the ice. My nephews went to see them off. They haven't come back."]],
     outro:[['narr',"The hunters flee across the ice. Hilde's nephews come out of the reeds, cold and cross, with the hunters' strongbox."],['hilde',"They'll march with you, Majesty, and there's 30 gold in that box. Otters don't need gold."],['narr',"Two woodcutters join your army as pawns, with 30 gold."]]},
    {id:'thicket',x:28,y:66,short:'The Thicket',kind:'battle',battle:'bi-thicket',name:"The Poachers' Thicket",links:['hollow'],
     blurb:"Poachers who use the frozen forest as a trap.",reward:{gold:40,army:{n:1}},
-    intro:[['narr',"The thicket is strung with snares, and every one of them holds a frozen animal: a fox, a hare, a stag with frost on its antlers."],['wren',"Poachers. Things can't run in a frozen forest, so they're easy to catch. Their leader rides through here like he owns it."],['king',"Then let's take the horse out from under him."]],
+    intro:[['narr',"The thicket is strung with snares, and every one of them holds a frozen animal: a fox, a hare, a stag with frost on its antlers."],['vessa',"Poachers. Things can't run in a frozen forest, so they're easy to catch. Their leader rides through here like he owns it."],['king',"Then let's take the horse out from under him."]],
     outro:[['narr',"The poachers' leader surrenders, and his horse turns out to belong to Marten, the forest's own huntsman, who was tied up in a cellar for a month."],['narr',"Marten joins your army as a knight, and cuts every snare in the thicket on his way out. The poachers' purse, 40 gold, goes with him."]]},
    {id:'hollow',x:40,y:42,short:'The Hollow Inn',kind:'market',name:'The Hollow Inn',links:['pool','grove'],
     blurb:"An inn built inside a hollow oak, still warm inside.",
-    intro:[['narr',"An enormous hollow oak with a door in it, and smoke rising from a chimney in its branches. Inside, it is warm, and smells of soup."],['tamsin',"In you come, in you come! I'm Tamsin. This tree has been my inn for forty years, and it's the only tree in Rootdeep that still lets anyone in. I think it likes the soup."],['wren',"Soldiers to hire and a healer for the injured. Soup, too, which is new."]]},
+    intro:[['narr',"An enormous hollow oak with a door in it, and smoke rising from a chimney in its branches. Inside, it is warm, and smells of soup."],['tamsin',"In you come, in you come! I'm Tamsin. This tree has been my inn for forty years, and it's the only tree in Rootdeep that still lets anyone in. I think it likes the soup."],['vessa',"Soldiers to hire and a healer for the injured. Soup, too, which is new."]]},
    {id:'pool',x:52,y:16,short:'The Still Pool',kind:'shrine',pz:'C10',name:'The Still Pool',links:['clearing'],
     blurb:"A pool frozen so smooth it reflects the stars at noon.",
-    intro:[['wren',"Frozen Tide. The rune of the winter that comes in a single night. It freezes the enemy's pawns where they stand."]],
-    outro:[['wren',"Frozen Tide is yours. Instead of your move, your opponent can't move pawns on their next turn. A king that needs a pawn to step aside will find it frozen."]]},
+    intro:[['vessa',"Frozen Tide. The rune of the winter that comes in a single night. It freezes the enemy's pawns where they stand."]],
+    outro:[['vessa',"Frozen Tide is yours. Instead of your move, your opponent can't move pawns on their next turn. A king that needs a pawn to step aside will find it frozen."]]},
    {id:'grove',x:52,y:68,short:'The Grove',kind:'battle',battle:'bi-grove',name:'The Whispering Grove',links:['clearing'],
     blurb:"A grove of trees that whisper, and close in.",reward:{gold:60,army:{b:1}},
-    intro:[['narr',"In the grove the trees are whispering, and the whispers are getting closer. Branches creak. Roots shift under your feet."],['wren',"They're binding us in, Majesty, like everything else. Hold on until they stop."]],
+    intro:[['narr',"In the grove the trees are whispering, and the whispers are getting closer. Branches creak. Roots shift under your feet."],['vessa',"They're binding us in, Majesty, like everything else. Hold on until they stop."]],
     outro:[['narr',"The whispering stops. In the middle of the grove, wrapped in roots up to her shoulders, is Sister Rowan, the forest's druid, who tried to reason with the trees a month ago."],['narr',"Freed, she joins your army as a bishop. She gives you the grove's offering bowl, 60 gold, 'for the soup'."]]},
    {id:'clearing',x:63,y:42,short:'The Clearing',kind:'story',name:'The Beehive Clearing',links:['snares','barrow','ring'],
     blurb:"A clearing full of hives whose bees can't leave.",
@@ -1881,26 +1883,26 @@ const KD=[
      {choice:[
       {t:"Bring her along, so she can tell him herself",army:{p:1},say:[['fern',"Really? I'll bring a jar of honey. He always liked the honey."],['narr',"Fern joins your army as a pawn. She marches with a jar of honey held very carefully in both hands."]]},
       {t:"Ask her to take her honey to Tamsin's inn",gold:25,say:[['narr',"Fern runs off to the Hollow Inn with a basket of honey jars. By evening Tamsin has sent you 25 gold and a note: BEST SOUP I'VE EVER MADE."]]}]},
-     ['wren',"Three ways on: the Hunter's Shrine, the barrow of the Thorn Knights, or the Fairy Ring. The Heartwood is beyond them all."]]},
+     ['vessa',"Three ways on: the Hunter's Shrine, the barrow of the Thorn Knights, or the Fairy Ring. The Heartwood is beyond them all."]]},
    {id:'snares',x:74,y:16,short:"Hunter's Shrine",kind:'shrine',pz:'C33',name:"The Hunter's Shrine",links:['hush'],
     blurb:"A shrine hung with old snares, all cut.",
-    intro:[['wren',"Snare. The huntsman's rune. Set it, and anything that wanders too close to your knights gets caught."]],
-    outro:[['wren',"Snare is yours. Until your next turn, any enemy piece that ends its move next to one of your knights is rooted for its next turn. Kings are too wary to be caught, sadly."]]},
+    intro:[['vessa',"Snare. The huntsman's rune. Set it, and anything that wanders too close to your knights gets caught."]],
+    outro:[['vessa',"Snare is yours. Until your next turn, any enemy piece that ends its move next to one of your knights is rooted for its next turn. Kings are too wary to be caught, sadly."]]},
    {id:'barrow',x:76,y:70,short:'The Barrow',kind:'battle',battle:'bi-barrow',name:'The Thorn Knights',links:['hush'],
     blurb:"Old Thorn's knights, guarding an ancient barrow.",reward:{gold:80,army:{r:1}},
     intro:[['bracken',"Halt. By oath, nobody passes the barrow. By oath, nobody leaves the forest. By oath, nothing changes. I am Sir Bracken, and I keep my oaths."],['king',"Who did you swear them to?"],['bracken',"...To Old Thorn. On the night of the eclipse. He was very frightened. Guard! Bind them!"]],
     outro:[['bracken',"Yield. I yield. The oath is broken, then. Strange. I thought it would hurt more."],['bracken',"Old Thorn made us swear to keep everything as it was, forever. But a forest that never changes isn't a forest. It's a painting of one."],['narr',"Sir Bracken joins your army with the knights' siege ram, as a rook, and the barrow's ancient treasure: 80 gold."]]},
    {id:'ring',x:84,y:44,short:'The Fairy Ring',kind:'shrine',pz:'C14',name:'The Fairy Ring',links:['hush'],
     blurb:"A ring of white mushrooms that nobody can step out of, or into.",
-    intro:[['wren',"Void Field. The rune of the fairy ring: inside it, no king and no castle may trade places."]],
-    outro:[['wren',"Void Field is yours. No one may castle for three turns. An enemy king that was hoping to tuck itself away will have to stand and fight."]]},
+    intro:[['vessa',"Void Field. The rune of the fairy ring: inside it, no king and no castle may trade places."]],
+    outro:[['vessa',"Void Field is yours. No one may castle for three turns. An enemy king that was hoping to tuck itself away will have to stand and fight."]]},
    {id:'hush',x:90,y:24,short:'The Hushed Glade',kind:'shrine',pz:'C34',name:'The Hushed Glade',links:['heartwood'],reward:{gold:30},
     blurb:"A glade so quiet you can hear your own heartbeat.",
     intro:[
-     ['narr',"In the glade there is no sound at all. Not wind, not birds, not your own footsteps. Wren's lips move, and you hear nothing."],
+     ['narr',"In the glade there is no sound at all. Not wind, not birds, not your own footsteps. The Dice Queen's lips move, and you hear nothing."],
      ['narr',"Then, slowly, sound comes back, as if the glade has decided to let you speak."],
-     ['wren',"Silence. The rune that stills every other rune. Old Thorn made this glade himself, long ago, as a place to think."]],
-    outro:[['wren',"Silence is yours. That's all five. Your opponent can't cast runes until your next turn."],['narr',"Under a stone at the glade's heart, someone has left a purse of 30 gold, and a dried flower, very carefully pressed."]]},
+     ['vessa',"Silence. The rune that stills every other rune. Old Thorn made this glade himself, long ago, as a place to think."]],
+    outro:[['vessa',"Silence is yours. That's all five. Your opponent can't cast runes until your next turn."],['narr',"Under a stone at the glade's heart, someone has left a purse of 30 gold, and a dried flower, very carefully pressed."]]},
    {id:'heartwood',x:97,y:52,short:'The Heartwood',kind:'boss',battle:'bi-boss',name:'The Heartwood',links:[],needsShrines:true,
     blurb:"Old Thorn waits at the heart of the forest, in the oldest tree of all.",
     intro:[
@@ -1944,6 +1946,7 @@ const CF={
   twig:{skin:'#8a6a4a',hair:'#5a7a3a',robe:'#5a4a2a',robeD:'#3e3220',trim:'#9aba6a',head:'helm',plate:'#6a5a3a',weapon:'spear',metal:'#9aba6a',big:.58},
   hours:{skin:'#e7c09c',hair:'#9a9aa8',robe:'#6a6a7a',robeD:'#4a4a58',trim:'#c9a14a',cape:'#5a5a68',head:'tonsure',weapon:'hourglass',long:true,big:.96},
   novice:{skin:'#e8c3a0',hair:'#5a3b2a',robe:'#6a5a4a',robeD:'#4a3e32',trim:'#e8d8c0',head:'helm',plate:'#8a7a6a',weapon:'spear',metal:'#c9ced8',big:.62},
+  wren:{skin:'#f1d2b6',hair:'#23383d',robe:'#2f5d63',robeD:'#1e4044',trim:'#5fd1c0',head:'hood',weapon:'staff',big:.8},
   vessa:{skin:'#c88a62',hair:'#2a1418',longHair:true,robe:'#1e1620',robeD:'#120c14',trim:'#e8c06a',cape:'#c9962e',head:'crown',gold:'#e8c06a',weapon:'cards',long:true,big:1.02},
   sailor:{skin:'#d9a57e',hair:'#6a4a2a',robe:'#2a3a5a',robeD:'#1a2640',trim:'#eeeae2',head:'hood',weapon:'spear',metal:'#c9ced8',big:.62},
   dealer:{skin:'#ecd2bc',hair:'#141018',robe:'#141018',robeD:'#0a080c',trim:'#2a8a5a',head:'helm',plate:'#2a8a5a',weapon:'spear',metal:'#e8c06a',big:.64},
@@ -2584,28 +2587,41 @@ const CINE={
     tw(B,{glow:0},400);await tw(B,{crouch:1,lean:8,headDown:12,armF:10,aW:40},900,c_EASE.io);
     tw(cam,{z:1,x:400,y:225},1400,c_EASE.io);tw(N,{crouch:0,lean:0,alpha:1},900);
     say("The Dice Queen kneels, and holds out her sigil.");tw(S,{calm:.45},2000);
-    await wait(1200);await tw(K,{armF:80,aW:120,lean:6},600,c_EASE.io);
-    // the cheap shot
-    flashS('#3a0a2a',.6);B.glowC='#8a2aff';B.glow=1;shake(16);burst(K.x+10,300,34,'#8a2aff',{});hit(K,1);
-    tw(B,{crouch:0,lean:-14,headDown:0,armF:160,aW:170},180,c_EASE.out);
-    await tw(K,{x:K.x-110,lean:-50,crouch:1,armF:20,aW:150},420,c_EASE.out);
-    say("A cheap shot. She tears the rune purse from the king's belt.");
-    const purse=ent({x:K.x+14,y:330,a:1,follow:0,tick(){if(this.follow)this.x=B.x-6},draw(c){c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.shadowColor='#e8c06a';c.shadowBlur=18;c.fillStyle='#6a3a1a';c.beginPath();c.ellipse(0,6,14,16,0,0,7);c.fill();c.fillStyle='#4a2810';c.fillRect(-8,-12,16,6);c.shadowBlur=0;c.fillStyle='#e8c06a';for(let i=0;i<3;i++){c.beginPath();c.arc(-6+i*6,-14-(i%2)*4,3,0,7);c.fill()}c.restore()}});
-    await tw(purse,{x:B.x-20,y:250},500,c_EASE.out);
+    await wait(1200);
+    // Wren, who has walked beside the king since the Marches, steps up behind him
+    const W=addActor('wren',-90,1);W.noWeapon=1;
+    say("Wren hurries in from the door, smiling. \u201cLet me hold the purse, Majesty. You'll want both hands for a Guardian's sigil.\u201d");
+    await tw(W,{x:K.x-60},1700,c_EASE.io);await wait(500);
+    await tw(K,{armF:80,aW:120,lean:6},600,c_EASE.io);
+    // the cheap shot, from behind
+    flashS('#3a0a2a',.6);W.glowC='#8a2aff';W.glow=1;shake(16);burst(K.x-10,300,34,'#8a2aff',{});hit(K,1);
+    tw(W,{lean:14,armF:160,aW:170},180,c_EASE.out);
+    await tw(K,{x:K.x+18,lean:40,crouch:1,armF:20,aW:150},420,c_EASE.out);
+    say("A cheap shot, from behind. Wren tears the rune purse from the king's belt.");
+    const purse=ent({x:K.x-14,y:330,a:1,follow:0,tick(){if(this.follow)this.x=W.x+6},draw(c){c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.shadowColor='#e8c06a';c.shadowBlur=18;c.fillStyle='#6a3a1a';c.beginPath();c.ellipse(0,6,14,16,0,0,7);c.fill();c.fillStyle='#4a2810';c.fillRect(-8,-12,16,6);c.shadowBlur=0;c.fillStyle='#e8c06a';for(let i=0;i<3;i++){c.beginPath();c.arc(-6+i*6,-14-(i%2)*4,3,0,7);c.fill()}c.restore()}});
+    await tw(purse,{x:W.x+20,y:250},500,c_EASE.out);
+    tw(W,{lean:0,armF:22,aW:160},400);
+    say("\u201cTwenty-five runes, Majesty. Five Guardians freed, all for me. Thank you. I couldn't have carried them all alone.\u201d");
+    await tw(purse,{x:W.x+6,y:300},300);await wait(1400);
+    // the Dice Queen rises to stop him, and is thrown down with her own runes
+    B.face=-1;await tw(B,{crouch:0,lean:-10,headDown:0,armF:150,aW:150},400,c_EASE.out);
+    say("The Dice Queen rises to stop Wren. Wren only lifts a hand.");
+    rune('C40');flashS('#8a2aff',.4);burst(B.x,300,30,'#8a2aff',{shard:1});hit(B,1);shake(12);
+    await tw(B,{x:B.x+90,lean:30,crouch:1,armF:10,aW:40},450,c_EASE.out);
     tw(S,{calm:0},1600);S.spin=2.5;
-    say("She laughs. All over the House, the dice come up six again.");
-    await tw(purse,{x:B.x-6,y:300},300);await wait(900);
-    // she walks out, and her shadow on the wall is not a queen's
-    S.sh={x:760,a:0};B.face=-1;
-    say("She walks out of the House of Chance with every rune the king carried.");
-    const out=tw(B,{x:-160,glow:.4},6200,c_EASE.io),walkSh=tw(S.sh,{x:-120},6200,c_EASE.io);
+    say("\u201cYour Fortune runes too, Queen. I'll find a better home for them.\u201d All over the House, the dice come up six again.");
+    await wait(1600);
+    // Wren walks out, and the shadow on the wall is not a scribe's
+    S.sh={x:K.x,a:0};W.face=-1;
+    say("Wren walks out of the House of Chance with every rune the king carried.");
+    const out=tw(W,{x:-160,glow:.4},6200,c_EASE.io),walkSh=tw(S.sh,{x:-120},6200,c_EASE.io);
     tw(S.sh,{a:.85},1200);
     purse.follow=1;
-    await wait(1900);say("Her shadow on the wall is not a queen's.");
+    await wait(1900);say("Wren's shadow on the wall is not a scribe's.");
     await out;await walkSh;purse.dead=1;tw(S.sh,{a:0},600);
     await wait(500);
-    tw(N,{x:K.x+50},900,c_EASE.io);await tw(K,{crouch:.4,lean:-20},900,c_EASE.io);
-    say("The traitor is gone.");
+    tw(N,{x:K.x-50},900,c_EASE.io);tw(B,{x:K.x+110,crouch:.6,lean:-10},1100,c_EASE.io);await tw(K,{crouch:.4,lean:20},900,c_EASE.io);
+    say("The traitor is gone. And there was never a scribe called Wren in the Court Rune-Scribe's office at all.");
     await wait(2200)}},
   ti:{bg:'clocktower',title:'The Clock Tower',boss:'hours',free:'Brother Hours is free',run:async(X)=>{
     const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
