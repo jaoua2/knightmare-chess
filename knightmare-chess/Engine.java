@@ -2457,7 +2457,7 @@ public class Engine {
                 return;
             }
             if (t == 'p') {
-                int maxF = p.moved ? 1 : 2;
+                int maxF = !p.moved || r == (p.c == 'w' ? 6 : 1) ? 2 : 1;   // any pawn on its own starting rank may step two (also one brought back by a rune)
                 for (int i = 1; i <= maxF; i++) {
                     int d = at(r + dir * i, f); if (d < 0 || B[d] != null) break;
                     Mv m = new Mv(q, d); m.promo = (d >> 3) == last; out.add(m);
