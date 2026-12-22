@@ -44,6 +44,45 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;max-width:600px;aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px #4a1830,0 0 0 7px var(--line),0 24px 60px #0009;container-type:inline-size;user-select:none;-webkit-user-select:none}
 .sq{position:relative;display:grid;place-items:center;aspect-ratio:1}
 .sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
+/* each chapter's own board and pieces */
+.board[data-th=sp] .sq.d:not(.last):not(.chk){background:repeating-linear-gradient(165deg,transparent 0 6px,#6a3a1440 6px 7.5px),var(--dk)}
+.board[data-th=de] .sq.l:not(.last):not(.chk){background:radial-gradient(circle at 30% 70%,#b0a294,transparent 70%),var(--lt)}
+.board[data-th=de]{--lt:#c9bcae;--dk:#3a2420;box-shadow:0 0 0 6px #1a0804,0 0 0 7px #ff6a2a88,0 0 34px #ff5a1a55,0 24px 60px #0009}
+.board[data-th=de] .pc.w{color:#fff1de;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #ff6a2a66,0 3px 4px #0006}
+.board[data-th=de] .pc.b{color:#1a0805;text-shadow:0 0 2px #ff7a3a,0 0 6px #ff6a2acc,0 3px 4px #0008}
+.board[data-th=de] .sq.d:not(.last):not(.chk){background:linear-gradient(118deg,transparent 44%,#ff6a2a66 46%,#ffb05a44 47%,transparent 49%),radial-gradient(circle at 70% 30%,#5a2a18,transparent 70%),var(--dk)}
+.board[data-th=sp]{--lt:#f2d9a6;--dk:#c48a50;box-shadow:0 0 0 6px #6a3e18,0 0 0 7px #3fd5e888,0 0 28px #3fd5e833,0 24px 60px #0009}
+.board[data-th=sp] .pc.w{color:#fffaf0;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #3fd5e866,0 3px 4px #0006}
+.board[data-th=sp] .pc.b{color:#3a1a08;text-shadow:0 0 1px #3fd5e8,0 0 3px #3fd5e899,0 3px 4px #0006}
+.board[data-th=sp] .sq.l:not(.last):not(.chk){background:repeating-linear-gradient(165deg,transparent 0 6px,#ffffff38 6px 7.5px),var(--lt)}
+.board[data-th=tr]{--lt:#efe6f2;--dk:#6a4a8a;box-shadow:0 0 0 6px #2a0c30,0 0 0 7px #b98cff66,0 0 28px #b98cff33,0 24px 60px #0009}
+.board[data-th=tr] .pc.w{color:#fffaff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #b98cff66,0 3px 4px #0006}
+.board[data-th=tr] .pc.b{color:#1a0820;text-shadow:0 0 1px #b98cff,0 0 3px #b98cff99,0 3px 4px #0006}
+.board[data-th=tr] .sq.d:not(.last):not(.chk){background:radial-gradient(circle at 30% 70%,#7e5ca0,transparent 65%),var(--dk)}
+.board[data-th=tr] .sq.l:not(.last):not(.chk){background:linear-gradient(135deg,#ffffff 0%,transparent 40%),var(--lt)}
+.board[data-th=ti]{--lt:#e8d6a8;--dk:#7a5a34;box-shadow:0 0 0 6px #3a2a14,0 0 0 7px #e8c06a66,0 0 28px #e8c06a33,0 24px 60px #0009}
+.board[data-th=ti] .pc.w{color:#fff6dc;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #e8c06a66,0 3px 4px #0006}
+.board[data-th=ti] .pc.b{color:#20140a;text-shadow:0 0 1px #e8c06a,0 0 3px #e8c06a99,0 3px 4px #0006}
+.board[data-th=fo]{--lt:#e6d7a4;--dk:#1f6a4a;box-shadow:0 0 0 6px #5a1020,0 0 0 7px #e8c06a66,0 0 28px #e8c06a33,0 24px 60px #0009}
+.board[data-th=fo] .pc.w{color:#fffdf4;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #e8c06a66,0 3px 4px #0006}
+.board[data-th=fo] .pc.b{color:#120a06;text-shadow:0 0 1px #e8c06a,0 0 3px #e8c06a99,0 3px 4px #0006}
+.board[data-th=fo] .sq.d:not(.last):not(.chk){background:radial-gradient(circle at 50% 50%,#2a7a58,transparent 75%),var(--dk)}
+.board[data-th=pr]{--lt:#eef1f5;--dk:#7d8fae;box-shadow:0 0 0 6px #1e2a44,0 0 0 7px #8fb4ff66,0 0 28px #8fb4ff33,0 24px 60px #0009}
+.board[data-th=pr] .pc.w{color:#ffffff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #8fb4ff66,0 3px 4px #0006}
+.board[data-th=pr] .pc.b{color:#0e1626;text-shadow:0 0 1px #8fb4ff,0 0 3px #8fb4ff99,0 3px 4px #0006}
+.board[data-th=bi]{--lt:#d9d2a8;--dk:#4e6a3a;box-shadow:0 0 0 6px #2a1a0c,0 0 0 7px #6ad48a66,0 0 28px #6ad48a33,0 24px 60px #0009}
+.board[data-th=bi] .pc.w{color:#fbf6e8;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #6ad48a66,0 3px 4px #0006}
+.board[data-th=bi] .pc.b{color:#1a140a;text-shadow:0 0 1px #6ad48a,0 0 3px #6ad48a99,0 3px 4px #0006}
+.board[data-th=bi] .sq.d:not(.last):not(.chk){background:radial-gradient(circle at 40% 60%,#5a7a44,transparent 70%),var(--dk)}
+.board[data-th=si]{--lt:#e4ecf4;--dk:#4a6a8a;box-shadow:0 0 0 6px #142034,0 0 0 7px #9fd0ff66,0 0 28px #9fd0ff33,0 24px 60px #0009}
+.board[data-th=si] .pc.w{color:#ffffff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #9fd0ff66,0 3px 4px #0006}
+.board[data-th=si] .pc.b{color:#0a1420;text-shadow:0 0 1px #9fd0ff,0 0 3px #9fd0ff99,0 3px 4px #0006}
+.board[data-th=bl]{--lt:#ead2cc;--dk:#7a2a2a;box-shadow:0 0 0 6px #2a0808,0 0 0 7px #ff4a4a66,0 0 28px #ff4a4a33,0 24px 60px #0009}
+.board[data-th=bl] .pc.w{color:#fff4f0;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #ff4a4a66,0 3px 4px #0006}
+.board[data-th=bl] .pc.b{color:#1a0404;text-shadow:0 0 1px #ff4a4a,0 0 3px #ff4a4a99,0 3px 4px #0006}
+.board[data-th=vo]{--lt:#d6d0e0;--dk:#3a2e4a;box-shadow:0 0 0 6px #0c0814,0 0 0 7px #b06aff66,0 0 28px #b06aff33,0 24px 60px #0009}
+.board[data-th=vo] .pc.w{color:#f6f0ff;text-shadow:0 0 1px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000,0 0 7px #b06aff66,0 3px 4px #0006}
+.board[data-th=vo] .pc.b{color:#0a0610;text-shadow:0 0 1px #b06aff,0 0 3px #b06aff99,0 3px 4px #0006}
 .sq.last.l{background:#ecd58f}.sq.last.d{background:#a9a35a}
 .sq.sel{box-shadow:inset 0 0 0 4px var(--gold)}
 .sq.dot::after{content:'';width:28%;height:28%;border-radius:50%;background:#22091a55;position:absolute}
@@ -202,6 +241,12 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 .kmap svg{display:block;width:100%;height:auto;max-height:78vh}
 .kmap line{stroke:#ffffff30;stroke-width:.5;stroke-dasharray:1.2 1}
 .kmap line.walked{stroke:var(--c);stroke-opacity:.8;stroke-dasharray:none}
+.kmap path.road{fill:none;stroke:#ffffff30;stroke-width:.5;stroke-dasharray:1.2 1}
+.kmap path.road.walked{stroke:var(--c);stroke-opacity:.8;stroke-dasharray:none}
+.kmap path.fold{fill:none;stroke:var(--c);stroke-width:.6;stroke-dasharray:.6 1.6;stroke-linecap:round;opacity:.75;animation:foldmv 3s linear infinite}
+@keyframes foldmv{to{stroke-dashoffset:-11}}
+@media(prefers-reduced-motion:reduce){.kmap path.fold{animation:none}}
+.kmap .terr{pointer-events:none}
 .kn{cursor:pointer;outline:none}
 .kn .dot{fill:#1c0612;stroke:#ffffff40;stroke-width:.5}
 .kn.open .dot{stroke:var(--c);stroke-width:.8;filter:drop-shadow(0 0 1.5px var(--c))}
@@ -216,6 +261,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 .kn .here{font-size:4px;text-anchor:middle;fill:var(--gold)}
 .kn .lbl{font:600 3px 'Alegreya Sans',sans-serif;text-anchor:middle;fill:#f4e6dc;paint-order:stroke;stroke:#1a0610;stroke-width:.8px}
 .kmap svg.tall .lbl{font-size:3.4px}
+.kn .lbl.ae{text-anchor:end}.kn .lbl.as{text-anchor:start}
 .kn:focus-visible .dot{stroke:#fff;stroke-width:1}
 .knode{--c:var(--gold);margin-top:12px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;background:var(--panel);padding:14px 16px;display:grid;gap:8px}
 .knode h3{margin:0;font:600 22px/1.15 Cinzel,Georgia,serif}
@@ -847,6 +893,8 @@ function advRender(){
 }
 function leaveGame(){if(es)es.close();es=null;V=null;PZ=null;BOSS=null;KB=null;$('gameView').hidden=true;$('who').innerHTML='';$('phases').innerHTML='';$('pzBox').hidden=true}
 function showGame(){for(const v of ['lobbyView','advView','builderView','kingdomView'])$(v).hidden=true;$('gameView').hidden=false;connect();window.scrollTo(0,0)}
+// which school's look the board takes: the chapter of a battle or shrine, or the school of a Rune Trial
+function boardTheme(){if(KB){const c=chapterOf(KB.ch);return c&&!c.lessons?KB.ch:''}if(PZ){if(PZ.kn&&PZ.kn.ch){const c=chapterOf(PZ.kn.ch);return c&&!c.lessons?PZ.kn.ch:''}const C=CATBY[String(PZ.id||'').split('-')[0]];return C?C.school:''}return ''}
 async function startPuzzle(id,kn){
   const p=prog(),pr=ADV&&ADV.practice?Object.values(ADV.practice).flat().find(x=>x.id===id):null;
   if(pr){if(!kn&&!p.solved[pr.base]){toast('Win this rune first');return}}
@@ -1264,11 +1312,15 @@ const KD=[
      ['kaelor',"Then take this. My sigil. As long as you carry it, the runes of Destruction will answer to you, wherever you go."],
      ['narr',"Kaelor the Ember-Warden is free. The Ashen Marches are yours."]]}
   ]},
- {id:'sp',title:'The Folding Wastes',ready:true,
+ {id:'sp',title:'The Folding Wastes',ready:true,curvy:true,
   teaser:"Oru the Wayfarer, Guardian of Space, has folded the southern roads so that every one of them leads back to where it began. Win back the five runes of Space and find the way through.",
   done:[['wren',"Two Guardians freed. And for the first time in a month, the roads go where the milestones say they go."],['oru',"Majesty, before you leave. The mirrors in Lys have stopped telling the truth. The Duchess there wears a new face every hour, and the Transformation runes answer to her now."],['king',"Then we go to Lys."],['oru',"I'll draw you a map. A straight one. I'd almost forgotten how."]],
+  terrain:`<g transform="translate(4 7) scale(.92 .8)"><g fill="#e8b36a"><path d="M0 84 Q12 76 24 84 T48 84 T72 82 T100 84 L100 100 L0 100Z" opacity=".07"/><path d="M0 18 Q14 10 28 16 T56 14 T84 18 T100 12 L100 0 L0 0Z" opacity=".06"/><path d="M60 50 Q70 44 80 50 T100 48 L100 56 L60 56Z" opacity=".05"/></g>
+   <path d="M3 88 C30 104 86 100 95 58 S82 -4 50 4 S4 18 8 50 S38 84 70 66 S62 34 52 36" fill="none" stroke="#e8c06a" stroke-width="4" stroke-linecap="round" opacity=".07"/>
+   <g fill="none" stroke="#e8c06a" opacity=".22" stroke-width=".5"><circle cx="52" cy="36" r="9" stroke-dasharray="3 1.5"/><circle cx="52" cy="36" r="6" stroke-dasharray="2 1.5"/><circle cx="52" cy="36" r="3.4"/></g>
+   <g fill="#c98a52" opacity=".25"><ellipse cx="34" cy="30" rx="2" ry="1"/><ellipse cx="82" cy="34" rx="1.6" ry=".8"/><ellipse cx="14" cy="80" rx="1.8" ry=".9"/><ellipse cx="60" cy="80" rx="1.4" ry=".7"/></g></g>`,
   nodes:[
-   {id:'edge',x:4,y:58,short:'The Milestone',kind:'story',name:'The Last Milestone',links:['caravan'],
+   {id:'edge',x:7,y:77,short:'The Milestone',kind:'story',name:'The Last Milestone',links:['caravan'],
     blurb:"A milestone at the edge of the desert, and a road that won't leave it.",
     intro:[
      ['narr',"South of the Ashen Marches the grass gives way to red sand. A milestone stands by the road: NINEFOLD OASIS, 3 MILES."],
@@ -1276,40 +1328,49 @@ const KD=[
      ['wren',"Oru the Wayfarer. Guardian of Space. He used to walk every road in the kingdom, so that nobody else would get lost on them."],
      ['king',"And now nobody can leave this one."],
      ['wren',"Kaelor's sigil is humming. I think it's trying to hold us together. Let's find someone who's been here longer than an hour."]]},
-   {id:'caravan',x:16,y:40,short:'The Caravan',kind:'story',name:'The Stranded Caravan',links:['compass','raiders','loop'],
-    blurb:"A spice caravan that has been crossing the same dune for a month.",reward:{gold:20,army:{p:3}},
+   {id:'caravan',x:22,y:83,short:'The Caravan',kind:'story',name:'The Stranded Caravan',links:['compass','raiders'],
+    blurb:"A spice caravan that has been crossing the same dune for a month.",reward:{gold:20,army:{p:2,n:1}},
     intro:[
      ['narr',"Behind the dune: forty camels, twelve wagons, and a camp that has clearly been pitched, struck and pitched again many times."],
      ['nadira',"Another traveller! Welcome to the longest journey in the world. It's three miles long. I'm Nadira. I own this caravan, and for a month I've owned this dune too."],
      ['nadira',"Every morning we set out south. Every evening we arrive back here. The camels have stopped complaining. That's how you know it's bad."],
      ['king',"Then let's find out who's folding the road."],
-     ['nadira',"You'll want people who know sand. Take three of my drivers, they're sick of this dune. And twenty gold to feed them on the way."],
-     ['narr',"Three camel drivers join your army as pawns, with 20 gold."],
-     ['wren',"There's a Space shrine in the rocks to the east, and Sand-Raiders prowling to the south. And Nadira says two of her scouts never came back from the looping road."]]},
-   {id:'compass',x:28,y:16,short:'The Compass',kind:'shrine',pz:'C01',name:'Shrine of the Broken Compass',links:['oasis'],
+     ['nadira',"You'll want people who know sand. Take two of my drivers, and Tamsin, my best camel rider. She can see a fold in the dunes before it opens. And twenty gold to feed them on the way."],
+     ['narr',"Two camel drivers join your army as pawns, and Tamsin as a knight, with 20 gold."],
+     ['wren',"Look at the tracks, Majesty. Every road out of here curls inward, like a snail's shell, toward the middle of the desert. That's where Oru must be. There's a Space shrine in the rocks, and Sand-Raiders on the road ahead."]]},
+   {id:'compass',x:12,y:52,short:'The Compass',kind:'shrine',pz:'C01',name:'Shrine of the Broken Compass',links:[],
     blurb:"A compass rose carved in stone, its needle pointing every way at once.",
     intro:[['wren',"Warp Step lives here. The old cavalry rune. It lets any piece travel the way a horse does: two squares, then a turn, over whatever stands in the way."]],
     outro:[['wren',"Warp Step is yours. One of your pieces moves like a knight this turn. Very good for getting out of corners. Or into them."]]},
-   {id:'loop',x:8,y:82,short:'The Loop',kind:'battle',battle:'sp-loop',side:true,name:'The Looping Road',links:[],
-    blurb:"An optional mission: two scouts lost where the road folds back.",reward:{gold:30,army:{p:2}},
-    intro:[['nadira',"My scouts are out where the road bends back on itself. You can see them from the ridge, walking in a circle, very determined. Get one soldier to the far end and the loop should break."]],
-    outro:[['narr',"The loop snaps like a dry twig. Two dusty scouts stumble out, blinking, and ask what day it is."],['nadira',"They're yours, Majesty, if you'll have them. And this, from their wages. They haven't had anywhere to spend them for a month."],['narr',"Two scouts join your army as pawns, with 30 gold."]]},
-   {id:'raiders',x:28,y:66,short:'The Raiders',kind:'battle',battle:'sp-raiders',name:'The Sand-Raiders',links:['oasis'],
+   {id:'raiders',x:44,y:84,short:'The Raiders',kind:'battle',battle:'sp-raiders',name:'The Sand-Raiders',links:['storm'],
     blurb:"Raiders who strike out of folds in the desert, and vanish.",reward:{gold:40,army:{n:1}},
-    intro:[['narr',"Riders burst out of thin air at the top of the dune, as if the desert had a door in it."],['nadira',"The Sand-Raiders! They've learned to ride the folds. Their chief can cross half a mile in one stride."],['king',"Then we'll make sure there's nowhere for her to land."]],
+    intro:[['narr',"Riders burst out of thin air at the top of the dune, as if the desert had a door in it."],['nadira',"The Sand-Raiders! They've learned to ride the folds. Their chief can cross half a mile in one stride."],['king',"Then we'll unhorse every one of them."]],
     outro:[['narr',"The chief's horse stumbles, and its rider lands in the sand at your feet. Her name is Sefa, and she is not sorry at all."],['narr',"It turns out the raiders were stealing water, not gold. Sefa joins your army as a knight, on the promise that you'll find the way out of the desert. Her band's takings, 40 gold, go back to the caravan, and Nadira hands them straight to you."]]},
-   {id:'oasis',x:40,y:42,short:'The Oasis',kind:'market',name:'Ninefold Oasis',links:['mirror','mirage'],
+   {id:'storm',x:66,y:81,short:'The Sandstorm',kind:'event',name:'The Red Sandstorm',links:['oasis','loop'],
+    blurb:"A wall of red sand, rolling in from a fold in the sky.",
+    intro:[
+     ['narr',"The sky to the south turns the colour of rust. A sandstorm is rolling toward you, and it is coming out of a fold in the air, as if someone had opened a door onto a storm somewhere else."],
+     ['nadira',"Majesty! The caravan's drawing the wagons into a ring. Shelter with us till it passes. We've water, and a camel doctor who is very good with people too."],
+     ['wren',"Or we push straight through. Tamsin says there's a buried strongbox out there; the storm uncovers it every time it passes. But we'll lose people in that sand."],
+     {choice:[
+      {t:"Shelter with the caravan",heal:true,say:[['narr',"You wait out the storm inside the ring of wagons. The camel doctor binds every wound in your army while the sand screams past."],['nadira',"There. Good as new, all of them. The camels are jealous."]]},
+      {t:"Push through the storm to the strongbox",gold:50,lose:{p:1},say:[['narr',"You march into the red dark, roped together. When the storm passes, Tamsin is standing on a half-buried strongbox, grinning. 50 gold. But one of your soldiers is missing, and the sand has already covered his tracks."]]}]}]},
+   {id:'loop',x:89,y:85,short:'The Loop',kind:'battle',battle:'sp-loop',side:true,name:'The Looping Road',links:[],
+    blurb:"An optional mission: two scouts lost where the road folds back.",reward:{gold:40,army:{p:1}},
+    intro:[['nadira',"My scouts are out where the road bends back on itself. You can see them from the ridge, walking in a circle, very determined. They ride camels, and they're quick. Get one of them to the far end of the road and the loop should break."]],
+    outro:[['narr',"The loop snaps like a dry twig. Two dusty scouts stumble out, blinking, and ask what day it is."],['nadira',"The younger one wants to march with you. The older one wants a bath. And this, from their wages: they haven't had anywhere to spend them for a month."],['narr',"A scout joins your army as a pawn, with 40 gold."]]},
+   {id:'oasis',x:91,y:53,short:'The Oasis',kind:'market',name:'Ninefold Oasis',folds:[{to:'well'}],links:['mirror','mirage'],
     blurb:"An oasis you can only reach by walking away from it.",
-    intro:[['narr',"You walk north, away from the oasis, and arrive at it. Nadira has already set up shop under the palms."],['nadira',"Ninefold Oasis. Nine roads lead here, and now all nine lead straight back out again. Good for business, at least. Nobody leaves without passing my stall."],['wren',"Soldiers to hire and a healer for the injured. You'd think the Guardians had all agreed on it."]]},
-   {id:'mirror',x:52,y:16,short:'The Glass Wall',kind:'shrine',pz:'C07',name:'Shrine of the Glass Wall',links:['crossroads'],
+    intro:[['narr',"You walk north, away from the oasis, and arrive at it. Nadira has already set up shop under the palms."],['nadira',"Ninefold Oasis. Nine roads lead here, and now all nine lead straight back out again. Good for business, at least. Nobody leaves without passing my stall."],['wren',"Soldiers to hire, and a healer for the injured. And look at the far palms, Majesty: the air ripples. That's a fold. Ama would know where it goes."]]},
+   {id:'mirror',x:93,y:25,short:'The Glass Wall',kind:'shrine',pz:'C07',name:'Shrine of the Glass Wall',links:[],
     blurb:"A wall of sand fused into glass by lightning. You can walk straight through it.",
     intro:[['wren',"Phase Shift. A bishop, rook or queen passes through the piece in its way, as if it were glass."]],
     outro:[['wren',"Phase Shift is yours. Your bishop, rook or queen can jump over one piece on its move. Walls are only suggestions now."]]},
-   {id:'mirage',x:52,y:68,short:'The Mirage Fort',kind:'battle',battle:'sp-mirage',name:'The Mirage Fort',links:['crossroads'],
+   {id:'mirage',x:74,y:11,short:'The Mirage Fort',kind:'battle',battle:'sp-mirage',name:'The Mirage Fort',links:['crossroads'],
     blurb:"A fort that is only half there.",reward:{gold:60,army:{b:1}},
     intro:[['narr',"Night falls. A fort appears in the sand where there was none at sunset, and its garrison pours out of the gate."],['wren',"Half of it's a mirage, Majesty. But the half with the spears looks real enough. Hold out until dawn and it should fade."]],
     outro:[['narr',"The sun comes up and the fort fades like breath on a mirror. One prisoner is left standing in the sand: Brother Ammon, a desert monk who had been trapped inside it for weeks."],['narr',"He joins your army as a bishop. The fort's strongbox turns out to be entirely real. It holds 60 gold."]]},
-   {id:'crossroads',x:63,y:42,short:'The Crossroads',kind:'story',name:'The Crossroads of Nine Roads',links:['stair','legion','rift'],
+   {id:'crossroads',x:50,y:10,short:'The Crossroads',kind:'story',name:'The Crossroads of Nine Roads',folds:[{to:'gate',hidden:'amafold'}],links:['well'],
     blurb:"Nine roads meet here. All of them are the same road.",
     intro:[
      ['narr',"At the crossroads a girl sits on an upturned bucket, drawing furiously on a very long scroll."],
@@ -1317,29 +1378,36 @@ const KD=[
      ['king',"You've mapped all of it?"],
      ['ama',"Almost. There's a bit in the middle I can't reach, because every time I walk toward it I end up back on my bucket."],
      {choice:[
-      {t:"Bring her along, as your pathfinder",army:{p:1},say:[['ama',"Really? I'll need a longer scroll."],['narr',"Ama joins your army as a pawn. She marches with her map held out in front of her, like a lantern."]]},
+      {t:"Bring her along, as your pathfinder",army:{p:1},reveal:'amafold',say:[['ama',"Really? I'll need a longer scroll. Oh! And look, if you hold the map like this, folded, the Crossroads touch the Twin Gates."],['narr',"Ama joins your army as a pawn. On her folded map a new road appears: a fold from the Crossroads straight to the Twin Gates."]]},
       {t:"Send her map to Nadira, so the caravan can find its way",gold:25,say:[['narr',"Ama runs off with the scroll. By evening Nadira's caravan has made it four miles south, a record, and Nadira sends you 25 gold with a note: WORTH EVERY COIN."]]}]},
-     ['wren',"Three ways on: up the Endless Stair, through the Lost Legion's camp, or past the Rift. Oru's labyrinth lies beyond them all."]]},
-   {id:'stair',x:74,y:16,short:'The Stair',kind:'shrine',pz:'C03',name:'The Endless Stair',links:['gate'],
+     ['wren',"The road curls on toward the old Well of Echoes. Oru's labyrinth is at the very centre of the spiral."]]},
+   {id:'well',x:24,y:17,short:'The Well',kind:'inn',name:'The Well of Echoes',links:['stair','legion'],
+    blurb:"An old well in the middle of nowhere, where the folds all meet.",
+    again:"You rest at the well. It repeats your conversation back to you, slightly later, which is restful once you get used to it.",
+    intro:[
+     ['narr',"An old stone well, with a little inn built around it, stands at a place where three folds of the desert meet. Shout down the well, and your voice comes back from three directions."],
+     ['wren',"The Well of Echoes. Travellers used to rest here between the Oasis and the Crossroads. You can step in from the Oasis, Majesty: that fold has always been here."],
+     ['narr',"The innkeeper is very old and asks no questions. Your wounded sleep in real beds for the first time in days."]]},
+   {id:'stair',x:8,y:34,short:'The Stair',kind:'shrine',pz:'C03',name:'The Endless Stair',links:[],
     blurb:"A stone stair that climbs a dune and never reaches the top.",
     intro:[['wren',"Empower. An old messengers' rune. When you think you've gone as far as you can, it gives you one more step."]],
     outro:[['wren',"Empower is yours. After the chosen piece moves, it can take one more step of one square, in any direction. Pawns only step forward, of course. Pawns are stubborn."]]},
-   {id:'legion',x:76,y:70,short:'The Lost Legion',kind:'battle',battle:'sp-legion',name:'The Lost Legion',links:['gate'],
+   {id:'legion',x:28,y:53,short:'The Lost Legion',kind:'battle',battle:'sp-legion',name:'The Lost Legion',links:['rift','gate'],
     blurb:"A royal legion that has marched in circles for a month.",reward:{gold:80,army:{r:1}},
     intro:[['varn',"Halt! State your name and... no. No, I know this one. You're a mirage. We've seen eleven kings this month. One of them was a camel."],['king',"Captain, I'm real. And your legion is marching in circles."],['varn',"That is exactly what a mirage would say. Legion! Attack the hallucination!"]],
     outro:[['varn',"You... hit very hard, for a mirage."],['king',"Because I'm not one."],['varn',"...Then we really have been marching in circles for a month. Oh, the men are going to be furious."],['narr',"Captain Varn and his siege wagon join your army as a rook, with the legion's pay chest, 80 gold. The men are, in fact, furious. With Oru."]]},
-   {id:'rift',x:84,y:44,short:'The Rift',kind:'shrine',pz:'C23',name:'Shrine of the Rift',links:['gate'],
+   {id:'rift',x:38,y:66,short:'The Rift',kind:'shrine',pz:'C23',name:'Shrine of the Rift',links:[],
     blurb:"A crack in the desert, too deep to see the bottom.",
     intro:[['wren',"Chasm. It opens a hole in the world on a single square. Nothing can enter it or cross it, for a while."]],
     outro:[['wren',"Chasm is yours. Pick an empty square: for three turns no piece may enter it or pass over it. Rooks and queens hate it."]]},
-   {id:'gate',x:90,y:24,short:'The Twin Gates',kind:'shrine',pz:'C12',name:'The Twin Gates',links:['heart'],reward:{gold:30},
+   {id:'gate',x:70,y:60,short:'The Twin Gates',kind:'shrine',pz:'C12',name:'The Twin Gates',links:['heart'],reward:{gold:30},
     blurb:"Two stone arches on opposite sides of the desert, which are the same arch.",
     intro:[
      ['narr',"Two arches stand in the sand, a mile apart. Ama's map says they are one arch. You walk into the first and step out of the second."],
      ['wren',"Sudden Swap. The rune of the twin gates. Two of your pieces trade places, wherever they stand."],
      ['wren',"They say Oru built these himself, so that two old friends on opposite sides of the kingdom could have supper together."]],
     outro:[['wren',"Sudden Swap is yours. That's all five. Two of your pieces swap places, instead of your move."],['narr',"Under the arch, a traveller's box holds 30 gold and a note in a careful old hand: FOR ANYONE WHO GETS LOST. O."]]},
-   {id:'heart',x:97,y:52,short:"Oru's Labyrinth",kind:'boss',battle:'sp-boss',name:"Oru's Labyrinth",links:[],needsShrines:true,
+   {id:'heart',x:52,y:36,short:"Oru's Labyrinth",kind:'boss',battle:'sp-boss',name:"Oru's Labyrinth",links:[],needsShrines:true,
     blurb:"The Guardian of Space waits at the heart of the folded roads.",
     intro:[
      ['oru',"Ah. A visitor. I haven't had a visitor in... well. Every day is the same day here, so it's hard to say."],
@@ -2642,11 +2710,17 @@ const nodeOf=(c,id)=>c.nodes.find(n=>n.id===id);
 // a chapter opens once the last playable chapter before it is won (the lessons are optional: chapter 1 is always open),
 // or if you have already started or finished it
 const kOpen=(k,i)=>{if(i<=1||k.won[KD[i].id]||(k.ch&&k.ch[KD[i].id]))return true;let j=i-1;while(j>1&&!KD[j].ready)j--;return !!k.won[KD[j].id]};
+// a fold joins two far places both ways; some only open once a choice reveals them
+const foldOpen=(st,f)=>!f.hidden||!!(st.open||{})[f.hidden];
+const shown=(st,n)=>!n.hidden||!!(st.open||{})[n.id]||!!st.done[n.id];
+function foldsOf(c,st,x){const out=[];for(const f of x.folds||[])if(foldOpen(st,f))out.push(f.to);for(const y of c.nodes)for(const f of y.folds||[])if(f.to===x.id&&foldOpen(st,f))out.push(y.id);return out}
 function nodeOpen(c,st,n){
   if(st.done[n.id])return true;
+  if(!shown(st,n))return false;
+  if(n.needs&&![].concat(n.needs).every(id=>st.done[id]))return false;
   if(n.needsShrines&&!c.nodes.filter(x=>x.kind==='shrine'||x.kind==='lesson').every(x=>st.done[x.id]))return false;
   if(n===c.nodes[0])return true;
-  return c.nodes.some(x=>x.links.includes(n.id)&&st.done[x.id]);
+  return c.nodes.some(x=>st.done[x.id]&&(x.links.includes(n.id)||foldsOf(c,st,x).includes(n.id)));
 }
 function count(o){return Object.values(o||{}).reduce((a,b)=>a+b,0)}
 function armyStr(o){return Object.entries(o).filter(([,v])=>v>0).map(([t,v])=>t+v).join('')}
@@ -2705,29 +2779,38 @@ function nodeIcon(n,school){
   if(n.kind==='boss')return '<path d="M-2.4,1.6 L-2.4,-1.2 L-1.2,0 L0,-2.2 L1.2,0 L2.4,-1.2 L2.4,1.6 Z" class="ik fillk"/>';
   if(n.kind==='lesson')return '<path d="M-1.4,2.2 L1.4,2.2 L0.9,0.2 A1.3,1.3 0 1 0 -0.9,0.2 Z" class="ik fillk"/>';
   if(n.kind==='market')return '<circle r="2" class="ik"/><path d="M0,-1.1 L0,1.1 M-0.8,-0.5 L0.8,0.5" class="ik"/>';
+  if(n.kind==='event')return '<path d="M0,-2.2 L0,0.6" class="ik"/><circle cy="1.8" r=".45" class="ik fillk"/>';
+  if(n.kind==='inn')return '<path d="M-2.2,1.8 L0,-2 L2.2,1.8 Z M-0.7,1.8 L-0.7,0.4 L0.7,0.4 L0.7,1.8" class="ik"/>';
   return '<path d="M-2,-1.6 L0,-0.9 L2,-1.6 L2,1.6 L0,2.2 L-2,1.6 Z M0,-0.9 L0,2.2" class="ik"/>';
 }
 function drawMap(c,st,sel){
   const box=$('kMapBox'),tall=box.clientWidth<620,W=tall?92:168,H=tall?136:96;
   const P=n=>tall?[n.y*0.95+8,n.x*1.3+6]:[n.x*1.55+8,n.y+3];
+  const hash=t=>{let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))%997;return h};
+  // roads bend a little, each its own way; folds arc right across the map
+  const arc=(a,b,k)=>{const[x1,y1]=P(a),[x2,y2]=P(b),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;return `M${x1} ${y1} Q${mx-dy*k} ${my+dx*k} ${x2} ${y2}`};
   let lines='',nodes='';
-  for(const n of c.nodes)for(const l of n.links){const m=nodeOf(c,l),[x1,y1]=P(n),[x2,y2]=P(m);
-    lines+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${st.done[n.id]?'walked':''}"/>`}
-  for(const n of c.nodes){const [x,y]=P(n),open=nodeOpen(c,st,n),done=!!st.done[n.id];
+  for(const n of c.nodes){if(!shown(st,n))continue;for(const l of n.links){const m=nodeOf(c,l);if(!shown(st,m))continue;
+    const k=c.curvy?((hash(n.id+l)%9)-4)*.05:0;
+    lines+=k?`<path d="${arc(n,m,k)}" class="road${st.done[n.id]?' walked':''}"/>`:`<line x1="${P(n)[0]}" y1="${P(n)[1]}" x2="${P(m)[0]}" y2="${P(m)[1]}" class="${st.done[n.id]?'walked':''}"/>`}
+    for(const f of n.folds||[]){const m=nodeOf(c,f.to);if(foldOpen(st,f)&&shown(st,m))lines+=`<path d="${arc(n,m,.28)}" class="fold"/>`}}
+  for(const n of c.nodes){if(!shown(st,n))continue;const [x,y]=P(n),open=nodeOpen(c,st,n),done=!!st.done[n.id];
     nodes+=`<g class="kn ${done?'done':open?'open':'shut'}${n.id===sel.id?' sel':''}${n.kind==='boss'?' boss':''}" data-kn="${n.id}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${esc(n.name)}${done?', done':open?'':', locked'}">
       <circle r="${n.kind==='boss'?5:4.2}" class="dot"/>${nodeIcon(n,c.id)}${n.id===st.at?'<text y="-5.6" class="here">♔</text>':''}${done?'<circle cx="3.2" cy="-3.2" r="1.5" class="tick"/>':''}
-      <text y="${n.kind==='boss'?8.6:7.8}" class="lbl">${esc(n.short||n.name)}</text></g>`}
+      <text y="${n.kind==='boss'?8.6:7.8}" class="lbl${x>W-12?' ae" x="5"':x<12?' as" x="-5"':'"'}>${esc(n.short||n.name)}</text></g>`}
   box.innerHTML=`<svg viewBox="-2 -4 ${W+4} ${H+8}" preserveAspectRatio="xMidYMid meet" class="${tall?'tall':''}">
     <defs><radialGradient id="kg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="var(--c)" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
-    <rect x="-2" y="-4" width="${W+4}" height="${H+8}" rx="4" fill="url(#kg)"/>${lines}${nodes}</svg>`;
+    <rect x="-2" y="-4" width="${W+4}" height="${H+8}" rx="4" fill="url(#kg)"/>${c.terrain?`<g class="terr" transform="${tall?'matrix(0 1.3 .95 0 8 6)':'matrix(1.55 0 0 1 8 3)'}">${c.terrain}</g>`:''}${lines}${nodes}</svg>`;
 }
 function nodePanel(c,st,n){
   const open=nodeOpen(c,st,n),done=!!st.done[n.id],el=$('kNode');
-  const kind={story:'Story',shrine:'Rune shrine',lesson:'Lesson',battle:n.side?'Side mission':'Battle',market:'Market and inn',boss:c.lessons?'Final test':'Guardian'}[n.kind];
+  const kind={story:'Story',event:'Event',inn:'Inn',shrine:'Rune shrine',lesson:'Lesson',battle:n.side?'Side mission':'Battle',market:'Market and inn',boss:c.lessons?'Final test':'Guardian'}[n.kind];
   let act='',extra='';
-  if(!open)act=`<p class="muted">${n.needsShrines?(c.lessons?'Finish every lesson first.':'Win all five runes of this chapter first.'):'Reach a neighbouring place first.'}</p>`;
+  if(!open)act=`<p class="muted">${n.needsShrines?(c.lessons?'Finish every lesson first.':'Win all five runes of this chapter first.'):n.needs&&![].concat(n.needs).every(id=>st.done[id])?'First visit '+[].concat(n.needs).filter(id=>!st.done[id]).map(id=>esc(nodeOf(c,id).name)).join(' and ')+'.':'Reach a neighbouring place first.'}</p>`;
   else if(n.kind==='lesson')act=`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Try it again':'Start the lesson'}</button>`;
   else if(n.kind==='story')act=`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Hear it again':'Listen'}</button>`;
+  else if(n.kind==='event')act=`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Remember it':'Find out'}</button>`;
+  else if(n.kind==='inn'){const inj=count(st.injured);act=`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Rest here again':'Go in'}</button><span class="muted">${inj?`Your ${inj} injured piece${inj>1?'s':''} will rest and heal here, free.`:'A safe place to rest. Injured pieces heal here for free.'}</span>`}
   else if(n.kind==='shrine')act=`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Replay the trial':'Enter the shrine'}</button>${done?`<span class="muted">${esc(CATBY[n.pz]?.name||'')} won here.</span>`:''}`
     +(done&&PRAC(n.pz).length?`<div class="prac wide"><span class="muted">Practice:</span>${pracRow(n.pz,'data-kp')}</div>`:'');
   else if(n.kind==='battle'||n.kind==='boss'){
@@ -2753,6 +2836,7 @@ const isTalk=x=>Array.isArray(x)&&x[0]!=='king'&&x[0]!=='narr';
 function playScene(items,done,ch){SC={items:items.slice(),i:0,done,ch,partner:(items.find(isTalk)||[])[0]||null};$('scene').hidden=false;sceneRender()}
 function gainHTML(g){
   const icons=[];for(const t of 'qrbnp')for(let i=0;i<((g.army||{})[t]||0);i++)icons.push(`<span class="ak">${SYM[t]}</span>`);
+  if(g.lost){const li=[];for(const t of 'qrbnp')for(let i=0;i<(g.lost[t]||0);i++)li.push(`<span class="ak">${SYM[t]}</span>`);return `<div class="reveal gain"><small>Lost</small><div class="army big" style="opacity:.6">${li.join('')}</div><b>${describeArmy(g.lost,false)}</b></div>`}
   return `<div class="reveal gain"><small>${icons.length?'Your army grows':'Reward'}</small>${icons.length?`<div class="army big">${icons.join('')}</div><b>${describeArmy(g.army,false)}</b>`:''}${g.gold?`<b class="gold">+${g.gold} gold</b>`:''}</div>`;
 }
 function runeHTML(id){
@@ -2780,8 +2864,13 @@ document.addEventListener('click',e=>{
   if(a==='next')SC.i++;
   else if(a==='skip'){while(SC.i<SC.items.length&&!SC.items[SC.i].choice)SC.i++}
   else{const it=SC.items[SC.i],o=it.choice[+a];
-    if(SC.ch){const k=kload(),st=k.ch[SC.ch];if(st){if(o.gold)st.gold+=o.gold;addTo(st.army,o.army);st.choices[SC.i]=+a;ksave(k)}}
-    SC.items.splice(SC.i,1,...(o.say||[]),...(o.gold||o.army?[{gain:{gold:o.gold,army:o.army}}]:[]));}
+    let lost=null;
+    if(SC.ch){const k=kload(),st=k.ch[SC.ch];if(st){if(o.gold)st.gold+=o.gold;addTo(st.army,o.army);st.choices[SC.i]=+a;
+      for(const r of [].concat(o.reveal||[])){st.open=st.open||{};st.open[r]=1}
+      if(o.heal)st.injured={};
+      if(o.lose){lost={};for(const[t,v]of Object.entries(o.lose)){const n=Math.min(v,st.army[t]||0);if(n){st.army[t]-=n;lost[t]=n;if(st.injured&&st.injured[t]>st.army[t])st.injured[t]=st.army[t]}}if(!count(lost))lost=null}
+      ksave(k)}}
+    SC.items.splice(SC.i,1,...(o.say||[]),...(o.gold||o.army?[{gain:{gold:o.gold,army:o.army}}]:[]),...(lost?[{gain:{lost}}]:[]));}
   sceneRender();
 });
 addEventListener('keydown',e=>{if(SC&&(e.key==='Escape')){$('scene').hidden=true;const d=SC.done;SC=null;if(d)d()}});
@@ -2807,7 +2896,9 @@ function goNode(nid){
   const k=kload(),c=chapterOf(KV.ch),st=k.ch[c.id],n=nodeOf(c,nid);if(!n||!nodeOpen(c,st,n))return;
   st.at=nid;ksave(k);KV.sel=nid;
   const first=!st.done[nid];
-  if(n.kind==='story'){playScene(first?n.intro.concat(n.reward?[{gain:{army:n.reward.army,gold:n.reward.gold?goldFor(st,n.reward.gold):0}}]:[]):n.intro.filter(x=>!x.choice),()=>{if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
+  if(n.kind==='inn'){const heal=()=>{const k2=kload(),s2=k2.ch[c.id];if(s2){const had=count(s2.injured);s2.injured={};ksave(k2);if(had)toast(`${had} injured piece${had>1?'s are':' is'} rested and ready`)}};
+    playScene(first?n.intro:[['narr',n.again||"You rest a while. Everyone who was hurt is back on their feet."]],()=>{heal();if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
+  if(n.kind==='story'||n.kind==='event'){playScene(first?n.intro.concat(n.reward?[{gain:{army:n.reward.army,gold:n.reward.gold?goldFor(st,n.reward.gold):0}}]:[]):n.intro.filter(x=>!x.choice),()=>{if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
   if(n.kind==='market'){playScene(n.intro,()=>{finishNode(c.id,nid);kRender()});return}
   const start=()=>n.kind==='shrine'||n.kind==='lesson'?startPuzzle(n.pz,{ch:c.id,node:nid,replay:!first}):showPrep(c,n,!first);
   if(first&&n.intro)playScene(n.intro,start);else start();
@@ -3180,7 +3271,7 @@ function render(){
     if(i%8===0)inner+=`<span class="co r">${8-r}</span>`;
     h+=`<div class="${cl.join(' ')}" data-q="${q}">${inner}</div>`;
   }
-  $('board').innerHTML=h;ui.pop=null;
+  $('board').dataset.th=boardTheme();$('board').innerHTML=h;ui.pop=null;
   const top=flip?'w':'b',bot=opp(top);
   const lost=x=>V.lost[x].length?`<small>${CN[x]} lost</small>`+V.lost[x].map(t=>`<span class="pc ${x}" style="font-size:24px;cursor:default">${G[t]}</span>`).join(''):'';
   $('lostTop').innerHTML=lost(top);$('lostBot').innerHTML=lost(bot);

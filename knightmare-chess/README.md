@@ -171,6 +171,12 @@ Open the Kingdom from the first page. In the kingdom of Elderhaven, Chancellor V
   Chapters 1 to 7 are playable now; the others are outlined on the chapter screen and will follow. While a chapter is still missing, the next ready chapter opens instead. The chapter screen shows which school a second-half chapter fights against, and each ending's animation uses the runes that were really fought with.
 
   **Chapter 5, Port Gilt (Fortune):** every game in the harbour is rigged so the House always wins. Fortune runes only draw and recycle runes, so the Dice Queen and her croupiers also hold runes they won at their tables (a Meteor, a Warp Step, Phase Shift, Echo Strike); Fortune is how they find them. Its 15 practice puzzles are all about getting the right rune into your hand in time: draw it, gamble for it, earn it with a capture, get it back from your discard pile, or be paid it when you lose a knight.
+- **Every chapter has its own map** shaped like its place (the Folding Wastes is a spiral of roads winding in toward Oru's Labyrinth), its own board and piece colours in battle, and its own mix of places and battles. Besides stories, shrines, battles and markets there are:
+  - **Events:** a choice with real consequences (shelter from the sandstorm and heal your wounded, or push through for a buried strongbox and lose a soldier).
+  - **Inns:** rest, and your injured pieces heal for free.
+  - **Folds:** dashed shortcuts between far-apart places, some only revealed by a choice.
+  - **Hidden places and keyed gates** that open once you have been somewhere else first.
+  - **New battle goals:** rout an enemy (capture everything but the king), or bring a particular piece to a square without losing it.
 - **The map:** travel between places on the chapter's map. Stories move the plot, sometimes with a choice to make. Shrines hold the school's rune puzzles. Battles are full games against a bot using *your* army. Markets sell pieces. The Guardian's lair opens once you have all five runes.
 - **Your army:** villagers, rescued travellers and defeated enemies join as pieces. Your army is set out on your side of the board for each battle, and the runes you have won in the chapter are dealt to you as your deck.
 - **Difficulty**, chosen when you start a chapter:

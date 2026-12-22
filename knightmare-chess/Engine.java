@@ -486,6 +486,11 @@ public class Engine {
                 if (goal.equals("mate")) return "Checkmate"+ when + ".";
                 if (goal.equals("queen")) return "Get a new queen"+ when + ".";
                 if (goal.equals("castle")) return "Castle"+ when + ".";
+                if (goal.equals("rout")) return "Capture every enemy piece except the king" + when + ".";
+                if (goal.startsWith("reach:")) {
+                    String[] sp = goal.substring(6).split(">");
+                    return "Bring your " + Game.NAMES.get(pieceAt(sp[0]).charAt(0)).toLowerCase() + " on " + sp[0] + " to " + String.join(" or ", sp[1].split(",")) + when + ", without losing it.";
+                }
                 if (goal.startsWith("take:")) {
                     List<String> names = new ArrayList<>();
                     for (String q : goal.substring(5).split(",")) names.add("the " + Game.NAMES.get(pieceAt(q).charAt(0)).toLowerCase() + " on " + q);
@@ -569,6 +574,19 @@ public class Engine {
                 for (Piece x : g.B) if (x != null && x.c == 'w' && x.t == 'q') n++;
                 for (String tk : p.board.trim().split("\\s+")) if (tk.startsWith("Q")) n0++;
                 if (n > n0) return "won";
+            }
+            // rout: every enemy piece but the king is gone
+            if (p.goal.equals("rout")) {
+                boolean any = false;
+                for (Piece x : g.B) if (x != null && x.c == 'b' && x.t != 'k') any = true;
+                if (!any) return "won";
+            }
+            // reach:d4>h8,g8 : bring the piece that started on d4 to one of the target squares; lost if it is captured
+            if (p.goal.startsWith("reach:")) {
+                String[] sp = p.goal.substring(6).split(">");
+                int at = g.sqOf(pid('w', p.pieceAt(sp[0]).charAt(0), sq(sp[0])));
+                if (at < 0) return "lost";
+                for (String t : sp[1].split(",")) if (at == sq(t)) return "won";
             }
             boolean survive = p.goal.startsWith("survive");
             if (survive && p.goal.length() > 8)
@@ -954,22 +972,22 @@ public class Engine {
                 .say("The Guardian of Protection faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Destruction runes the traitor gave her: your runes. She is still bound to Protection at heart, so they are never empowered for her.", "Vengeance answers every loss. Make sure each capture you make is worth what it might cost you.");
 
             // ===== Chapter 3: The Folding Wastes (Space) =====
-            B("sp-raiders", "sp", "easy").t("The Sand-Raiders").goal("take:e6", 25)
-                .board("kg8 nc6 ne6 pa7 pf7 pg7 ph7").opp("C23").deck("C01")
-                .text("Capture the raider chief (the knight on e6) within 25 turns.")
-                .say("The Sand-Raiders strike and vanish into the folds of the desert. Their chief rides a horse that can step through space itself.", "Knights hate being chased by pawns. Push them back, then corner the chief.");
-            B("sp-loop", "sp", "easy").t("The Looping Road").goal("queen", 22)
-                .board("kg8 bd6 pf6 ph6").opp("C23").deck("C23")
-                .text("Get one of your pawns to the far side of the board within 22 turns.")
-                .say("Two of Nadira's scouts are stuck where the road folds back on itself. Reach the far end, and the loop breaks.", "Chasms only last a few turns. Keep two pawns moving, and the bishop can't stop both.");
+            B("sp-raiders", "sp", "easy").t("The Sand-Raiders").goal("rout", 24)
+                .board("kh8 nc6 nd5 ne5 nf6").opp("C23").deck("C01")
+                .text("Unhorse the Sand-Raiders: capture all four riders within 24 turns.")
+                .say("Four Sand-Raiders ride out of the folds, on horses that can step through space itself. Unhorse every one of them.", "Knights hate being chased by pawns, and two knights guarding each other are hard to catch. Split them up.");
+            B("sp-loop", "sp", "easy").t("The Looping Road").goal("reach:a3>h8", 12)
+                .board("Na3 kd8 bd6 pe6 pg6").opp("C23").deck("C23", "C23")
+                .text("Lead the scout on her camel (the knight on a3) to the end of the road on h8 within 12 turns, without losing her.")
+                .say("Nadira's scouts ride camels, and the road keeps folding them back to where they started. Lead one of them to the end of the road, and the loop breaks.", "A Chasm can block the square your knight needs. Plan two routes to h8, and keep her away from the bishop.");
             B("sp-mirage", "sp", "easy").t("The Mirage Fort").goal("survive", 12)
-                .board("ke8 qd8 nb8 bf8").opp("C07").deck("C01")
+                .board("ke8 qd8 ng8 bc8 bf8").opp("C07").deck("C01")
                 .text("Hold out in the mirage fort: don't get checkmated for 12 turns.")
-                .say("The fort is half real, half mirage, and its garrison attacks from places that shouldn't exist. Hold on until the mirage fades.", "Their runes let pieces jump. Keep your king surrounded by your own pieces.");
-            B("sp-legion", "sp", "medium").t("The Lost Legion").goal("mate", 30)
-                .board("kg8 rf8 nd7 pa7 pb7 pf7 pg7 ph7").opp("C01").deck("C07", "C03")
-                .text("Checkmate Captain Varn within 30 turns.")
-                .say("Captain Varn's legion has marched in circles for a month, and believes you are just another mirage.", "His pieces leap and phase. Watch every square a knight could reach, even if no knight is on it.");
+                .say("The fort is half real, half mirage, and its garrison has no foot soldiers at all: only phantoms that leap and slide. Hold on until the mirage fades.", "Their runes let pieces jump. Keep your king surrounded by your own pieces.");
+            B("sp-legion", "sp", "medium").t("The Lost Legion").goal("mate", 32)
+                .board("ke6 rf7 nd5 nf5 pc6 pg6 pe5").opp("C01").deck("C07", "C03")
+                .text("Checkmate Captain Varn within 32 turns.")
+                .say("The Lost Legion has marched in a circle for so long that it now stands in one: a ring of soldiers around its captain, in the middle of the field.", "A king in the middle of the board has many ways out. Close the ring from outside, one square at a time.");
             B("sp-boss", "sp", "medium").t("Oru's Labyrinth").goal("mate", 0)
                 .board("ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C01").deck("C07", "C03", "C23", "C12")
                 .text("Checkmate Oru the Wayfarer. There is no turn limit.")
