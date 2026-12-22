@@ -2612,7 +2612,31 @@ public class Engine {
             if (useFx && anchored(c)) return out;
             for (int q = 0; q < 64; q++) if (B[q] != null && B[q].c == c) pieceMoves(q, B[q], useFx, out);
             out.removeIf(m -> leavesCheck(m, c));
+            // a chasm or other effect that ends with this turn can't be what keeps your king safe
+            if (useFx && c == turn) { List<Fx> end = endingNow(c); if (!end.isEmpty()) out.removeIf(m -> leavesCheckAfter(m, c, end)); }
             return out;
+        }
+
+        // effects that will be gone by the time the opponent can move: those ending with c's turn, and the opponent's own that end as their turn starts
+        List<Fx> endingNow(char c) {
+            List<Fx> out = new ArrayList<>();
+            for (Fx e : fx) {
+                if (e.until.equals("turn") || (e.until.equals("turns") && e.left <= 1) || (e.until.equals("oppTurn") && e.owner != c && e.left <= 1)
+                    || (e.until.equals("ownerStart") && e.owner == opp(c) && e.left <= 1)) out.add(e);
+            }
+            return out;
+        }
+        // is c's king attacked on board n once the effects in `end` are gone?
+        boolean attackedAfter(Piece[] n, char c, List<Fx> end) {
+            Piece[] b = n.clone();
+            for (int q = 0; q < 64; q++) if (b[q] != null && b[q].t == 'h') for (Fx e : end) if (b[q] != null && b[q].id.equals(e.target)) b[q] = null;
+            List<Fx> keep = fx; fx = new ArrayList<>(fx); fx.removeAll(end);
+            try { int k = kingSq(b, c); return k >= 0 && attackedNow(b, k, opp(c)); } finally { fx = keep; }
+        }
+        boolean leavesCheckAfter(Mv m, char c, List<Fx> end) {
+            Piece[] n = B.clone(); Piece p = n[m.from];
+            n[m.to] = p; n[m.from] = null; if (m.ep >= 0) n[m.ep] = null;
+            return attackedAfter(n, c, end);
         }
 
         // would `victim` be in check on this board?
@@ -3150,7 +3174,9 @@ public class Engine {
         void mateCheck() {
             if (over != null || !(phase.equals("before") || phase.equals("move"))) return;
             char c = turn;
-            if (!inCheck(c) || !legalNow(c).isEmpty()) return;
+            // no move keeps the king safe once an expiring effect ends: that is checkmate too
+            boolean shielded = !inCheck(c) && attackedAfter(B, c, endingNow(c));
+            if (!(inCheck(c) || shielded) || !legalNow(c).isEmpty()) return;
             if (!card && escapeCard(c) != null) return;
             over = "Checkmate - " + cn(opp(c)) + " wins";
             log(over, ' ');
