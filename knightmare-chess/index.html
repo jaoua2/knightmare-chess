@@ -3795,7 +3795,7 @@ function nodePanel(c,st,n){
     const inj=count(st.injured),total=count(st.army);
     act=`<div class="shop">${Object.entries(PRICES).map(([t,p])=>`<button class="btn" data-k="buy" data-t="${t}"${st.gold<p||total>=23?' disabled':''}><span class="big">${SYM[t]}</span>${PIECE[t]} · ${p} gold</button>`).join('')}
       ${st.diff==='medium'?`<button class="btn" data-k="heal"${!inj||st.gold<inj*HEAL?' disabled':''}>Heal ${inj||'no'} injured piece${inj===1?'':'s'}${inj?' · '+inj*HEAL+' gold':''}</button>`:''}</div>
-      ${(()=>{const ahead={};let g=0;for(const m of c.nodes)if(!st.done[m.id]&&m.reward){addTo(ahead,m.reward.army);g+=m.reward.gold?goldFor(st,m.reward.gold):0}
+      ${(()=>{const ahead={};let g=0;for(const m of c.nodes)if(!st.done[m.id]&&m.reward&&shown(st,m)){addTo(ahead,m.reward.army);g+=m.reward.gold?goldFor(st,m.reward.gold):0}
         return count(ahead)||g?`<p class="rew">Still to come in this chapter: ${esc([count(ahead)?(t=>t.charAt(0).toLowerCase()+t.slice(1))(describeArmy(ahead,false)):'',g?g+' gold':''].filter(Boolean).join(', '))}, plus whatever your choices bring.</p>`:''})()}
       <p class="muted">An army can hold up to 23 pieces besides the king: a full set, plus extras that start on your third rank.</p>
       ${st.done[n.id]?'':`<button class="btn" data-k="go" data-n="${n.id}">Talk to ${esc((CAST[((n.intro||[]).find(l=>Array.isArray(l)&&l[0]!=='narr')||['narr'])[0]]||{n:'the keeper'}).n||'the keeper')}</button>`}`;
