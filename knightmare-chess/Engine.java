@@ -961,13 +961,11 @@ public class Engine {
             q.oppHand = new ArrayList<>(b.oppHand); q.oppDeck = new ArrayList<>(b.oppDeck);
             List<String> r = new ArrayList<>();
             for (String id : runes) if (CARDS.containsKey(id) && !r.contains(id)) r.add(id);
-            List<String> veteran = new ArrayList<>();
             if (b.chapter.equals("fo") && !b.allRunes) {
-                // Port Gilt: Fortune only draws and trades runes, so you bring one rune from each school you have already won
-                for (String sc : ORDER.subList(0, ORDER.indexOf("fo"))) {
-                    List<String> two = new ArrayList<>(); for (CardDef C : CARDS.values()) if (C.school().equals(sc) && !"ancient".equals(C.rarity())) two.add(C.id());
-                    Collections.shuffle(two); for (String id : two.subList(0, Math.min(1, two.size()))) if (!r.contains(id)) { r.add(id); veteran.add(id); }
-                }
+                // Port Gilt is all against all: both sides bring every rune of the first four schools, and the Fortune runes won so far
+                for (CardDef C : CARDS.values()) { int k = ORDER.indexOf(C.school()); if (k >= 0 && k < ORDER.indexOf("fo") && !r.contains(C.id())) r.add(C.id()); }
+                List<String> theirs = new ArrayList<>(r); Collections.shuffle(theirs);
+                q.oppHand = new ArrayList<>(theirs.subList(0, Math.min(3, theirs.size()))); q.oppDeck = new ArrayList<>(theirs.subList(q.oppHand.size(), theirs.size()));
             }
             if (b.chapter.equals("dk") || "nightmare".equals(diff)) {
                 // the Dark King and Nightmare: no shrines, no compensation. Runes are set here.
@@ -1018,13 +1016,12 @@ public class Engine {
             int opening = deficit >= 4 ? 5 : 3;
             q.hand = new ArrayList<>(r.subList(0, Math.min(opening, r.size())));
             q.deck = new ArrayList<>(r.subList(q.hand.size(), r.size()));
-            if (deficit >= 8 && !b.allRunes && CARDS.values().stream().anyMatch(C -> C.school().equals(b.chapter))) q.attune = b.chapter;
+            if (deficit >= 8 && !b.chapter.equals("fo") && CARDS.values().stream().anyMatch(C -> C.school().equals(b.chapter))) q.attune = b.chapter;
             List<String> aid = new ArrayList<>();
             if (!extra.isEmpty()) aid.add(extra.size() + " extra rune" + (extra.size() > 1 ? "s" : ""));
             if (deficit >= 4) aid.add("a full opening hand");
             if (q.attune != null) aid.add("attunement to " + SCHOOLS.get(q.attune));
             if (deficit > 0) q.aid = "Outnumbered by " + deficit + " point" + (deficit > 1 ? "s" : "") + (aid.isEmpty() ? "." : ": you get " + String.join(", ", aid) + ".");
-            if (!veteran.isEmpty()) q.aid = (q.aid == null ? "" : q.aid + " ") + "You also bring " + veteran.size() + " runes from the schools you have already won. Fortune's draws help you find them.";
             return q;
         }
 
@@ -1037,7 +1034,7 @@ public class Engine {
                 for (String id : b.oppDeck) runes.add(id);
                 out.add(om("id", b.rune, "title", b.title, "goal", b.describe(), "turns", b.turns,
                            "levels", om("easy", level(b, "easy"), "medium", level(b, "medium"), "hard", level(b, "hard")),
-                           "enemy", Arrays.asList(b.board.trim().split("\\s+")), "runes", runes, "bound", b.oppAttune,
+                           "enemy", Arrays.asList(b.board.trim().split("\\s+")), "runes", runes, "all", b.chapter.equals("fo"), "bound", b.oppAttune,
                            "hardEnemy", guardian(b) ? Arrays.asList(enemy(b, "hard").trim().split("\\s+")) : null));
             }
             return Json.of(om("battles", out));
@@ -1372,11 +1369,11 @@ public class Engine {
                 .text("Checkmate Brother Hours. There is no turn limit.")
                 .say("The Guardian of Time faces you with his army (all of it on Hard), and every rune of his school.", "He can freeze you for a turn, take back your moves and raise his fallen. Strike when his hand is empty.");
 
-            // ===== Chapter 5: Port Gilt (Fortune), a mirror match. The Dice Queen's side also holds runes she won at the tables =====
+            // ===== Chapter 5: Port Gilt (Fortune), a mirror match. All against all: both sides hold every rune won so far =====
             B("fo-tables", "fo", "easy").t("The Card Tables").goal("take:c5,e5", 28)
                 .board("kg8 bc5 ne5 pf7 pg7 ph7").opp("C39").deck("C41")
                 .text("Drive off the two card sharps (the bishop on c5 and the knight on e5) within 28 turns.")
-                .say("Two card sharps run the tables on the quay, and they cheat with Fortune runes. Windfall fills their hands, and Tithe pays them for every piece they take.", "A sharp who draws two runes may suddenly have an answer. Don't hand them cheap captures.");
+                .say("Two card sharps run the tables on the quay, and they play for runes. In Port Gilt it's all against all: they hold the same runes you do, from every school you have won.", "A sharp who draws two runes may suddenly have an answer. Don't hand them cheap captures.");
             B("fo-galley", "fo", "easy").t("The Debtors' Galley").goal("queen", 20)
                 .board("kg7 nc6 pf6 pg6 ph6").opp("C41").deck("C39")
                 .text("Get one of your pawns to the far side of the board within 20 turns.")
@@ -1388,15 +1385,15 @@ public class Engine {
             B("fo-cove", "fo", "medium").t("The Smugglers' Cove").goal("rout", 26)
                 .board("kh8 nb6 nd4 bf5 pa5 pg6").opp("C41").deck("C39")
                 .text("Clear out the smugglers: capture every enemy piece except the king within 26 turns.")
-                .say("The smugglers owe the House everything they have, and they fight like it. Tithe pays them a fresh rune for every piece they capture.", "Don't trade pieces cheaply: every capture feeds their hand. Go after the knights first: once they're gone, the rest can't run far.");
+                .say("The smugglers owe the House everything they have, and they fight like it. They hold every rune you hold.", "Don't trade pieces cheaply: every capture feeds their hand. Go after the knights first: once they're gone, the rest can't run far.");
             B("fo-vault", "fo", "medium").t("The Counting House").goal("mate", 44)
                 .board("kg8 rf8 nc6 pa7 pb7 pc7 pd6 pf7 pg7 ph7").opp("C39").deck("C42", "C41", "C15")
                 .text("Checkmate Croupier Lucan within 44 turns.")
-                .say("Croupier Lucan guards the House's vault, where every wager in Port Gilt ends up. His Fortune runes keep his hand full, and Overflow lets him cast two at once.", "Knight's Debt can cost you a piece. Trade off his best pieces before his hand fills up.");
+                .say("Croupier Lucan guards the House's vault, where every wager in Port Gilt ends up. He holds every rune you hold, and he counts them.", "Knight's Debt can cost you a piece. Trade off his best pieces before his hand fills up.");
             B("fo-boss", "fo", "hard").t("The House of Chance").goal("mate", 0)
                 .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C40").deck("C39", "C41", "C15", "C42", "C25", "C07", "C13").allRunes()
                 .text("Checkmate the Dice Queen. There is no turn limit.")
-                .say("All against all: you play with every rune you have gathered, from Destruction to Fortune, and so does the Dice Queen. Nobody is attuned, except on Hard, where she is attuned to Fortune and you are not. She faces you with her army (all of it on Hard).", "Both decks hold the same runes, so count what has been played. When she gambles or scavenges, she may be holding anything.");
+                .say("All against all: you play with every rune you have gathered, from Destruction to Fortune, and so does the Dice Queen. Nobody is attuned, except on Hard, where she is attuned to Fortune and you are not. She faces you with her army (all of it on Hard).", "Both decks hold the same runes, so count what has been played. When she gambles, she may be holding anything.");
 
             // ===== Chapter 1: The Ashen Marches (Destruction) =====
             B("de-b1", "de", "easy").t("The Old Stone Bridge").goal("queen", 20)

@@ -3720,6 +3720,9 @@ function kRender(){
     <div class="chapters">${KD.map((c,i)=>FORBIDDEN.includes(c.id)?'':chapCard(k,c,i)).join('')}</div>${epilogueHTML(k)}${backupPanel()}`;
 }
 const FORBIDDEN=['dm','nc'];
+// Port Gilt is all against all: name the schools instead of listing up to 25 runes
+function allRunesText(st,b){const f=st.runes.filter(id=>CATBY[id]&&CATBY[id].school==='fo'),boss=b.id==='fo-boss';
+  return 'every rune of Destruction, Space, Transformation'+(boss||f.length===5?', Time and Fortune (25 runes).':' and Time'+(f.length?', plus '+f.map(id=>esc(CATBY[id].name)).join(', '):'')+' ('+(20+f.length)+' runes).')}
 function chapCard(k,c,i){
       const s=SCH[c.id]||XSCH[c.id],st=k.ch[c.id],open=kOpen(k,i),won=k.won[c.id];
       let body;
@@ -3929,9 +3932,9 @@ function showPrep(c,n,replay){
   el.innerHTML=`<h3><small>Before the battle</small>${esc(n.name)}</h3><p class="goal">${esc(b.goal)}</p>${aid}${b.bound&&SCH[b.bound]?`<p class="aid">Still bound to ${SCH[b.bound].n} at heart: the Guardian's ${(SCH[OPP[b.bound]]||{n:''}).n} runes are never empowered.</p>`:''}<p class="muted" style="margin:0">Strength: you ${myMat}, the enemy ${enemyMat} (pawn 1, knight and bishop 3, rook 5, queen 9).</p>
     <div class="prep">${miniBoard(pieces)}<div class="sides">
       <div><h4>Your army</h4><div class="army">${ic(mine,true,'w')}</div><p>${describeArmy(mine)}.${bench?` ${bench} injured piece${bench>1?'s':''} sit${bench>1?'':'s'} this one out.`:''}</p>
-        <p class="muted">${st.runes.length?'Your runes: '+st.runes.map(id=>esc(CATBY[id]?.name||id)).join(', ')+'.':'No runes yet.'}</p></div>
+        <p class="muted">${b.all?'Your runes: '+allRunesText(st,b):st.runes.length?'Your runes: '+st.runes.map(id=>esc(CATBY[id]?.name||id)).join(', ')+'.':'No runes yet.'}</p></div>
       <div><h4>The enemy</h4><div class="army foe">${ic(theirs,theyKing,'b')}</div><p>${describeArmy(theirs,theyKing)}.</p>
-        <p class="muted">${b.runes.length?'Their runes: '+b.runes.map(id=>esc(CATBY[id]?.name||id)).join(', ')+'.':'No runes.'} Played by the ${esc(b.levels[st.diff])} bot.</p></div>
+        <p class="muted">${b.all?'Their runes: the same as yours.'+(b.id==='fo-boss'&&st.diff==='hard'?' She is attuned to Fortune.':''):b.runes.length?'Their runes: '+b.runes.map(id=>esc(CATBY[id]?.name||id)).join(', ')+'.':'No runes.'} Played by the ${esc(b.levels[st.diff])} bot.</p></div>
     </div></div>
     <div class="acts"><button class="btn pri" data-k="fight" data-n="${n.id}">To battle!</button><button class="btn" data-k="notyet">Not yet</button>${n.id!==c.nodes.find(x=>x.kind==='market')?.id?'':''}</div>`;
   KV.prep={node:n.id,replay};
