@@ -2053,6 +2053,49 @@ public class Engine {
             return bm;
         }
 
+        // ----- Hard: respect Armor of Fate -----
+        // how likely the opponent is to have a rune ready on its next turn. The decks are known, the hands are not
+        static double mayHold(Game g, char me, String id) {
+            char op = Game.opp(me); int hand = g.hands.get(Game.ix(op)).size();
+            if (g.shared()) {
+                List<String> u = unseen(g, me);
+                return u.contains(id) ? Math.min(1.0, (hand + 1) / (double) Math.max(1, u.size())) : 0;
+            }
+            if (!g.hands.get(Game.ix(op)).contains(id) && !g.deckOf(op).contains(id)) return 0;
+            return Math.min(1.0, (hand + 1) / (double) Math.max(1, hand + g.deckOf(op).size()));
+        }
+        // could the opponent, to move here, give a check that only capturing the checking piece would answer?
+        // armoured, that piece can't be captured, and it is mate
+        static boolean armourMate(Game g, char me) {
+            char op = Game.opp(me);
+            for (Mv m : g.gen(op, true)) {
+                if (g.B[m.from].t == 'k') continue;
+                Piece[] sb = g.B; int[] se = g.ep, ne = liteEp(sb, m); g.B = lite(g, sb, m); g.ep = ne;
+                boolean mate = g.B[m.to] != null && g.inCheck(me);
+                if (mate) for (Mv r : g.gen(me, true)) if (r.to != m.to) { mate = false; break; }
+                g.B = sb; g.ep = se;
+                if (mate) return true;
+            }
+            return false;
+        }
+        // the best move, steering away from moves that allow that mate
+        static Mv waryMove(Game g, char me, int depth, int noise) {
+            double p = mayHold(g, me, "C11");
+            if (p <= 0 || g.bonus != null) return bestMove(g, me, depth, noise);
+            List<Mv> ms = g.plainNow(me);
+            if (ms.isEmpty()) return bestMove(g, me, depth, noise);
+            final int fear = (int) (3000 * p);
+            Mv bm = null; int bv = Integer.MIN_VALUE;
+            for (Mv m : ms) {
+                Piece[] sb = g.B; int[] se = g.ep, ne = liteEp(sb, m); g.B = lite(g, sb, m); g.ep = ne;
+                int v = -search(g, Game.opp(me), depth - 1, -1_000_000, 1_000_000, me) + (noise > 0 ? R.nextInt(2 * noise + 1) - noise : 0);
+                if (v > bv && v < 90000 && armourMate(g, me)) v -= fear;
+                g.B = sb; g.ep = se;
+                if (v > bv) { bv = v; bm = m; }
+            }
+            return bm;
+        }
+
         // how good a (copied) position is for me, looking `depth` moves ahead
         static int value(Game g, char me, int depth) {
             if (g.over != null) return g.over.startsWith("Checkmate") ? (g.over.contains(Game.cn(me)) ? 100000 : -100000) : 0;
@@ -2182,6 +2225,8 @@ public class Engine {
             if (t.over != null) return value(t, me, 0);
             int base = reply(t, me, hard ? 2 : 1);
             if (!hard) return base;
+            double armour = mayHold(t, me, "C11");
+            if (armour > 0 && t.turn != me && armourMate(t.copy(), me)) base -= (int) (3000 * armour);
             List<String> pool = unseen(s, me);
             int oppCards = s.hands.get(Game.ix(op)).size();
             if (pool.isEmpty() || oppCards == 0) return base;
@@ -2210,7 +2255,7 @@ public class Engine {
         // play the rest of my turn out in a simulation and score it
         static int finishTurn(Game s, char me, int depth, boolean hard) {
             if (s.phase.equals("before") || s.phase.equals("move")) {
-                Mv m = bestMove(s.copy(), me, depth, 0);
+                Mv m = hard ? waryMove(s.copy(), me, depth, 0) : bestMove(s.copy(), me, depth, 0);
                 if (m == null) s.act(me, "pass", sm()); else s.act(me, "move", mv(m));
             }
             if (s.bonus != null) takeOrSkipBonus(s, me, Math.max(1, depth - 1));
@@ -2372,7 +2417,7 @@ public class Engine {
                     if (g.bonus != null && !easy) { takeOrSkipBonus(g, me, hard ? 2 : 1); return; }
                     Mv m;
                     if (easy && R.nextInt(100) < 40) { List<Mv> ms = g.plainNow(me); m = ms.isEmpty() ? null : ms.get(R.nextInt(ms.size())); }
-                    else m = bestMove(g.copy(), me, hard ? 3 : easy ? 1 : 2, hard ? 4 : easy ? 90 : 15);
+                    else m = hard ? waryMove(g.copy(), me, 3, 4) : bestMove(g.copy(), me, easy ? 1 : 2, easy ? 90 : 15);
                     if (m == null || !ok(g.act(me, "move", mv(m)))) g.act(me, "pass", sm());
                     return;
                 }
