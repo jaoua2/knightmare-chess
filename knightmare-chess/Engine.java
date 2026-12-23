@@ -2316,6 +2316,7 @@ public class Engine {
         static void takeOrSkipBonus(Game g, char me, int depth) {
             Mv m = bestMove(g.copy(), me, depth, 0);
             if (m != null) {
+                if (g.inCheck(me)) { g.act(me, "move", mv(m)); return; }   // passing through check: the extra step is a must
                 Game a = g.copy(); a.act(me, "skipbonus", sm());
                 Game b = g.copy(); b.act(me, "move", mv(m));
                 if (value(b, me, depth) > value(a, me, depth)) { g.act(me, "move", mv(m)); return; }
