@@ -953,6 +953,14 @@ public class Engine {
             q.oppHand = new ArrayList<>(b.oppHand); q.oppDeck = new ArrayList<>(b.oppDeck);
             List<String> r = new ArrayList<>();
             for (String id : runes) if (CARDS.containsKey(id) && !r.contains(id)) r.add(id);
+            List<String> veteran = new ArrayList<>();
+            if (b.chapter.equals("fo") && !b.allRunes) {
+                // Port Gilt: Fortune only draws and trades runes, so you bring one rune from each school you have already won
+                for (String sc : ORDER.subList(0, ORDER.indexOf("fo"))) {
+                    List<String> two = new ArrayList<>(); for (CardDef C : CARDS.values()) if (C.school().equals(sc) && !"ancient".equals(C.rarity())) two.add(C.id());
+                    Collections.shuffle(two); for (String id : two.subList(0, Math.min(1, two.size()))) if (!r.contains(id)) { r.add(id); veteran.add(id); }
+                }
+            }
             if (b.chapter.equals("dk") || "nightmare".equals(diff)) {
                 // the Dark King and Nightmare: no shrines, no compensation. Runes are set here.
                 r.clear(); List<String> foeRunes = new ArrayList<>();
@@ -1008,6 +1016,7 @@ public class Engine {
             if (deficit >= 4) aid.add("a full opening hand");
             if (q.attune != null) aid.add("attunement to " + SCHOOLS.get(q.attune));
             if (deficit > 0) q.aid = "Outnumbered by " + deficit + " point" + (deficit > 1 ? "s" : "") + (aid.isEmpty() ? "." : ": you get " + String.join(", ", aid) + ".");
+            if (!veteran.isEmpty()) q.aid = (q.aid == null ? "" : q.aid + " ") + "You also bring " + veteran.size() + " runes from the schools you have already won. Fortune's draws help you find them.";
             return q;
         }
 
@@ -1361,11 +1370,11 @@ public class Engine {
                 .text("Drive off the two card sharps (the bishop on c5 and the knight on e5) within 28 turns.")
                 .say("Two card sharps run the tables on the quay, and they cheat with Fortune runes. Windfall fills their hands, and Tithe pays them for every piece they take.", "A sharp who draws two runes may suddenly have an answer. Don't hand them cheap captures.");
             B("fo-galley", "fo", "easy").t("The Debtors' Galley").goal("queen", 20)
-                .board("kg7 nc6 pf6 pg6 ph6").opp("C41").deck("C26")
+                .board("kg7 nc6 pf6 pg6 ph6").opp("C41").deck("C39")
                 .text("Get one of your pawns to the far side of the board within 20 turns.")
                 .say("The rowers chained in the Debtors' Galley owe the House more than they will ever earn. Break through the guards: one pawn across the deck, and the chains come off.", "The guards draw a rune whenever they capture. Don't hand them free captures on the way.");
             B("fo-auction", "fo", "easy").t("The Auction House").goal("survive", 12)
-                .board("ke8 qd8 ng8 ra8").opp("C40").deck("C07", "C13")
+                .board("ke8 qd8 ng8 ra8").opp("C40").deck("C39", "C41")
                 .text("Hold out at the auction: don't get checkmated for 12 turns.")
                 .say("At the Auction House everything is for sale, including you. The auctioneer's men come for you with everything they have. Hold out until the hammer falls.", "Gamble lets them trade a weak hand for a strong one. Keep your king covered, and don't count on them running out of runes.");
             B("fo-cove", "fo", "medium").t("The Smugglers' Cove").goal("rout", 26)
@@ -1373,9 +1382,9 @@ public class Engine {
                 .text("Clear out the smugglers: capture every enemy piece except the king within 26 turns.")
                 .say("The smugglers owe the House everything they have, and they fight like it. Tithe pays them a fresh rune for every piece they capture.", "Don't trade pieces cheaply: every capture feeds their hand. Go after the knights first: once they're gone, the rest can't run far.");
             B("fo-vault", "fo", "medium").t("The Counting House").goal("mate", 44)
-                .board("kg8 rf8 nc6 pa7 pb7 pc7 pd6 pf7 pg7 ph7").opp("C39").deck("C42", "C25", "C01")
+                .board("kg8 rf8 nc6 pa7 pb7 pc7 pd6 pf7 pg7 ph7").opp("C39").deck("C42", "C41", "C15")
                 .text("Checkmate Croupier Lucan within 44 turns.")
-                .say("Croupier Lucan guards the House's vault, where every wager in Port Gilt ends up. His Fortune runes keep his hand full, and he holds a Meteor and a Warp Step he won at the tables.", "He can take back a rune he has used. Trade off his best pieces, and keep your king away from the centre squares a Meteor can reach.");
+                .say("Croupier Lucan guards the House's vault, where every wager in Port Gilt ends up. His Fortune runes keep his hand full, and Overflow lets him cast two at once.", "Knight's Debt can cost you a piece. Trade off his best pieces before his hand fills up.");
             B("fo-boss", "fo", "hard").t("The House of Chance").goal("mate", 0)
                 .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C40").deck("C39", "C41", "C15", "C42", "C25", "C07", "C13").allRunes()
                 .text("Checkmate the Dice Queen. There is no turn limit.")
