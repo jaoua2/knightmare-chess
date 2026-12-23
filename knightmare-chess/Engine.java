@@ -675,7 +675,15 @@ public class Engine {
 
         // "won", "lost", or null while the puzzle is still going
         static String status(Game g, Puzzle p) {
-            if (g.over != null) return g.over.contains("White wins") ? "won" : "lost";
+            if (g.over != null) {
+                if (g.over.contains("White wins")) return "won";
+                // a draw is not a checkmate: when the goal is to survive, holding out to a draw counts as surviving
+                if (p.goal.startsWith("survive") && !g.over.contains("wins")) {
+                    if (p.goal.startsWith("survive:")) { String sq0 = p.goal.substring(8); if (g.sqOf(pid('w', p.pieceAt(sq0).charAt(0), sq(sq0))) < 0) return "lost"; }
+                    return "won";
+                }
+                return "lost";
+            }
             if (p.goal.startsWith("take:")) {
                 boolean all = true;
                 // a target is gone once it is captured, or no longer the piece it was (petrified, charmed, ...)
@@ -1836,7 +1844,7 @@ public class Engine {
                 .say("Soul Harvest: this turn, every enemy piece you capture rises as your pawn on your second rank. Black threatens Rf1, and checkmate.",
                      "The rook on a2 keeps your king off g2. A new pawn on your second rank would stand in its way.");
             P("C59").t("They Rise").goal("survive", 1)
-                .board("Ke1 kh8 bb6 rd8 pg3 nd4 bh3").script("move b6 a5").fallen("P P p")
+                .board("Ke1 kh8 bb6 rd8 pg3 nd4 bh3 bh5").script("move b6 a5").fallen("P P p")
                 .say("Army of the Dead: instead of your move, up to three fallen pawns rise as your pawns on your second rank, from the centre out. Three pawns have fallen.",
                      "The bishop checks you through d2. The dead fill the second rank from the centre.");
             P("C60").t("The Robber's Due").goal("survive", 1)
