@@ -595,6 +595,8 @@ public class Engine {
             Puzzle oppAttune(String a) { oppAttune = a; return this; }
             boolean allRunes = false;   // all against all: both sides hold every rune of the first five schools
             Puzzle allRunes() { allRunes = true; return this; }
+            List<String> shared = new ArrayList<>();   // useful runes that both sides bring to this battle
+            Puzzle both(String... ids) { shared = new ArrayList<>(Arrays.asList(ids)); return this; }
             Puzzle dummy() { dummy = true; return this; }
             Puzzle text(String g) { goalText = g; return this; }
             String school() { return CARDS.containsKey(rune) ? CARDS.get(rune).school() : base != null ? CARDS.get(base).school() : chapter; }
@@ -961,11 +963,10 @@ public class Engine {
             q.oppHand = new ArrayList<>(b.oppHand); q.oppDeck = new ArrayList<>(b.oppDeck);
             List<String> r = new ArrayList<>();
             for (String id : runes) if (CARDS.containsKey(id) && !r.contains(id)) r.add(id);
-            if (b.chapter.equals("fo") && !b.allRunes) {
-                // Port Gilt is all against all: both sides bring every rune of the first four schools, and the Fortune runes won so far
-                for (CardDef C : CARDS.values()) { int k = ORDER.indexOf(C.school()); if (k >= 0 && k < ORDER.indexOf("fo") && !r.contains(C.id())) r.add(C.id()); }
-                List<String> theirs = new ArrayList<>(r); Collections.shuffle(theirs);
-                q.oppHand = new ArrayList<>(theirs.subList(0, Math.min(3, theirs.size()))); q.oppDeck = new ArrayList<>(theirs.subList(q.oppHand.size(), theirs.size()));
+            if (!b.shared.isEmpty()) {
+                // Port Gilt: Fortune only draws and trades runes, so both sides also bring the same few useful runes
+                for (String id : b.shared) { if (!r.contains(id)) r.add(id); if (!q.oppHand.contains(id) && !q.oppDeck.contains(id)) q.oppDeck.add(id); }
+                Collections.shuffle(q.oppDeck);
             }
             if (b.chapter.equals("dk") || "nightmare".equals(diff)) {
                 // the Dark King and Nightmare: no shrines, no compensation. Runes are set here.
@@ -1034,7 +1035,7 @@ public class Engine {
                 for (String id : b.oppDeck) runes.add(id);
                 out.add(om("id", b.rune, "title", b.title, "goal", b.describe(), "turns", b.turns,
                            "levels", om("easy", level(b, "easy"), "medium", level(b, "medium"), "hard", level(b, "hard")),
-                           "enemy", Arrays.asList(b.board.trim().split("\\s+")), "runes", runes, "all", b.chapter.equals("fo"), "bound", b.oppAttune,
+                           "enemy", Arrays.asList(b.board.trim().split("\\s+")), "runes", runes, "all", b.allRunes, "shared", b.shared, "bound", b.oppAttune,
                            "hardEnemy", guardian(b) ? Arrays.asList(enemy(b, "hard").trim().split("\\s+")) : null));
             }
             return Json.of(om("battles", out));
@@ -1369,27 +1370,27 @@ public class Engine {
                 .text("Checkmate Brother Hours. There is no turn limit.")
                 .say("The Guardian of Time faces you with his army (all of it on Hard), and every rune of his school.", "He can freeze you for a turn, take back your moves and raise his fallen. Strike when his hand is empty.");
 
-            // ===== Chapter 5: Port Gilt (Fortune), a mirror match. All against all: both sides hold every rune won so far =====
+            // ===== Chapter 5: Port Gilt (Fortune), a mirror match. In the small battles both sides share a few useful runes; the Dice Queen is all against all =====
             B("fo-tables", "fo", "easy").t("The Card Tables").goal("take:c5,e5", 28)
-                .board("kg8 bc5 ne5 pf7 pg7 ph7").opp("C39").deck("C41")
+                .board("kg8 bc5 ne5 pf7 pg7 ph7").opp("C39").deck("C41").both("C23", "C01", "C06", "C13")
                 .text("Drive off the two card sharps (the bishop on c5 and the knight on e5) within 28 turns.")
-                .say("Two card sharps run the tables on the quay, and they play for runes. In Port Gilt it's all against all: they hold the same runes you do, from every school you have won.", "A sharp who draws two runes may suddenly have an answer. Don't hand them cheap captures.");
+                .say("Two card sharps run the tables on the quay, and they play for runes. Along with their Fortune runes they carry a few useful ones from other schools, and so do you.", "A sharp who draws two runes may suddenly have an answer. Don't hand them cheap captures.");
             B("fo-galley", "fo", "easy").t("The Debtors' Galley").goal("queen", 20)
-                .board("kg7 nc6 pf6 pg6 ph6").opp("C41").deck("C39")
+                .board("kg7 nc6 pf6 pg6 ph6").opp("C41").deck("C39").both("C01", "C12", "C06", "C05")
                 .text("Get one of your pawns to the far side of the board within 20 turns.")
                 .say("The rowers chained in the Debtors' Galley owe the House more than they will ever earn. Break through the guards: one pawn across the deck, and the chains come off.", "The guards draw a rune whenever they capture. Don't hand them free captures on the way.");
             B("fo-auction", "fo", "easy").t("The Auction House").goal("survive", 12)
-                .board("ke8 qd8 ng8 ra8").opp("C40").deck("C39", "C41")
+                .board("ke8 qd8 ng8 ra8").opp("C40").deck("C39", "C41").both("C26", "C23", "C17", "C02")
                 .text("Hold out at the auction: don't get checkmated for 12 turns.")
                 .say("At the Auction House everything is for sale, including you. The auctioneer's men come for you with everything they have. Hold out until the hammer falls.", "Gamble lets them trade a weak hand for a strong one. Keep your king covered, and don't count on them running out of runes.");
             B("fo-cove", "fo", "medium").t("The Smugglers' Cove").goal("rout", 26)
-                .board("kh8 nb6 nd4 bf5 pa5 pg6").opp("C41").deck("C39")
+                .board("kh8 nb6 nd4 bf5 pa5 pg6").opp("C41").deck("C39").both("C25", "C01", "C21", "C13")
                 .text("Clear out the smugglers: capture every enemy piece except the king within 26 turns.")
-                .say("The smugglers owe the House everything they have, and they fight like it. They hold every rune you hold.", "Don't trade pieces cheaply: every capture feeds their hand. Go after the knights first: once they're gone, the rest can't run far.");
+                .say("The smugglers owe the House everything they have, and they fight like it. Both sides carry the same few runes from other schools.", "Don't trade pieces cheaply: every capture feeds their hand. Go after the knights first: once they're gone, the rest can't run far.");
             B("fo-vault", "fo", "medium").t("The Counting House").goal("mate", 44)
-                .board("kg8 rf8 nc6 pa7 pb7 pc7 pd6 pf7 pg7 ph7").opp("C39").deck("C42", "C41", "C15")
+                .board("kg8 rf8 nc6 pa7 pb7 pc7 pd6 pf7 pg7 ph7").opp("C39").deck("C42", "C41", "C15").both("C01", "C12", "C06", "C05")
                 .text("Checkmate Croupier Lucan within 44 turns.")
-                .say("Croupier Lucan guards the House's vault, where every wager in Port Gilt ends up. He holds every rune you hold, and he counts them.", "Knight's Debt can cost you a piece. Trade off his best pieces before his hand fills up.");
+                .say("Croupier Lucan guards the House's vault, where every wager in Port Gilt ends up. He also carries a few useful runes from other schools, the same ones you do.", "Knight's Debt can cost you a piece. Trade off his best pieces before his hand fills up.");
             B("fo-boss", "fo", "hard").t("The House of Chance").goal("mate", 0)
                 .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C40").deck("C39", "C41", "C15", "C42", "C25", "C07", "C13").allRunes()
                 .text("Checkmate the Dice Queen. There is no turn limit.")
