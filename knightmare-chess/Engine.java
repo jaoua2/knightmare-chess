@@ -2058,6 +2058,15 @@ public class Engine {
             if (g.over != null) return g.over.startsWith("Checkmate") ? (g.over.contains(Game.cn(me)) ? 100000 : -100000) : 0;
             boolean toMove = g.phase.equals("before") || g.phase.equals("move") || g.phase.equals("draw");
             char side = toMove ? g.turn : Game.opp(g.turn);
+            if (side == g.turn && g.noMove != null) {   // a rewound move can't be played again: look only at the others
+                int best = -1_000_000;
+                for (Mv m : g.plainNow(side)) {
+                    Piece[] sb = g.B; int[] se = g.ep, ne = liteEp(sb, m); g.B = lite(g, sb, m); g.ep = ne;
+                    best = Math.max(best, -search(g, Game.opp(side), Math.max(0, depth - 1), -1_000_000, 1_000_000, me));
+                    g.B = sb; g.ep = se;
+                }
+                return side == me ? best : -best;
+            }
             int s = search(g, side, depth, -1_000_000, 1_000_000, me);
             return side == me ? s : -s;
         }
@@ -2410,7 +2419,7 @@ public class Engine {
     static class Snap {
         Piece[] board; List<Fx> fx; int[] ep; List<List<Character>> cap; String phase;
         boolean extra; boolean[] skipDraw, capThis; String[] capBy; Last[] lastBy; int[] lastMv;
-        List<List<String>> hands, decks, discards; char[] lastLost;
+        List<List<String>> hands, decks, discards; char[] lastLost; boolean step;   // step: taken during an Empower step
     }
 
     // ================= THE RUNES =================
@@ -2725,7 +2734,7 @@ public class Engine {
         List<String> discOf(char c) { return discards.get(ix(c)); }
         boolean shared() { return decks.get(0) == decks.get(1); }
         List<Fx> fx = new ArrayList<>();
-        int[] ep = null, lastMv = null;
+        int[] ep = null, lastMv = null, noMove = null;   // noMove: a rewound move that may not be played again this turn
         Last[] lastBy = new Last[2];
         List<List<Character>> cap = listOf(new ArrayList<>(), new ArrayList<>());
         boolean[] capThis = new boolean[2], skipDraw = new boolean[2]; String[] capBy = {"", ""};
@@ -2925,10 +2934,15 @@ public class Engine {
             if (bonus != null) return bonusMoves(c);
             List<Mv> out = gen(c, true);
             if (c == turn && (phase.equals("before") || phase.equals("move"))) out.addAll(rescueMoves(c));
+            if (c == turn && noMove != null) out.removeIf(m -> m.from == noMove[0] && m.to == noMove[1]);
             return out;
         }
         // the moves without that exception (what the bots use)
-        List<Mv> plainNow(char c) { return bonus != null ? bonusMoves(c) : gen(c, true); }
+        List<Mv> plainNow(char c) {
+            List<Mv> out = bonus != null ? bonusMoves(c) : gen(c, true);
+            if (c == turn && noMove != null) out.removeIf(m -> m.from == noMove[0] && m.to == noMove[1]);
+            return out;
+        }
 
         boolean holdsAfterRune(char c) {
             for (String id : hands.get(ix(c))) { CardDef C = CARDS.get(id); if (C.timing().equals("you") && C.moment().equals("after")) return true; }
@@ -3093,7 +3107,7 @@ public class Engine {
             s.phase = o.phase; s.extra = o.extra; s.skipDraw = o.skipDraw.clone(); s.capThis = o.capThis.clone(); s.capBy = o.capBy.clone();
             s.lastBy = o.lastBy.clone(); s.lastMv = o.lastMv == null ? null : o.lastMv.clone();
             s.hands = listOf(new ArrayList<>(o.hands.get(0)), new ArrayList<>(o.hands.get(1)));
-            s.decks = copyPair(o.decks); s.discards = copyPair(o.discards); s.lastLost = o.lastLost.clone();
+            s.decks = copyPair(o.decks); s.discards = copyPair(o.discards); s.lastLost = o.lastLost.clone(); s.step = o.step;
             return s;
         }
 
@@ -3104,7 +3118,7 @@ public class Engine {
             for (int i = 0; i < 2; i++) n.hands.get(i).addAll(hands.get(i));
             n.decks = copyPair(decks); n.discards = copyPair(discards); n.attune = attune.clone();
             for (Fx e : fx) n.fx.add(e.copy());
-            n.ep = ep == null ? null : ep.clone(); n.lastMv = lastMv == null ? null : lastMv.clone(); n.lastBy = lastBy.clone();
+            n.ep = ep == null ? null : ep.clone(); n.lastMv = lastMv == null ? null : lastMv.clone(); n.noMove = noMove; n.lastBy = lastBy.clone();
             n.cap = copyCap(); n.capThis = capThis.clone(); n.capBy = capBy.clone(); n.skipDraw = skipDraw.clone();
             n.castsLeft = castsLeft; n.nextCasts = nextCasts.clone(); n.card = card; n.react = react; n.extra = extra; n.discarding = discarding; n.moved = moved; n.bonus = bonus; n.bonusLeft = bonusLeft;
             n.undo = copySnap(undo); n.cardSnap = copySnap(cardSnap); n.rescueSnap = copySnap(rescueSnap); n.lastCard = lastCard;
@@ -3122,7 +3136,7 @@ public class Engine {
             s.ep = ep == null ? null : ep.clone(); s.cap = copyCap(); s.phase = phase; s.extra = extra;
             s.skipDraw = skipDraw.clone(); s.capThis = capThis.clone(); s.capBy = capBy.clone(); s.lastBy = lastBy.clone(); s.lastMv = lastMv == null ? null : lastMv.clone();
             s.hands = listOf(new ArrayList<>(hands.get(0)), new ArrayList<>(hands.get(1)));
-            s.decks = copyPair(decks); s.discards = copyPair(discards); s.lastLost = lastLost.clone();
+            s.decks = copyPair(decks); s.discards = copyPair(discards); s.lastLost = lastLost.clone(); s.step = bonus != null;
             return s;
         }
 
@@ -3404,13 +3418,30 @@ public class Engine {
         // can c still draw a rune? (only the shared common deck is reshuffled)
         boolean canDraw(char c) { return !deckOf(c).isEmpty() || (!discOf(c).isEmpty() && !puzzle && shared()); }
 
+        static final String ONLY_WAY = "That was the only way out of check, so it can't be rewound";
+        // rewinding a move that got out of check: is there another move that gets the king out?
+        boolean otherWayOut() {
+            if (undo == null || undo.step || lastMv == null) return false;
+            Game x = copy(); x.takeMoveBack();
+            List<Mv> ms = x.gen(turn, true); ms.removeIf(m -> m.from == x.noMove[0] && m.to == x.noMove[1]);
+            return !ms.isEmpty();
+        }
+        // undo the last move; if that leaves its player in check, they must find another move
+        boolean takeMoveBack() {
+            Snap u = undo; int[] mv = lastMv; boolean again = checkOn(u.board, turn);
+            B = u.board; ep = u.ep; cap = u.cap; lastBy = u.lastBy; lastMv = u.lastMv; lastLost = u.lastLost;
+            capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null;
+            if (again) { noMove = mv.clone(); phase = "move"; moved = false; bonus = null; bonusLeft = 0; rescueSnap = null; }
+            return again;
+        }
+
         String cond(String id, char me) {
             boolean e = resonant(me, id);
             switch (id) {
                 case "C39": case "C40": return canDraw(me) ? "" : "Your deck is empty: there is nothing to draw";
                 case "C02":
                     if (!moved || undo == null) return "Your opponent has not moved yet";
-                    return checkOn(undo.board, turn) ? "That move got out of check, so it can't be rewound" : "";
+                    return !checkOn(undo.board, turn) || otherWayOut() ? "" : ONLY_WAY;
                 case "C16": return moved ? "Play this before your opponent moves" : "";
                 case "C04": if (capturers(me).isEmpty()) return "No enemy piece has captured one of yours this turn"; return shieldTargets(me, true).isEmpty() ? "The piece that captured yours can't be destroyed" : "";
                 case "C48": return capturers(me).isEmpty() ? "No enemy piece has captured one of yours this turn" : "";
@@ -3480,10 +3511,9 @@ public class Engine {
             switch (id) {
                 case "C01": put(id, me, "turn", B[q0].id, 0); return pieceAt(q0) + (e ? " may move as a knight or normally" : " moves as a knight");
                 case "C02": {
-                    Snap u = undo; B = u.board; ep = u.ep; cap = u.cap; lastBy = u.lastBy; lastMv = u.lastMv; lastLost = u.lastLost;
-                    capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null;
+                    boolean again = takeMoveBack();
                     if (e) drawTo(me, 1);
-                    return "the last move is undone" + (e ? "; " + cn(me) + " draws a card" : "");
+                    return "the last move is undone" + (again ? "; " + cn(opp(me)) + " must get out of check another way" : "") + (e ? "; " + cn(me) + " draws a card" : "");
                 }
                 case "C03": put(id, me, "turn", B[q0].id, 0); return pieceAt(q0) + " is empowered";
                 case "C04": {
@@ -3633,7 +3663,11 @@ public class Engine {
             if (over == null && !react && reactorCanRespond()) {
                 winOpen = true; winId++; winWhy = reason; winThen = then;
                 winEnds = System.currentTimeMillis() + Engine.REACT_SECONDS * 1000L;
-            } else if (then.equals("end")) finishEnd();
+            } else {
+                // against the bot, say why Rewind stayed silent
+                if (puzzle && over == null && !react && moved && turn == 'b' && then.equals("end") && hands.get(0).contains("C02") && why('w', "C02").equals(ONLY_WAY)) log("Rewind can't be cast: that was Black's only way out of check", ' ');
+                if (then.equals("end")) finishEnd();
+            }
         }
         void closeWindow() { winOpen = false; if ("end".equals(winThen)) finishEnd(); }
 
@@ -3758,7 +3792,7 @@ public class Engine {
             syncTerrain();
             if (puzzle && c == 'w') pzTurns++;
             castsLeft = 1 + nextCasts[ix(c)]; nextCasts[ix(c)] = 0;
-            card = react = extra = moved = false; bonus = null; bonusLeft = 0; capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null; cardSnap = null; rescueSnap = null; lastCard = null; phase = "draw";
+            noMove = null; card = react = extra = moved = false; bonus = null; bonusLeft = 0; capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null; cardSnap = null; rescueSnap = null; lastCard = null; phase = "draw";
             boolean check = inCheck(c);
             if (!check && gen(c, false).isEmpty()) { over = "Stalemate - the game is drawn"; log(over, ' '); return; }
             String draw = drawn(c);
@@ -3812,7 +3846,8 @@ public class Engine {
                 afterActiveCard(me);
             } else {
                 react = true;
-                if (winOpen) closeWindow();
+                if (noMove != null) winOpen = false;   // Rewind: the turn goes on, with another move to find
+                else if (winOpen) closeWindow();
                 takeBack();
                 mateCheck();
             }
@@ -3933,7 +3968,7 @@ public class Engine {
                         if (m.promo) { String pr = p.getOrDefault("promo", "q"); if (pr.length() == 1 && "qrbn".contains(pr)) m.into = pr.charAt(0); }
                         boolean wasBonus = bonus != null;
                         if (!wasBonus && leavesCheck(m, me)) rescueSnap = snap();
-                        doMove(m, true); moved = true;
+                        doMove(m, true); moved = true; noMove = null;
                         Piece mp = B[to];
                         if (wasBonus) {
                             bonusLeft--;

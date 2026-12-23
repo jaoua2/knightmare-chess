@@ -4012,6 +4012,7 @@ function announce(prev){
   const top=V.log[0]?.t||'';
   if(prev&&top!==lastLogTop){
     for(const l of V.log){if(l.t===lastLogTop)break;const m=l.t.match(/^(White|Black) casts ([^-(]+?)( \(empowered\))?( - |$)/);if(m){flash(m[2],m[1]+' casts'+(m[3]?' · empowered':''));break}}
+    for(const l of V.log){if(l.t===lastLogTop)break;if(/^Rewind can't be cast/.test(l.t)){toast(l.t);break}}
   }
   lastLogTop=top;
 }
