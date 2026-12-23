@@ -1356,10 +1356,10 @@ public class Engine {
                 .say("The Guardian of Time faces you with his army (all of it on Hard), and every rune of his school.", "He can freeze you for a turn, take back your moves and raise his fallen. Strike when his hand is empty.");
 
             // ===== Chapter 5: Port Gilt (Fortune), a mirror match. The Dice Queen's side also holds runes she won at the tables =====
-            B("fo-tables", "fo", "easy").t("The Card Tables").goal("take:c5,e5", 22)
-                .board("kg8 bc5 ne5 pf7 pg7 ph7").opp("C39").deck("C25", "C26")
-                .text("Drive off the two card sharps (the bishop on c5 and the knight on e5) within 22 turns.")
-                .say("Two card sharps run the tables on the quay, and they cheat with Fortune runes. Windfall fills their hands, and one of them holds a Meteor he won off a sailor.", "A sharp who draws two runes may suddenly have an answer. Attack with pawns, which cost you little to lose.");
+            B("fo-tables", "fo", "easy").t("The Card Tables").goal("take:c5,e5", 28)
+                .board("kg8 bc5 ne5 pf7 pg7 ph7").opp("C39").deck("C41")
+                .text("Drive off the two card sharps (the bishop on c5 and the knight on e5) within 28 turns.")
+                .say("Two card sharps run the tables on the quay, and they cheat with Fortune runes. Windfall fills their hands, and Tithe pays them for every piece they take.", "A sharp who draws two runes may suddenly have an answer. Don't hand them cheap captures.");
             B("fo-galley", "fo", "easy").t("The Debtors' Galley").goal("queen", 20)
                 .board("kg7 nc6 pf6 pg6 ph6").opp("C41").deck("C26")
                 .text("Get one of your pawns to the far side of the board within 20 turns.")
