@@ -3881,7 +3881,9 @@ function goNode(nid){
   if(n.kind==='inn'){const heal=()=>{const k2=kload(),s2=k2.ch[c.id];if(s2){const had=count(s2.injured);s2.injured={};ksave(k2);if(had)toast(`${had} injured piece${had>1?'s are':' is'} rested and ready`)}};
     playScene(first?n.intro:[['narr',n.again||"You rest a while. Everyone who was hurt is back on their feet."]],()=>{heal();if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
   if(n.kind==='story'||n.kind==='event'){playScene(first?n.intro.concat(n.reward?[{gain:{army:n.reward.army,gold:n.reward.gold?goldFor(st,n.reward.gold):0}}]:[]):n.intro.filter(x=>!x.choice),()=>{if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
-  if(n.kind==='market'){playScene(n.intro,()=>{finishNode(c.id,nid);kRender()});return}
+  if(n.kind==='market'){ // the choice comes back on later visits until one of its paths is open
+    const ch=n.intro.find(x=>x.choice),ids=ch?ch.choice.flatMap(o=>[].concat(o.reveal||[])):[],ask=first||ids.length>0&&!ids.some(r=>(st.open||{})[r]);
+    playScene(ask?n.intro:n.intro.filter(x=>!x.choice),()=>{finishNode(c.id,nid);kRender()},ask?c.id:null);return}
   const start=()=>n.kind==='shrine'||n.kind==='lesson'?startPuzzle(n.pz,{ch:c.id,node:nid,replay:!first}):showPrep(c,n,!first);
   if(first&&n.intro)playScene(n.intro,start);else start();
 }
