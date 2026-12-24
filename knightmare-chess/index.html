@@ -1724,7 +1724,7 @@ const KD=[
    {id:'gallery',x:8,y:46,short:'The Gallery',kind:'shrine',pz:'C13',name:'The Whispering Gallery',links:['scriptorium'],
     blurb:"A round gallery where every word comes back to you twice.",
     intro:[['wren',"Echo Strike. Whatever you say in this gallery, it says back. Whatever move you make, the rune makes again."]],
-    outro:[['wren',"Echo Strike is yours. After your move, the same piece moves the same way again. It can't give checkmate on its own, but it can carry a piece a very long way."]]},
+    outro:[['wren',"Echo Strike is yours. After your move, the same piece moves the same way again. It can't give checkmate on its own, but it can carry a piece a very long way. Empowered, the piece is free to choose where the second blow lands."]]},
    {id:'belfry',x:45,y:66,short:'The Belfry',kind:'battle',battle:'ti-belfry',side:true,name:'The Silent Belfry',links:[],
     blurb:"An optional mission: bell-ringers who cut the ropes.",reward:{gold:30,army:{p:2}},
     intro:[['marta',"The bell-ringers have cut the ropes so the hours can never be rung. Two of my novices went up to talk to them. That was this morning. Every morning."]],
@@ -4323,7 +4323,7 @@ function render(){
   else if(V.phase==='before'&&V.noMoves&&V.blocked){pr=esc(V.blocked)+' Play a card, or pass your move.';acts=`<button class="btn" data-act="pass">Pass move</button>`}
   else if(V.phase==='before'&&V.checks.some(q=>V.board[q]&&V.board[q].c===me&&V.board[q].t==='k')){pr="You're in check: move out of it, or cast a rune that saves your king."}
   else if(V.phase==='before'){pr=V.noMoves?(V.hand.length?'You have no legal move. Play a card or pass.':'You have no legal move: pass.'):V.hand.length?'Play a before-move or instead-of-move card, or just make your move.':'Your move.';if(V.noMoves)acts=`<button class="btn" data-act="pass">Pass move</button>`}
-  else if(V.phase==='move'&&V.bonusSq>=0){pr='Empower: your piece may take one more step of one square. Pick a highlighted square, or skip it.';acts=`<button class="btn" data-act="skipbonus">Skip extra step</button>`}
+  else if(V.phase==='move'&&V.bonusSq>=0){pr=V.bonusFree?'Echo Strike: the same piece may move again, any way it likes. Pick a highlighted square, or skip it.':'Empower: your piece may take one more step of one square. Pick a highlighted square, or skip it.';acts=`<button class="btn" data-act="skipbonus">${V.bonusFree?'Skip second move':'Skip extra step'}</button>`}
   else if(V.phase==='move'&&V.checks.some(q=>V.board[q]&&V.board[q].c===me&&V.board[q].t==='k')){pr='The rune that was saving your king was cancelled, so your move was taken back. Make a move that gets out of check.'}
   else if(V.phase==='move'){pr=V.noMoves?'No legal extra move — pass.':'Make your extra move.';if(V.noMoves)acts=`<button class="btn" data-act="pass">Pass move</button>`}
   else if(V.phase==='after'&&V.rescue){pr=`Your king is in check: cast <b>${esc(V.rescue)}</b> now to save it.`}

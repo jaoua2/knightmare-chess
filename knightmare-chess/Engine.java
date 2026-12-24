@@ -1620,8 +1620,8 @@ public class Engine {
                 .say("The black knight on d8 is two knight-jumps away from yours.", "Jump to e6, then let the echo carry the knight the same way again.");
             X("C13", 2).t("Into the Back Rank").goal("mate", 2).board("Kb1 Qc4 Rc6 Ng1 kd8 pc7 pe7")
                 .say("Your rook can take on c7, and the echo carries it one more square, to c8 with check.", "Echo Strike can never give checkmate itself. Let it drive the king out, then mate with your queen.");
-            X("C13", 3).t("Down the Diagonal").goal("mate", 2).board("Ka2 Qf3 Bc4 Ra4 ke7 pd5 pd6 pf6")
-                .say("Your queen and rook could trap the king on the back rank, if the queen could reach the seventh rank in time.", "Take on d5, and the echo carries the queen on along the same diagonal.");
+            X("C13", 3).t("Around the Corner").goal("mate", 1).board("kh8 Kc1 pg6 ph7 Rh3 Rd7").attune("ti")
+                .say("You are attuned to Time here: after your move, an empowered Echo Strike lets the same piece move again, any way it likes.", "The h-pawn stops your rook. Find an open file first, then climb it.");
             // ----- Double Time -----
             X("C05", 1).t("One More Move").goal("mate", 1).board("Kc2 Qa6 Rf7 ke8 na7 pc6 pf6")
                 .say("Queen to c8 would be mate, but the black knight on a7 guards c8.", "Two moves this turn: remove the guard first.");
@@ -2739,7 +2739,7 @@ public class Engine {
             "Your turn starts again: cast one more rune and make one more move.");
         card("C13", "ti", "common", "Echo Strike", "you", "after", "Instant",
             "Repeat your move: the same piece moves the same way again.",
-            "Repeat your move: the same piece moves the same way again. Draw a card.");
+            "The piece you just moved makes one more move, any legal move you like.");
         card("C16", "ti", "ancient", "Temporal Anchor", "opp", "react", "Until your next turn",
             "Your opponent cannot move until your next turn.",
             "Your opponent cannot move or cast runes until your next turn.");
@@ -2942,7 +2942,8 @@ public class Engine {
         boolean[] capThis = new boolean[2], skipDraw = new boolean[2]; String[] capBy = {"", ""};
         boolean card, react, extra, discarding, moved, doubled;   // doubled: Double Time was cast this turn
         int castsLeft = 1, castsBefore = 1; int[] nextCasts = new int[2], nextBefore = new int[2];   // Overflow: more than one rune in a turn
-        String bonus = null; int bonusLeft = 0;   // Empower: the piece that may take bonus steps, and how many
+        String bonus = null; int bonusLeft = 0; boolean bonusFree = false;   // bonusFree: an empowered Echo Strike, any legal move of that piece
+          // Empower: the piece that may take bonus steps, and how many
         Snap undo, cardSnap;
         Snap rescueSnap;                         // the board before a move that left the king in check (taken back if the rescue fails)
         String lastCard = null;                   // the rune the player to move cast this turn (for Blitz Counter / Absorb)
@@ -3173,7 +3174,7 @@ public class Engine {
                 for (List<Integer> tg : targetCombos(id, c)) {
                     Game y = copy(); y.trial = true;
                     y.playCard(c, id, tg, true);
-                    if (!y.inCheck(c) || (y.phase.equals("move") && !y.gen(c, true).isEmpty())) {
+                    if (!y.inCheck(c) || (y.phase.equals("move") && !y.legalNow(c).isEmpty())) {
                         StringBuilder sb = new StringBuilder();
                         for (int t : tg) { if (sb.length() > 0) sb.append(','); sb.append(t); }
                         return sm("card", id, "targets", sb.toString());
@@ -3188,6 +3189,7 @@ public class Engine {
             List<Mv> out = new ArrayList<>();
             if (anchored(c)) return out;
             int q = sqOf(bonus);
+            if (q >= 0 && bonusFree) { out = gen(c, true); out.removeIf(m -> m.from != q); return out; }
             if (q < 0) return out;
             Piece p = B[q]; int r = q >> 3, f = q & 7;
             if (has("C32", p.id)) return out;
@@ -3323,7 +3325,7 @@ public class Engine {
             for (Fx e : fx) n.fx.add(e.copy());
             n.ep = ep == null ? null : ep.clone(); n.lastMv = lastMv == null ? null : lastMv.clone(); n.noMove = noMove; n.lastBy = lastBy.clone();
             n.cap = copyCap(); n.capThis = capThis.clone(); n.capBy = capBy.clone(); n.skipDraw = skipDraw.clone();
-            n.castsLeft = castsLeft; n.nextCasts = nextCasts.clone(); n.castsBefore = castsBefore; n.nextBefore = nextBefore.clone(); n.card = card; n.react = react; n.extra = extra; n.doubled = doubled; n.discarding = discarding; n.moved = moved; n.bonus = bonus; n.bonusLeft = bonusLeft;
+            n.bonusFree = bonusFree; n.castsLeft = castsLeft; n.nextCasts = nextCasts.clone(); n.castsBefore = castsBefore; n.nextBefore = nextBefore.clone(); n.card = card; n.react = react; n.extra = extra; n.doubled = doubled; n.discarding = discarding; n.moved = moved; n.bonus = bonus; n.bonusLeft = bonusLeft;
             n.undo = copySnap(undo); n.cardSnap = copySnap(cardSnap); n.rescueSnap = copySnap(rescueSnap); n.lastCard = lastCard;
             n.runeSchool = runeSchool.clone(); n.runePly = runePly.clone(); n.lastLost = lastLost.clone();
             n.pickBy = pickBy; n.pickCards = pickCards == null ? null : new ArrayList<>(pickCards); n.pickCount = pickCount; n.pickResume = pickResume; n.pickToss = pickToss;
@@ -3339,7 +3341,7 @@ public class Engine {
             s.ep = ep == null ? null : ep.clone(); s.cap = copyCap(); s.phase = phase; s.extra = extra;
             s.skipDraw = skipDraw.clone(); s.capThis = capThis.clone(); s.capBy = capBy.clone(); s.lastBy = lastBy.clone(); s.lastMv = lastMv == null ? null : lastMv.clone();
             s.hands = listOf(new ArrayList<>(hands.get(0)), new ArrayList<>(hands.get(1)));
-            s.decks = copyPair(decks); s.discards = copyPair(discards); s.lastLost = lastLost.clone(); s.step = bonus != null;
+            s.decks = copyPair(decks); s.discards = copyPair(discards); s.lastLost = lastLost.clone(); s.step = bonus != null && !bonusFree;
             return s;
         }
 
@@ -3673,7 +3675,12 @@ public class Engine {
                 case "C08": case "C45": return cardSnap != null && lastCard != null ? "" : "Your opponent has no rune to counter right now";
                 case "C05": return doubled ? "Only one Double Time per turn" : "";
                 case "C09": { Last lb = lastBy[ix(turn)]; return lb != null && lb.ply == ply ? "" : "Your opponent has not moved yet"; }
-                case "C13": return echoMove(me) != null ? "" : "Your last move cannot be repeated";
+                case "C13": {
+                    if (!e) return echoMove(me) != null ? "" : "Your last move cannot be repeated";
+                    Last lb = lastBy[ix(me)]; int q = lb != null && lb.ply == ply ? sqOf(lb.id) : -1;
+                    if (q >= 0) for (Mv m : gen(me, true)) if (m.from == q) return "";
+                    return "The piece you moved has no other move";
+                }
                 case "C15": return fxOwnedBy("C15", me) ? "Already in play for you" : "";
                 case "C18": {
                     if (!e) return fx.isEmpty() ? "There are no effects to dispel" : "";
@@ -3727,7 +3734,7 @@ public class Engine {
             hands.get(ix(me)).remove(counterId); discOf(me).add(counterId);
             if (take) hands.get(ix(me)).add(lc); else discOf(by).add(lc);
             // a cancelled Double Time or Overflow gives no extra runes
-            castsLeft = castsBefore - 1; nextCasts = nextBefore.clone(); card = castsLeft <= 0; if (lc.equals("C05")) doubled = false;
+            castsLeft = castsBefore - 1; nextCasts = nextBefore.clone(); card = castsLeft <= 0; if (lc.equals("C05")) doubled = false; bonus = null; bonusLeft = 0;
             cardSnap = null; lastCard = null;
         }
 
@@ -3760,7 +3767,10 @@ public class Engine {
                     Piece x = B[q0]; B[q0] = B[q1]; B[q1] = x; B[q0].moved = B[q1].moved = true;
                     ep = null; lastMv = new int[]{q0, q1}; return sqn(q0) + " and " + sqn(q1) + " swap places";
                 }
-                case "C13": doMove(echoMove(me), true); if (e) drawTo(me, 1); return "the move echoes";
+                case "C13":
+                    if (!e) { doMove(echoMove(me), true); return "the move echoes"; }
+                    bonus = lastBy[ix(me)].id; bonusLeft = 1; bonusFree = true; phase = "move";
+                    return pieceAt(sqOf(bonus)) + " may move again";
                 case "C14": put(id, me, "turns", null, e ? 6 : 3); return "castling is blocked";
                 case "C15": put(id, me, "perm", null, 0); return "the debt is sworn";
                 case "C16": put(id, me, "ownerStart", null, 1); if (e) put("C34", me, "ownerStart", null, 1); return "the board is anchored";
@@ -4221,7 +4231,7 @@ public class Engine {
                         } else if (mp != null) {
                             Fx ef = fxOn("C03", mp.id);
                             if (ef != null) {
-                                fx.remove(ef); bonus = mp.id; bonusLeft = ef.emp ? 2 : 1;
+                                fx.remove(ef); bonus = mp.id; bonusLeft = ef.emp ? 2 : 1; bonusFree = false;
                                 if (!bonusMoves(me).isEmpty()) { phase = "move"; return null; }
                                 bonus = null; bonusLeft = 0;
                             }
@@ -4233,7 +4243,7 @@ public class Engine {
                 case "skipbonus":
                     if (bonus == null) return "There is no extra step to skip";
                     if (inCheck(me)) return "Your king is in check: take the extra step to get out of it";
-                    log(cn(me) + " skips the Empower step", me); bonus = null; bonusLeft = 0; phase = "after"; extra = false; return null;
+                    log(cn(me) + (bonusFree ? " skips the second move" : " skips the Empower step"), me); bonus = null; bonusLeft = 0; phase = "after"; extra = false; return null;
                 case "pass":
                     if (bonus != null) { if (inCheck(me)) return "Your king is in check: take the extra step to get out of it"; bonus = null; bonusLeft = 0; phase = "after"; extra = false; return null; }
                     if ((!phase.equals("before") && !phase.equals("move")) || !gen(me, true).isEmpty()) return "You have a legal move";
@@ -4333,7 +4343,7 @@ public class Engine {
             if (myMove) for (Mv m : legalNow(me)) mv.add(new int[]{m.from, m.to});
             if (escape) for (Mv m : escapeMoves(me)) mv.add(new int[]{m.from, m.to});
             v.put("escape", escaping == 0 ? null : cs(escaping));
-            v.put("bonusSq", bonus == null ? -1 : sqOf(bonus));
+            v.put("bonusSq", bonus == null ? -1 : sqOf(bonus)); v.put("bonusFree", bonus != null && bonusFree);
             v.put("moves", mv);
             v.put("noMoves", myMove && mv.isEmpty());
             if (seated && me == turn && phase.equals("after") && over == null && inCheck(me)) { Map<String, String> r = rescueCard(me); v.put("rescue", r == null ? "" : CARDS.get(r.get("card")).name()); }
