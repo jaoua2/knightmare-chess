@@ -1701,12 +1701,12 @@ public class Engine {
                 .say("Your bishop pins the knight on e6 to the king. Black roots the bishop to save it.", "Cancel the rune, take the knight.");
             X("C08", 3).t("No Hole in the Road").goal("mate", 1).board("kc8 Kg1 pb7 pc7 Qe3 pa7").opp("C23").script("card C23 e4", "move a7 a6")
                 .say("Black opens a chasm in front of your queen, right on the file she needs.", "It only opens if you let it.");
-            X("C18", 1).t("After the Fog").goal("take:e8", 2).board("ke7 Kc2 ne8 Qh1 pa7").opp("C23").oppAttune("sp").script("card C23 e5", "move a7 a6")
-                .say("Black's empowered chasm on e5 lasts six turns, and it cuts the e-file. Capture the knight within two turns.", "Move first, then clear the board. The file opens behind the check.");
-            X("C18", 2).t("A Clear View").goal("take:c4", 2).board("kh8 Ka1 pg7 nc4 bd5 Qf2 Bd7 pa7").opp("C23").oppAttune("sp").script("card C23 d4", "move a7 a6")
-                .say("There is a chasm on d4, in the middle of the fourth rank. Capture the knight on c4 within two turns.", "Check from the other end of the rank, then remove the chasm in the same turn.");
-            X("C18", 3).t("The Long Diagonal").goal("mate", 2).board("kh8 Kg1 ph6 nb4 Qe1 Ba2 Rh2 pa7").opp("C23").oppAttune("sp").script("card C23 d5", "move a7 a6")
-                .say("Your bishop on a2 would guard g8, but there is a chasm on d5.", "Bring the queen to the g-file, clear the chasm, and Black's king has nowhere left to go.");
+            X("C18", 1).t("After the Fog").goal("take:f4", 1).board("kf8 Kb1 rf4 ra8 Nc6 Nd5 pa7").opp("C32").script("card C32 d5", "move a7 a6")
+                .say("Your knight on d5 attacks the rook on f4, and Black has rooted it to the ground.", "Dispel Mist comes before your move: clear the board, then jump.");
+            X("C18", 2).t("A Clear View").goal("mate", 1).board("kd8 Kh2 Ng1 Qh1 Qh7 pa7").opp("C23").script("card C23 d5", "move a7 a6")
+                .say("A chasm on d5 cuts the longest diagonal on the board, and your queen stands at one end of it.", "When the hole is gone, look at the other end.");
+            X("C18", 3).t("The Long Morning").goal("mate", 2).board("kh8 Kb1 Bd6 Rb4 Rd1 pa7").opp("C32").oppAttune("bi").script("card C32 d1", "move a7 a6")
+                .say("Black's empowered Root holds your rook on d1 for two turns. You only have two turns.", "Free it now, even though you move the other rook first.");
             X("C43", 1).t("Silence After Mate").goal("mate", 1).board("kb8 Kg2 Qf7 Re2").opp("C02")
                 .say("Black holds Rewind, and will undo any mate you play.", "After your move, forbid every rune.");
             X("C43", 2).t("No Armour Today").goal("take:c8", 2).board("kh8 Ke2 nc8 Rf1").opp("C11")
@@ -2073,10 +2073,10 @@ public class Engine {
                 .board("Kg1 Rd1 Pf2 Pg2 Ph2 kg8 pf7 pg7 ph7 pa7").opp("C23").script("card C23 d5", "move a7 a6")
                 .say("Unravel: remove every effect on one piece. A shadow clone vanishes, a chasm closes.",
                      "Black opened a chasm on your rook's path.");
-            P("C18").t("Clear Skies").goal("mate", 2).oppAttune("sp")
+            P("C18").t("Clear Skies").goal("mate", 1)
                 .board("Kc1 Ne1 Rd1 Bc4 Ph6 kh8 ph7 pa7").opp("C23").script("card C23 d4", "move a7 a6")
-                .say("Dispel Mist: after your move, remove all lasting effects, yours and your opponent's. Black's chasm would last six turns.",
-                     "Make any safe move, then clear the board of magic.");
+                .say("Dispel Mist: before your move, remove all lasting effects, yours and your opponent's. Black has opened a chasm in front of your rook.",
+                     "Clear the board of magic first. The rest is just chess.");
             P("C43").t("Null Field").goal("mate", 1)
                 .board("Kg1 Rd1 Pf2 Pg2 Ph2 kg8 pf7 pg7 ph7").opp("C02")
                 .say("Null Field: after your move, no one may cast runes until the end of your opponent's next turn. Black is holding a Rewind.",
@@ -2830,7 +2830,7 @@ public class Engine {
         card("C08", "vo", "rare", "Blitz Counter", "opp", "react", "Instant",
             "Cancel the rune your opponent just cast.",
             "Cancel the rune your opponent just cast, and draw a card.");
-        card("C18", "vo", "common", "Dispel Mist", "you", "after", "Instant",
+        card("C18", "vo", "common", "Dispel Mist", "you", "before", "Instant",
             "Remove all lasting effects, yours and your opponent's.",
             "Remove all of your opponent's lasting effects.");
         card("C43", "vo", "rare", "Null Field", "you", "after", "Opponent's next turn",
