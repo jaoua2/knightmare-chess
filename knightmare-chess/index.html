@@ -2442,7 +2442,7 @@ const KD=[
    <path d="M12 2V46 M20 2V20 M28 2V70 M36 2V44 M46 2V18 M48 2V72 M56 2V46 M64 2V20 M68 2V74 M76 2V48 M84 2V20 M88 2V72 M96 2V46 M40 2V82" stroke="#ffd23f" stroke-width=".35" opacity=".35"/>
    <g fill="#ffd23f" opacity=".08"><path d="M0 100Q20 90 30 100Z"/><path d="M70 100Q85 88 100 100Z"/></g>
    <path d="M-2 96Q50 86 102 96" fill="none" stroke="#8a2030" stroke-width="5" opacity=".18"/>`,
-  teaser:"When the Dark King fell, two doors behind his throne cracked open: Dominion and Necromancy, the forbidden schools, sealed away a thousand years ago. Their lords were the traitor's partners, and now they are awake. Queen Marisande of the Court of Strings rules over the living like puppets. Win the five runes of Dominion and cut her strings.",
+  teaser:"When the Dark King fled, two doors behind his throne cracked open: Dominion and Necromancy, the forbidden schools, sealed away a thousand years ago. Their lords were the traitor's partners, and now they are awake. Queen Marisande of the Court of Strings rules over the living like puppets. Win the five runes of Dominion and cut her strings.",
   done:[['vessa',"Eleven. And a queen who wanted to wear a kingdom like a glove."],['marisande',"You think I'm the worst of it? Go east, into the Barrowlands. The Bone Abbot was my partner, Majesty, and he was going to raise me as his puppet the day you fell. We had a pact with your scribe: the three of us would share the kingdom. Each of us meant to rule it alone."],['king',"Then the Abbot is next."],['marisande',"Take him a message from me. Tell him I cut his strings first."]],
   nodes:[
    {id:'road',x:4,y:78,short:'The Silent Road',kind:'story',name:'The Silent Road',links:['village'],
@@ -2650,7 +2650,10 @@ const CF={
   vessa:{skin:'#c88a62',hair:'#2a1418',longHair:true,robe:'#1e1620',robeD:'#120c14',trim:'#e8c06a',cape:'#c9962e',head:'crown',gold:'#e8c06a',weapon:'cards',long:true,big:1.02},
   sailor:{skin:'#d9a57e',hair:'#6a4a2a',robe:'#2a3a5a',robeD:'#1a2640',trim:'#eeeae2',head:'hood',weapon:'spear',metal:'#c9ced8',big:.62},
   dealer:{skin:'#ecd2bc',hair:'#141018',robe:'#141018',robeD:'#0a080c',trim:'#2a8a5a',head:'helm',plate:'#2a8a5a',weapon:'spear',metal:'#e8c06a',big:.64},
-  soldier:{skin:'#e8c3a0',hair:'#3b2a22',robe:'#7a1f35',robeD:'#561428',trim:'#f4ece4',head:'helm',plate:'#b9c0cc',weapon:'spear',shield:'round',metal:'#c9ced8',big:.62}
+  soldier:{skin:'#e8c3a0',hair:'#3b2a22',robe:'#7a1f35',robeD:'#561428',trim:'#f4ece4',head:'helm',plate:'#b9c0cc',weapon:'spear',shield:'round',metal:'#c9ced8',big:.62},
+  scribeking:{skin:'#f1d2b6',hair:'#14202a',robe:'#1a1424',robeD:'#0c0812',trim:'#8a2aff',cape:'#0a0610',head:'hood',weapon:'staff',long:true,big:.86},
+  darkking:{skin:'#cdb9cf',hair:'#08050c',longHair:true,robe:'#120c1a',robeD:'#07040c',trim:'#8a2aff',plate:'#1e1430',cape:'#1a0628',head:'horns',weapon:'staff',long:true,big:1.3},
+  queen:{skin:'#e8c3a0',hair:'#3b2a22',longHair:true,robe:'#f4ece4',robeD:'#cbb89a',trim:'#e8c06a',cape:'#a32a40',head:'crown',gold:'#f2c46d',weapon:'spear',metal:'#f4ece4',long:true,big:.8}
 };
 const c_D2R=Math.PI/180,c_lerp=(a,b,k)=>a+(b-a)*k,c_clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // a corrupted Guardian: stolen runes flicker around them as smoke and embers, until the king frees them
@@ -2712,6 +2715,7 @@ function c_drawActor(c,a,T){
   if(f.head==='antlers'){c.strokeStyle=c_mix('#6a4e34','#8a6a3a',a.calm);c.lineWidth=4;c.lineCap='round';for(const sd of[-1,1]){c.beginPath();c.moveTo(sd*8-2,-18);c.lineTo(sd*16-2,-40);c.lineTo(sd*24-2,-48);c.moveTo(sd*14-2,-34);c.lineTo(sd*6-2,-46);c.stroke()}if(a.calm>0){c.fillStyle=`rgba(120,190,90,${a.calm})`;for(const[x,y]of[[-24,-48],[20,-48],[-6,-46],[4,-46]]){c.beginPath();c.ellipse(x,y,5,3,.5,0,7);c.fill()}}}
   if(f.longBeard){c.fillStyle=f.longBeard;c.beginPath();c.moveTo(-6,2);c.quadraticCurveTo(-2,40,8,46);c.quadraticCurveTo(14,30,18,2);c.quadraticCurveTo(8,10,-6,2);c.fill()}
   if(f.head==='hood'){c.fillStyle=f.robe;c.beginPath();c.arc(-1,-6,23,Math.PI*.78,Math.PI*2.08);c.quadraticCurveTo(14,-16,6,-22);c.quadraticCurveTo(-8,-26,-16,-6);c.quadraticCurveTo(-20,10,-12,16);c.closePath();c.fill();c.strokeStyle=f.trim;c.lineWidth=2;c.beginPath();c.arc(-1,-6,23,Math.PI*1.12,Math.PI*1.9);c.stroke()}
+  if(f.head==='horns'){c.fillStyle='#07040c';c.shadowColor='#8a2aff';c.shadowBlur=10;for(const sd of[-1,1]){c.beginPath();c.moveTo(sd*7-2,-23);c.bezierCurveTo(sd*30-2,-26,sd*36-2,-34,sd*33-2,-60);c.bezierCurveTo(sd*52-2,-30,sd*42-2,-6,sd*14-2,-8);c.closePath();c.fill();c.strokeStyle='#8a2aff';c.lineWidth=1.4;c.stroke()}c.shadowBlur=0;c.fillStyle='#1e1430';c.beginPath();c.moveTo(-17,-12);c.lineTo(-14,-26);c.lineTo(-6,-18);c.lineTo(0,-30);c.lineTo(7,-18);c.lineTo(14,-25);c.lineTo(17,-12);c.closePath();c.fill();c.fillStyle='#b46aff';c.shadowColor='#b46aff';c.shadowBlur=12;c.beginPath();c.arc(9,-4,3,0,7);c.fill();c.shadowBlur=0}
   if(f.head==='helm'){c.fillStyle=f.plate;c.beginPath();c.arc(0,-6,20,Math.PI,0);c.lineTo(20,-2);c.lineTo(-20,-2);c.fill();c.fillRect(-2,-30,4,8)}
   c.restore();
   if(f.shield)c_shield(c,a,f,T);
@@ -2753,7 +2757,31 @@ function c_shade(h,k){const A=c_hexRGB(h);return`rgb(${A.map(v=>Math.round(c_cla
 function c_rgba(h,a){const A=c_hexRGB(h);return`rgba(${A.join(',')},${a})`}
 
 // the backdrops; k is how far the scene has calmed down at the end
+// a horned shadow on a wall; small (h 0) it is only a scribe's
+function c_hornShadow(c,s,T){if(!s||s.a<=0)return;const sw=Math.sin(T*3)*6*(s.h||0);c.save();c.globalAlpha=s.a;c.fillStyle='#020104';c.translate(s.x,s.y||392);c.scale((s.f||1)*s.z,s.z*(1-(s.kneel||0)*.42));
+  c.beginPath();c.moveTo(-30-sw*.4,0);c.quadraticCurveTo(-26,-70,-16,-112);c.quadraticCurveTo(0,-124,16,-112);c.quadraticCurveTo(26,-70,30+sw*.4,0);c.closePath();c.fill();
+  c.beginPath();c.arc(0+(s.kneel||0)*14,-132+(s.kneel||0)*12,19,0,7);c.fill();
+  if(s.h>0){c.translate((s.kneel||0)*14,(s.kneel||0)*12);const h=s.h;for(const d of[-1,1]){c.beginPath();c.moveTo(d*6,-148);c.bezierCurveTo(d*(8+22*h),-149,d*(10+28*h),-152-8*h,d*(12+24*h),-150-38*h);c.bezierCurveTo(d*(16+40*h),-150-10*h,d*(16+30*h),-130,d*13,-128);c.closePath();c.fill()}}
+  c.restore()}
 const CBG={
+  glass(c,S,T){const k=S.calm;
+    let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,c_mix('#0c0518','#3a3460',k));g.addColorStop(.85,c_mix('#2a1448','#e0b48a',k));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
+    {const lx=S.dsh?S.dsh.x:600,wg=c.createRadialGradient(lx,190,20,lx,190,430);wg.addColorStop(0,`rgba(150,80,235,${.78*(1-k)})`);wg.addColorStop(.45,`rgba(92,42,170,${.55*(1-k)})`);wg.addColorStop(1,'rgba(40,16,80,0)');c.fillStyle=wg;c.fillRect(-200,-200,1200,850)}
+    // tall windows
+    S.cam1(.35);for(const x of[70,210,590,730]){c.fillStyle=c_mix('#4a2a80','#ffe2b0',k);c.beginPath();c.moveTo(x-26,330);c.lineTo(x-26,110);c.quadraticCurveTo(x,50,x+26,110);c.lineTo(x+26,330);c.fill();c.strokeStyle=c_mix('#05020a','#7a5a50',k);c.lineWidth=4;c.beginPath();c.moveTo(x,66);c.lineTo(x,330);c.moveTo(x-26,170);c.lineTo(x+26,170);c.moveTo(x-26,250);c.lineTo(x+26,250);c.stroke()}
+      if(k>0){c.globalCompositeOperation='lighter';for(const x of[70,210,590,730]){c.fillStyle=`rgba(255,214,150,${.12*k})`;c.beginPath();c.moveTo(x-26,110);c.lineTo(x+26,110);c.lineTo(x+150,470);c.lineTo(x+10,470);c.fill()}c.globalCompositeOperation='source-over'}
+      if(S.storm>0&&Math.random()<.02*S.dt*60)S.fl={a:.28,c:'#8a5aff'};c.restore();
+    c_hornShadow(c,S.dsh,T);
+    // the throne of black glass
+    S.cam1(.75);c.save();c.translate(630,392);const br=S.road;for(let i=0;i<7;i++){const o=(i-3)*22,h=[120,176,232,262,232,176,120][i];c.save();c.translate(o+(i-3)*br*34,br*(30+(i%3)*24));c.rotate((i-3)*br*.35);c.globalAlpha=1-br*.35;const tg=c.createLinearGradient(0,-h,0,0);tg.addColorStop(0,c_mix('#7a44c8','#8a78a8',k));tg.addColorStop(.5,'#1c0c32');tg.addColorStop(1,'#05020a');c.fillStyle=tg;c.beginPath();c.moveTo(-13,0);c.lineTo(-11,-h+26);c.lineTo(0,-h);c.lineTo(11,-h+26);c.lineTo(13,0);c.closePath();c.fill();c.strokeStyle=`rgba(180,110,255,${.45*(1-k*.6)})`;c.lineWidth=1.3;c.stroke();c.restore()}
+      if(br<.5){c.fillStyle='#0c0616';c.fillRect(-58,-62,116,62);c.fillStyle='#2a1446';c.fillRect(-62,-68,124,9)}c.restore();c.restore();
+    // five obsidian doors, and two far older ones
+    if(S.door>0){S.cam1(.6);for(let i=0;i<5;i++){const a=c_clamp(S.door*5-i,0,1),x=120+i*76;if(a<=0)continue;c.globalAlpha=a;c.fillStyle='#07030e';c.fillRect(x-22,262,44,120);c.beginPath();c.arc(x,262,22,Math.PI,0);c.fill();c.strokeStyle='#9a5aff';c.shadowColor='#8a2aff';c.shadowBlur=18;c.lineWidth=2.5;c.beginPath();c.moveTo(x-22,382);c.lineTo(x-22,262);c.arc(x,262,22,Math.PI,0);c.lineTo(x+22,382);c.stroke();c.shadowBlur=0}c.globalAlpha=1;c.restore()}
+    if(S.seal>0){S.cam1(.6);for(const[x,col]of[[568,'#ffd23f'],[694,'#5fe3b4']]){const w=3+S.seal*20;c.globalAlpha=Math.min(1,S.seal*2);c.fillStyle='#0a0610';c.fillRect(x-40,196,80,190);c.beginPath();c.arc(x,196,40,Math.PI,0);c.fill();c.fillStyle=col;c.shadowColor=col;c.shadowBlur=40;c.beginPath();c.moveTo(x-w*.4,386);c.lineTo(x-w*.12,176);c.lineTo(x+w*.12,176);c.lineTo(x+w*.4,386);c.fill();c.shadowBlur=0}c.globalAlpha=1;c.restore()}
+    S.cam1(1);g=c.createLinearGradient(0,380,0,460);g.addColorStop(0,c_mix('#2a1244','#a08a90',k));g.addColorStop(1,c_mix('#050209','#3a2a38',k));c.fillStyle=g;c.fillRect(-300,388,1400,200);
+    c.strokeStyle=`rgba(180,120,255,${.28*(1-k*.7)})`;c.lineWidth=1.4;for(let i=0;i<14;i++){const x=-60+i*70;c.beginPath();c.moveTo(x,390);c.lineTo(x+18-(i%3)*20,412);c.lineTo(x-14+(i%2)*30,460);c.stroke()}c.restore();
+    if(k<.4&&Math.random()<.35*S.dt*60)S.spawn({x:Math.random()*800,y:440,vx:(Math.random()-.5)*14,vy:-24-Math.random()*20,l:3.5,r:1.6,c:'#8a5aff',k:'spark',drag:1});
+    if(k>.5&&Math.random()<.3*S.dt*60)S.spawn({x:Math.random()*800,y:430,vx:8,vy:-14,l:4,r:1.6,c:'#ffe2b0',k:'spark',drag:1})},
   forge(c,S,T){const k=S.calm;
     let g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,c_mix('#2a0806','#2a2f45',k));g.addColorStop(.75,c_mix('#6a1a08','#b8a090',k));c.fillStyle=g;c.fillRect(-200,-200,1200,850);
     if(k>0){const sg=c.createRadialGradient(560,330-k*90,4,560,330-k*90,160);sg.addColorStop(0,`rgba(255,226,170,${.95*k})`);sg.addColorStop(.25,`rgba(255,190,120,${.5*k})`);sg.addColorStop(1,'rgba(255,190,120,0)');c.fillStyle=sg;c.fillRect(300,80,520,400)}
@@ -3574,6 +3602,87 @@ const CINE={
 };
 
 
+// the Dark King's two endings are not chapters: he slips away the first time, and dies in Nightmare
+Object.assign(CINE,{
+  dk:{bg:'glass',title:'The Dark King',boss:'scribeking',free:'Till we meet again',high:1,run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,sigil,hit,S,addActor}=X;
+    const put=(a,x)=>{a.x=x;a.px=x};put(B,560);B.aW=172;B.glowC='#8a2aff';B.glow=.5;S.storm=1;S.dsh={x:560,y:392,a:.0,z:1.9,h:1,f:-1,kneel:0};
+    const follow=ent({draw(){},tick(){if(S.dsh.free!==1)S.dsh.x=B.x+10}});
+    say("Behind the last door there is a hall of black glass, and a slight figure in a scribe's hood, standing before a throne.");
+    tw(S.dsh,{a:.9},2600);await tw(K,{x:190},2600,c_EASE.io);await wait(500);
+    say("\u201cYou came all this way, Majesty. I'm touched.\u201d The shadow behind Wren has horns.");await wait(2000);
+    // every stolen school at once
+    const cols=['de','pr','sp','bi','ti','vo','tr','si','fo','bl'].map(x=>SCH[x].c);
+    const ring=ent({a:0,x:B.x,r:96,sp:1.4,own:0,draw(c,T){if(this.a<=0)return;c.save();c.globalAlpha=this.a;for(let i=0;i<10;i++){const an=T*this.sp+i*Math.PI/5,x=this.x+Math.cos(an)*this.r,y=250+Math.sin(an)*this.r*.4;c.shadowColor=cols[i];c.shadowBlur=22;c.fillStyle=cols[i];c.beginPath();c.moveTo(x,y-10);c.lineTo(x+7,y);c.lineTo(x,y+10);c.lineTo(x-7,y);c.fill()}c.restore()}});
+    say("Wren lifts a hand, and every stolen rune in the kingdom answers at once.");tw(B,{armF:130,aW:178,lean:-6},600,c_EASE.out);tw(B,{glow:1},900);await tw(ring,{a:1},900);await wait(700);
+    rune('C28');say("Firestorm. The whole hall burns.");flashS('#ff7a3d',.5);shake(10);
+    const fire=ent({a:0,x:560,draw(c,T){if(this.a<=0)return;c.save();c.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const x=20+i*18;if(x<this.x)continue;const h=(70+Math.sin(i*2.3)*34+Math.sin(T*11+i*1.9)*26)*this.a;for(const[w,m,col]of[[17,1,'rgba(255,80,30,.45)'],[11,.72,'rgba(255,150,50,.5)'],[5,.42,'rgba(255,230,150,.6)']]){c.fillStyle=col;c.beginPath();c.moveTo(x-w,392);c.quadraticCurveTo(x-w*.6,392-h*m*.6,x+Math.sin(T*8+i)*7,392-h*m);c.quadraticCurveTo(x+w*.7,392-h*m*.5,x+w,392);c.fill()}}c.restore()}});
+    tw(fire,{a:1},300);await tw(fire,{x:20},900,c_EASE.in);for(let i=0;i<5;i++)burst(470-i*70,370,6,'#ff7a3d',{up:1});await wait(700);
+    rune('C11');sigil('C11',K);tw(K,{armor:1},300);say("Armor of Fate. The king walks out of the fire.");await tw(K,{x:260},1500,c_EASE.io);await tw(fire,{a:0},700);fire.dead=1;
+    // his echo knocks the king down
+    rune('C13');say("\u201cAgain,\u201d says Wren. The blow lands. And then it lands again.");
+    for(let i=0;i<2;i++){tw(B,{armF:95,aW:120,lean:12},160,c_EASE.out);await wait(170);flashS('#8a2aff',.45);burst(K.x+18,290,22,'#b46aff',{});hit(K,-1);shake(12);await tw(K,{x:K.x-34,lean:16,crouch:.35*(i+1)},300,c_EASE.out);tw(B,{armF:130,aW:178,lean:-6},260);await wait(380)}
+    tw(K,{armor:0},500);await wait(700);
+    say("The king is on one knee. But there are runes that even Wren could never steal: the ancient ones.");await wait(1700);
+    rune('C16');sigil('C16',K,1.3);say("Temporal Anchor. The storm of runes stops in mid-air.");flashS('#e8c06a',.3);await tw(ring,{sp:0},300);await tw(K,{crouch:0,lean:0},700);await wait(700);
+    rune('C45');sigil('C45',K,1.4);say("Absorb. One by one they tear loose from Wren, and come home.");ring.x=B.x;await Promise.all([tw(ring,{x:K.x,r:80,sp:1.2},1500,c_EASE.io),tw(B,{glow:0,lean:16,armF:40,aW:120},1200)]);await wait(500);
+    rune('C20');sigil('C20',K,1.4);say("Wild Growth. Three pawns step out of the king's shadow, and each of them is wearing a crown.");
+    const Q=[[330,0],[395,1],[300,2]].map(([x,i])=>{const q=addActor('queen',K.x-20,1);q.y=392-(i===2?10:0);q.alpha=0;tw(q,{alpha:1},500);tw(q,{x},1100+i*160,c_EASE.out);return q});flashS('#f2c46d',.35);burst(K.x,300,30,'#f2c46d',{});tw(ring,{a:0},900);await wait(1900);
+    await wait(500);say("Checkmate.");Q.forEach(q=>tw(q,{armF:88,aW:92,lean:8},260,c_EASE.out));await wait(160);flashS('#ffffff',.5);shake(16);burst(B.x,290,46,'#b46aff',{shard:1});
+    await tw(B,{x:B.x+26,crouch:1,lean:22,headDown:20,armF:16,aW:60},500,c_EASE.out);B.headGone=1;tw(S.dsh,{z:1.1,h:0},1400);S.storm=0;await wait(900);
+    say("The horned shadow flickers on the wall, and shrinks, until it is only a scribe's.");Q.forEach(q=>tw(q,{armF:22,aW:165,lean:0},700));await wait(2400);
+    // he laughs
+    say("Then Wren begins to laugh.");tw(S.dsh,{h:1,z:2.05},1500,c_EASE.io);for(let i=0;i<4;i++){await tw(B,{lean:8},150);await tw(B,{lean:18},150)}
+    await tw(B,{crouch:0,lean:0,headDown:0},900,c_EASE.io);say("\u201cWell played, Majesty. But a pawn can always come back, if it reaches the far side.\u201d");await wait(2700);
+    const ash=ent({on:1,draw(){},tick(){if(!this.on)return;for(let i=0;i<2;i++)spawn({x:B.x+(Math.random()-.5)*60,y:390-Math.random()*150,vx:50+Math.random()*70,vy:-60-Math.random()*90,g:-40,l:1.3+Math.random(),r:3+Math.random()*4,c:Math.random()<.3?'#8a2aff':'#17101f',k:'shard',rot:Math.random()*6,vr:(Math.random()-.5)*10,drag:.99})}});
+    say("\u201cTill we meet again.\u201d");tw(B,{alpha:.45},1500);await wait(900);
+    // the king strikes: an empty hood
+    tw(K,{x:B.x-74},620,c_EASE.in);await wait(420);tw(K,{armF:92,aW:96,lean:16},200,c_EASE.out);await wait(200);
+    const hood=ent({x:B.x,y:250,r:0,a:0,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.rotate(this.r);c.fillStyle='#1a1424';c.beginPath();c.moveTo(-26,-20);c.quadraticCurveTo(0,-42,24,-16);c.quadraticCurveTo(34,34,14,60);c.quadraticCurveTo(2,40,-8,62);c.quadraticCurveTo(-34,30,-26,-20);c.fill();c.fillStyle='#050308';c.beginPath();c.ellipse(4,-8,13,16,.2,0,7);c.fill();c.strokeStyle='#8a2aff';c.lineWidth=2;c.beginPath();c.arc(0,-8,22,3.4,5.9);c.stroke();c.restore()}});
+    B.alpha=0;hood.a=1;burst(B.x,280,40,'#17101f',{shard:1});burst(B.x,280,16,'#8a2aff',{});shake(8);S.dsh.free=1;tw(S.dsh,{x:980,a:0},1500,c_EASE.in);
+    say("The king strikes, and there is nothing in the hood but ash.");tw(hood,{r:-.5},1500);await tw(hood,{y:376},1500,c_EASE.in);hood.r=-1.2;ash.on=0;await tw(K,{lean:0,armF:22,aW:165},800);await wait(1300);Q.forEach(q=>tw(q,{alpha:0},1100));
+    // what he leaves behind
+    K.face=-1;tw(K,{x:470},1500,c_EASE.io);say("In the dark, five doors of obsidian begin to glow.");await tw(S,{door:1},2400,c_EASE.lin);await wait(700);
+    K.face=1;say("And behind the throne two far older doors crack open, one golden, one green.");shake(9);tw(S,{road:.55},1600);await tw(S,{seal:1},1700,c_EASE.out);await wait(2200);follow.dead=1}},
+  nmdk:{bg:'glass',title:'The Nightmare King',boss:'darkking',free:'The Dark King is dead',high:1,run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,sigil,hit,S,addActor}=X;
+    const put=(a,x)=>{a.x=x;a.px=x};put(B,640);B.aW=174;B.glowC='#8a2aff';B.glow=.55;S.storm=1;S.dsh={x:560,y:392,a:.9,z:2,h:1.1,f:-1,kneel:0};ent({draw(){},tick(){if(!S.dsh.free)S.dsh.x=B.x-70}});
+    say("The door of black glass opens for the last time. What waits behind it has stopped pretending to be a scribe.");
+    await tw(K,{x:380},3000,c_EASE.io);await wait(400);
+    say("\u201cTill we meet again, I said. I always keep my promises, Majesty. When they hurt.\u201d");await wait(2600);
+    rune('C54');say("The ancient runes are his now too. The floor itself turns against the king.");tw(B,{armF:135,aW:178,lean:-6},500,c_EASE.out);flashS('#8a2aff',.5);shake(18);for(let i=0;i<6;i++)burst(560-i*50,390,8,'#8a2aff',{up:1});hit(K,-1);await tw(K,{x:300,crouch:.8,lean:18},700,c_EASE.out);await wait(900);
+    say("\u201cAlone again. That is what a king is.\u201d");await wait(2300);
+    // he is not alone
+    say("\u201cNo,\u201d says a voice from the door. \u201cThat was only ever you.\u201d");
+    const G=[['vessa',226],['ysolde',118],['thorn',26],['ilen',176],['vey',72],['nera',150]].map(([id,x],i)=>{const a=addActor(id,-120-i*46,1);a.y=i%2?382:392;a.s*=.86;a.calm=1;a.glowC=['#e8c06a','#c9d4ee','#9aba6a','#c8d4f0','#e04858','#9a7aff'][i];a.glow=.35;tw(a,{x},2500+i*130,c_EASE.io);return a});await wait(2900);
+    say("The Dice Queen, and five Guardians who remember exactly what the traitor did to them.");tw(K,{crouch:0,lean:0},900);await tw(K,{x:330},1200,c_EASE.io);await wait(1400);
+    // a rune from each
+    const cols=['#e8c06a','#c9d4ee','#9aba6a','#c8d4f0','#e04858','#9a7aff'];const orbs=G.map((a,i)=>ent({x:a.x,y:260,a:0,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.shadowColor=cols[i];c.shadowBlur=26;c.fillStyle=cols[i];c.beginPath();c.arc(this.x,this.y,8,0,7);c.fill();c.restore()}}));
+    say("Each of them gives the king a rune, freely. No one has ever given Wren anything.");G.forEach(a=>tw(a,{armF:70,aW:150},500));orbs.forEach(o=>tw(o,{a:1},400));await wait(700);K.glowC='#f2c46d';await Promise.all(orbs.map((o,i)=>tw(o,{x:K.x+10,y:240},900+i*140,c_EASE.io).then(()=>{o.dead=1;burst(K.x+10,240,8,cols[i],{});K.glow=Math.min(1,K.glow+.18)})));await wait(500);
+    say("The Dark King throws everything he has left.");tw(B,{armF:92,aW:92,lean:14},200,c_EASE.out);
+    const beam=ent({a:0,m:.5,draw(c,T){if(this.a<=0)return;const x0=K.x+50,x1=B.x-50,mx=x0+(x1-x0)*this.m,y=262;c.save();c.globalAlpha=this.a;c.globalCompositeOperation='lighter';for(const[a,b,col]of[[x0,mx,'#f2c46d'],[mx,x1,'#8a2aff']])for(const w of[26,12,4]){c.strokeStyle=w===4?'#ffffff':col;c.globalAlpha=this.a*(w===26?.35:.8);c.lineWidth=w+Math.sin(T*30+w)*3;c.beginPath();c.moveTo(a,y);c.lineTo(b,y);c.stroke()}const g=c.createRadialGradient(mx,y,0,mx,y,54);g.addColorStop(0,'#ffffff');g.addColorStop(1,'rgba(180,110,255,0)');c.globalAlpha=this.a;c.fillStyle=g;c.beginPath();c.arc(mx,y,54,0,7);c.fill();c.restore();if(Math.random()<.6)burst(mx,y,1,Math.random()<.5?'#f2c46d':'#b46aff',{})}});
+    tw(K,{armF:92,aW:92,lean:10},200,c_EASE.out);await tw(beam,{a:1},200);shake(14);await tw(beam,{m:.16},1300,c_EASE.io);shake(10);await wait(400);
+    rune('C55');sigil('C55',K,1.5);say("Crown of Command. The king doesn't aim it at Wren. He aims it at the shadow on the wall.");tw(beam,{m:.4},1200);await wait(2300);
+    S.dsh.free=1;say("And the horned shadow turns, and steps away from its master.");await tw(S.dsh,{x:B.x-120},1300,c_EASE.io);S.dsh.f=1;await tw(S.dsh,{kneel:1},1000,c_EASE.io);await wait(900);
+    beam.m=.4;tw(beam,{m:1},700,c_EASE.in);await wait(700);flashS('#ffffff',1);shake(26);burst(B.x,270,70,'#07040c',{shard:1});burst(B.x,270,60,'#8a2aff',{});spawn({x:B.x,y:260,k:'ring',r:14,l:1,c:'#f2c46d',w:9});await tw(beam,{a:0},260);beam.dead=1;
+    // only Wren
+    const W=addActor('wren',B.x,-1);W.headGone=1;W.crouch=1;W.lean=20;W.headDown=16;W.armF=14;W.aW=60;B.alpha=0;tw(S.dsh,{a:0},1600);S.storm=0;tw(S,{road:1},1500,c_EASE.in);tw(K,{armF:22,aW:165,lean:0},700);G.forEach(a=>tw(a,{armF:22,aW:165},700));
+    await wait(700);say("The horns shatter. The throne shatters. Under all of it there is only Wren, very small, with ink on both hands.");await wait(3200);
+    say("Wren reaches for the ash, to slip away one more time.");for(let i=0;i<3;i++){burst(W.x,330,7,'#17101f',{shard:1});await wait(330)}await wait(500);
+    say("Nothing happens. There is no far side left to run to.");await wait(2400);
+    await tw(K,{x:W.x-120},1900,c_EASE.io);
+    say("\u201cI only wanted someone to write my name down, once,\u201d says Wren. \u201cJust once. In your hand.\u201d");await wait(3300);
+    say("The king picks up the quill, and writes it.");
+    const pg=ent({a:0,n:0,x:W.x-60,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(this.x,118);c.shadowColor='#f2c46d';c.shadowBlur=24;c.fillStyle='#f4e8cc';c_rr(c,-62,-34,124,68,6);c.shadowBlur=0;c.fillStyle='#1f6a4a';c.font='italic 34px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.beginPath();c.rect(-62,-34,124*this.n,68);c.clip();c.fillText('Wren',0,0);c.restore()}});tw(K,{armF:66,aW:130},600);await tw(pg,{a:1},600);await tw(pg,{n:1},1500,c_EASE.lin);await wait(1100);
+    // he dies, as ink and light
+    const fade=ent({on:1,draw(){},tick(){if(!this.on)return;if(Math.random()<.8)spawn({x:W.x+(Math.random()-.5)*50,y:392-Math.random()*110,vx:(Math.random()-.5)*20,vy:-50-Math.random()*50,l:1.7,r:2.4,c:['#5fd1c0','#f2c46d','#b46aff'][Math.random()*3|0],k:'spark',drag:1})}});
+    tw(S,{calm:1},4200);tw(W,{alpha:0},3200,c_EASE.in);say("Wren smiles, and comes apart, like ink in water. This time there is no ash, no laughter, and no way back.");await wait(3400);fade.on=0;
+    const quill=ent({x:W.x,y:300,r:.6,draw(c){c.save();c.translate(this.x,this.y);c.rotate(this.r);c.fillStyle='#f4ece4';c.beginPath();c.moveTo(0,20);c.quadraticCurveTo(-12,-6,2,-32);c.quadraticCurveTo(12,-6,0,20);c.fill();c.strokeStyle='#5fd1c0';c.lineWidth=2;c.beginPath();c.moveTo(0,28);c.lineTo(1,-26);c.stroke();c.restore()}});tw(pg,{a:0},900);tw(quill,{r:1.7},1300);await tw(quill,{y:384},1300,c_EASE.in);
+    say("Only the quill is left. Morning comes in through the black glass, and it isn't black any more.");await wait(2800);
+    G.forEach(a=>{tw(a,{crouch:1,lean:6,headDown:10},1100,c_EASE.io)});K.face=-1;tw(K,{armF:150,aW:172},900);K.glow=1;
+    const rays=ent({a:0,draw(c,T){if(this.a<=0)return;c.save();c.globalCompositeOperation='lighter';c.translate(K.x,250);for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.fillStyle=i%2?`rgba(242,196,109,${.16*this.a})`:`rgba(180,110,255,${.16*this.a})`;c.beginPath();c.moveTo(0,0);c.lineTo(-20,-300);c.lineTo(20,-300);c.fill()}c.restore()}});await tw(rays,{a:1},1500);
+    say("Every rune in the kingdom catches the light at once, gold and violet. Long live the king.");for(let i=0;i<40;i++)spawn({x:K.x+(Math.random()-.5)*220,y:380,vx:(Math.random()-.5)*50,vy:-90-Math.random()*90,l:2.2,r:2.8,c:i%2?'#f2c46d':'#b46aff',k:'spark',drag:1});await wait(3400)}}
+});
 // ===== After the last chapter: the Dark King, Nightmare, and the bragging rights they earn =====
 const NM_CH=['pr','bi','si','bl','vo'];
 const NM_TITLE={pr:'Wallbreaker',bi:'Thornwalker',si:'Starblind',bl:'Bloodsworn',vo:'Voidtouched'};
@@ -3590,9 +3699,9 @@ const SPECIAL_START={
   bl:[['narr',"Nightmare. On the Marshal's hill, Vey throws the stolen dice, and they always come up exactly as he likes."]],
   vo:[['narr',"Nightmare. In the Rune Hall, Warden Nera holds the stolen hourglasses, and time obeys her utterly."]]};
 const SPECIAL_END={
-  dk:[['narr',"The Dark King falls to one knee on the black glass. The horned shadow on the wall flickers, and is only a scribe's shadow again."],['wren',"...Well played, Majesty. Well played. But a pawn can always come back, if it reaches the far side."],['narr',"Wren is gone in a swirl of black ash. Behind the throne, five doors you have never seen before glow with a deep obsidian light. Nightmare is open."],['narr',"And beyond them, two older doors, sealed for a thousand years with runes you have never seen, crack open: Dominion and Necromancy. The forbidden schools. Wren's last partners are awake."]],
+  dk:[['narr',"The hall is silent. On the black glass there is an empty hood, a little ash, and a line written in green ink that wasn't there before: Till we meet again."],['vessa',"He got away. Of course he did. But you beat him, Majesty, on his own board, with every stolen rune in his hands. He'll remember that every night until he comes back."],['narr',"The five obsidian doors glow in the dark. Nightmare is open."],['narr',"And beyond them, two older doors, sealed for a thousand years with runes you have never seen, have cracked open: Dominion and Necromancy. The forbidden schools. Wren's last partners are awake."]],
   nm:[['narr',"The Nightmare breaks. The Guardian's eyes clear, and they press something cold into your hand: a sigil of polished obsidian, and a name the bards will use for you from now on."]],
-  nmdk:[['narr',"The Dark King's last rune shatters, and every one of your runes catches the light at once: gold and violet, glowing like the Great Rune itself."],['vessa',"Look at them, Majesty. Everyone who plays against you will see that glow, and know exactly what you did."],['narr',"Dark Radiance is yours. Your titles and your glowing runes are shown to every opponent you face."]]};
+  nmdk:[['vessa',"It's over. I checked the ash myself this time. There wasn't any."],['king',"Bury the quill with the kings, under the name."],['vessa',"Wren would have hated that. And loved it. And look at your runes, Majesty: gold and violet. Everyone who plays against you will see that glow, and know exactly what you did."],['narr',"Dark Radiance is yours. Your titles and your glowing runes are shown to every opponent you face."]]};
 function startSpecial(kind,ch){
   const k=kload(),battle=kind==='nm'?(KD.find(c=>c.id===ch).nodes.find(n=>n.kind==='boss').battle):'dk-boss',diff=kind==='dk'?'hard':'nightmare';
   const c=kind==='nm'?ch:'vo',node=chapterOf(c).nodes.find(n=>n.kind==='boss').id;
@@ -3606,13 +3715,13 @@ function epilogueHTML(k){
   const hard=ALL_CH.filter(c=>k.won[c]==='hard').length,nm=k.nm||{},nmAll=NM_CH.every(c=>nm[c]),t=titlesOf(k);
   let dk;
   if(hard<10)dk=`<p class="muted">Somewhere at the edge of the kingdom there is a door of black glass. It opens only for a king who has won every chapter on Hard. (${hard} of 10 won on Hard.)</p>`;
-  else dk=`<p>The traitor waits on a throne of black glass: a full army, every rune but the ancients, every school always empowered. You bring a full army and every rune in the kingdom.</p>${k.dk?'<p class="muted">Defeated. You are the Kingslayer.</p>':''}<div class="acts"><button class="btn pri" data-k="dk">${k.dk?'Face the Dark King again':'Challenge the Dark King'}</button></div>`;
+  else dk=`<p>The traitor waits on a throne of black glass: a full army, every rune but the ancients, every school always empowered. You bring a full army and every rune in the kingdom.</p>${k.dk?'<p class="muted">Beaten, but gone. You are the Kingslayer, and he will be back.</p>':''}<div class="acts"><button class="btn pri" data-k="dk">${k.dk?'Face the Dark King again':'Challenge the Dark King'}</button>${k.dk?'<button class="btn" data-k="cine" data-ch="dk">Watch the ending</button>':''}</div>`;
   let nmh='';
   if(k.dk){
     nmh=`<section class="chap" style="--c:#5a3a8a"><h3>${glyph('vo',34)}<span><small>Nightmare · for the very few</small>The Obsidian Doors</span>${nmAll?'<em>✓</em>':''}</h3>
       <p>The Guardians of the second half, fully corrupted: attuned to the school the traitor gave them, full army against full army. You bring only their own five runes, attuned to their school. Each one you break gives you an obsidian sigil and a title.</p>
       <div class="nm">${NM_CH.map(c=>`<button class="btn${nm[c]?'':' pri'}" data-k="nm" data-ch="${c}">${nm[c]?'<span class="sig">◆</span>':''}${esc(NM_WHO[c])}<small>${nm[c]?'Title: '+NM_TITLE[c]:'Nightmare'}</small></button>`).join('')}</div>
-      ${nmAll?`<p class="muted" style="margin-top:10px">All five broken: you are the Nightwalker.</p><div class="acts"><button class="btn pri" data-k="nmdk">${k.nmdk?'Face the Nightmare Dark King again':'Face the Nightmare Dark King'}</button></div>`:''}
+      ${nmAll?`<p class="muted" style="margin-top:10px">All five broken: you are the Nightwalker.</p><div class="acts"><button class="btn pri" data-k="nmdk">${k.nmdk?'Face the Nightmare Dark King again':'Face the Nightmare Dark King'}</button>${k.nmdk?'<button class="btn" data-k="cine" data-ch="nmdk">Watch the ending</button>':''}</div>`:''}
       ${k.nmdk?`<div class="acts" style="margin-top:10px"><button class="btn" data-k="skin" aria-pressed="${k.skin?'true':'false'}">Dark Radiance: ${k.skin?'on':'off'}</button><span class="muted">Your runes glow gold and violet, for you and your opponents.</span></div>`:''}</section>`}
   const tsel=t.length?`<section class="chap" style="--c:#e8c06a"><h3>${glyph('fo',34)}<span><small>Bragging rights</small>Your titles</span></h3><p>Opponents in multiplayer games see your title next to your name${k.nmdk?', and your runes glow if Dark Radiance is on':''}.</p>
     <p><select data-k="title" onchange="this.click()"><option value="">No title</option>${t.map(x=>`<option${k.title===x?' selected':''}>${esc(x)}</option>`).join('')}</select></p></section>`:'';
@@ -3673,7 +3782,7 @@ function playCine(id,done){
   raf=requestAnimationFrame(frame);
   const ti=$('ctitle');ti.textContent=C.title;ti.classList.add('in');
   const X={K,B,S,cam,tw,wait,spawn,burst,ent,shake,flashS,hit,sigil,say,rune,addActor};
-  C.run(X).then(()=>{if(stopped)return;const r=$('crune');r.innerHTML=`<span style="color:var(--gold)">${esc(C.free)}</span>`;r.classList.remove('in');void r.offsetWidth;r.classList.add('in','stay');$('ccap').classList.remove('in');const b=$('cSkip');b.textContent='Continue';b.classList.add('pri');b.focus()});
+  C.run(X).then(()=>{if(stopped)return;const r=$('crune');r.innerHTML=`<span style="color:var(--gold)">${esc(C.free)}</span>`;if(C.high)r.style.top='7%';r.classList.remove('in');void r.offsetWidth;r.classList.add('in','stay');$('ccap').classList.remove('in');const b=$('cSkip');b.textContent='Continue';b.classList.add('pri');b.focus()});
 }
 
 // chapters 8-12 used to begin with too few pieces: journeys already under way get the missing ones
@@ -3997,7 +4106,7 @@ document.addEventListener('click',e=>{
   if(a==='notyet'){KV.prep=null;kRender();return}
   if(a==='buy'){const k=kload(),st=k.ch[KV.ch],t=b.dataset.t;if(st.gold<PRICES[t]||count(st.army)>=23)return;st.gold-=PRICES[t];st.army[t]=(st.army[t]||0)+1;ksave(k);toast(`A ${PIECE[t].toLowerCase()} joins your army`);kRender();return}
   if(a==='heal'){const k=kload(),st=k.ch[KV.ch],n=count(st.injured);if(!n||st.gold<n*HEAL)return;st.gold-=n*HEAL;st.injured={};ksave(k);toast('Your wounded are back on their feet');kRender();return}
-  if(a==='back'&&KB&&KB.special){leaveGame();KV={view:'chapters'};openKingdom();if(KB.won)playScene(SPECIAL_END[KB.special]||[],()=>kRender());return}
+  if(a==='back'&&KB&&KB.special){const won=KB.won,sp=KB.special;leaveGame();KV={view:'chapters'};openKingdom();if(won){const tale=()=>playScene(SPECIAL_END[sp]||[],()=>kRender());if(CINE[sp])playCine(sp,tale);else tale()}return}
   if(a==='retry'&&KB&&KB.special){const s=KB.special,ch=KB.ch;leaveGame();startSpecial(s,ch);return}
   if(a==='dk'||a==='nm'||a==='nmdk'){const s=a,ch=b.dataset.ch;playScene(SPECIAL_START[s==='nm'?ch:s]||[],()=>startSpecial(s,ch));return}
   if(a==='title'){const k=kload();k.title=b.value||'';ksave(k);toast(k.title?'You are now known as '+k.title:'No title shown');return}
