@@ -604,7 +604,7 @@ public class Engine {
             String school() { return CARDS.containsKey(rune) ? CARDS.get(rune).school() : base != null ? CARDS.get(base).school() : chapter; }
 
             String describe() {
-                if (goalText != null) return goalText;
+                if (goalText != null) return goalText + (goal.startsWith("reach:") ? " It counts once the piece is still standing there after the enemy's answer." : "");
                 String when = turns == 0 ? "" : turns == 1 ? " this turn" : " within " + turns + " turns";
                 if (goal.equals("mate")) return "Checkmate"+ when + ".";
                 if (goal.equals("queen")) return "Get a new queen"+ when + ".";
@@ -713,12 +713,14 @@ public class Engine {
                 for (Piece x : g.B) if (x != null && x.c == 'b' && x.t != 'k') any = true;
                 if (!any) return "won";
             }
+            boolean there = false;
             // reach:d4>h8,g8 : bring the piece that started on d4 to one of the target squares; lost if it is captured
             if (p.goal.startsWith("reach:")) {
                 String[] sp = p.goal.substring(6).split(">");
                 int at = g.sqOf(pid('w', p.pieceAt(sp[0]).charAt(0), sq(sp[0])));
                 if (at < 0) return "lost";
-                for (String t : sp[1].split(",")) if (at == sq(t)) return "won";
+                // arriving is not enough: it must still stand there when your next turn begins
+                for (String t : sp[1].split(",")) if (at == sq(t)) { if (g.began != null && g.B[at].id.equals(g.began[at])) return "won"; there = true; }
             }
             boolean survive = p.goal.startsWith("survive");
             if (survive && p.goal.length() > 8)
@@ -726,7 +728,7 @@ public class Engine {
             // (a survival is only safe once your next turn has begun, after any checkmate has been seen)
             if (p.turns > 0 && g.pzTurns > p.turns && !(survive && g.turn == 'w' && g.phase.equals("draw"))) return survive ? "won" : "lost";
             // your last turn is over and the opponent has drawn (so any checkmate has been seen): too late
-            if (!survive && p.turns > 0 && g.turn == 'b' && g.pzTurns >= p.turns && g.pzTurns > 0 && !g.phase.equals("draw") && g.pickCards == null) return "lost";
+            if (!survive && !there && p.turns > 0 && g.turn == 'b' && g.pzTurns >= p.turns && g.pzTurns > 0 && !g.phase.equals("draw") && g.pickCards == null) return "lost";
             return null;
         }
 
@@ -1116,9 +1118,9 @@ public class Engine {
                 .text("Capture the gate captain (the rook on d8) within 25 turns.")
                 .say("The gate captain of Brannoch stands behind a wall of shields. Ysolde has armed her guards with the Destruction runes she gathered up after the eclipse.", "Sunder destroys a pawn or knight that has just moved. Move pieces they can't punish, or make every move count.");
             B("pr-drain", "pr", "easy").t("The Storm Drain").goal("reach:d3>f8,g8,h8,h7", 16)
-                .board("Nd3 kb8 rc8 bf6 pe5 pg6 ph5 pa7 pb7").opp("C25").deck("C26")
+                .board("Nd3 kb8 rc8 bf6 pe5 pg6 ph5 pa7 pb7").opp("C25").deck("C27")
                 .text("Get the rider (your knight on d3) to f8, g8, h8 or h7 within 16 turns. If she is captured, you lose.")
-                .say("The Warden's men guard the old storm drain, and they carry your twisted Destruction runes.", "They hold Meteor now, and Sunder is somewhere in their deck. Sunder destroys a knight that has just moved: if they draw it, get the rider home fast.");
+                .say("The Warden's men guard the old storm drain, and they carry your twisted Destruction runes.", "The rook guards the whole back rank, but nobody guards h7. Take the long way round, and never stop on a square they attack.");
             B("pr-walls", "pr", "easy").t("The Walls").goal("queen", 22)
                 .board("kg8 rb8 pf6 pg6 ph6").deck("C28")
                 .text("Get one of your pawns over the wall (to the far side) within 22 turns.")
@@ -1272,7 +1274,7 @@ public class Engine {
                 .text("Hold the archive: don't get checkmated for 12 turns.")
                 .say("Morne's men are burning the royal archive, page by page, and they would like to burn you with it.", "Double Time gives them two moves in a turn. Leave no square two moves away from mate.");
             B("vo-bridge", "vo", "medium").t("The Bridge of Hours").goal("reach:d3>g8,h7", 18)
-                .board("Bd3 kb8 rc8 ne5 pa7 pb7 pf6 pg6").opp("C02").deck("C13").echo()
+                .board("Bd3 kb8 rc8 nc6 be7 pa7 pb7 pf6 pg6").opp("C02").deck("C13").echo()
                 .text("Get your bishop on d3 across the bridge, to g8 or h7, within 18 turns. If it is captured, you lose.")
                 .say("Archmage Pellam, the last of the palace's rune-scholars, is your bishop on d3. He knows the old words that open the Rune Hall, and he must reach it alive.", "Rewind can undo your best move. Have a second route ready.");
             B("vo-treasury", "vo", "easy").t("The Royal Treasury").goal("take:b7,g7", 22)
@@ -1297,10 +1299,10 @@ public class Engine {
                 .board("ke8 qd8 nb8 rh8 pd7 pe7").opp("C54").deck("C51")
                 .text("Keep dancing: don't get checkmated for 12 turns.")
                 .say("The dancers of the Endless Ball have been dancing for a thousand years. They don't want you to stop either.", "Mass Hysteria swaps two of their pieces at once. A defender can become an attacker in a single turn.");
-            B("dm-strings", "dm", "medium").t("Cutting the Strings").goal("reach:e4>c8,d8,e8,f8", 18)
-                .board("Ne4 kb8 rh8 bg7 pa7 pb7 pf6").opp("C53").deck("C51")
-                .text("Bring your knight on e4 to c8, d8, e8 or f8 within 18 turns. If it is captured, you lose.")
-                .say("High above the stage, the strings of every puppet in the Court are tied to one great beam. Your knight is Pip, the puppet boy you cut loose, and he knows the way up.", "Puppet can drag your knight backwards. Have two ways to the top.");
+            B("dm-strings", "dm", "medium").t("Cutting the Strings").goal("reach:e4>c8,d8,e8,f8", 22)
+                .board("Ne4 kb8 rh8 bd7 pa7 pb7 pc7 pf6").opp("C53").deck("C51")
+                .text("Bring your knight on e4 to c8, d8, e8 or f8 within 22 turns. If it is captured, you lose.")
+                .say("High above the stage, the strings of every puppet in the Court are tied to one great beam. Your knight is Pip, the puppet boy you cut loose, and he knows the way up.", "Their rook guards the whole top row, so deal with it before the last jump. And Puppet can drag your knight backwards: have two ways up.");
             B("dm-puppets", "dm", "easy").t("The Puppet Guard").goal("rout", 26)
                 .board("kh8 nc6 pa6 pg6").opp("C52").deck("C51")
                 .text("Cut every puppet loose: capture every enemy piece except the king within 26 turns.")
@@ -1332,7 +1334,7 @@ public class Engine {
                 .text("Checkmate the Sexton of the Dead within 34 turns.")
                 .say("A procession of the dead winds through the Barrowlands, led by the Sexton, who has buried the same coffin every night for a thousand years.", "Army of the Dead can fill their second rank with pawns in a single turn. Strike before the dead close ranks.");
             B("nc-lantern", "nc", "easy").t("The Ghost Lantern").goal("reach:d3>g8,h7", 18)
-                .board("Bd3 kb8 rc8 ne5 pa7 pb7 pf6").opp("C57").deck("C56")
+                .board("Bd3 kb8 rc8 nc6 pa7 pb7 pf6 pg6").opp("C57").deck("C56")
                 .text("Carry the ghost lantern: bring your bishop on d3 to g8 or h7 within 18 turns. If it is captured, you lose.")
                 .say("Widow Ash's lantern can light the way out of the Barrowlands for every lost soul, if someone carries it to the top of the old watchtower.", "Bone Wall can close the bishop's diagonal. Keep a second line ready.");
             B("nc-boss", "nc", "hard").t("The Bone Cathedral").goal("mate", 0)
@@ -2954,7 +2956,8 @@ public class Engine {
 
         boolean sim = false;
         // Adventure puzzles: no reshuffling of discards, turns counted, the opponent's opening actions scripted
-        boolean puzzle = false; int pzTurns = 0; List<String> script = null; int scriptAt = 0;
+        boolean puzzle = false; int pzTurns = 0; String[] began = null;   // began: which piece stood where when White's turn began
+        List<String> script = null; int scriptAt = 0;
         boolean dummy = false;   // a lesson's opponent: it only shuffles, never fights back
         // positions seen since the last capture or pawn move, for the repetition and fifty-move draws
         static final class Hist {
@@ -3325,7 +3328,7 @@ public class Engine {
             n.runeSchool = runeSchool.clone(); n.runePly = runePly.clone(); n.lastLost = lastLost.clone();
             n.pickBy = pickBy; n.pickCards = pickCards == null ? null : new ArrayList<>(pickCards); n.pickCount = pickCount; n.pickResume = pickResume; n.pickToss = pickToss;
             n.winOpen = winOpen; n.winThen = winThen; n.winId = winId; n.sim = true; n.escaping = escaping;
-            n.puzzle = puzzle; n.pzTurns = pzTurns; n.script = script; n.scriptAt = scriptAt; n.discarding = discarding;
+            n.puzzle = puzzle; n.pzTurns = pzTurns; n.began = began; n.script = script; n.scriptAt = scriptAt; n.discarding = discarding;
             n.dummy = dummy; n.hist = hist;
             return n;
         }
@@ -4022,7 +4025,7 @@ public class Engine {
             char c = turn;
             fx.removeIf(e -> { if (e.until.equals("ownerStart") && e.owner == c) { e.left--; return e.left <= 0; } return false; });
             syncTerrain();
-            if (puzzle && c == 'w') pzTurns++;
+            if (puzzle && c == 'w') { pzTurns++; began = new String[64]; for (int q = 0; q < 64; q++) if (B[q] != null) began[q] = B[q].id; }
             castsLeft = 1 + nextCasts[ix(c)]; nextCasts[ix(c)] = 0;
             noMove = null; card = react = extra = moved = doubled = false; bonus = null; bonusLeft = 0; capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null; cardSnap = null; rescueSnap = null; lastCard = null; phase = "draw";
             boolean check = inCheck(c);
