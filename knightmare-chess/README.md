@@ -274,6 +274,7 @@ Normal chess rules apply, with these additions for cards:
 - **An effect that ends with your turn can't be what keeps your king safe.** If a chasm, a Root or any other effect is about to run out when your turn ends, your move must leave your king safe without it. If no move does, it is checkmate.
 - **Empower's extra step counts:** an empowered piece (even the king) may move into check if its extra step then takes it to safety, for example capturing a piece and stepping back. While your king is in check, the extra step can't be skipped.
 - **A pawn that a rune puts on the far side promotes to a queen,** just as if it had walked there (for example after Sudden Swap).
+- **Double Time is a second turn:** after it you may cast one more rune (before or after the extra move). There is no second draw, and only one Double Time per turn.
 - **Moves you make yourself can mate, even when a card powers them:** Warp Step, Illusion, Phase Shift, the Empower step and the Double Time extra move.
 - **Lasting effects can help checkmate.** Frozen Tide, Temporal Anchor and Armor of Fate stay in force when a king is in check. If they leave no way out, that is checkmate.
 - **A piece cannot give check with a move a card has made impossible.** Pawns frozen by Frozen Tide, and pieces held by Temporal Anchor, threaten nothing while the effect lasts.
