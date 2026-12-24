@@ -1277,7 +1277,7 @@ public class Engine {
                 .text("Hold the archive: don't get checkmated for 12 turns.")
                 .say("Morne's men are burning the royal archive, page by page, and they would like to burn you with it.", "Double Time gives them two moves in a turn. Leave no square two moves away from mate.");
             B("vo-bridge", "vo", "medium").t("The Bridge of Hours").goal("reach:d3>g8,h7", 18)
-                .board("Bd3 kb8 rc8 nc6 be7 pa7 pb7 pf6 pg6").opp("C02").deck("C13", "C05").echo()
+                .board("Bd3 kb8 rc8 nc6 be7 pa7 pb7 pf6 pg6").opp("C02").deck("C13", "C24").echo()
                 .text("Get your bishop on d3 across the bridge, to g8 or h7, within 18 turns. If it is captured, you lose.")
                 .say("Archmage Pellam, the last of the palace's rune-scholars, is your bishop on d3. He knows the old words that open the Rune Hall, and he must reach it alive.", "Rewind can undo your best move. Have a second route ready.");
             B("vo-treasury", "vo", "easy").t("The Royal Treasury").goal("take:b7,g7", 22)
@@ -1353,17 +1353,17 @@ public class Engine {
 
             // ===== Chapter 4: The Clockwork Abbey (Time), a mirror match =====
             B("ti-cloister", "ti", "easy").t("The Looping Cloister").goal("reach:c3>e8,f8,g8,h8", 18)
-                .board("Nc3 kc8 rd8 bd6 pa7 pb7 pc7 pe6 pf7").opp("C13").deck("C05")
+                .board("Nc3 kc8 rd8 bd6 pa7 pb7 pc7 pe6 pf7").opp("C13").deck("C02")
                 .text("Lead the knight on c3 out of the loop: bring it to e8, f8, g8 or h8 within 18 turns. If it is captured, you lose.")
                 .say("A sacristan has walked the cloister for a month, always on the same path, and so has everyone who followed him in. One of them is your knight. Break the loop: get him to the far corner of the cloister.", "Echo Strike repeats a move, so his rook can cover two lines in one turn. Plan your knight's route two jumps ahead.");
             B("ti-belfry", "ti", "easy").t("The Silent Belfry").goal("rout", 26)
                 .board("kg8 ra8 bd6 pf6 ph6").opp("C02").deck("C05")
                 .text("Drive every bell-ringer out of the tower: capture every enemy piece except the king within 26 turns.")
                 .say("Two bell-ringers hold the belfry, and they've cut the bell ropes so the hours can never be rung. Take back the tower.", "They can Rewind one of your moves. Don't throw everything into a single blow.");
-            B("ti-workshop", "ti", "medium").t("Brother Cog's Workshop").goal("survive:d3", 14)
-                .board("Bd3 kg8 rf8 nc6 nd7 pf7 pg7 ph7").opp("C05").deck("C13")
-                .text("Keep Brother Cog, your bishop on d3, alive for 14 turns, and don't get checkmated.")
-                .say("Prior Tobias's men want the clockmaker, not you. Every morning for a month, they've found him.", "Double Time lets a knight jump twice in one turn. Keep Cog out of reach of two jumps, or keep him guarded.");
+            B("ti-workshop", "ti", "medium").t("Brother Cog's Workshop").goal("survive:d3", 10)
+                .board("Bd3 kg8 rf8 nb8 nd7 pf7 pg7 ph7").opp("C13").deck("C02")
+                .text("Keep Brother Cog, your bishop on d3, alive for 10 turns, and don't get checkmated.")
+                .say("Prior Tobias's men want the clockmaker, not you. Every morning for a month, they've found him.", "Echo Strike lets a knight repeat its jump in one turn. Look two equal jumps ahead, and take the knights when they come close.");
             B("ti-orchard", "ti", "easy").t("The Orchard of Hours").goal("survive", 12)
                 .board("ke8 qd8 nb8 rh8").opp("C05").deck("C13")
                 .text("Hold out in the orchard: don't get checkmated for 12 turns.")
