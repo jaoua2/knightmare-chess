@@ -965,6 +965,9 @@ public class Engine {
             q.intro = b.intro; q.hint = b.hint; q.goalText = b.goalText; q.oppAttune = b.oppAttune;
             q.board = place(army) + " " + foe;
             q.oppHand = new ArrayList<>(b.oppHand); q.oppDeck = new ArrayList<>(b.oppDeck);
+            // the enemy's opening hand is dealt at random too: he doesn't start with the same rune every time
+            List<String> his = new ArrayList<>(q.oppHand); his.addAll(q.oppDeck); int n0 = q.oppHand.size(); Collections.shuffle(his);
+            q.oppHand = new ArrayList<>(his.subList(0, n0)); q.oppDeck = new ArrayList<>(his.subList(n0, his.size()));
             List<String> r = new ArrayList<>();
             for (String id : runes) if (CARDS.containsKey(id) && !r.contains(id)) r.add(id);
             if (!b.shared.isEmpty()) {
@@ -1144,7 +1147,7 @@ public class Engine {
                 .text("Unhorse the Sand-Raiders: capture all four riders within 24 turns.")
                 .say("Four Sand-Raiders ride out of the folds, on horses that can step through space itself. Unhorse every one of them.", "Knights hate being chased by pawns, and two knights guarding each other are hard to catch. Split them up.");
             B("sp-loop", "sp", "easy").t("The Looping Road").goal("reach:a3>h8", 12)
-                .board("Na3 kd8 bd6 pe6 pg6").opp("C23").deck("C23", "C23")
+                .board("Na3 kd8 bc7 pe6 pg6").opp("C23").deck("C23", "C23")
                 .text("Lead the scout on her camel (the knight on a3) to the end of the road on h8 within 12 turns, without losing her.")
                 .say("Nadira's scouts ride camels, and the road keeps folding them back to where they started. Lead one of them to the end of the road, and the loop breaks.", "A Chasm can block the square your knight needs. Plan two routes to h8, and keep her away from the bishop.");
             B("sp-mirage", "sp", "easy").t("The Mirage Fort").goal("survive", 12)
@@ -1274,7 +1277,7 @@ public class Engine {
                 .text("Hold the archive: don't get checkmated for 12 turns.")
                 .say("Morne's men are burning the royal archive, page by page, and they would like to burn you with it.", "Double Time gives them two moves in a turn. Leave no square two moves away from mate.");
             B("vo-bridge", "vo", "medium").t("The Bridge of Hours").goal("reach:d3>g8,h7", 18)
-                .board("Bd3 kb8 rc8 nc6 be7 pa7 pb7 pf6 pg6").opp("C02").deck("C13").echo()
+                .board("Bd3 kb8 rc8 nc6 be7 pa7 pb7 pf6 pg6").opp("C02").deck("C13", "C05").echo()
                 .text("Get your bishop on d3 across the bridge, to g8 or h7, within 18 turns. If it is captured, you lose.")
                 .say("Archmage Pellam, the last of the palace's rune-scholars, is your bishop on d3. He knows the old words that open the Rune Hall, and he must reach it alive.", "Rewind can undo your best move. Have a second route ready.");
             B("vo-treasury", "vo", "easy").t("The Royal Treasury").goal("take:b7,g7", 22)
@@ -1358,7 +1361,7 @@ public class Engine {
                 .text("Drive every bell-ringer out of the tower: capture every enemy piece except the king within 26 turns.")
                 .say("Two bell-ringers hold the belfry, and they've cut the bell ropes so the hours can never be rung. Take back the tower.", "They can Rewind one of your moves. Don't throw everything into a single blow.");
             B("ti-workshop", "ti", "medium").t("Brother Cog's Workshop").goal("survive:d3", 14)
-                .board("Bd3 kg8 rf8 nc6 ne5 pf7 pg7 ph7").opp("C05").deck("C13")
+                .board("Bd3 kg8 rf8 nc6 nd7 pf7 pg7 ph7").opp("C05").deck("C13")
                 .text("Keep Brother Cog, your bishop on d3, alive for 14 turns, and don't get checkmated.")
                 .say("Prior Tobias's men want the clockmaker, not you. Every morning for a month, they've found him.", "Double Time lets a knight jump twice in one turn. Keep Cog out of reach of two jumps, or keep him guarded.");
             B("ti-orchard", "ti", "easy").t("The Orchard of Hours").goal("survive", 12)
