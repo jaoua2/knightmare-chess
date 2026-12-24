@@ -596,6 +596,8 @@ public class Engine {
             boolean allRunes = false;   // all against all: both sides hold every rune of the first five schools
             Puzzle allRunes() { allRunes = true; return this; }
             List<String> shared = new ArrayList<>();   // useful runes that both sides bring to this battle
+            // Sight and Void: the stolen runes know their king, and a copy of each one the enemy holds comes to you
+            Puzzle echo() { shared = new ArrayList<>(oppHand); shared.addAll(oppDeck); return this; }
             Puzzle both(String... ids) { shared = new ArrayList<>(Arrays.asList(ids)); return this; }
             Puzzle dummy() { dummy = true; return this; }
             Puzzle text(String g) { goalText = g; return this; }
@@ -964,7 +966,7 @@ public class Engine {
             List<String> r = new ArrayList<>();
             for (String id : runes) if (CARDS.containsKey(id) && !r.contains(id)) r.add(id);
             if (!b.shared.isEmpty()) {
-                // Fortune, Sight and Void only help other runes, so in their chapters both sides also bring the same few useful runes
+                // Port Gilt: both sides bring the same few useful runes. Sight and Void: you hold a copy of every rune the enemy holds
                 for (String id : b.shared) { if (!r.contains(id)) r.add(id); if (!q.oppHand.contains(id) && !q.oppDeck.contains(id)) q.oppDeck.add(id); }
                 Collections.shuffle(q.oppDeck);
             }
@@ -1210,27 +1212,27 @@ public class Engine {
 
             // ===== Chapter 8: The Observatory (Sight). Seer Ilen holds the twisted Transformation runes =====
             B("si-switchback", "si", "easy").t("The Switchback").goal("take:d5", 24)
-                .board("kg8 nd5 pg7 ph7").opp("C22").deck("C21").both("C22", "C01", "C23", "C32")
+                .board("kg8 nd5 pg7 ph7").opp("C22").deck("C21").echo()
                 .text("Capture the masked sentry (the knight on d5) within 24 turns.")
                 .say("A sentry in a silver mask guards the mountain road. Since the traitor's gift reached the Observatory, everyone on the mountain fights with your twisted Transformation runes.", "Petrify can turn a knight or bishop into a pawn for good, and you both hold it. Use yours first.");
             B("si-orrery", "si", "easy").t("The Great Orrery").goal("reach:e1>d5,e5", 18)
-                .board("kg8 rb8 nf6 pa7 pg7 ph7").opp("C17").deck("C22").both("C17", "C12", "C05", "C23")
+                .board("kg8 rb8 nf6 pa7 pg7 ph7").opp("C17").deck("C22").echo()
                 .text("Walk your king to the centre of the star map, d5 or e5, within 18 turns. Don't get checkmated on the way.")
                 .say("The floor of the orrery is a map of the sky, and the great machine only turns when a king stands at its centre. Ilen's astronomers will not make it easy.", "Your king is the piece that must travel. Clear the way with the rest, and watch for Shadow Clones appearing next to his path.");
             B("si-library", "si", "easy").t("The Star Library").goal("rout", 28)
-                .board("kh8 nc6 pa6 ph6").opp("C21").deck("C17").both("C21", "C01", "C25", "C23")
+                .board("kh8 nc6 pa6 ph6").opp("C21").deck("C17").echo()
                 .text("Clear the library: capture every enemy piece except the king within 28 turns.")
                 .say("The librarians have rewritten every star chart to show the same ending, and they defend their lies with stolen runes.", "Mimic turns a pawn into a copy of an enemy piece standing next to it, and Shadow Clone doubles a piece. Chase the knight down first.");
             B("si-pilgrims", "si", "medium").t("The Pilgrims' Stair").goal("survive", 12)
-                .board("ke8 qd8 nb8 rh8 pd7 pe7").opp("C06").deck("C17", "C21").both("C06", "C17", "C23", "C32")
+                .board("ke8 qd8 nb8 rh8 pd7 pe7").opp("C06").deck("C17", "C21").echo()
                 .text("Hold the stair: don't get checkmated for 12 turns.")
                 .say("Ilen's pilgrims come down the last stair in a flood, every one of them sure they have seen how this ends.", "Illusion lets a pawn move like a queen for a turn. Keep your king away from open lines.");
             B("si-vision", "si", "easy").t("The Vision in the Stone").goal("queen", 18)
-                .board("kh8 ng6 pe6 pf7 pb6").opp("C22").deck("C21").both("C01", "C23", "C32", "C05")
+                .board("kh8 ng6 pe6 pf7 pb6").opp("C22").deck("C21").echo()
                 .text("Make the vision come true: get one of your pawns to the far side of the board within 18 turns.")
-                .say("The stone showed you a pawn crowned on the far side of a board, and a queen where a pawn had been. Ilen's watchers want that future smashed.", "Petrify and Root can both stop a runner. Win the race, or stop their pawns first.");
+                .say("The stone showed you a pawn crowned on the far side of a board, and a queen where a pawn had been. Ilen's watchers want that future smashed.", "Petrify their knight before it can catch your runner. And keep your pieces away from their pawns: Mimic copies what stands next to it.");
             B("si-boss", "si", "hard").t("The Observatory").goal("mate", 0).oppAttune("si")
-                .board("ke8 qd8 rh8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7").opp("C22").deck("C06", "C17", "C21").both("C22", "C06", "C17", "C21", "C01", "C05")
+                .board("ke8 qd8 rh8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7").opp("C22").deck("C06", "C17", "C21").echo()
                 .text("Checkmate Seer Ilen. There is no turn limit.")
                 .say("The Guardian of Sight faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Transformation runes the traitor gave her: your runes. She is still bound to Sight at heart, so they are never empowered for her.", "Revelation ends her Transformation tricks, and Unveil shows you what she is holding. See her plan before she makes it.");
 
@@ -1262,27 +1264,27 @@ public class Engine {
 
             // ===== Chapter 10: The Hollow Throne (Void). Warden Nera holds the twisted Time runes, and Varrick Morne holds the throne =====
             B("vo-avenue", "vo", "easy").t("The Avenue of Kings").goal("rout", 28)
-                .board("kh8 nc6 bf5 pa6").opp("C13").deck("C05").both("C13", "C05", "C01", "C25")
+                .board("kh8 nc6 bf5 pa6").opp("C13").deck("C05").echo()
                 .text("Clear the avenue: capture every enemy piece except the king within 28 turns.")
                 .say("The great avenue of Highmere is lined with the statues of your ancestors, and Morne's guards hold it. They carry your twisted Time runes.", "Echo Strike lets a piece move twice the same way. Count every line two steps further.");
             B("vo-archive", "vo", "easy").t("The Burning Archive").goal("survive", 12)
-                .board("ke8 qd8 ra8 nb8 pd7 pe7").opp("C05").deck("C13", "C02").both("C05", "C02", "C23", "C04")
+                .board("ke8 qd8 ra8 nb8 pd7 pe7").opp("C05").deck("C13", "C02").echo()
                 .text("Hold the archive: don't get checkmated for 12 turns.")
                 .say("Morne's men are burning the royal archive, page by page, and they would like to burn you with it.", "Double Time gives them two moves in a turn. Leave no square two moves away from mate.");
             B("vo-bridge", "vo", "medium").t("The Bridge of Hours").goal("reach:d3>g8,h7", 18)
-                .board("Bd3 kb8 rc8 ne5 pa7 pb7 pf6 pg6").opp("C02").deck("C13").both("C02", "C13", "C12", "C23")
+                .board("Bd3 kb8 rc8 ne5 pa7 pb7 pf6 pg6").opp("C02").deck("C13").echo()
                 .text("Get your bishop on d3 across the bridge, to g8 or h7, within 18 turns. If it is captured, you lose.")
                 .say("Archmage Pellam, the last of the palace's rune-scholars, is your bishop on d3. He knows the old words that open the Rune Hall, and he must reach it alive.", "Rewind can undo your best move. Have a second route ready.");
             B("vo-treasury", "vo", "easy").t("The Royal Treasury").goal("take:b7,g7", 22)
-                .board("kd8 bb7 bg7 pc6 pf6").opp("C24").deck("C13").both("C24", "C13", "C01", "C26")
+                .board("kd8 bb7 bg7 pc6 pf6").opp("C24").deck("C13").echo()
                 .text("Capture the two treasury wardens (the bishops on b7 and g7) within 22 turns.")
                 .say("Two wardens guard what is left of the royal treasury. Morne has been paying his guards from it all month.", "Resurrection can bring back a warden you have already taken. Take them both, quickly.");
             B("vo-court", "vo", "medium").t("The Chancellor's Court").goal("mate", 44)
-                .board("kg8 rf8 nd7 be7 pa7 pf7 pg7 ph7").opp("C02").deck("C05", "C24").both("C02", "C05", "C24", "C06")
+                .board("kg8 rf8 nd7 be7 pa7 pf7 pg7 ph7").opp("C02").deck("C05", "C24").echo()
                 .text("Checkmate Chancellor Varrick Morne within 44 turns.")
                 .say("Varrick Morne sits on your throne, surrounded by his court. He holds Time runes he was never meant to have.", "He will Rewind your best move and Resurrect his fallen. Strike when his hand is empty.");
             B("vo-boss", "vo", "hard").t("The Hollow Throne").goal("mate", 0).oppAttune("vo")
-                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C13").deck("C02", "C05", "C16", "C24").both("C13", "C02", "C05", "C16", "C24", "C06")
+                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C13").deck("C02", "C05", "C16", "C24").echo()
                 .text("Checkmate Warden Nera. There is no turn limit.")
                 .say("The Guardian of Void faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Time runes the traitor gave her: your runes. She is still bound to Void at heart, so they are never empowered for her.", "Her Temporal Anchor can freeze you for a whole turn. Absorb and Blitz Counter are your answer: cancel the rune that matters.");
 

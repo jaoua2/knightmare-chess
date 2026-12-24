@@ -2133,6 +2133,7 @@ const KD=[
      ['thorn',"Take my sigil, Majesty. I've held on to enough."]]}
   ]},
  {id:'si',title:'The Observatory',against:'tr',ready:true,curvy:true,
+  echo:[['narr',"As you come near, the enemy's runes flare up. Then they flicker, and slowly, like flowers finding the sun, they turn towards you."],['vessa',"Did you see that? Those are your Transformation runes, Majesty. The ones that were stolen from you in Port Gilt."],['king',"They know me."],['narr',"The runes can't break free of the hands that hold them. But one after another, each casts a reflection, and the reflections drift across the field and settle in your palm."],['vessa',"Copies. Whatever they hold against you on this mountain, you hold too. I've rigged games all my life, and I've never seen a rune choose a side before."]],
   terrain:`<path d="M-2 92 L20 70 L34 78 L52 52 L64 60 L80 30 L90 38 L104 10 V104 H-2Z" fill="#7a8aa8" opacity=".07"/>
    <path d="M6 84 C30 92 60 90 80 76 S96 60 90 54 S70 60 64 60 S40 64 44 60 S20 70 16 44 S30 38 38 40 S80 44 86 36 S80 18 66 18 S44 24 40 20 S20 30 18 26 S10 12 10 10" fill="none" stroke="#c8d4f0" stroke-width="4" stroke-linecap="round" opacity=".08"/>
    <g fill="#e8eeff"><circle cx="8" cy="30" r=".5" opacity=".6"/><circle cx="26" cy="8" r=".6" opacity=".7"/><circle cx="48" cy="4" r=".4" opacity=".5"/><circle cx="58" cy="30" r=".5" opacity=".6"/><circle cx="76" cy="8" r=".7" opacity=".7"/><circle cx="96" cy="26" r=".5" opacity=".5"/><circle cx="92" cy="6" r=".4" opacity=".6"/><circle cx="30" cy="50" r=".4" opacity=".4"/><circle cx="72" cy="50" r=".4" opacity=".4"/><circle cx="50" cy="74" r=".4" opacity=".3"/></g>
@@ -2334,6 +2335,7 @@ const KD=[
      ['vey',"Hob. Wynn. All of you, both sides. I'm sorry. I held you to an oath I'd forgotten the meaning of. Take my sigil, Majesty. And take my soldiers, both colours. They'll march with you to Highmere."]]}
   ]},
  {id:'vo',title:'The Hollow Throne',against:'ti',ready:true,curvy:true,
+  echo:[['narr',"The Time runes in the enemy's hands begin to tick, all together, in step with your own heartbeat."],['vessa',"There it is again, just like on Ilen's mountain. They were yours before they were anybody else's."],['narr',"An echo slips out of each rune, a second behind the real one, and lands in your open hand."],['vessa',"The same Time runes on both sides, then. But yours came to you because they wanted to."]],
   terrain:`<path d="M51.0 10.9 L60.9 38.4 M62.9 44.2 L74.8 77.5 M73.2 78.6 L47.4 61.6 M42.0 58.0 L10.9 37.4 M11.5 35.6 L43.3 35.6 M50.0 35.6 L88.5 35.6 M89.1 37.4 L63.4 54.4 M58.0 58.0 L26.8 78.6 M25.2 77.5 L35.0 50.0 M37.1 44.2 L49.0 10.9" fill="none" stroke="#9a7aff" stroke-width="1.6" opacity=".22" stroke-linecap="round"/>
    <ellipse cx="50" cy="48" rx="46" ry="42" fill="none" stroke="#9a7aff" stroke-width=".4" stroke-dasharray="1 2" opacity=".3"/>
    <ellipse cx="50" cy="48" rx="9" ry="8" fill="#9a7aff" opacity=".07"/>
@@ -3886,7 +3888,8 @@ function goNode(nid){
   if(n.kind==='market'){ // the choice comes back on later visits until one of its paths is open
     const ch=n.intro.find(x=>x.choice),ids=ch?ch.choice.flatMap(o=>[].concat(o.reveal||[])):[],ask=first||ids.length>0&&!ids.some(r=>(st.open||{})[r]);
     playScene(ask?n.intro:n.intro.filter(x=>!x.choice),()=>{finishNode(c.id,nid);kRender()},ask?c.id:null);return}
-  const start=()=>n.kind==='shrine'||n.kind==='lesson'?startPuzzle(n.pz,{ch:c.id,node:nid,replay:!first}):showPrep(c,n,!first);
+  const start=()=>n.kind==='shrine'||n.kind==='lesson'?startPuzzle(n.pz,{ch:c.id,node:nid,replay:!first})
+    :c.echo&&!st.echo?playScene(c.echo,()=>{const k2=kload();if(k2.ch[c.id]){k2.ch[c.id].echo=1;ksave(k2)}showPrep(c,n,!first)}):showPrep(c,n,!first);
   if(first&&n.intro)playScene(n.intro,start);else start();
 }
 // what you know before a battle: both armies on a small board, the enemy's runes, the goal
@@ -3934,7 +3937,7 @@ function showPrep(c,n,replay){
   el.innerHTML=`<h3><small>Before the battle</small>${esc(n.name)}</h3><p class="goal">${esc(b.goal)}</p>${aid}${b.bound&&SCH[b.bound]?`<p class="aid">Still bound to ${SCH[b.bound].n} at heart: the Guardian's ${(SCH[OPP[b.bound]]||{n:''}).n} runes are never empowered.</p>`:''}<p class="muted" style="margin:0">Strength: you ${myMat}, the enemy ${enemyMat} (pawn 1, knight and bishop 3, rook 5, queen 9).</p>
     <div class="prep">${miniBoard(pieces)}<div class="sides">
       <div><h4>Your army</h4><div class="army">${ic(mine,true,'w')}</div><p>${describeArmy(mine)}.${bench?` ${bench} injured piece${bench>1?'s':''} sit${bench>1?'':'s'} this one out.`:''}</p>
-        <p class="muted">${b.all?'Your runes: every rune of Destruction, Space, Transformation, Time and Fortune (25 runes).':(b.shared||[]).length?'Your runes: '+runeNames([...st.runes,...b.shared]):st.runes.length?'Your runes: '+st.runes.map(id=>esc(CATBY[id]?.name||id)).join(', ')+'.':'No runes yet.'}</p></div>
+        <p class="muted">${b.all?'Your runes: every rune of Destruction, Space, Transformation, Time and Fortune (25 runes).':c.echo&&(b.shared||[]).length?(st.runes.length?'Your runes: '+runeNames(st.runes)+'<br>':'')+'Copies that came back to you: '+runeNames(b.shared):(b.shared||[]).length?'Your runes: '+runeNames([...st.runes,...b.shared]):st.runes.length?'Your runes: '+st.runes.map(id=>esc(CATBY[id]?.name||id)).join(', ')+'.':'No runes yet.'}</p></div>
       <div><h4>The enemy</h4><div class="army foe">${ic(theirs,theyKing,'b')}</div><p>${describeArmy(theirs,theyKing)}.</p>
         <p class="muted">${b.all?'Their runes: the same as yours.'+(st.diff==='hard'?' She is attuned to Fortune.':''):(b.shared||[]).length?'Their runes: '+runeNames([...b.runes,...b.shared]):b.runes.length?'Their runes: '+b.runes.map(id=>esc(CATBY[id]?.name||id)).join(', ')+'.':'No runes.'} Played by the ${esc(b.levels[st.diff])} bot.</p></div>
     </div></div>
