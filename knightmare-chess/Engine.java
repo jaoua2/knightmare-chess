@@ -3975,6 +3975,7 @@ public class Engine {
             rescueSnap = null; moved = false; bonus = null; bonusLeft = 0; card = true; phase = "move";
             syncTerrain();
             log(cn(c) + "'s move is taken back: the king must get out of check", ' ');
+            mateCheck();
             return true;
         }
 
