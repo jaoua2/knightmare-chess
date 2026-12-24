@@ -698,7 +698,7 @@ const NS=window.RCStore||null;
 function store(k,v){try{if(NS){NS.set(k,v==null?'':String(v));return}v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}
 function load(k){try{if(NS){let v=NS.get(k);if(v==null||v===''){const l=localStorage.getItem(k);if(l!=null){NS.set(k,l);v=l}else v=null}return v}return localStorage.getItem(k)}catch(_){return null}}
 
-let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
+let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),Math.max(2600,String(t).length*65))}   // long messages stay longer
 function flash(n,who){const f=$('flash');$('flashN').textContent=n;$('flashP').textContent=who;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 
 async function post(url,data){
