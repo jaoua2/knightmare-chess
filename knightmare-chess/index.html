@@ -3719,7 +3719,7 @@ function epilogueHTML(k){
   let nmh='';
   if(k.dk){
     nmh=`<section class="chap" style="--c:#5a3a8a"><h3>${glyph('vo',34)}<span><small>Nightmare · for the very few</small>The Obsidian Doors</span>${nmAll?'<em>✓</em>':''}</h3>
-      <p>The Guardians of the second half, fully corrupted: attuned to the school the traitor gave them, full army against full army. You bring only their own five runes, attuned to their school. Each one you break gives you an obsidian sigil and a title.</p>
+      <p>The Guardians of the second half, fully corrupted: attuned to the school the traitor gave them, full army against full army. You bring only their own five runes, attuned to their school (and, against Ilen and Nera, the copies that still come back to you). Each one you break gives you an obsidian sigil and a title.</p>
       <div class="nm">${NM_CH.map(c=>`<button class="btn${nm[c]?'':' pri'}" data-k="nm" data-ch="${c}">${nm[c]?'<span class="sig">◆</span>':''}${esc(NM_WHO[c])}<small>${nm[c]?'Title: '+NM_TITLE[c]:'Nightmare'}</small></button>`).join('')}</div>
       ${nmAll?`<p class="muted" style="margin-top:10px">All five broken: you are the Nightwalker.</p><div class="acts"><button class="btn pri" data-k="nmdk">${k.nmdk?'Face the Nightmare Dark King again':'Face the Nightmare Dark King'}</button>${k.nmdk?'<button class="btn" data-k="cine" data-ch="nmdk">Watch the ending</button>':''}</div>`:''}
       ${k.nmdk?`<div class="acts" style="margin-top:10px"><button class="btn" data-k="skin" aria-pressed="${k.skin?'true':'false'}">Dark Radiance: ${k.skin?'on':'off'}</button><span class="muted">Your runes glow gold and violet, for you and your opponents.</span></div>`:''}</section>`}

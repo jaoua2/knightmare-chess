@@ -947,6 +947,16 @@ public class Engine {
             return sb.toString();
         }
 
+        // what the battle screen says in Nightmare: here the stolen runes do answer the Guardians
+        static final Map<String, String[]> NIGHT = new HashMap<>();
+        static {
+            NIGHT.put("pr", new String[]{"Dame Ysolde has let the curse in. Every stolen Destruction rune answers her now, and every one of them is empowered.", "She breaks things: Sunder, Meteor and Firestorm all hit harder than you remember. Ward cancels her next two Destruction runes when it is empowered, and here it always is."});
+            NIGHT.put("bi", new String[]{"Old Thorn has given himself to the stolen Space runes completely. Every one of them is empowered.", "His pieces jump, pass through yours and step again. Root what he needs most, and Silence him before he can fold the board."});
+            NIGHT.put("si", new String[]{"Seer Ilen wears every stolen mask at once. All of the Transformation runes answer her, and every one of them is empowered.", "Look into her hand with Unveil and throw away the worst rune in it. Revelation ends whatever she has already changed."});
+            NIGHT.put("bl", new String[]{"Marshal Vey's stolen dice always come up exactly as he likes. Every Fortune rune he casts is empowered, so his hand never runs dry.", "He draws more, but you strike harder. Blood Price and Blood Pact are yours, and here they still leave you your move."});
+            NIGHT.put("vo", new String[]{"Warden Nera holds the stolen hourglasses, and time obeys her utterly. Every Time rune she casts is empowered.", "Double Time and Echo Strike give her two moves in a turn. Keep Absorb and Blitz Counter for exactly those."});
+            NIGHT.put("dk", new String[]{"The Dark King, without the scribe's hood. A full army, every rune in the world, the ancient and the forbidden ones too, and every one of them always empowered.", "You hold every rune as well, all sixty of them. Save your counters for the ancients: they are what he lacked the last time."});
+        }
         // on Hard, every Guardian fights with a full army
         static final String FULL_ARMY = "ke8 qd8 ra8 rh8 nb8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7";
         static boolean guardian(Adventure.Puzzle b) { return b.rune.endsWith("-boss"); }
@@ -990,14 +1000,16 @@ public class Engine {
                 } else {
                     // a Nightmare Guardian: you hold only his own school's runes, he holds every rune of the stolen school, attuned to it
                     String stolen = OPPOSITE.get(b.chapter);
-                    for (CardDef C : CARDS.values()) { if (C.school().equals(b.chapter)) r.add(C.id()); if (C.school().equals(stolen)) foeRunes.add(C.id()); }
+                    boolean echo = b.chapter.equals("si") || b.chapter.equals("vo");   // as in chapters 8 and 10, copies of the stolen runes come to you
+                    for (CardDef C : CARDS.values()) { if (C.school().equals(b.chapter)) r.add(C.id()); if (C.school().equals(stolen)) { foeRunes.add(C.id()); if (echo) r.add(C.id()); } }
                     q.oppAttune = stolen; q.attune = b.chapter;
                 }
                 Collections.shuffle(foeRunes); q.oppHand = new ArrayList<>(foeRunes.subList(0, Math.min(3, foeRunes.size())));
                 q.oppDeck = new ArrayList<>(foeRunes.subList(q.oppHand.size(), foeRunes.size()));
                 Collections.shuffle(r);
                 q.hand = new ArrayList<>(r.subList(0, Math.min(5, r.size()))); q.deck = new ArrayList<>(r.subList(q.hand.size(), r.size()));
-                q.aid = "nightmare".equals(diff) ? (b.chapter.equals("dk") ? "Nightmare: the Dark King holds the ancient runes too." : "Nightmare: the Guardian is attuned to the stolen school. You are attuned to their own.") : null;
+                if ("nightmare".equals(diff)) { String[] t = NIGHT.get(b.chapter); if (t != null) { q.intro = t[0]; q.hint = t[1]; } }
+                q.aid = "nightmare".equals(diff) ? (b.chapter.equals("dk") ? "Nightmare: the Dark King holds the ancient runes too." : "Nightmare: the Guardian is attuned to the stolen school. You are attuned to their own." + (b.chapter.equals("si") || b.chapter.equals("vo") ? " The stolen runes still recognise you: you hold a copy of each, but yours are not empowered." : "")) : null;
                 return q;
             }
             if (b.allRunes) {
