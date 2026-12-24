@@ -2071,7 +2071,7 @@ public class Engine {
             // ===== Void =====
             P("C44").t("Unravel").goal("mate", 1)
                 .board("Kg1 Rd1 Pf2 Pg2 Ph2 kg8 pf7 pg7 ph7 pa7").opp("C23").script("card C23 d5", "move a7 a6")
-                .say("Unravel: remove every effect on one piece. A shadow clone vanishes, a chasm closes.",
+                .say("Unravel: choose a square, and every effect on it, and on the piece standing there, ends.",
                      "Black opened a chasm on your rook's path.");
             P("C18").t("Clear Skies").goal("mate", 1)
                 .board("Kc1 Ne1 Rd1 Bc4 Ph6 kh8 ph7 pa7").opp("C23").script("card C23 d4", "move a7 a6")
@@ -2837,8 +2837,8 @@ public class Engine {
             "No one may cast runes until the end of your opponent's next turn.",
             "Your opponent may not cast runes until the end of their next turn.");
         card("C44", "vo", "common", "Unravel", "you", "before", "Instant",
-            "Remove every effect on one piece: a shadow clone vanishes, a chasm closes.",
-            "Remove every effect on one piece, and all of your opponent's other lasting effects.", "Choose the piece or chasm to unravel.");
+            "Choose a square: every effect on it, and on the piece standing there, ends. A root, an armour, a chasm, a sanctuary, a shadow clone.",
+            "Choose a square: every effect on it, and on the piece standing there, ends. So do all of your opponent's other lasting effects.", "Choose the square to unravel.");
         card("C45", "vo", "ancient", "Absorb", "opp", "react", "Instant",
             "Cancel the rune your opponent just cast and take it into your hand.",
             "Cancel the rune your opponent just cast, take it into your hand, and draw a card.");
@@ -3012,6 +3012,7 @@ public class Engine {
             for (Fx e : fx) if (e.card.equals("C43") && (!e.emp || e.owner != c)) return true;
             return false;
         }
+        boolean sanctuaryAt(int q) { for (Fx f : fx) if (f.card.equals("C29") && dist(q, f.sq) <= 1) return true; return false; }
         void removeFxOn(String id) { fx.removeIf(e -> id.equals(e.target)); }
 
         // can this piece be captured right now?
@@ -3578,7 +3579,7 @@ public class Engine {
                 case "C28": return B[q] != null && B[q].t == 'p' && (!e || B[q].c == opp(me));
                 case "C29": return own(me, q);
                 case "C32": return foe(me, q) && !typ(q, "k");
-                case "C44": return B[q] != null && (B[q].clone || anyFxOn(B[q].id));
+                case "C44": return B[q] != null && (B[q].clone || anyFxOn(B[q].id)) || sanctuaryAt(q);
                 case "C46": case "C50": return own(me, q) && typ(q, "p") && safeRemove(me, q);
                 case "C51":
                     if (step == 0) return foe(me, q) && typ(q, "pn") && !immune(B[q]) && nextTo(me, q) > 0 && !puppetDests(q).isEmpty();
@@ -3877,10 +3878,10 @@ public class Engine {
                 }
                 case "C43": put(id, me, "oppTurn", null, 1); return e ? cn(opp(me)) + " cannot cast runes" : "no one may cast runes";
                 case "C44": {
-                    Piece p = B[q0]; String d = pieceAt(q0);
-                    removeFxOn(p.id);
-                    if (p.clone) B[q0] = null;
-                    if (e) fx.removeIf(f -> f.owner == opp(me) && f.target == null);
+                    Piece p = B[q0]; String d = p == null ? sqn(q0) : pieceAt(q0);
+                    if (p != null) { removeFxOn(p.id); if (p.clone) B[q0] = null; }
+                    fx.removeIf(f -> f.card.equals("C29") && dist(q0, f.sq) <= 1);
+                    if (e) fx.removeIf(f -> f.owner == opp(me));
                     return d + " is unravelled";
                 }
                 case "C45": counterRune(me, id, true); if (e) drawTo(me, 1); return "the opponent's rune is absorbed";
