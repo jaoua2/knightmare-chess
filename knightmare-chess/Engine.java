@@ -3146,7 +3146,7 @@ public class Engine {
         // Rule: you may leave or put your own king in check if, the same turn, an after-move rune you hold
         // can then remove the check (for example Echo Strike capturing the checking piece).
         List<Mv> legalNow(char c) {
-            if (bonus != null) return bonusMoves(c);
+            if (bonus != null && c == turn) return bonusMoves(c);
             List<Mv> out = gen(c, true);
             if (c == turn && (phase.equals("before") || phase.equals("move"))) out.addAll(rescueMoves(c));
             if (c == turn && noMove != null) out.removeIf(m -> m.from == noMove[0] && m.to == noMove[1]);
@@ -3154,7 +3154,7 @@ public class Engine {
         }
         // the moves without that exception (what the bots use)
         List<Mv> plainNow(char c) {
-            List<Mv> out = bonus != null ? bonusMoves(c) : gen(c, true);
+            List<Mv> out = bonus != null && c == turn ? bonusMoves(c) : gen(c, true);
             if (c == turn && noMove != null) out.removeIf(m -> m.from == noMove[0] && m.to == noMove[1]);
             return out;
         }
@@ -4048,7 +4048,7 @@ public class Engine {
             syncTerrain();
             if (puzzle && c == 'w') { pzTurns++; began = new String[64]; for (int q = 0; q < 64; q++) if (B[q] != null) began[q] = B[q].id; }
             castsLeft = 1 + nextCasts[ix(c)]; nextCasts[ix(c)] = 0;
-            noMove = null; card = react = extra = moved = doubled = false; bonus = null; bonusLeft = 0; capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null; cardSnap = null; rescueSnap = null; lastCard = null; phase = "draw";
+            noMove = null; card = react = extra = moved = doubled = bonusFree = false; bonus = null; bonusLeft = 0; capThis = new boolean[2]; capBy = new String[]{"", ""}; undo = null; cardSnap = null; rescueSnap = null; lastCard = null; phase = "draw";
             boolean check = inCheck(c);
             if (!check && gen(c, false).isEmpty()) { over = "Stalemate - the game is drawn"; log(over, ' '); return; }
             String draw = drawn(c);
@@ -4193,10 +4193,10 @@ public class Engine {
                         Game x = copy(); x.trial = true;
                         x.playCard(me, id, t, active);
                         if (active && x.inCheck(me) && (x.phase.equals("after") || x.legalNow(me).isEmpty())) return "That would leave your king in check";
-                        if (DIRECT.contains(id) && x.inCheck(opp(me)) && x.legalNow(opp(me)).isEmpty()) {
+                        if (DIRECT.contains(id) && !(x.bonus != null && x.bonusFree) && x.inCheck(opp(me)) && x.legalNow(opp(me)).isEmpty()) {
                             // a rune may not checkmate by itself: it isn't cast, you keep it, and you are told why
                             // (Blitz Counter and Absorb may: they only take away the rune that was hiding a check your own move gave)
-                            return C.name() + " can't be cast like this: it would be checkmate, and a rune can't give checkmate by itself. Only your own move can. You keep the rune";
+                            return C.name() + " would be checkmate, and only your own move can give checkmate. You keep the rune";
                         }
                     }
                     boolean wasCheck = inCheck(opp(me));
