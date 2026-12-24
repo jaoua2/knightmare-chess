@@ -1830,8 +1830,8 @@ public class Engine {
                 .say("Soul Harvest: whatever you capture rises as your pawn on your second rank, on d2 first. Black's king is out in the open.", "A new pawn on d2 guards c3 and e3.");
             X("C58", 2).t("Seeds and Swords").goal("mate", 1).board("ke4 nb5 Kb2 pd3 Bd2 Bf4 Qb3")
                 .say("Black's king has walked right into your camp. Your second rank is empty except for d2, so the harvest rises on e2.", "Take the pawn. The queen needs a protector, and it is about to grow.");
-            X("C58", 3).t("Double Harvest").goal("take:e8", 2).board("ka7 Kf1 ne8 Rf6 Nh5 nd5 Nb4").deck("C07", "C01").attune("nc")
-                .say("Capture the knight that starts on e8 within two turns. Empowered, every capture also draws a rune. Warp Step is second in your deck.", "Take the other knight first, and draw.");
+            X("C58", 3).t("The Same Rook Twice").goal("mate", 1).board("kc8 pa7 rc4 Kg1 Rb1 Rh4").attune("nc")
+                .say("Empowered, whatever you capture rises as itself. Black's king has the d-file to run to, and Black's rook is there to be taken.", "Take the rook with check. Where will it stand when it wakes up on your side?");
             X("C59", 1).t("Three Old Friends").goal("survive:e1", 1).board("kb7 Kf2 pc6 pb6 qa5 Be1").fallen("p p P")
                 .say("Three pawns have fallen. The queen attacks your bishop along the diagonal, through d2.", "The first of the dead always rises on d2.");
             X("C59", 2).t("The Whole Row").goal("survive:c1", 1).board("kc8 Ke1 qf4 qc4 Rc1").fallen("p p p")
@@ -2927,7 +2927,7 @@ public class Engine {
             "Raise it on any empty square except the first and last ranks; it stands for five turns.", "Choose where the wall rises.");
         card("C58", "nc", "common", "Soul Harvest", "you", "before", "This turn",
             "This turn, every enemy piece you capture rises again as your pawn on your second rank (if there is room).",
-            "This turn, every enemy piece you capture rises again as your pawn, and you draw a card for each.");
+            "This turn, every enemy piece you capture rises again on your side as itself: a queen stays a queen.");
         card("C59", "nc", "rare", "Army of the Dead", "you", "instead", "Instant",
             "Instead of your move, up to three fallen pawns, yours or your opponent's, rise as your pawns on your second rank.",
             "Up to four rise, and then you make your move as usual.");
@@ -3402,14 +3402,21 @@ public class Engine {
         void lose(Piece t) {
             if (t == null || t.t == 'h') return;
             if (t.id.startsWith("bone")) { removeFxOn(t.id); return; }
-            Fx sh = owned("C58", opp(t.c));
+            Fx sh = owned("C58", opp(t.c)); boolean reborn = false;
             if (sh != null) {   // Soul Harvest: the fallen rise again for the harvester
-                char me = opp(t.c); int q = freeOnRow(me, me == 'w' ? 6 : 1);
-                if (q >= 0) { Piece r = new Piece("r" + (++clones), 'p', me); r.moved = true; B[q] = r; log("Soul Harvest: the fallen " + NAMES.get(t.t).toLowerCase() + " rises as a pawn on " + sqn(q), me); }
-                if (sh.emp) drawTo(me, 1);
+                char me = opp(t.c), as = sh.emp && !t.clone ? t.t : 'p';   // empowered, it rises as what it was
+                int q = freeOnRow(me, me == 'w' ? 6 : 1);
+                if (q < 0 && as != 'p') q = freeOnRow(me, me == 'w' ? 7 : 0);
+                if (q >= 0) {
+                    Piece r = new Piece("r" + (++clones), as, me); r.moved = true; B[q] = r; reborn = as != 'p';
+                    log("Soul Harvest: the fallen " + NAMES.get(t.t).toLowerCase() + (reborn ? " rises for " + cn(me) : " rises as a pawn") + " on " + sqn(q), me);
+                }
             }
-            cap.get(ix(t.c)).add(t.t); capThis[ix(t.c)] = true; removeFxOn(t.id);
-            if (!t.clone) lastLost[ix(t.c)] = t.t;
+            capThis[ix(t.c)] = true; removeFxOn(t.id);
+            if (!reborn) {   // a piece that changed sides whole is not among the fallen: it can't be raised a second time
+                cap.get(ix(t.c)).add(t.t);
+                if (!t.clone) lastLost[ix(t.c)] = t.t;
+            }
             Fx d = owned("C15", t.c);
             if (d != null && !t.clone && (t.t == 'n' || (d.emp && t.t == 'b'))) {
                 int k = drawTo(t.c, 2); log("Knight's Debt: " + cn(t.c) + " draws " + k + " card" + (k == 1 ? "" : "s"), t.c);
