@@ -4045,7 +4045,7 @@ function playCine(id,done){
 
 // chapters 8-12 used to begin with too few pieces: journeys already under way get the missing ones
 function strongerStart(k){for(const[c,n,a]of[['si','village',{p:1,n:1}],['bl','whitecamp',{p:1,n:1}],['vo','gate',{p:3,n:1}],['dm','village',{p:1,n:1}],['nc','hut',{p:1,n:1}]]){const st=k.ch[c];if(st&&st.done&&st.done[n]){st.army=st.army||{};for(const[t,v]of Object.entries(a))st.army[t]=(st.army[t]||0)+v}}}
-function kload(){try{const k=JSON.parse(load('rc-kingdom')||'null');if(k&&k.v===1){k.ch=k.ch||{};k.won=k.won||{};if(!k.mig2){strongerStart(k);k.mig2=1;ksave(k)}if(!k.mig1){rebuildWon(k);k.mig1=1;ksave(k)}return k}}catch(_){}return{v:1,prologue:false,ch:{},won:{},mig1:1,mig2:1}}
+function kload(){try{const k=JSON.parse(load('rc-kingdom')||'null');if(k&&k.v===1){k.ch=k.ch||{};k.won=k.won||{};if(!k.mig2){strongerStart(k);k.mig2=1;ksave(k)}if(!k.mig3){noSpares(k);k.mig3=1;ksave(k)}if(!k.mig1){rebuildWon(k);k.mig1=1;ksave(k)}return k}}catch(_){}return{v:1,prologue:false,ch:{},won:{},mig1:1,mig2:1,mig3:1}}
 function ksave(k){store('rc-kingdom',JSON.stringify(k))}
 let KV={view:'chapters',ch:null,sel:null},KB=null,karm='';
 const chapterOf=id=>KD.find(c=>c.id===id);
@@ -4069,6 +4069,21 @@ function count(o){return Object.values(o||{}).reduce((a,b)=>a+b,0)}
 function armyStr(o){return Object.entries(o).filter(([,v])=>v>0).map(([t,v])=>t+v).join('')}
 function fit(st){const o={};for(const t of 'qrbnp'){const v=(st.army[t]||0)-(st.diff==='medium'?(st.injured[t]||0):0);if(v>0)o[t]=v}return o}
 function addTo(o,add){for(const[t,v]of Object.entries(add||{}))o[t]=(o[t]||0)+v}
+// a gift is never a spare: a third knight comes as a bishop (or the other way round), and with no room at all, as its price in gold.
+// Buying spares at the market is still up to you
+const CAP={q:1,r:2,b:2,n:2,p:8};
+function giftFor(st,army,gold){
+  const have=Object.assign({},st.army),got={},notes=[];let g=gold||0;
+  for(const t of 'qrbnp')for(let i=0;i<((army||{})[t]||0);i++){
+    const alt={n:'b',b:'n'}[t],u=(have[t]||0)<CAP[t]?t:alt&&(have[alt]||0)<CAP[alt]?alt:null,nm=PIECE[t].toLowerCase(),full=`You already have ${CAP[t]===1?'a '+nm:'all '+CAP[t]+' '+nm+'s'}`.replace('all 2','two').replace('all 8','eight');
+    if(u){have[u]=(have[u]||0)+1;got[u]=(got[u]||0)+1;if(u!==t)notes.push(`${full}, so a ${PIECE[u].toLowerCase()} serves you instead.`)}
+    else{g+=PRICES[t];notes.push(`${full}, so you get ${PRICES[t]} gold instead.`)}}
+  return{army:got,gold:g,note:[...new Set(notes)].join(' ')};
+}
+const rewardOf=(st,n)=>giftFor(st,(n.reward||{}).army,n.reward&&n.reward.gold?goldFor(st,n.reward.gold):0);
+// gifts from before that rule: swap a spare knight or bishop, in a chapter still being played and before any market (so nothing bought is touched)
+function noSpares(k){for(const c of KD){const st=k.ch[c.id];if(!st||!st.army||c.lessons||c.nodes.some(n=>(n.kind==='boss'||n.kind==='market')&&st.done[n.id]))continue;
+  for(const[a,b]of[['n','b'],['b','n']])while((st.army[a]||0)>2&&(st.army[b]||0)<2){st.army[a]--;st.army[b]=(st.army[b]||0)+1}}}
 const SYM={k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'};
 function armyHTML(st){
   const parts=[`<span class="ak" title="King">${SYM.k}</span>`];
@@ -4155,7 +4170,8 @@ function drawMap(c,st,sel){
 function aheadHTML(c,st,title,openOnly){
   const left=c.nodes.filter(m=>!st.done[m.id]&&m.reward&&shown(st,m)),now=left.filter(m=>nodeOpen(c,st,m)),list=openOnly?now:left;
   if(!list.length)return '';
-  const army={};let g=0;for(const m of list){addTo(army,m.reward.army);g+=m.reward.gold?goldFor(st,m.reward.gold):0}
+  let all={},g=0;for(const m of list){addTo(all,m.reward.army);g+=m.reward.gold?goldFor(st,m.reward.gold):0}
+  const gift=giftFor(st,all,g),army=gift.army;g=gift.gold;
   const what=[count(army)?(t=>t.charAt(0).toLowerCase()+t.slice(1))(describeArmy(army,false)):'',g?g+' gold':''].filter(Boolean).join(', ');
   const ch=!openOnly&&c.nodes.some(m=>!st.done[m.id]&&shown(st,m)&&(m.intro||[]).some(x=>x.choice));
   return `<p class="rew">${title}: ${esc(what)}${ch?', plus whatever your choices bring':''}.</p>${now.length?`<div class="acts" style="margin-top:0">${now.map(m=>`<button class="btn" type="button" data-kn="${m.id}">Show me: ${esc(m.short||m.name)}</button>`).join('')}</div>`:''}`;
@@ -4186,8 +4202,8 @@ function nodePanel(c,st,n){
   }
   el.style.setProperty('--c',(SCH[c.id]||XSCH[c.id]).c);
   // what this place will give you, so you can plan what to buy
-  const gains=[];const r=n.reward||{};
-  if(count(r.army))gains.push((t=>t.charAt(0).toLowerCase()+t.slice(1))(describeArmy(r.army,false)));if(r.gold)gains.push(goldFor(st,r.gold)+' gold');
+  const gains=[],r=done?(st.gave||{})[n.id]||{army:(n.reward||{}).army,gold:goldFor(st,(n.reward||{}).gold||0)}:rewardOf(st,n);
+  if(count(r.army))gains.push((t=>t.charAt(0).toLowerCase()+t.slice(1))(describeArmy(r.army,false)));if(r.gold)gains.push(r.gold+' gold');
   if(n.kind==='shrine'&&CATBY[n.pz])gains.unshift('the rune '+CATBY[n.pz].name);
   const ch=(n.intro||[]).find(x=>x&&x.choice);
   const rew=gains.length?`<p class="rew">${done?'Gave you':'Reward'}: ${esc(gains.join(', '))}${ch?', and a choice to make':''}.</p>`:ch&&!done?`<p class="rew">A choice to make here.</p>`:'';
@@ -4202,7 +4218,7 @@ function playScene(items,done,ch){SC={items:items.slice(),i:0,done,ch,partner:(i
 function gainHTML(g){
   const icons=[];for(const t of 'qrbnp')for(let i=0;i<((g.army||{})[t]||0);i++)icons.push(`<span class="ak">${SYM[t]}</span>`);
   if(g.lost){const li=[];for(const t of 'qrbnp')for(let i=0;i<(g.lost[t]||0);i++)li.push(`<span class="ak">${SYM[t]}</span>`);return `<div class="reveal gain"><small>Lost</small><div class="army big" style="opacity:.6">${li.join('')}</div><b>${describeArmy(g.lost,false)}</b></div>`}
-  return `<div class="reveal gain"><small>${icons.length?'Your army grows':'Reward'}</small>${icons.length?`<div class="army big">${icons.join('')}</div><b>${describeArmy(g.army,false)}</b>`:''}${g.gold?`<b class="gold">+${g.gold} gold</b>`:''}</div>`;
+  return `<div class="reveal gain"><small>${icons.length?'Your army grows':'Reward'}</small>${icons.length?`<div class="army big">${icons.join('')}</div><b>${describeArmy(g.army,false)}</b>`:''}${g.gold?`<b class="gold">+${g.gold} gold</b>`:''}${g.note?`<p class="muted" style="margin:8px 0 0">${esc(g.note)}</p>`:''}</div>`;
 }
 function runeHTML(id){
   const c=CATBY[id];if(!c)return '';const k=SCH[c.school]||SCH.vo;
@@ -4213,6 +4229,7 @@ function sceneRender(){
   if(!it){$('scene').hidden=true;const d=SC.done;SC=null;if(d)d();return}
   const box=$('sbox'),last=SC.i===SC.items.length-1;
   const nextBtns=`<div class="snext"><button class="btn pri" data-sc="next">${last?'Close':'Next'}</button>${SC.items.length>3&&!last?'<button class="btn" data-sc="skip">Skip</button>':''}</div>`;
+  if(typeof it.gain==='function')it.gain=it.gain();
   if(it.rune||it.gain){box.innerHTML=(it.rune?runeHTML(it.rune):gainHTML(it.gain))+nextBtns;box.querySelector('[data-sc=next]').focus();return}
   if(isTalk(it))SC.partner=it[0];
   const who=it.choice?'king':it[0],w=CAST[who]||CAST.narr,pa=SC.partner;
@@ -4229,13 +4246,13 @@ document.addEventListener('click',e=>{
   if(a==='next')SC.i++;
   else if(a==='skip'){while(SC.i<SC.items.length&&!SC.items[SC.i].choice)SC.i++}
   else{const it=SC.items[SC.i],o=it.choice[+a];
-    let lost=null;
-    if(SC.ch){const k=kload(),st=k.ch[SC.ch];if(st){if(o.gold)st.gold+=o.gold;addTo(st.army,o.army);st.choices[SC.i]=+a;
+    let lost=null,won=null;
+    if(SC.ch){const k=kload(),st=k.ch[SC.ch];if(st){if(o.gold||o.army){won=giftFor(st,o.army,o.gold);st.gold+=won.gold;addTo(st.army,won.army)}st.choices[SC.i]=+a;
       for(const r of [].concat(o.reveal||[])){st.open=st.open||{};st.open[r]=1}
       if(o.heal)st.injured={};
       if(o.lose){lost={};for(const[t,v]of Object.entries(o.lose)){const n=Math.min(v,st.army[t]||0);if(n){st.army[t]-=n;lost[t]=n;if(st.injured&&st.injured[t]>st.army[t])st.injured[t]=st.army[t]}}if(!count(lost))lost=null}
       ksave(k)}}
-    SC.items.splice(SC.i,1,...(o.say||[]),...(o.gold||o.army?[{gain:{gold:o.gold,army:o.army}}]:[]),...(lost?[{gain:{lost}}]:[]));}
+    SC.items.splice(SC.i,1,...(o.say||[]),...(o.gold||o.army?[{gain:won||{gold:o.gold,army:o.army}}]:[]),...(lost?[{gain:{lost}}]:[]));}
   sceneRender();
 });
 addEventListener('keydown',e=>{if(SC&&(e.key==='Escape')){$('scene').hidden=true;const d=SC.done;SC=null;if(d)d()}});
@@ -4245,14 +4262,14 @@ addEventListener('keydown',e=>{if(SC&&(e.key==='Escape')){$('scene').hidden=true
 const GOLD_SCALE={easy:1,medium:1.1,hard:1.25};
 const goldFor=(st,g)=>Math.round(g*(GOLD_SCALE[st.diff]||1)/5)*5;
 function finishedChapter(c,diff){const st={diff,done:{},army:{},injured:{},gold:0,runes:[],at:c.nodes[c.nodes.length-1].id,choices:{},rebuilt:1};
-  for(const n of c.nodes){st.done[n.id]=1;if(n.pz&&!st.runes.includes(n.pz))st.runes.push(n.pz);const r=n.reward;if(r){if(r.gold)st.gold+=goldFor(st,r.gold);for(const[t,v]of Object.entries(r.army||{}))st.army[t]=(st.army[t]||0)+v}}
+  for(const n of c.nodes){st.done[n.id]=1;if(n.pz&&!st.runes.includes(n.pz))st.runes.push(n.pz);if(n.reward){const g=rewardOf(st,n);st.gold+=g.gold;addTo(st.army,g.army)}}
   return st}
 // chapters won by a restored code get their map back, as if they had been played through
 function rebuildWon(k){for(const c of KD)if(c.ready&&!c.lessons&&k.won[c.id]&&!k.ch[c.id])k.ch[c.id]=finishedChapter(c,k.won[c.id]);return k}
 function finishNode(chId,nid){
   const k=kload(),st=k.ch[chId],c=chapterOf(chId),n=nodeOf(c,nid);
   if(!st||st.done[nid])return;
-  st.done[nid]=1;if(n.reward){if(n.reward.gold)st.gold+=goldFor(st,n.reward.gold);addTo(st.army,n.reward.army)}
+  st.done[nid]=1;if(n.reward){const g=rewardOf(st,n);st.gold+=g.gold;addTo(st.army,g.army);(st.gave=st.gave||{})[nid]=g}
   if(n.kind==='shrine'&&!st.runes.includes(n.pz))st.runes.push(n.pz);
   if(n.kind==='boss'&&KDIFF.indexOf(st.diff)>KDIFF.indexOf(k.won[chId]||''))k.won[chId]=st.diff;   // an easier replay never overwrites a Hard win
   ksave(k);
@@ -4263,7 +4280,7 @@ function goNode(nid){
   const first=!st.done[nid];
   if(n.kind==='inn'){const heal=()=>{const k2=kload(),s2=k2.ch[c.id];if(s2){const had=count(s2.injured);s2.injured={};ksave(k2);if(had)toast(`${had} injured piece${had>1?'s are':' is'} rested and ready`)}};
     playScene(first?n.intro:[['narr',n.again||"You rest a while. Everyone who was hurt is back on their feet."]],()=>{heal();if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
-  if(n.kind==='story'||n.kind==='event'){playScene(first?n.intro.concat(n.join?[['narr',n.join]]:[],n.reward?[{gain:{army:n.reward.army,gold:n.reward.gold?goldFor(st,n.reward.gold):0}}]:[]):n.intro.filter(x=>!x.choice),()=>{if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
+  if(n.kind==='story'||n.kind==='event'){playScene(first?n.intro.concat(n.join?[['narr',n.join]]:[],n.reward?[{gain:()=>rewardOf(kload().ch[c.id],n)}]:[]):n.intro.filter(x=>!x.choice),()=>{if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
   if(n.kind==='market'){ // the choice comes back on later visits until one of its paths is open
     const ch=n.intro.find(x=>x.choice),ids=ch?ch.choice.flatMap(o=>[].concat(o.reveal||[])):[],ask=first||ids.length>0&&!ids.some(r=>(st.open||{})[r]);
     playScene(ask?n.intro:n.intro.filter(x=>!x.choice),()=>{finishNode(c.id,nid);kRender()},ask?c.id:null);return}
@@ -4346,7 +4363,7 @@ function applyBattle(won,lost){
 function kReturn(ctx,won){
   leaveGame();KV.view='map';KV.ch=ctx.ch;KV.sel=ctx.node;openKingdom();
   const c=chapterOf(ctx.ch),n=nodeOf(c,ctx.node);
-  if(won&&!ctx.replay&&n.outro){const st=kload().ch[ctx.ch]||{diff:'easy'},g=n.reward?[{gain:{army:n.reward.army,gold:n.reward.gold?goldFor(st,n.reward.gold):0}}]:[];
+  if(won&&!ctx.replay&&n.outro){const st=kload().ch[ctx.ch]||{diff:'easy'},g=n.reward?[{gain:(st.gave||{})[n.id]||rewardOf(st,n)}]:[];
     const story=()=>playScene(n.kind==='boss'?n.outro.concat(c.done||[]):n.outro.concat(g),()=>kRender());
     if(n.kind==='boss'&&CINE[ctx.ch])playCine(ctx.ch,story);else story()}
 }
