@@ -1660,6 +1660,158 @@ public class Engine {
                 .say("Your hand holds Gamble and two runes that won't help. Your deck holds Oracle, Void Field, then Warp Step.", "Throw away two runes, draw three. Then a pawn that jumps like a knight reaches the back rank.");
             X("C40", 3).t("Double or Nothing").goal("mate", 2).board("Kf2 Rb6 Ba7 Ra1 ke8").hand("C40", "C31").deck("C14", "C35", "C36", "C07").attune("fo")
                 .say("Empowered, Gamble draws that many runes plus two. The rune you need, Phase Shift, is fourth in your deck.", "Gamble, then give check on the seventh rank. Next turn your rook jumps over your own bishop.");
+            // ===== practice: Sight, Void, Blood, Dominion, Necromancy =====
+            X("C09", 1).t("The Same Stride").goal("mate", 1).board("kg8 Kf2 Re1 Rd3 rh7").script("move h7 h3")
+                .say("Black's rook drops four squares down the board. With Mirror Move, one of your pieces goes four squares up.", "Put a second rook on the seventh rank, then finish on the eighth.");
+            X("C09", 2).t("Borrowed Hooves").goal("mate", 1).board("kg8 Ke2 ph6 Rd7 Bh3 Rb3 rb7 pa7").opp("C01").script("card C01 b7", "move b7 c5")
+                .say("Black casts Warp Step and the rook jumps like a knight. The mirror copies the jump as well.", "Your rook can make that same jump, and it lands on something worth taking.");
+            X("C09", 3).t("The Flying Knight").goal("mate", 1).board("kf8 Kd1 be4 Na5 Nb6 Rh5 pa7").opp("C06").script("card C06 a7", "move a7 f7")
+                .say("Black's pawn flies like a queen with Illusion: five squares along the rank. Any piece of yours can make the same flight.", "Which knight takes away the king's last squares after flying five squares to the right?");
+            X("C35", 1).t("Three Futures").goal("mate", 2).board("ka8 Kg1 pa7 Pd3 Qe2").deck("C31", "C14", "C06")
+                .say("Your deck holds Ward, Void Field, then Illusion. Oracle shows you all three, and you keep one.", "A pawn that moves like a queen reaches the back rank in one leap.");
+            X("C35", 2).t("The Star That Jumps").goal("take:c6", 2).board("ka7 Ka2 pa6 bc6 Nh1 Qd3").deck("C40", "C07", "C01")
+                .say("Capture the bishop on c6 within two turns. Gamble, Phase Shift and Warp Step are the next three runes.", "Check first. Next turn, let a piece jump like a knight.");
+            X("C35", 3).t("Two Stars at Once").goal("take:b8", 2).board("kd8 Kh1 bb8 qa7 Rc3 Re2").deck("C33", "C10", "C01").attune("si")
+                .say("Empowered, Oracle keeps two of the three runes: Snare, Frozen Tide and Warp Step. Capture the bishop within two turns.", "Keep Snare for Black's turn, so that whatever moves next can't move again.");
+            X("C36", 1).t("The Hidden Snare").goal("mate", 1).board("kh8 Kh2 ph7 pg7 Qe6 Rd6").opp("C33", "C39", "C10").attune("si")
+                .say("Black holds three runes, and one of them can root the piece that mates. Empowered, Unveil lets you throw it away.", "Which of those three can be cast on your turn?");
+            X("C36", 2).t("The Hidden Chasm").goal("mate", 1).board("kg8 Kc1 pg7 rh7 Qf1 Re3").opp("C23", "C39", "C10").attune("si")
+                .say("You can give mate along the back rank, unless Black breaks the line with a rune on the next turn.", "A hole in the board stops a rook. Get rid of the rune that digs it.");
+            X("C36", 3).t("Glass Hands").goal("take:d7", 2).board("kd8 Kf1 qd7 Nb3 Qg2 Ra4").opp("C02", "C39", "C01").attune("si")
+                .say("The queen on d7 is pinned as soon as your rook stands behind it. Black can undo your move, or jump away. Win the queen within two turns.", "Let the king run if it wants to. The pin must not be undone.");
+            X("C37", 1).t("Only a Reflection").goal("take:d4", 1).board("kc8 Kf2 nd4 Rg7 Rd7 Bd3 pc7 pa7").opp("C17").script("card C17 c7 d6", "move a7 a6")
+                .say("A pawn has appeared on d6, between your rook and the knight on d4. It isn't real.", "Make the shadow vanish and the file is open.");
+            X("C37", 2).t("The Broken Shield").goal("mate", 1).board("kh8 Kc2 pg7 Qh5 ph7 pa7").opp("C17").script("card C17 h7 g6", "move a7 a6")
+                .say("Black's king hides behind a shadow pawn on g6. Without it, your queen's long diagonal is open.", "Dispel the shadow, then look at the back rank.");
+            X("C37", 3).t("Nothing There").goal("mate", 1).board("kd8 Kf1 pc6 Qa2 Qb7 pa7").opp("C23").script("card C23 d5", "move a7 a6").attune("si")
+                .say("Empowered, Revelation ends Black's Space effects as well. The chasm on d5 cuts your queen's diagonal.", "Close the hole, then use the whole diagonal.");
+            X("C38", 1).t("Through the Breastplate").goal("mate", 1).board("kh8 Kh2 Na4 Qa1 Rg2 pg7 pa7").opp("C11").script("card C11 g7", "move a7 a6")
+                .say("Black put Armor of Fate on the pawn that guards the king. It thinks g7 is safe.", "Pierce the Veil, and take on g7 anyway.");
+            X("C38", 2).t("No Door Is Locked").goal("mate", 1).board("kh8 Kf2 ph7 Qf5 Qd2 rf8 pa7").opp("C11").script("card C11 f8", "move a7 a6")
+                .say("The rook on f8 wears Armor of Fate and holds the whole back rank.", "One queen takes it, and the other one is not even needed.");
+            X("C38", 3).t("Three Eyes on One Pawn").goal("mate", 1).board("kg8 Kd2 pf6 Rf1 Qg4 Ne6 pg7 pa7").opp("C11").script("card C11 g7", "move a7 a6")
+                .say("Your queen and your knight both look at g7, and the pawn there is armoured.", "The knight protects the queen where she lands.");
+            X("C08", 1).t("Not This Time").goal("mate", 1).board("ke7 Kh2 Bh5 Bf4 Rf1 Qd1 pa7").opp("C32").script("card C32 d1", "move a7 a6")
+                .say("Black casts Root on your queen, the one piece that can give mate.", "Cancel it the moment it is cast.");
+            X("C08", 2).t("The Queen's Price").goal("take:b5", 1).board("kc7 Kh1 pb6 pd5 pc5 qb5 Bh3 Be3 Qe4 Bc4 pa7").opp("C32").script("card C32 c4", "move a7 a6")
+                .say("Your bishop attacks the queen on b5, and Black roots the bishop to save her.", "Cancel the rune, take the queen.");
+            X("C08", 3).t("No Hole in the Road").goal("mate", 1).board("kg8 Ka1 ph7 pg6 pg7 Rb5 Rb6 Qe3 pa7").opp("C23").script("card C23 e4", "move a7 a6")
+                .say("Black opens a chasm in front of your queen, right on the file she needs.", "It only opens if you let it.");
+            X("C18", 1).t("After the Fog").goal("take:e8", 2).board("ke7 Kc2 ne8 Qh1 pa7").opp("C23").oppAttune("sp").script("card C23 e5", "move a7 a6")
+                .say("Black's empowered chasm on e5 lasts six turns, and it cuts the e-file. Capture the knight within two turns.", "Move first, then clear the board. The file opens behind the check.");
+            X("C18", 2).t("A Clear View").goal("take:d7", 2).board("kb8 Kd1 rg7 bd7 Bb6 Rd2 pa7").opp("C23").oppAttune("sp").script("card C23 d4", "move a7 a6")
+                .say("The chasm on d4 stands between your rook and the bishop on d7. Capture it within two turns.", "Give a check that Black must answer, then remove the chasm in the same turn.");
+            X("C18", 3).t("The Long Diagonal").goal("mate", 2).board("kh8 Kg1 ph6 nb4 Qe1 Ba2 Rh2 pa7").opp("C23").oppAttune("sp").script("card C23 d5", "move a7 a6")
+                .say("Your bishop on a2 would guard g8, but there is a chasm on d5.", "Bring the queen to the g-file, clear the chasm, and Black's king has nowhere left to go.");
+            X("C43", 1).t("Silence After Mate").goal("mate", 1).board("kb8 Kg2 Qf7 Re2").opp("C02")
+                .say("Black holds Rewind, and will undo any mate you play.", "After your move, forbid every rune.");
+            X("C43", 2).t("No Armour Today").goal("take:c8", 2).board("kh8 Ke2 nc8 Rf1").opp("C11")
+                .say("Check the king, then take the knight. But Black holds Armor of Fate, and an armoured knight can't be taken.", "Check, and close the board to runes before Black can use one.");
+            X("C43", 3).t("Pinned and Silent").goal("take:a7", 2).board("kb7 Kc1 pb6 pc5 pa6 nd7 ra7 Rd1").opp("C11")
+                .say("Capture the rook on a7 within two turns. Black holds Armor of Fate.", "Take the knight with check. The king must step aside, and nothing can protect the rook.");
+            X("C44", 1).t("Cut the Roots").goal("mate", 1).board("ka8 Kf1 Qc7 Qd1 pa7").opp("C32").script("card C32 d1", "move a7 a6")
+                .say("One queen keeps the king in its corner. The other one would give mate, but Black rooted her to d1.", "Unravel the root, then use the long diagonal.");
+            X("C44", 2).t("The Free Horse").goal("take:e7", 1).board("kh8 Kc2 qe7 Nh7 Nd5 pa7").opp("C32").script("card C32 d5", "move a7 a6")
+                .say("Your knight on d5 attacks the queen, and it is rooted to the spot.", "Free it, and it does the rest.");
+            X("C44", 3).t("Mend the Board").goal("mate", 1).board("kf8 Kd1 pg7 bd6 rg8 Qa5 Qe3 pa7").opp("C23").script("card C23 e5", "move a7 a6")
+                .say("A chasm on e5 cuts the fifth rank and the e-file at once. Unravel closes a chasm too.", "When the hole is gone, the queen on a5 can travel the whole rank.");
+            X("C45", 1).t("Thank You for the Horse").goal("take:d7", 1).board("kc8 Kb1 rd7 Re5 Nf2 na7").opp("C01").script("card C01 a7", "move a7 b5")
+                .say("Black casts Warp Step. Absorb cancels it, and puts it in your hand.", "A rook that jumps like a knight goes from e5 to d7.");
+            X("C45", 2).t("His Hole, Your Mate").goal("mate", 1).board("ka8 Kb1 Qa5 pa7").opp("C23").script("card C23 e5", "move a7 a6")
+                .say("Black casts Chasm. Take it: a hole can also stop a king from running away.", "After your queen takes on a6, where would the king go?");
+            X("C45", 3).t("Stolen Places").goal("mate", 1).board("ka8 Kh1 Be5 Bb5 pa7 pb7").opp("C12").script("card C12 a7 b7", "move b7 b6")
+                .say("Black casts Sudden Swap. In your hand it is worth far more.", "Your king and your bishop can change places. The long diagonal starts at h1.");
+            X("C46", 1).t("A Pawn for a Road").goal("take:d4", 2).board("kb8 Kg1 pa6 pa7 rd4 Pb4 Qc2 Pa4").deck("C39", "C07")
+                .say("Sacrifice destroys one of your pawns and draws two runes. Capture the rook on d4 within two turns: your deck holds Windfall, then Phase Shift.", "Think about which pawn is in your own way before you choose.");
+            X("C46", 2).t("Paid in Pawns").goal("mate", 2).board("kh8 Kg2 ph6 pg6 Ra1 Rb3 Pa4").deck("C39", "C01")
+                .say("One pawn blocks your rook's file, and it is worth two runes. Your deck holds Windfall, then Warp Step.", "Take the seventh rank with one rook. The other one needs the a-file.");
+            X("C46", 3).t("The Last Standard").goal("mate", 2).board("kb7 Kb1 Pd7 Qe7 Pa4").deck("C39", "C01")
+                .say("Your pawn on d7 is one step from the far side, and Black can stop it there. Warp Step is second in your deck.", "A pawn that jumps like a knight can promote with check.");
+            X("C47", 1).t("Blood Crown").goal("mate", 2).board("kg8 Kc2 Rb7 Ne3 Pa4")
+                .say("Blood Pact: give up a knight or a bishop, and a pawn becomes a queen. It takes the place of your move.", "Your rook already holds the seventh rank. Someone has to reach the eighth.");
+            X("C47", 2).t("The Bishop's Gift").goal("take:d4", 2).board("kg8 Kg2 ba7 bd4 Bh1 Pc4")
+                .say("Two bishops protect each other. Capture the one on d4 within two turns.", "A pawn on c4 is harmless. A queen on c4 is standing right next to the bishop.");
+            X("C47", 3).t("Crowned in Battle").goal("mate", 1).board("kh8 Kb1 pg7 ph6 Bf4 Ng5 Pe4").attune("bl")
+                .say("Empowered, the pact still leaves you your move.", "Keep the piece that guards the king's way out, and give up the other one.");
+            X("C48", 1).t("The Price of a Knight").goal("take:g4", 1).board("ka8 Kd1 ng4 Re4 Bh2 Na4 Nd4 rd8").script("move d8 d4")
+                .say("Black's rook takes your knight with check. Martyr roots whatever captured it, and a rooted piece gives no check.", "With the check gone, your rook is free to take something else.");
+            X("C48", 2).t("He Fell for This").goal("mate", 1).board("kg8 Kb1 pg7 Bg6 Na7 Rc1 Be2 re8").script("move e8 e2")
+                .say("The rook leaves the back rank to take your bishop.", "Rooted on e2, it can never get back in time.");
+            X("C48", 3).t("The Queen Is Caught").goal("survive:e7", 1).board("kb8 Kd2 qe6 Re7 Pd4 qd8").script("move d8 d4")
+                .say("One queen takes your pawn with check, and the other one attacks your rook. Keep the rook on the board.", "Root the queen that took the pawn. Then your rook has one very good move.");
+            X("C49", 1).t("The Trapped Bishop").goal("survive:a4", 1).board("ka7 Kh1 pb5 pa6 Ba4 Nb3")
+                .say("Blood Price: destroy one of your pieces, then an enemy piece of equal or lower value. Your bishop on a4 is attacked and has nowhere to go.", "The knight standing in its way can pay for the pawn that attacks it.");
+            X("C49", 2).t("A Small Price").goal("mate", 2).board("ka7 Kh2 pa5 pb6 nh7 Rb5 Pe2 Ra2")
+                .say("Two pawns protect Black's king. One of yours can pay for one of them.", "Remove the pawn that guards a5, and the king has to walk into it.");
+            X("C49", 3).t("Queen for Queen").goal("mate", 1).board("kh8 Kc1 ph7 pg7 qd7 bf6 Qd3 Qe1").attune("bl")
+                .say("Empowered, the price is paid and you still have your move. One queen guards e8.", "You have two queens. You only need one.");
+            X("C50", 1).t("Two Steps in Anger").goal("take:h8", 1).board("ka8 Ke1 rh8 Rd4 Bc2 Ph3")
+                .say("Frenzy: after your move, destroy one of your pawns to move again. Capture the rook this turn.", "Check first. The second move is the one that takes.");
+            X("C50", 2).t("Double Charge").goal("mate", 1).board("kf8 Ka1 pf6 Re6 Re7 Pa4")
+                .say("One rook move is not enough, but you have two of them.", "Offer a rook to nobody, then bring the other one up behind it.");
+            X("C50", 3).t("No Time to Breathe").goal("mate", 1).board("kg8 Kf2 pg6 Bf6 Qd6 Pa4")
+                .say("Your bishop guards g7, and your queen is two moves away from it.", "A quiet move first, then the loud one.");
+            X("C51", 1).t("The Unwilling Shield").goal("survive:e5", 1).board("kb7 Ke1 pb6 pc6 qe7 Bc7 Be5 nd4")
+                .say("Black's queen looks down the e-file at your bishop. The knight next to it can be charmed.", "The knight can stand between the queen and the bishop.");
+            X("C51", 2).t("The Queens' Diagonal").goal("survive:d3", 1).board("kc8 Kb1 pc6 qg8 qh7 Qd3 nd4")
+                .say("Two queens are aiming at yours, and behind her is your king. The knight on d4 is next to her.", "A charmed knight can block the diagonal from h7.");
+            X("C51", 3).t("Dance, Little Horse").goal("mate", 1).board("kh8 Kh2 pg7 ph6 Be4 Rf7 nf6").attune("dm")
+                .say("Empowered, you move the charmed piece and then still make your own move.", "That knight guards g8. Send it somewhere it only gets in the way.");
+            X("C52", 1).t("Between Two Fires").goal("take:g5", 2).board("kb7 Kh2 pc6 ng5 Rf4 Nf5 nd5")
+                .say("Turncoat: an enemy pawn or knight next to two of your pieces joins your army for good, and that counts as taking it.", "Two of your pieces are already standing next to the knight on g5.");
+            X("C52", 2).t("One Guard Fewer").goal("mate", 2).board("ka8 Ka1 Rg5 Re7 nf6")
+                .say("Your rooks want the eighth rank, and one knight is guarding it all.", "Turn the knight, then finish on the back rank.");
+            X("C52", 3).t("The Bishop Listens").goal("mate", 1).board("ka7 Kd2 Qd6 Nc4 Rf6 be5").attune("dm")
+                .say("Empowered, Turncoat works on bishops too, and you still have your move.", "The bishop on e5 attacks your queen. It would rather work for you.");
+            X("C53", 1).t("Pull the Rook Away").goal("survive:h1", 1).board("kc8 Kg2 pc7 rh4 Bh1")
+                .say("Black's rook attacks your bishop in the corner, and your king stands in its way out.", "Move the rook yourself, to a square where it attacks nothing.");
+            X("C53", 2).t("The Pawn That Stood Between").goal("take:h8", 2).board("kg7 Ka1 pf6 pg5 na7 qh8 Be5 Rc1 Ne7")
+                .say("Your bishop aims at the king, and at the queen behind it. One pawn is in the way.", "Push their pawn forward, and the king has to step out of the line.");
+            X("C53", 3).t("Pull the String").goal("mate", 1).board("kb8 Ka2 pa7 pb7 pb6 be5 rh6 Rf7 Rh5").attune("dm")
+                .say("Empowered, you move the puppet and then make your own move.", "The rook on h6 is blocking the h-file. Give it something else to do.");
+            X("C54", 1).t("Trading Places").goal("mate", 1).board("kd8 Kc1 pc7 bd7 Nd5 Rf3")
+                .say("The bishop on d7 guards the back rank. The pawn next to it would not.", "Make them swap, and the back rank is open.");
+            X("C54", 2).t("The Wrong Queue").goal("take:e7", 1).board("kc8 Kd1 pd6 qe4 be7 Ra6 Ne1 Qh2")
+                .say("The bishop on e7 is out of your reach, but the pawn on d6 is not.", "If the two of them swap places, your rook is looking at the bishop.");
+            X("C54", 3).t("A Longer Panic").goal("mate", 1).board("kf8 Kc1 pe7 pf7 qg7 Nf2 Rh1").attune("dm")
+                .say("Empowered, the two pieces can stand up to two squares apart. The queen guards h8.", "Swap the queen with a pawn that guards nothing back there.");
+            X("C55", 1).t("A Queen Changes Sides").goal("mate", 2).board("kb8 Kg1 Qa5 Ra7 qh3 bf3").script("move h3 g2")
+                .say("Checkmate, or so Black thinks: the queen on g2 is protected by a bishop. But she stands next to your king.", "Command her. Then look at your own attack.");
+            X("C55", 2).t("Long Live the King").goal("mate", 2).board("kg8 pg6 Qa1 Rc7 Kg1 qh3 bf3").script("move h3 g2")
+                .say("Mated again, with your own mate one move away.", "The Crown takes the queen, and Black gets only one move before you finish it.");
+            X("C55", 3).t("From Across the Board").goal("mate", 1).board("kh8 ph6 pg7 ph7 Kg1 qa5 Pf2 Pg2 Ph2").script("move a5 e1").attune("dm")
+                .say("Empowered, the Crown commands whichever piece gives check, from any distance, and you still have your move.", "She came all the way to your back rank. Send her to theirs.");
+            X("C56", 1).t("One Small Grave").goal("survive:a1", 1).board("kh7 Kc1 pg5 qh8 Ba1").fallen("P")
+                .say("A pawn of yours has fallen. Black's queen looks down the long diagonal at your bishop, and it has no way out.", "The pawn can rise on your second rank, right in front of the bishop.");
+            X("C56", 2).t("Between Two Queens").goal("survive:e1", 1).board("kb8 Kd2 pb6 qc4 qe6 Re1").fallen("P")
+                .say("Your rook on e1 is attacked down the file, and your king is short of squares.", "The dead can stand in the middle of the file.");
+            X("C56", 3).t("The Door Closes").goal("mate", 1).board("kd8 Kh1 be5 bb7 Qh7 Rf3").fallen("p n").attune("nc")
+                .say("Your rook is pinned: the bishop on b7 is aiming at your king through it. Empowered, a pawn rises and you still have your move.", "Put a pawn between your rook and your king.");
+            X("C57", 1).t("A Wall for a Guard").goal("mate", 1).board("ka8 Kc2 qh4 Rb2 Rd3")
+                .say("Your rook wants the a-file, but Black's queen on h4 guards a4 along the rank.", "Raise a wall somewhere on the fourth rank.");
+            X("C57", 2).t("A Longer Way Home").goal("survive:h7", 1).board("kf7 Kh2 qh8 Bh7")
+                .say("The queen attacks your bishop, which shields your king from her.", "With a wall on the h-file, the bishop is free to move.");
+            X("C57", 3).t("Bones in Their Garden").goal("mate", 1).board("kh8 Kf1 ph7 bg5 Rc5 Bh6 Bh5").attune("nc")
+                .say("Empowered, the wall can rise anywhere except the first and last ranks. Black's bishop guards d8.", "Block its diagonal, then use the eighth rank.");
+            X("C58", 1).t("The Harvest Walks").goal("mate", 1).board("kc4 pf5 Kb1 pc3 Qc2 Bh2 Qb7")
+                .say("Soul Harvest: whatever you capture rises as your pawn on your second rank, on d2 first. Black's king is out in the open.", "A new pawn on d2 guards c3 and e3.");
+            X("C58", 2).t("Seeds and Swords").goal("mate", 1).board("ke4 nb5 Kb2 pd3 Bd2 Bf4 Qb3")
+                .say("Black's king has walked right into your camp. Your second rank is empty except for d2, so the harvest rises on e2.", "Take the pawn. The queen needs a protector, and it is about to grow.");
+            X("C58", 3).t("Double Harvest").goal("take:e8", 2).board("ka7 Kf1 ne8 Rf6 Nh5 nd5 Nb4").deck("C07", "C01").attune("nc")
+                .say("Capture the knight that starts on e8 within two turns. Empowered, every capture also draws a rune. Warp Step is second in your deck.", "Take the other knight first, and draw.");
+            X("C59", 1).t("Three Old Friends").goal("survive:e1", 1).board("kb7 Kf2 pc6 pb6 qa5 Be1").fallen("p p P")
+                .say("Three pawns have fallen. The queen attacks your bishop along the diagonal, through d2.", "The first of the dead always rises on d2.");
+            X("C59", 2).t("The Whole Row").goal("survive:c1", 1).board("kc8 Ke1 qf4 qc4 Rc1").fallen("p p p")
+                .say("Two queens attack your rook: one down the file, one along the diagonal.", "One pawn is not enough here. Three are.");
+            X("C59", 3).t("March at Midnight").goal("survive:f4", 1).board("kg8 Kf1 pf6 pg6 qf5 Rf4").fallen("P p p P").attune("nc")
+                .say("Your rook is pinned to your king. Empowered, up to four pawns rise, and then you make your move.", "The fourth pawn rises on f2, between your king and the rook.");
+            X("C60", 1).t("A Rook with No Name").goal("survive:e4", 1).board("kb7 Kh1 qc6 Re4").fallen("p r")
+                .say("The last piece Black lost was a rook. Yours is pinned to your king, and it is about to be taken.", "Raise their rook where it gives check. Then Black has no time to take yours.");
+            X("C60", 2).t("Borrowed Tower").goal("mate", 2).board("kh8 Kf1 Rf3 Nf2").fallen("p r")
+                .say("One rook is not enough to mate a king in the corner. Black lost a rook earlier.", "Put it on the g-file, and use the h-file with your own.");
+            X("C60", 3).t("The Dead Queen Rises").goal("mate", 1).board("kc8 Kg1 pc6 pc7 Rd2 Nf1").fallen("q p n").attune("nc")
+                .say("Empowered, you raise the strongest piece Black has lost, and you still have your move. Black lost a queen.", "Your rook holds the d-file. Which corner sees the back rank?");
+            // ===== end of practice, second half =====
             X("C41", 1).t("The Harbour Toll").goal("mate", 2).board("Kd2 Rc4 Pa6 kg8 pc7").deck("C31", "C06", "C14")
                 .say("Tithe: this turn, draw a rune whenever you capture. Your deck holds Ward, then Illusion. Without Tithe you only draw the Ward in time.", "Take the pawn and draw. Then the a-pawn moves like a queen.");
             X("C41", 2).t("Pay As You Go").goal("mate", 2).board("Kd1 Rg5 Rg3 kh8 pg7 ph6").deck("C31", "C07", "C14")
@@ -1910,7 +2062,7 @@ public class Engine {
                      "That pawn on d6 is only a shadow.");
             P("C09").t("Mirror Image").goal("mate", 1)
                 .board("Ke1 Ra2 Rb1 kh8 rh7").script("move h7 h2")
-                .say("Mirror Move is a reaction: copy your opponent's move with one of your pieces, mirrored to your side of the board.",
+                .say("Mirror Move is a reaction: one of your pieces makes the move your opponent just made, mirrored to your side of the board. Any piece but the king can do it, however your opponent managed that move.",
                      "Black's rook drops five squares. Where would five squares up take one of yours?");
             // ===== Void =====
             P("C44").t("Unravel").goal("mate", 1)
@@ -2458,8 +2610,8 @@ public class Engine {
     }
 
     static class Last {
-        final int from, to, ply; final String id;
-        Last(int f, int t, String id, int ply) { from = f; to = t; this.id = id; this.ply = ply; }
+        final int from, to, ply, over; final String id;   // over: how many pieces it passed over on a straight line (Phase Shift)
+        Last(int f, int t, String id, int ply, int over) { from = f; to = t; this.id = id; this.ply = ply; this.over = over; }
     }
 
     static class Snap {
@@ -2640,8 +2792,8 @@ public class Engine {
             "Your opponent cannot cast runes during their next two turns.");
         // ---- Sight ----
         card("C09", "si", "rare", "Mirror Move", "opp", "react", "Instant",
-            "Copy your opponent's move this turn with one of your pieces.",
-            "Copy your opponent's move this turn with one of your pieces, and draw a card.", "Choose the piece that copies the move.");
+            "One of your pieces (not the king) makes the move your opponent just made, mirrored, exactly as they made it, runes included.",
+            "One of your pieces (not the king) makes the move your opponent just made, runes included, and you draw a card.", "Choose the piece that copies the move.");
         card("C35", "si", "common", "Oracle", "you", "before", "Instant",
             "Look at the top three cards of the deck. Keep one; the others go to the bottom.",
             "Look at the top three cards of the deck. Keep two; the other goes to the bottom.");
@@ -3232,7 +3384,7 @@ public class Engine {
 
         // ----- making a move -----
         void doMove(Mv m, boolean keepUndo) {
-            Piece p = B[m.from]; char c = p.c;
+            Piece p = B[m.from]; char c = p.c; int over = passed(m.from, m.to);
             if (keepUndo) undo = snap();
             cardSnap = null; lastCard = null;
             int cq = m.ep >= 0 ? m.ep : m.to; Piece taken = B[cq];
@@ -3267,7 +3419,7 @@ public class Engine {
                 p.lives--;
                 if (p.lives <= 0) { B[m.to] = null; removeFxOn(p.id); log("The shadow clone fades after moving", c); }
             }
-            lastBy[ix(c)] = new Last(m.from, m.to, p.id, ply); lastMv = new int[]{m.from, m.to};
+            lastBy[ix(c)] = new Last(m.from, m.to, p.id, ply, over); lastMv = new int[]{m.from, m.to};
             if (inCheck(opp(c))) log(cn(opp(c)) + " is in check", opp(c));
         }
 
@@ -3279,8 +3431,25 @@ public class Engine {
             for (Mv m : gen(me, true)) if (m.from == q && m.to == d) return m;
             return null;
         }
+        // pieces standing between two squares of one straight line (none for any other shape)
+        int passed(int a, int b) {
+            int dr = (b >> 3) - (a >> 3), df = (b & 7) - (a & 7), n = Math.max(Math.abs(dr), Math.abs(df)), k = 0;
+            if (dr != 0 && df != 0 && Math.abs(dr) != Math.abs(df)) return 0;
+            for (int i = 1; i < n; i++) if (B[at((a >> 3) + i * Integer.signum(dr), (a & 7) + i * Integer.signum(df))] != null) k++;
+            return k;
+        }
+        // Mirror Move: the piece on q makes exactly the move the opponent just made, mirrored, whatever rune made that move possible
         Mv mirrorMove(char me, int q) {
-            Mv m = vecMove(me, q, lastBy[ix(opp(me))], -1);
+            Last lb = lastBy[ix(opp(me))];
+            Mv m = vecMove(me, q, lb, -1);
+            Piece p = B[q];
+            if (m == null && lb != null && lb.ply == ply && p != null && p.t != 'k' && !p.id.startsWith("bone") && !anchored(me) && !has("C32", p.id) && !(p.t == 'p' && frozen(me))) {
+                int dr = (lb.from >> 3) - (lb.to >> 3), df = (lb.to & 7) - (lb.from & 7), d = at((q >> 3) + dr, (q & 7) + df);
+                if (d >= 0 && passed(q, d) <= lb.over && !(p.t == 'p' && df == 0 && Math.abs(dr) <= 2 && B[d] != null)) {
+                    List<Mv> one = new ArrayList<>(); add(one, q, d, p, true);
+                    if (!one.isEmpty() && !leavesCheck(one.get(0), me)) m = one.get(0);
+                }
+            }
             if (m == null) return null;
             Piece[] n = B.clone(); n[m.to] = n[m.from]; n[m.from] = null; if (m.ep >= 0) n[m.ep] = null;
             return checkOn(n, opp(me)) ? null : m;   // a reaction may not leave the opponent in check on their own turn
