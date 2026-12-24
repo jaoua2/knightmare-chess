@@ -718,13 +718,13 @@ public class Engine {
             if (p.goal.startsWith("reach:")) {
                 String[] sp = p.goal.substring(6).split(">");
                 int at = g.sqOf(pid('w', p.pieceAt(sp[0]).charAt(0), sq(sp[0])));
-                if (at < 0) return "lost";
+                if (at < 0) return g.turn == 'b' ? null : "lost";   // taken on Black's turn: you may still answer (Rewind) before it ends
                 // arriving is not enough: it must still stand there when your next turn begins
                 for (String t : sp[1].split(",")) if (at == sq(t)) { if (g.began != null && g.B[at].id.equals(g.began[at])) return "won"; there = true; }
             }
             boolean survive = p.goal.startsWith("survive");
             if (survive && p.goal.length() > 8)
-                for (String q : p.goal.substring(8).split(",")) if (g.sqOf(pid('w', p.pieceAt(q).charAt(0), sq(q))) < 0) return "lost";
+                for (String q : p.goal.substring(8).split(",")) if (g.sqOf(pid('w', p.pieceAt(q).charAt(0), sq(q))) < 0) return g.turn == 'b' ? null : "lost";
             // (a survival is only safe once your next turn has begun, after any checkmate has been seen)
             if (p.turns > 0 && g.pzTurns > p.turns && !(survive && g.turn == 'w' && g.phase.equals("draw"))) return survive ? "won" : "lost";
             // your last turn is over and the opponent has drawn (so any checkmate has been seen): too late
