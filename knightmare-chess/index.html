@@ -2745,7 +2745,7 @@ function c_weapon(c,a,f,T){ // drawn pointing along +y from the hand
 }
 function c_shield(c,a,f,T){
   if(a.shieldGone)return;c.save();c.translate(-4,-62);c.rotate(-a.armB*c_D2R);c.translate(0,46);c.rotate(a.armB*c_D2R*.85);
-  if(f.shield==='kite'){c.fillStyle='#dfe6f5';c.beginPath();c.moveTo(-6,-34);c.lineTo(30,-34);c.quadraticCurveTo(32,10,12,36);c.quadraticCurveTo(-8,10,-6,-34);c.fill();c.fillStyle='#4a5a80';c.fillRect(10,-30,5,56);c.fillRect(-2,-14,28,5);
+  if(f.shield==='kite'){c.fillStyle=f.shieldC||'#dfe6f5';c.beginPath();c.moveTo(-6,-34);c.lineTo(30,-34);c.quadraticCurveTo(32,10,12,36);c.quadraticCurveTo(-8,10,-6,-34);c.fill();c.fillStyle='#4a5a80';c.fillRect(10,-30,5,56);c.fillRect(-2,-14,28,5);
     if(a.shieldCrack>0){c.strokeStyle='#1b2236';c.lineWidth=2.4;c.beginPath();c.moveTo(12,-34);c.lineTo(6,-12);c.lineTo(18,0);c.lineTo(8,20);if(a.shieldCrack>.5){c.moveTo(-4,-20);c.lineTo(10,-6);c.lineTo(28,-18)}c.stroke()}}
   else{c.fillStyle=f.plate;c.beginPath();c.arc(10,0,20,0,7);c.fill();c.fillStyle=f.robe;c.beginPath();c.arc(10,0,8,0,7);c.fill()}
   c.restore();
@@ -3645,7 +3645,7 @@ Object.assign(CINE,{
     K.face=-1;tw(K,{x:470},1500,c_EASE.io);say("In the dark, five doors of obsidian begin to glow.");await tw(S,{door:1},2400,c_EASE.lin);await wait(700);
     K.face=1;say("And behind the throne two far older doors crack open, one golden, one green.");shake(9);tw(S,{road:.55},1600);await tw(S,{seal:1},1700,c_EASE.out);await wait(2200);follow.dead=1}},
   nmdk:{bg:'glass',title:'The Nightmare King',boss:'darkking',free:'The Dark King is dead',high:1,run:async(X)=>{
-    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,sigil,hit,S,addActor}=X;
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;
     const put=(a,x)=>{a.x=x;a.px=x};put(B,640);B.aW=174;B.glowC='#8a2aff';B.glow=.55;S.storm=1;S.dsh={x:560,y:392,a:.9,z:2,h:1.1,f:-1,kneel:0};ent({draw(){},tick(){if(!S.dsh.free)S.dsh.x=B.x-70}});
     say("The door of black glass opens for the last time. What waits behind it has stopped pretending to be a scribe.");
     await tw(K,{x:380},3000,c_EASE.io);await wait(400);
@@ -3669,19 +3669,250 @@ Object.assign(CINE,{
     const W=addActor('wren',B.x,-1);W.headGone=1;W.crouch=1;W.lean=20;W.headDown=16;W.armF=14;W.aW=60;B.alpha=0;tw(S.dsh,{a:0},1600);S.storm=0;tw(S,{road:1},1500,c_EASE.in);tw(K,{armF:22,aW:165,lean:0},700);G.forEach(a=>tw(a,{armF:22,aW:165},700));
     await wait(700);say("The horns shatter. The throne shatters. Under all of it there is only Wren, very small, with ink on both hands.");await wait(3200);
     say("Wren reaches for the ash, to slip away one more time.");for(let i=0;i<3;i++){burst(W.x,330,7,'#17101f',{shard:1});await wait(330)}await wait(500);
-    say("Nothing happens. There is no far side left to run to.");await wait(2400);
-    await tw(K,{x:W.x-120},1900,c_EASE.io);
-    say("\u201cI only wanted someone to write my name down, once,\u201d says Wren. \u201cJust once. In your hand.\u201d");await wait(3300);
+    say("Nothing happens. The runes have let go of Wren.");await wait(2300);
+    // each Guardian gets one turn
+    say("\u201cMajesty,\u201d says Seer Ilen, very politely. \u201cMay we? Once each.\u201d");await wait(2700);
+    const cast=(g,id)=>{rune(id);tw(g,{armF:92,aW:92,lean:8},180,c_EASE.out);wait(700).then(()=>nmPose(X,g))},puff=()=>{for(let i=0;i<3;i++)burst(W.x+(Math.random()-.5)*40,330,7,'#b98cff',{smoke:1});flashS('#d8b8ff',.35)};
+    const frog=async ms=>{puff();W.alpha=0;const f=nmFrog(X,W.x,{horns:1});f.puff=.8;tw(f,{puff:0},400);await wait(ms);f.dead=1;puff();W.alpha=1};
+    const coin=async ms=>{const e=ent({y:-90,q:1,draw(c){nmCoin(c,W.x+4,this.y,40,.5)}});await tw(e,{y:288},ms>900?520:200,c_EASE.in);hit(W,-1);shake(12);burst(W.x,290,18,'#f0c04a',{});tw(e,{y:250},140).then(()=>tw(e,{y:470},420,c_EASE.in)).then(()=>e.dead=1);await wait(ms*.7)};
+    const flip=async ms=>{W.alpha=0;const f=nmFlip(X,Object.assign({},W,{alpha:1,crouch:0,lean:0}),262);f.x=W.x;f.w=.06;shake(8);burst(W.x,388,16,'#3fd5e8',{shard:1});await wait(ms);f.dead=1;W.alpha=1};
+    const burn=async ms=>{const f=nmFire(X,W.x,90);tw(f,{a:.9},160);await wait(ms*.5);await tw(f,{a:0},220);f.dead=1;burst(W.x,300,8,'#2a2630',{smoke:1});await wait(ms*.3)};
+    cast(G[3],'C21');say("Ilen: a frog. With horns.");await frog(2300);await wait(500);
+    cast(G[4],'C39');say("Vey: his wages. All of them, in one coin.");await coin(1900);await wait(300);
+    cast(G[2],'C23');say("Old Thorn: the other way up.");await flip(1900);await wait(300);
+    cast(G[1],'C28');say("Ysolde: only the parts that aren't him. That turns out to be most of him.");await burn(2300);await wait(500);
+    cast(G[5],'C13');say("Nera only smiles. \u201cEcho,\u201d she says. And it all happens again.");await wait(1700);await frog(430);await coin(420);await flip(430);await burn(500);await frog(430);await wait(600);
+    say("\u201cEnough,\u201d says the king. And the hall goes quiet.");await wait(2500);
+    // a pawn
+    say("\u201cYou called every one of them a pawn, Wren. You never asked what it is like.\u201d");await wait(3400);
+    rune('C22');sigil('C22',K,1.4);tw(K,{armF:92,aW:92,lean:6},300,c_EASE.out);flashS('#d8b8ff',.8);shake(14);burst(W.x,320,40,'#b46aff',{});W.alpha=0;
+    const sq=ent({k:0,draw(c){if(this.k<=0)return;c.save();for(let i=0;i<5;i++){const a=c_clamp(this.k*5-i,0,1),x=640-i*56;c.globalAlpha=a;c.fillStyle=i%2?'#e8d8b0':'#4a2a78';c.strokeStyle='#f2c46d';c.lineWidth=1.6;c.beginPath();c.moveTo(x-24,390);c.lineTo(x+32,390);c.lineTo(x+26,408);c.lineTo(x-34,408);c.closePath();c.fill();c.stroke()}c.restore()}});
+    const PW=ent({x:640,y:400,a:1,lit:0,tilt:0,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.rotate(this.tilt);c.scale(1.15,1.15);c.shadowColor=this.lit?'#f2c46d':'#8a2aff';c.shadowBlur=16+this.lit*20;c.fillStyle='#140c1e';c.strokeStyle='#a060ff';c.lineWidth=1.6;c.beginPath();c.moveTo(-17,0);c.lineTo(17,0);c.quadraticCurveTo(16,-10,8,-14);c.quadraticCurveTo(5,-28,8,-36);c.lineTo(-8,-36);c.quadraticCurveTo(-5,-28,-8,-14);c.quadraticCurveTo(-16,-10,-17,0);c.closePath();c.fill();c.stroke();c.beginPath();c.ellipse(0,-37,12,3.6,0,0,7);c.fill();c.stroke();c.beginPath();c.arc(0,-49,11,0,7);c.fill();c.stroke();c.restore()}});
+    await wait(500);nmPose(X,K);say("Where the Dark King stood, there is one small black pawn.");await wait(2900);
+    say("\u201cA pawn can always come back,\u201d Wren said once, \u201cif it reaches the far side.\u201d");tw(cam,{z:1.18,x:480,y:270},1600);await tw(sq,{k:1},1500,c_EASE.lin);await wait(1500);
+    say("So it walks. One square.");for(let i=0;i<4;i++){if(i===1)say("Another.");if(i===2)say("Another.");if(i===3)say("And on the last square stands the king.");tw(PW,{x:640-(i+1)*56},520,c_EASE.io);await tw(PW,{y:384},260,c_EASE.out);await tw(PW,{y:400},260,c_EASE.in);shake(2);burst(PW.x,398,5,'#8a5aff',{up:1});await wait(i===3?900:640)}
+    await wait(1900);say("It stops. It has nowhere left to go, and no more tricks.");await wait(2700);
+    await tw(K,{crouch:.9,lean:10},900,c_EASE.io);
+    say("\u201cI only wanted someone to write my name down, once,\u201d says a very small voice. \u201cJust once. In your hand.\u201d");await wait(3500);
     say("The king picks up the quill, and writes it.");
-    const pg=ent({a:0,n:0,x:W.x-60,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(this.x,118);c.shadowColor='#f2c46d';c.shadowBlur=24;c.fillStyle='#f4e8cc';c_rr(c,-62,-34,124,68,6);c.shadowBlur=0;c.fillStyle='#1f6a4a';c.font='italic 34px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.beginPath();c.rect(-62,-34,124*this.n,68);c.clip();c.fillText('Wren',0,0);c.restore()}});tw(K,{armF:66,aW:130},600);await tw(pg,{a:1},600);await tw(pg,{n:1},1500,c_EASE.lin);await wait(1100);
+    const pg=ent({a:0,n:0,x:PW.x+30,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(this.x,232);c.shadowColor='#f2c46d';c.shadowBlur=24;c.fillStyle='#f4e8cc';c_rr(c,-62,-34,124,68,6);c.shadowBlur=0;c.fillStyle='#1f6a4a';c.font='italic 34px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.beginPath();c.rect(-62,-34,124*this.n,68);c.clip();c.fillText('Wren',0,0);c.restore()}});tw(K,{armF:66,aW:130},600);await tw(pg,{a:1},600);await tw(pg,{n:1},1500,c_EASE.lin);PW.lit=1;await wait(1300);
     // he dies, as ink and light
-    const fade=ent({on:1,draw(){},tick(){if(!this.on)return;if(Math.random()<.8)spawn({x:W.x+(Math.random()-.5)*50,y:392-Math.random()*110,vx:(Math.random()-.5)*20,vy:-50-Math.random()*50,l:1.7,r:2.4,c:['#5fd1c0','#f2c46d','#b46aff'][Math.random()*3|0],k:'spark',drag:1})}});
-    tw(S,{calm:1},4200);tw(W,{alpha:0},3200,c_EASE.in);say("Wren smiles, and comes apart, like ink in water. This time there is no ash, no laughter, and no way back.");await wait(3400);fade.on=0;
-    const quill=ent({x:W.x,y:300,r:.6,draw(c){c.save();c.translate(this.x,this.y);c.rotate(this.r);c.fillStyle='#f4ece4';c.beginPath();c.moveTo(0,20);c.quadraticCurveTo(-12,-6,2,-32);c.quadraticCurveTo(12,-6,0,20);c.fill();c.strokeStyle='#5fd1c0';c.lineWidth=2;c.beginPath();c.moveTo(0,28);c.lineTo(1,-26);c.stroke();c.restore()}});tw(pg,{a:0},900);tw(quill,{r:1.7},1300);await tw(quill,{y:384},1300,c_EASE.in);
+    const fade=ent({on:1,draw(){},tick(){if(!this.on)return;if(Math.random()<.8)spawn({x:PW.x+(Math.random()-.5)*50,y:400-Math.random()*66,vx:(Math.random()-.5)*20,vy:-50-Math.random()*50,l:1.7,r:2.4,c:['#5fd1c0','#f2c46d','#b46aff'][Math.random()*3|0],k:'spark',drag:1})}});
+    tw(S,{calm:1},4200);tw(PW,{a:0},3200,c_EASE.in);tw(sq,{k:0},2600);say("The little pawn reads it twice. Then it comes apart, like ink in water. No ash this time, no laughter, and no way back.");await wait(3400);fade.on=0;
+    const quill=ent({x:PW.x,y:300,r:.6,draw(c){c.save();c.translate(this.x,this.y);c.rotate(this.r);c.fillStyle='#f4ece4';c.beginPath();c.moveTo(0,20);c.quadraticCurveTo(-12,-6,2,-32);c.quadraticCurveTo(12,-6,0,20);c.fill();c.strokeStyle='#5fd1c0';c.lineWidth=2;c.beginPath();c.moveTo(0,28);c.lineTo(1,-26);c.stroke();c.restore()}});tw(pg,{a:0},900);tw(quill,{r:1.7},1300);await tw(quill,{y:384},1300,c_EASE.in);
     say("Only the quill is left. Morning comes in through the black glass, and it isn't black any more.");await wait(2800);
-    G.forEach(a=>{tw(a,{crouch:1,lean:6,headDown:10},1100,c_EASE.io)});K.face=-1;tw(K,{armF:150,aW:172},900);K.glow=1;
+    tw(cam,{z:1,x:400,y:225},1200);tw(K,{crouch:0,lean:0},700);G.forEach(a=>{tw(a,{crouch:1,lean:6,headDown:10},1100,c_EASE.io)});K.face=-1;tw(K,{armF:150,aW:172},900);K.glow=1;
     const rays=ent({a:0,draw(c,T){if(this.a<=0)return;c.save();c.globalCompositeOperation='lighter';c.translate(K.x,250);for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.fillStyle=i%2?`rgba(242,196,109,${.16*this.a})`:`rgba(180,110,255,${.16*this.a})`;c.beginPath();c.moveTo(0,0);c.lineTo(-20,-300);c.lineTo(20,-300);c.fill()}c.restore()}});await tw(rays,{a:1},1500);
     say("Every rune in the kingdom catches the light at once, gold and violet. Long live the king.");for(let i=0;i<40;i++)spawn({x:K.x+(Math.random()-.5)*220,y:380,vx:(Math.random()-.5)*50,vy:-90-Math.random()*90,l:2.2,r:2.8,c:i%2?'#f2c46d':'#b46aff',k:'spark',drag:1});await wait(3400)}}
+});
+// ===== The Nightmare films: the oath, and the five defeats, each one by the opposite school =====
+for(const[id,o]of Object.entries({ysolde:{plate:'#3a3050',shieldC:'#2c2440',metal:'#9a8ac0'},thorn:{longBeard:'#2e2a3a',hair:'#2a2438'},ilen:{},vey:{plate:'#3a2a40',metal:'#9a8ac0'},nera:{cape:'#3a0a5a',gold:'#8a2aff'}}))
+  CF['nm_'+id]=Object.assign({},CF[id],{robe:'#1a1226',robeD:'#0c0814',trim:'#a04aff',cape:'#2a0a40'},o);
+// a violet dusk over the whole scene, lifting as the Guardian is freed
+const nmDusk=X=>X.ent({a:.3,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.fillStyle='#1c0838';c.fillRect(-300,-200,1400,900);c.restore()}});
+// black armour in, or black armour off
+const nmTurn=(X,a,to,col)=>{X.burst(a.x,a.y-100,26,'#150a22',{shard:1});X.burst(a.x,a.y-100,20,col,{});X.spawn({x:a.x,y:a.y-100,k:'ring',r:12,l:.7,c:col});a.f=CF[to];a.flash=1;X.tw(a,{flash:0},500)};
+// a frog, sometimes in a hood, sometimes with horns, sometimes with a lily pad for a hat
+const nmFrog=(X,x,o={})=>X.ent(Object.assign({x,y:392,s:1,face:-1,a:1,hood:0,horns:0,puff:0,tongue:0,draw(c,T){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(this.x,this.y);c.scale(this.s*this.face,this.s);
+  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(0,392-this.y+2,34,6,0,0,7);c.fill();
+  c.fillStyle='#3f8a3a';c.beginPath();c.ellipse(-20,-12,17,12,-.5,0,7);c.fill();c.beginPath();c.ellipse(-24,-3,17,4.5,0,0,7);c.fill();
+  c.fillStyle='#5cb04a';c.beginPath();c.ellipse(-2,-20,27,18,-.22,0,7);c.fill();c.beginPath();c.ellipse(16,-32,18,14,0,0,7);c.fill();
+  const p=Math.max(0,Math.sin(T*3))*.35+this.puff;c.fillStyle='#d8eaa0';c.beginPath();c.ellipse(16,-19,13+p*7,8+p*8,0,0,7);c.fill();
+  c.strokeStyle='#3f8a3a';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(11,-12);c.lineTo(14,-3);c.lineTo(23,-2);c.stroke();
+  for(const ex of[8,24]){c.fillStyle='#5cb04a';c.beginPath();c.arc(ex,-45,8,0,7);c.fill();c.fillStyle='#f6f0c8';c.beginPath();c.arc(ex+1,-46,5.6,0,7);c.fill();c.fillStyle='#1b1013';if((T%2.6)<.12)c.fillRect(ex-5,-47,12,2);else{c.beginPath();c.ellipse(ex+2,-46,4,2.2,0,0,7);c.fill()}}
+  c.strokeStyle='#28602a';c.lineWidth=2;c.beginPath();c.moveTo(6,-28);c.quadraticCurveTo(20,-23,33,-31);c.stroke();
+  if(this.tongue>0){c.strokeStyle='#e8788a';c.lineWidth=4;c.beginPath();c.moveTo(31,-30);c.lineTo(31+70*this.tongue,-30-46*this.tongue);c.stroke()}
+  if(this.hood){c.fillStyle='#1a1226';c.beginPath();c.moveTo(-14,-22);c.quadraticCurveTo(-20,-60,14,-66);c.quadraticCurveTo(2,-52,0,-40);c.quadraticCurveTo(-4,-28,-14,-22);c.fill();c.strokeStyle='#a04aff';c.lineWidth=2;c.beginPath();c.moveTo(14,-66);c.quadraticCurveTo(2,-52,0,-40);c.quadraticCurveTo(-4,-28,-14,-22);c.stroke()}
+  if(this.horns){c.fillStyle='#0c0814';c.strokeStyle='#8a2aff';c.lineWidth=1.4;for(const[hx,d]of[[6,-1],[26,1]]){c.beginPath();c.moveTo(hx-4,-50);c.quadraticCurveTo(hx+d*16,-54,hx+d*13,-76);c.quadraticCurveTo(hx+d*4,-62,hx+4,-51);c.closePath();c.fill();c.stroke()}}
+  c.restore()}},o));
+const nmHop=async(X,f,dx,h=60,ms=520)=>{f.face=dx<0?-1:dx>0?1:f.face;X.tw(f,{x:f.x+dx},ms,c_EASE.lin);await X.tw(f,{y:392-h},ms/2,c_EASE.out);await X.tw(f,{y:392},ms/2,c_EASE.in)};
+// the same figure, standing on its head
+const nmFlip=(X,a,y)=>X.ent({x:a.x,y,a:1,w:0,draw(c,T){if(this.a<=0)return;c.save();c.fillStyle='rgba(20,12,16,.75)';c.beginPath();c.ellipse(this.x,392,44,8,0,0,7);c.fill();c.beginPath();c.rect(this.x-300,-100,600,492);c.clip();c.translate(this.x,this.y);c.rotate(Math.sin(T*9)*this.w);c.scale(1,-1);c_drawActor(c,Object.assign({},a,{x:0,y:0,px:0,alpha:this.a,mv:this.w>0?1:0,walk:T*14}),T);c.restore()}});
+const nmCoin=(c,x,y,r,sq=1,rot=0)=>{c.save();c.translate(x,y);c.rotate(rot);c.scale(1,sq);c.fillStyle='#8a5a14';c.beginPath();c.arc(0,r*.16,r,0,7);c.fill();c.fillStyle='#f0c04a';c.beginPath();c.arc(0,0,r,0,7);c.fill();c.strokeStyle='#b07a1c';c.lineWidth=Math.max(1,r*.12);c.beginPath();c.arc(0,0,r*.74,0,7);c.stroke();c.fillStyle='#fff0b0';c.beginPath();c.moveTo(-r*.42,r*.3);c.lineTo(-r*.46,-r*.3);c.lineTo(-r*.18,-r*.02);c.lineTo(0,-r*.42);c.lineTo(r*.18,-r*.02);c.lineTo(r*.46,-r*.3);c.lineTo(r*.42,r*.3);c.fill();c.restore()};
+const nmFire=(X,x,w)=>X.ent({a:0,x,w,draw(c,T){if(this.a<=0)return;c.save();c.globalCompositeOperation='lighter';const n=Math.round(this.w/13);for(let i=0;i<n;i++){const px=this.x-this.w/2+i*13,mid=1-Math.abs(i/(n-1)-.5)*1.3,h=(110+Math.sin(i*2.3)*40+Math.sin(T*11+i*1.9)*34)*this.a*mid+20*this.a;for(const[ww,m,col]of[[18,1.5,'rgba(255,80,30,.4)'],[12,1.05,'rgba(255,150,50,.45)'],[6,.6,'rgba(255,230,150,.55)']]){c.fillStyle=col;c.beginPath();c.moveTo(px-ww,394);c.quadraticCurveTo(px-ww*.6,394-h*m*.6,px+Math.sin(T*8+i)*9,394-h*m);c.quadraticCurveTo(px+ww*.7,394-h*m*.5,px+ww,394);c.fill()}}c.restore()}});
+const nmPose=(X,A)=>X.tw(A,{armF:22,aW:165,lean:0},400);
+const nmPut=(a,x)=>{a.x=x;a.px=x};
+Object.assign(CINE,{
+  nmoath:{bg:'glass',title:'The Oath',boss:'scribeking',free:'Nightmare is open',high:1,run:async(X)=>{
+    const{K,B,say,tw,wait,shake,flashS,spawn,burst,ent,S,cam,addActor}=X;
+    nmPut(K,-400);nmPut(B,640);B.aW=172;B.glowC='#8a2aff';B.glow=.5;S.storm=1;S.dsh={x:640,y:392,a:0,z:2,h:1,f:-1,kneel:0};
+    say("Far from your castle, on the night the Dark King fled, five letters went out in green ink. Five Guardians answered.");
+    tw(S.dsh,{a:.9},2600);
+    const row=[['ysolde',330],['thorn',258],['ilen',186],['vey',114],['nera',42]].map(([id,x],i)=>{const a=addActor(id,-90-i*70,1);a.s*=.9;a.home=x;a.y=i%2?384:392;tw(a,{x},2800+i*160,c_EASE.io);return a});
+    await wait(4300);
+    say("\u201cHe freed you,\u201d says Wren. \u201cAnd then he went home. Tell me: did he ever write back?\u201d");await wait(3600);
+    const cols=['#c9d4ee','#9aba6a','#c8d4f0','#e04858','#9a7aff'];
+    const words=[
+      ["\u201cHe left me to guard an empty wall,\u201d says Dame Ysolde. \u201cGive me something worth protecting.\u201d","\u201cMe,\u201d says Wren."],
+      ["\u201cI bound myself to a king once,\u201d says Old Thorn. \u201cIt cost me my trees. I want an oath that is kept.\u201d","\u201cI plant what I promise,\u201d says Wren."],
+      ["\u201cI have looked at every ending,\u201d says Seer Ilen. \u201cYou win in most of them. I am tired of the losing side.\u201d","\u201cOnly most?\u201d says Wren."],
+      ["\u201cTwo armies, one war, and nobody left to bury them,\u201d says Marshal Vey. \u201cMake them one army.\u201d","\u201cThey'll all wear black,\u201d says Wren. \u201cIt hides the blood.\u201d"],
+      ["\u201cI held one night still until it broke me,\u201d says Warden Nera. \u201cI want silence.\u201d","Wren says nothing at all, and smiles."]];
+    for(let i=0;i<5;i++){const a=row[i];
+      tw(cam,{z:1.16,x:490,y:240},900);await tw(a,{x:478},1100+i*200,c_EASE.io);a.y=392;
+      say(words[i][0]);tw(a,{armF:70,aW:150},500);await wait(3900);
+      say(words[i][1]);tw(B,{armF:92,aW:120,lean:6},500);await wait(1100);
+      await tw(a,{crouch:1,lean:10,headDown:14,armF:14,aW:172},800);
+      flashS('#8a2aff',.35);shake(7);nmTurn(X,a,'nm_'+['ysolde','thorn','ilen','vey','nera'][i],'#a04aff');a.glowC='#8a2aff';a.glow=.5;
+      await wait(1300);tw(B,{armF:22,aW:172,lean:0},500);tw(cam,{z:1,x:400,y:225},900);
+      await tw(a,{crouch:0,lean:0,headDown:0},450);a.face=-1;await tw(a,{x:a.home},900+i*160,c_EASE.io);a.face=1;a.y=i%2?384:392}
+    await wait(400);say("\u201cKneel,\u201d says the Dark King. And all five of them do.");
+    row.forEach((a,i)=>wait(i*110).then(()=>tw(a,{crouch:1,lean:10,headDown:14,armF:14,aW:172},800)));tw(S.dsh,{z:2.35,h:1.2},1800);await wait(3000);
+    say("\u201cHe'll come here with the runes he loves most. The first five he ever won.\u201d The shadow spreads its horns across the wall. \u201cSo go home, and take your own back.\u201d");await wait(5200);
+    say("Five doors of obsidian rise out of the floor, one for each of them.");shake(10);await tw(S,{door:1},2200,c_EASE.lin);await wait(800);
+    row.forEach((a,i)=>wait(i*160).then(()=>{burst(a.x,a.y-90,18,'#150a22',{smoke:1});burst(a.x,a.y-90,10,'#a04aff',{});return tw(a,{alpha:0},500)}));await wait(1900);
+    say("\u201cAnd leave the doors open,\u201d says Wren, to the empty hall. \u201cHe never could resist a door.\u201d");await wait(3600);
+    // someone has been listening
+    const V=addActor('vessa',-60,1);V.s*=.85;V.noWeapon=1;await tw(V,{x:36},900,c_EASE.out);
+    const cn=ent({y:250,sq:1,draw(c,T){nmCoin(c,V.x+34,this.y,9,.25+.75*Math.abs(Math.sin(T*9)))}});
+    say("By the door, a woman in a golden cape has heard enough. The coin she tosses comes down on its edge.");await tw(cn,{y:150},500,c_EASE.out);await tw(cn,{y:300},500,c_EASE.in);await wait(1700);
+    V.face=-1;cn.dead=1;tw(V,{x:-120},1000,c_EASE.in);await wait(1600)}},
+
+  'nm-pr':{bg:'keep',title:'Ysolde in black',boss:'nm_ysolde',free:'Dame Ysolde is yours again',high:1,run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S}=X;const dusk=nmDusk(X);
+    nmPut(B,590);B.glowC='#8a2aff';B.glow=.4;
+    const dome=ent({a:0,k:0,r:120,draw(c,T){if(this.a<=0)return;c.save();c.globalAlpha=this.a;const g=c.createRadialGradient(B.x,300,20,B.x,300,this.r);g.addColorStop(0,'rgba(150,120,255,.05)');g.addColorStop(.85,'rgba(150,120,255,.25)');g.addColorStop(1,'rgba(220,200,255,.7)');c.fillStyle=g;c.beginPath();c.arc(B.x,300,this.r,0,7);c.fill();c.strokeStyle='#d8c8ff';c.lineWidth=3;c.stroke();
+      c.lineWidth=1.2;c.globalAlpha=this.a*.5;for(let i=0;i<6;i++){c.beginPath();c.ellipse(B.x,300,this.r*Math.abs(Math.cos(T*.5+i*.52)),this.r,0,0,7);c.stroke()}
+      if(this.k){c.globalAlpha=this.a;c.strokeStyle='#ffffff';c.lineWidth=2.6;c.beginPath();for(let i=0;i<this.k*4;i++){const a=2.4+i*.5;c.moveTo(B.x+Math.cos(a)*this.r,300+Math.sin(a)*this.r);c.lineTo(B.x+Math.cos(a+.2)*this.r*.7,300+Math.sin(a+.2)*this.r*.7);c.lineTo(B.x+Math.cos(a-.1)*this.r*.4,300+Math.sin(a-.1)*this.r*.4)}c.stroke()}c.restore()}});
+    say("Dame Ysolde plants her lance in front of the gate, and every wall in the city wakes up behind her.");await tw(K,{x:200},2400);tw(dome,{a:1},700);await wait(900);
+    say("\u201cYou can't break what I protect, Majesty. Not any more.\u201d");await wait(2600);
+    rune('C27');sigil('C27',K);await tw(K,{armF:92,aW:92,lean:8},300,c_EASE.out);say("Chain Blast. Her Ward swallows it.");
+    for(let i=0;i<3;i++){burst(300+i*70,300,16,'#ff7a3d',{});shake(5);await wait(170)}flashS('#a04aff',.3);dome.r=132;tw(dome,{r:120},400);nmPose(X,K);await wait(1500);
+    rune('C26');sigil('C26',K);say("Sunder. The Ward swallows that too. But it is full now, and it cracks.");await tw(K,{armF:92,aW:92,lean:8},300,c_EASE.out);burst(B.x-120,300,24,'#ff7a3d',{});shake(9);dome.k=1;await wait(500);dome.k=2;nmPose(X,K);await wait(1700);
+    rune('C25');sigil('C25',K,1.3);say("Meteor.");tw(cam,{z:1.1,x:480,y:220},700);
+    const m=ent({x:180,y:-120,draw(c,T){c.save();c.translate(this.x,this.y);c.globalCompositeOperation='lighter';for(const[r,col]of[[64,'rgba(255,90,30,.35)'],[42,'rgba(255,160,60,.5)']]){c.fillStyle=col;c.beginPath();c.moveTo(r*.7,r*.7);c.lineTo(-r*3,-r*2.4);c.lineTo(r*.9,-r*.5);c.fill();c.beginPath();c.arc(0,0,r,0,7);c.fill()}c.globalCompositeOperation='source-over';c.rotate(T*5);c.fillStyle='#4a2418';c.beginPath();for(let i=0;i<9;i++){const a=i*.7,r=i%2?26:32;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.fill();c.restore()}});
+    await wait(500);await tw(m,{x:B.x-30,y:220},800,c_EASE.in);m.dead=1;dome.dead=1;flashS('#ffe0b0',.9);shake(24);burst(B.x,280,60,'#d8c8ff',{shard:1});burst(B.x,280,40,'#ff7a3d',{});await tw(B,{crouch:.7,lean:14},400,c_EASE.out);B.shieldCrack=1;await wait(1300);
+    say("\u201cA wall,\u201d says Ysolde, getting up, \u201cdoes not move.\u201d");await tw(B,{crouch:0,lean:0},900);await wait(1700);
+    rune('C28');sigil('C28',K,1.4);say("\u201cNo,\u201d says the king. \u201cBut it burns.\u201d Firestorm.");await tw(K,{armF:140,aW:172,lean:-4},400);
+    const f=nmFire(X,B.x,170);flashS('#ff7a3d',.6);shake(12);await tw(f,{a:1.2},700,c_EASE.out);await wait(700);
+    // she turns to ash from the feet up
+    const g=Object.assign({},B,{alpha:1}),d=ent({y:400,draw(c,T){c.save();c.beginPath();c.rect(B.x-160,-50,320,this.y+50);c.clip();c.filter='brightness(.35)';c_drawActor(c,g,T);c.restore();c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,140,50,.8)';if(this.y<392)c.fillRect(B.x-26,this.y-2,52,3);c.restore()}});
+    const heap=ent({k:0,hot:0,draw(c,T){if(this.k<=0)return;c.save();c.translate(B.x,394);c.scale(1.35,this.k*1.6);c.fillStyle='#3a3542';c.beginPath();c.moveTo(-64,0);c.quadraticCurveTo(-34,-8,-18,-26);c.quadraticCurveTo(0,-42,16,-24);c.quadraticCurveTo(36,-6,66,0);c.fill();c.fillStyle='#6a6472';c.beginPath();c.moveTo(-40,-3);c.quadraticCurveTo(-14,-16,-6,-30);c.quadraticCurveTo(4,-34,8,-22);c.quadraticCurveTo(-10,-8,-40,-3);c.fill();if(this.hot>0){const g=c.createRadialGradient(0,-14,1,0,-14,34);g.addColorStop(0,`rgba(255,210,130,${this.hot})`);g.addColorStop(1,'rgba(255,120,40,0)');c.fillStyle=g;c.beginPath();c.arc(0,-14,34,0,7);c.fill()}c.restore()}});
+    B.alpha=0;say("And Dame Ysolde, who has never once stepped back, turns to ash where she stands.");
+    const fl=ent({draw(){},tick(){for(let i=0;i<2;i++)spawn({x:B.x+(Math.random()-.5)*50,y:d.y+Math.random()*6,vx:20+Math.random()*50,vy:-30-Math.random()*60,g:60,l:1.4,r:2+Math.random()*4,c:Math.random()<.3?'#ff9a4a':'#4a4450',k:'shard',rot:Math.random()*6,vr:4,drag:.99})}});
+    tw(heap,{k:1},3000);await tw(d,{y:170},3000,c_EASE.lin);d.dead=1;fl.dead=1;await tw(f,{a:0},900);f.dead=1;nmPose(X,K);tw(cam,{z:1,x:400,y:225},1000);await wait(700);
+    say("The fire goes out. It is very quiet.");await tw(K,{x:470},1900);say("The king is starting to look a little worried.");await tw(K,{lean:16,headDown:14},600);await wait(2300);
+    say("\u201c\u2026Ysolde?\u201d");await wait(1300);await tw(heap,{hot:1},900);await wait(300);
+    // the black burned, she didn't
+    B.f=CF.ysolde;B.shieldCrack=0;B.crouch=1;B.lean=10;B.glowC='#ffd08a';B.glow=1;B.y=430;tw(K,{lean:-8,headDown:0,x:440},300,c_EASE.out);burst(B.x,370,40,'#4a4450',{shard:1});burst(B.x,360,30,'#ffd08a',{});flashS('#fff0d0',.6);shake(8);tw(heap,{k:.25,hot:0},700);tw(B,{y:392},600,c_EASE.out);await tw(B,{alpha:1},400);tw(dusk,{a:0},1800);tw(S,{gate:1},2600);await tw(B,{crouch:0,lean:0},900);tw(K,{lean:0},400);
+    say("Something coughs. Out of the ash climbs a knight in silver, with not a scratch of black left on her.");await wait(3500);
+    say("\u201cDid you just set me on fire, Majesty?\u201d");await wait(2300);say("\u201cOnly the parts that weren't you.\u201d");await wait(2300);
+    tw(B,{glow:.3},900);say("She thinks about it. Then she kneels. \u201cGood wall-breaking, Majesty.\u201d");await tw(B,{crouch:1,lean:8,headDown:12,armF:14,aW:172},900);await wait(2800)}},
+
+  'nm-bi':{bg:'forest',title:'Old Thorn in black',boss:'nm_thorn',free:'Old Thorn is yours again',high:1,run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S}=X;const dusk=nmDusk(X);
+    nmPut(B,600);B.glowC='#8a2aff';B.glow=.4;
+    const roots=ent({k:0,a:1,x:210,draw(c,T){if(this.k<=0||this.a<=0)return;c.save();c.globalAlpha=this.a;c.lineCap='round';for(let i=0;i<7;i++){const x=this.x-66+i*22,h=(90+(i%3)*34)*this.k,s=Math.sin(T*2+i)*8;for(const[w,col]of[[11,'#150d1c'],[4,'#4a3060']]){c.strokeStyle=col;c.lineWidth=w*(1-i%2*.25);c.beginPath();c.moveTo(x,398);c.bezierCurveTo(x+22,398-h*.4,x-26+s,398-h*.7,this.x+(i-3)*7+s,398-h);c.stroke()}}c.restore()}});
+    const portal=(x,y,o)=>ent(Object.assign({x,y,k:0,draw(c,T){if(this.k<=0)return;c.save();c.translate(this.x,this.y);c.scale(this.k,this.k);c.shadowColor='#3fd5e8';c.shadowBlur=24;const g=c.createRadialGradient(0,0,4,0,0,70);g.addColorStop(0,'#04121c');g.addColorStop(1,'#0e4a60');c.fillStyle=g;c.beginPath();c.ellipse(0,0,72,15,0,0,7);c.fill();c.strokeStyle='#7af0ff';c.lineWidth=4;c.stroke();c.lineWidth=1.6;c.beginPath();c.ellipse(0,0,50+Math.sin(T*6)*8,9,0,0,7);c.stroke();c.restore()}},o));
+    say("The black forest leans in. Old Thorn doesn't walk towards you. The ground does it for him.");await tw(K,{x:210},2500);await wait(500);
+    say("\u201cStay,\u201d says Old Thorn. \u201cEverything that stays still becomes mine.\u201d");tw(B,{armF:120,aW:176},500);shake(8);tw(K,{crouch:.25},900);await tw(roots,{k:1},1300,c_EASE.out);await wait(1500);
+    rune('C07');sigil('C07',K);say("Phase Shift. The roots close on nothing. The king simply walks out through them.");K.glowC='#3fd5e8';K.glow=1;tw(K,{alpha:.45,crouch:0},300);await wait(600);await tw(K,{x:340},1500);tw(K,{alpha:1,glow:.2},400);tw(roots,{a:0},900);await wait(1200);
+    say("\u201cThen I'll come to you,\u201d says Old Thorn, and takes one step.");tw(B,{armF:22,aW:160},400);await tw(B,{x:560},900);await wait(700);
+    rune('C23');sigil('C23',K,1.3);say("Chasm. There is nothing under that step.");const lo=portal(560,394),hi=portal(560,44);await tw(lo,{k:1},260,c_EASE.back);
+    // he falls out of the sky and into the ground, again and again
+    const loop=ent({o:0,v:120,n:0,on:1,draw(c,T){const g=Object.assign({},B,{alpha:1,x:560,armF:120,armB:130,aW:178,mv:1,walk:T*12});for(const y of hi.k>0?[44+this.o,394+this.o]:[394+this.o]){c.save();c.beginPath();c.rect(300,44,520,350);c.clip();c_drawActor(c,Object.assign({},g,{y}),T);c.restore()}},tick(){if(!this.on)return;this.v=Math.min(1100,this.v+520*S.dt);this.o+=this.v*S.dt;if(this.o>=350){this.o-=350;this.n++;hi.k=1}}});
+    B.alpha=0;hi.k=0;shake(6);await wait(1150);
+    rune('C01');say("And the king has put the bottom of the hole at the top of the sky.");await wait(2600);
+    say("Old Thorn passes. \u201cMajesty\u2014\u201d Old Thorn passes again. \u201c\u2014this is\u2014\u201d And again. \u201c\u2014undignified\u2014\u201d");await wait(4200);
+    say("The king sits down, and waits for him to get tired of it.");await tw(K,{crouch:.9},800);await wait(2300);
+    rune('C12');sigil('C12',K,1.2);await tw(K,{crouch:0},500);say("Sudden Swap. Up, please, trade places with down.");await wait(900);
+    flashS('#3fd5e8',.7);shake(20);loop.dead=1;tw(lo,{k:0},300);tw(hi,{k:0},300);burst(560,380,40,'#3a2a20',{shard:1});
+    const flip=nmFlip(X,B,236);flip.x=560;flip.w=.05;await wait(1300);
+    say("Old Thorn lands on his head, up to the shoulders in good black soil. His roots wave at the moon.");await wait(3800);
+    say("Nobody has ever uprooted him before. It turns out all the black was in the roots.");tw(flip,{w:.02},900);for(let i=0;i<6;i++){burst(560+(Math.random()-.5)*40,240,7,'#150a22',{smoke:1});burst(560,240,5,'#a04aff',{up:1});await wait(330)}await wait(700);
+    B.f=CF.thorn;B.glowC='#9aba6a';tw(dusk,{a:0},2400);tw(S,{calm:1},3200);say("In the air and the moonlight it dries, and flakes away. A small green leaf opens on his left heel.");
+    const leaf=ent({k:0,a:1,draw(c,T){if(this.k<=0||this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(568,232);c.scale(this.k,this.k);c.strokeStyle='#6a8a3a';c.lineWidth=3;c.beginPath();c.moveTo(0,0);c.lineTo(0,-18);c.stroke();c.fillStyle='#8ad05a';for(const d of[-1,1]){c.beginPath();c.ellipse(d*10,-22,11,6,-d*.5,0,7);c.fill()}c.restore()}});tw(leaf,{k:1},1400,c_EASE.back);await wait(3400);
+    await tw(K,{x:480},900);await tw(K,{armF:80,aW:120},400);say("The king pulls.");await wait(700);shake(9);burst(560,388,30,'#3a2a20',{shard:1});flip.dead=1;leaf.dead=1;nmPut(B,600);B.crouch=.6;B.alpha=1;B.calm=1;B.armF=22;B.aW=160;B.glow=.4;tw(K,{lean:-10},200);await tw(B,{crouch:0},700);nmPose(X,K);await wait(700);
+    say("\u201cI had forgotten,\u201d says Old Thorn, brushing earth out of his beard, \u201cthat there is a sky.\u201d");await wait(3300);
+    say("And very slowly, the way a tree does it, he bows.");await tw(B,{crouch:.8,lean:12,headDown:12},1500);await wait(2400)}},
+
+  'nm-si':{bg:'observatory',title:'Ilen in black',boss:'nm_ilen',free:'Seer Ilen is yours again',high:1,run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;const dusk=nmDusk(X);
+    nmPut(B,590);B.glowC='#8a2aff';B.glow=.4;
+    const eye=ent({a:0,o:1,draw(c,T){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.translate(B.x,110);c.shadowColor='#c8a0ff';c.shadowBlur=26;c.fillStyle='#efe6ff';c.beginPath();c.moveTo(-52,0);c.quadraticCurveTo(0,-40*this.o,52,0);c.quadraticCurveTo(0,40*this.o,-52,0);c.fill();if(this.o>.3){c.fillStyle='#7a2aff';c.beginPath();c.arc(-8+Math.sin(T)*8,0,15*this.o,0,7);c.fill();c.fillStyle='#0c0418';c.beginPath();c.arc(-8+Math.sin(T)*8,0,7*this.o,0,7);c.fill()}c.restore()}});
+    say("Seer Ilen doesn't turn around. She has already seen you come in.");B.face=1;await tw(K,{x:200},2400);await wait(700);B.face=-1;tw(eye,{a:1},800);
+    say("\u201cPetrify,\u201d she says. \u201cThen five shadows. Then you'll look at your hands. Go on.\u201d");await wait(3000);
+    rune('C22');sigil('C22',K);say("Petrify. She has already stepped aside.");await tw(K,{armF:92,aW:92,lean:8},260,c_EASE.out);tw(B,{x:660},260,c_EASE.out);await wait(160);const st=ent({x:590,draw(c){c.fillStyle='#8a8a92';c_rr(c,this.x-18,300,36,92,8);c.fillStyle='#6a6a74';c.fillRect(this.x-18,350,36,3)}});burst(590,330,20,'#8a8a92',{shard:1});shake(7);nmPose(X,K);await wait(1900);
+    rune('C17');sigil('C17',K);say("Shadow Clone. Five kings. She yawns, and points at the real one.");const cl=[-130,-70,64,128].map(dx=>{const a=addActor('king',K.x,1);a.alpha=.6;a.glowC='#b98cff';a.glow=.6;tw(a,{x:K.x+dx},600,c_EASE.out);return a});await wait(1500);tw(B,{armF:92,aW:92},300);await wait(700);cl.forEach(a=>{burst(a.x,300,12,'#b98cff',{});tw(a,{alpha:0},300)});await wait(1300);
+    tw(B,{armF:22,aW:160},400);say("The king looks at his hands.");await tw(K,{headDown:18},500);await wait(1700);
+    say("\u201cYou've seen every ending,\u201d says the king. \u201cWere you in all of them?\u201d");await tw(K,{headDown:0},400);await wait(2700);
+    say("For the first time tonight, Seer Ilen stops to check.");tw(eye,{o:.45},300);B.headDown=8;await wait(2100);
+    rune('C21');sigil('C21',K,1.4);say("Mimic.");await tw(K,{armF:92,aW:92,lean:10},220,c_EASE.out);
+    const bolt=ent({x:K.x+50,draw(c,T){c.save();c.translate(this.x,280);c.rotate(T*9);c.shadowColor='#b98cff';c.shadowBlur=30;c.fillStyle='#e0c8ff';c.beginPath();for(let i=0;i<10;i++){const r=i%2?8:20;c.lineTo(Math.cos(i*.628)*r,Math.sin(i*.628)*r)}c.fill();c.restore()}});await tw(bolt,{x:B.x},420,c_EASE.in);bolt.dead=1;
+    flashS('#d8b8ff',.9);shake(16);for(let i=0;i<4;i++)burst(B.x+(Math.random()-.5)*50,300+Math.random()*60,9,'#b98cff',{smoke:1});burst(B.x,300,40,'#b98cff',{});tw(eye,{a:0},300);B.alpha=0;nmPose(X,K);
+    const fr=nmFrog(X,B.x,{hood:1,s:1.15});await wait(1700);tw(cam,{z:1.3,x:560,y:290},900);await wait(700);say("\u2026");await wait(1300);
+    say("\u201cRibbit,\u201d says the future.");tw(fr,{puff:.9},260).then(()=>tw(fr,{puff:0},400));await wait(2300);
+    say("The frog looks at its left hand. It looks at its right hand. It did not see this coming.");fr.face=1;await wait(900);fr.face=-1;await wait(2500);
+    const fly=ent({x:560,y:300,on:1,draw(c,T){if(!this.on)return;c.save();c.translate(this.x+Math.sin(T*5)*7,this.y+Math.sin(T*8)*5);c.fillStyle='#ffe9a8';c.shadowColor='#ffe9a8';c.shadowBlur=16;c.beginPath();c.arc(0,0,4,0,7);c.fill();c.restore()}});
+    say("A star drifts by, no bigger than a fly.");await wait(1500);await tw(fly,{x:fr.x-108,y:308},900);await tw(fr,{tongue:1.05},110,c_EASE.out);fly.on=0;await tw(fr,{tongue:0},130);tw(fr,{puff:.5},150).then(()=>tw(fr,{puff:0},300));await wait(700);
+    say("It is, she will admit much later, the best thing she ever tasted.");tw(cam,{z:1,x:400,y:225},1200);for(let i=0;i<3;i++){await nmHop(X,fr,-52);await wait(170)}await wait(800);
+    st.dead=1;say("The king kneels, and holds out a hand.");await tw(K,{x:420,},1000);await tw(K,{crouch:.9,armF:60,aW:130},600);await wait(900);
+    fr.dead=1;nmPut(B,fr.x);B.f=CF.ilen;B.calm=1;B.headDown=0;flashS('#d8b8ff',.6);burst(B.x,300,40,'#c8d4f0',{});burst(B.x,320,12,'#b98cff',{smoke:1});B.alpha=1;B.glowC='#c8d4f0';B.glow=.6;tw(dusk,{a:0},2200);tw(S,{calm:1},3200);
+    const pad=ent({draw(c,T){c.save();c.translate(B.x-2*B.s,B.y+B.crouch*40*B.s-196*B.s);c.rotate(-.12);c.fillStyle='#4f9a44';c.beginPath();c.moveTo(0,0);c.ellipse(0,0,24,7,0,.35,6.1);c.closePath();c.fill();c.fillStyle='#f4c8dc';for(let i=0;i<5;i++){c.beginPath();c.ellipse(-8+i*3,-7,2.6,6,(i-2)*.4,0,7);c.fill()}c.restore()}});
+    tw(K,{crouch:0,armF:22,aW:165,x:380},900);await wait(1300);say("Seer Ilen stands up, in her own grey, with a lily pad on her head.");await wait(3000);
+    say("\u201cThere were no frogs,\u201d she says slowly. \u201cIn any of them. Majesty, if there is one ending I never saw\u2026\u201d");await wait(3700);
+    say("\u201c\u2026then he doesn't always win.\u201d");await tw(B,{crouch:1,lean:8,headDown:10,armF:14,aW:172},1000);await wait(2900)}},
+
+  'nm-bl':{bg:'fields',title:'Vey in black',boss:'nm_vey',free:'Marshal Vey is yours again',high:1,run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S,addActor}=X;const dusk=nmDusk(X);
+    nmPut(B,640);B.glowC='#8a2aff';B.glow=.4;CF.nm_sash=CF.nm_sash||Object.assign({},CF.redsash,{robe:'#1a1226',robeD:'#0c0814',trim:'#a04aff',plate:'#3a2a40'});
+    const M=[540,490,440,570,515].map((x,i)=>{const a=addActor('nm_sash',x+260,-1);a.y=i>2?380:392;tw(a,{x},2200);return a});
+    say("One army now, all in black. Marshal Vey looks at it the way other men look at a purse.");await tw(K,{x:150},2400);await wait(900);
+    say("\u201cBlood buys anything, Majesty. Watch.\u201d Blood Price: one of his own men falls, and the king is thrown back.");await wait(1600);tw(B,{armF:92,aW:92,lean:8},250);burst(M[2].x,320,24,'#c01830',{});await tw(M[2],{alpha:0,crouch:1},350);flashS('#c01830',.5);hit(K,-1);shake(12);await tw(K,{x:96,crouch:.5},400,c_EASE.out);nmPose(X,B);await wait(900);await tw(K,{crouch:0},500);await wait(600);
+    say("He raises his spear. The army charges.");M.splice(2,1);M.forEach((a,i)=>tw(a,{x:290+i*52},1500,c_EASE.in));await wait(700);
+    rune('C41');sigil('C41',K,1.2);say("Tithe. The king reaches into his cloak, and throws a handful of gold.");await tw(K,{armF:120,aW:170},300,c_EASE.out);
+    const gold=ent({c:[...Array(16)].map((_,i)=>({x:K.x+20,y:260,tx:250+i*17,h:90+(i%4)*24,k:0,d:i*.03})),t:0,a:1,tick(){this.t+=S.dt},draw(c,T){if(this.a<=0)return;c.save();c.globalAlpha=this.a;for(const o of this.c){const k=c_clamp((this.t-o.d)/.8,0,1);nmCoin(c,o.x+(o.tx-o.x)*k,o.y+(388-o.y)*k-Math.sin(k*3.14)*o.h,6,k<1?Math.abs(Math.sin(T*14+o.d*50))*.7+.3:.45)}c.restore()}});await wait(1000);nmPose(X,K);
+    M.forEach((a,i)=>{tw(a,{crouch:.95,lean:24,headDown:14,armF:30},500);a.noWeapon=1});await wait(600);say("The army stops charging. It has been a long war, and nobody has been paid.");await wait(3300);
+    say("\u201cGet up!\u201d roars Vey. One of them bites a coin. \u201cIt's real, sir.\u201d");tw(B,{lean:-8,armF:140},300);await wait(3000);
+    say("\u201cThen I'll do it myself.\u201d");tw(B,{lean:12,armF:80,aW:88},300);await tw(B,{x:560},900,c_EASE.in);
+    rune('C40');sigil('C40',K,1.4);say("Gamble. Three reels drop out of the sky and begin to spin.");
+    // the machine
+    const R=ent({y:-150,p:[0,0,0],on:[1,1,1],lit:0,sym(c,i){c.save();if(i===0)nmCoin(c,0,0,17);else if(i===1){c.fillStyle='#e04858';c.beginPath();c.moveTo(0,16);c.bezierCurveTo(-28,-6,-12,-22,0,-8);c.bezierCurveTo(12,-22,28,-6,0,16);c.fill()}else{c.fillStyle='#3a2a4a';c.beginPath();c.arc(0,-3,13,0,7);c.fill();c.fillRect(-7,6,14,9);c.fillStyle='#f4ece4';c.beginPath();c.arc(-5,-3,3.6,0,7);c.arc(5,-3,3.6,0,7);c.fill()}c.restore()},tick(){for(let i=0;i<3;i++)if(this.on[i])this.p[i]+=S.dt*(9+i*1.7)},draw(c,T){c.save();c.translate(400,this.y);c.shadowColor='#f2c46d';c.shadowBlur=16+this.lit*30;c.fillStyle='#6a1420';c_rr(c,-122,-48,244,96,16);c.shadowBlur=0;c.strokeStyle='#f2c46d';c.lineWidth=5;c.beginPath();c.roundRect?c.roundRect(-122,-48,244,96,16):c.rect(-122,-48,244,96);c.stroke();
+      for(let i=0;i<13;i++){c.fillStyle=(Math.floor(T*(this.lit?12:3))+i)%2?'#fff0b0':'#a86a1c';c.beginPath();c.arc(-108+i*18,-39,3,0,7);c.arc(-108+i*18,39,3,0,7);c.fill()}
+      for(let i=0;i<3;i++){const x=-74+i*74;c.save();c.fillStyle='#f8f0dc';c_rr(c,x-31,-31,62,62,6);c.beginPath();c.rect(x-31,-31,62,62);c.clip();const p=this.p[i],b=Math.floor(p),f=p-b;for(let j=-1;j<2;j++){c.save();c.translate(x,(j+f)*52);this.sym(c,(((b-j)%3)+3)%3);c.restore()}c.restore()}c.restore()}});
+    await tw(R,{y:104},700,c_EASE.back);await wait(1500);
+    for(let i=0;i<3;i++){R.on[i]=0;const t=Math.ceil(R.p[i]/3)*3;await tw(R.p,{[i]:t},420,c_EASE.out);shake(5);burst(326+i*74,104,10,'#f2c46d',{});if(i===0){say("A crown.");await wait(1000)}if(i===1){say("A crown. Marshal Vey slows down.");tw(B,{lean:0,armF:22,aW:165},500);await wait(1900)}}
+    R.lit=1;flashS('#fff0b0',.7);say("A crown.");await wait(1000);say("\u201cOh, no,\u201d says Marshal Vey.");await wait(1500);
+    rune('C39');sigil('C39',K,1.5);say("Windfall.");tw(R,{y:-170},900,c_EASE.in);
+    const N=130,pile=ent({t:0,tick(){this.t+=S.dt},c:[...Array(N)].map((_,i)=>{const l=i/N,w=135*(1-l*.86);return{x:B.x+(Math.random()*2-1)*w,y:388-l*l*20-l*132,d:l*2.6+Math.random()*.15,r:9+Math.random()*6,q:.45+Math.random()*.4,o:(Math.random()-.5)*.8}}),draw(c,T){for(const o of this.c){const k=(this.t-o.d)/.55;if(k<=0)continue;const y=k<1?-60+(o.y+60)*k*k:o.y;nmCoin(c,o.x,y,o.r,k<1?Math.abs(Math.sin(T*12+o.d*9))*.8+.2:o.q,o.o)}}});
+    for(let i=0;i<13;i++){shake(9);if(i<4)hit(B,1);if(i===4)tw(B,{crouch:.9,lean:14},500);await wait(220)}await wait(700);
+    B.alpha=0;const top=ent({y:0,draw(c){c.save();c.translate(B.x+6,238+this.y);c.fillStyle='#3a2a40';c.beginPath();c.arc(0,0,21,Math.PI,0);c.lineTo(21,5);c.lineTo(-21,5);c.fill();c.fillRect(-2,-26,4,9);c.strokeStyle='#b46aff';c.lineWidth=2;c.beginPath();c.arc(0,0,21,Math.PI,0);c.stroke();c.restore();nmCoin(c,B.x-14,250,12,.6,.2);nmCoin(c,B.x+22,250,13,.55,-.3);nmCoin(c,B.x+4,256,14,.6,0)}});
+    say("It rains gold for some time. When it stops there is a hill where the Marshal was, and the hill is wearing his helmet.");await wait(4400);
+    say("\u201cFirst luck I've had in thirty years,\u201d says the hill.");for(let i=0;i<3;i++){await tw(top,{y:-3},90);await tw(top,{y:0},90)}await wait(2700);
+    say("The king wades in and digs him out. The black has rubbed off on the money.");await tw(K,{x:470},1700);await tw(K,{armF:80,aW:120,lean:8},400);await wait(700);top.dead=1;B.f=CF.vey;B.calm=1;B.crouch=0;B.lean=0;nmPut(B,560);burst(560,280,34,'#f0c04a',{shard:1});B.y=360;B.alpha=1;B.glowC='#e8c06a';B.glow=.5;pile.c=pile.c.filter(o=>o.y>330);pile.c.forEach(o=>{o.y=Math.max(o.y,372)});nmPose(X,K);tw(B,{y:392},700,c_EASE.out);M.forEach((a,i)=>{nmTurn(X,a,i%2?'whitesash':'redsash','#e8c06a');tw(a,{crouch:0,lean:0,headDown:0},700)});tw(dusk,{a:0},2200);tw(S,{calm:1},3200);await wait(3000);
+    say("Vey looks at the hill. He looks at his men, red sashes and white, sharing it out.");await wait(3500);
+    say("\u201cAll that blood,\u201d he says, \u201cand they only wanted their wages.\u201d He kneels. \u201cI'm in your debt, Majesty.\u201d");await tw(B,{crouch:1,lean:8,headDown:12,armF:14,aW:172},1000);await wait(3600)}},
+
+  'nm-vo':{bg:'hall',title:'Nera in black',boss:'nm_nera',free:'Warden Nera is yours again',high:1,run:async(X)=>{
+    const{K,B,say,rune,tw,wait,shake,flashS,spawn,burst,ent,cam,sigil,hit,S}=X;const dusk=nmDusk(X);
+    nmPut(B,580);B.glowC='#8a2aff';B.glow=.4;
+    const hush=async()=>{tw(B,{armF:120,aW:170},180,c_EASE.out);await wait(520);flashS('#0a0612',.8);burst(K.x,152,26,'#9a7aff',{shard:1});shake(6);tw(B,{armF:22,aW:160},400)};
+    say("There is no sound in the hall. Not even your own boots.");await tw(K,{x:210},2600);await wait(900);
+    rune('C05');sigil('C05',K);say("Double Time.");hush();await wait(1500);say("Warden Nera lifts one finger, and it never happened.");await wait(2300);
+    rune('C16');sigil('C16',K);say("Temporal Anchor.");hush();await wait(1500);say("\u201cShh,\u201d says Warden Nera.");await wait(2000);
+    rune('C13');sigil('C13',K);say("Echo Strike. She cancels it, almost kindly.");await wait(300);await hush();await wait(1700);
+    say("\u201cYou see? Nothing left. Isn't it quiet?\u201d");await wait(2300);
+    say("And then, because it is an echo, it comes back.");await wait(900);
+    const bell=ent({r:0,a:1,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.strokeStyle='#f2c46d';c.shadowColor='#f2c46d';c.shadowBlur=20;for(let i=0;i<4;i++){const r=this.r-i*36;if(r<=0)continue;c.lineWidth=6-i;c.beginPath();c.arc(K.x+20,270,r,-.9,.9);c.stroke()}c.restore()}});tw(bell,{r:640},1100,c_EASE.lin).then(()=>bell.dead=1);await wait(560);hit(B,1);shake(14);flashS('#f2c46d',.4);await tw(B,{x:610,lean:12},300,c_EASE.out);B.headGone=1;burst(B.x-10,290,26,'#e8eefc',{shard:1});await wait(1400);
+    rune('C02');sigil('C02',K,1.5);say("Rewind. Not the move. Not the battle. Her.");tw(B,{lean:0},300);tw(cam,{z:1.14,x:510,y:240},900);
+    const clk=ent({a:0,v:0,t:0,tick(){this.t-=this.v*S.dt},draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a*.85;c.translate(B.x,235);c.strokeStyle='#f2c46d';c.shadowColor='#f2c46d';c.shadowBlur=22;c.lineWidth=4;c.beginPath();c.arc(0,0,128,0,7);c.stroke();for(let i=0;i<12;i++){c.save();c.rotate(i*Math.PI/6);c.fillStyle='#ffe9a8';c.fillRect(-2,-122,4,i%3?9:17);c.restore()}c.lineCap='round';for(const[l,w,q]of[[100,4,1],[64,7,1/12]]){c.save();c.rotate(this.t*q);c.lineWidth=w;c.beginPath();c.moveTo(0,0);c.lineTo(0,-l);c.stroke();c.restore()}c.restore()}});
+    tw(clk,{a:1},500);await tw(clk,{v:26},900,c_EASE.in);B.noWeapon=1;say("The clock runs backwards. Last night. Last winter. Ten years. Twenty.");
+    const old=B.s;for(let i=0;i<9;i++){burst(B.x,300,5,'#f2c46d',{});tw(B,{s:old*(1-.055*(i+1))},260);await wait(330)}
+    B.f=Object.assign({},CF.nera,{head:'',robe:'#2e2444',robeD:'#1e1830',cape:'#3a2c58'});B.glowC='#c8a8ff';B.glow=.35;flashS('#fff0c8',.7);
+    const kid=ent({a:1,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;const g=c.createLinearGradient(0,60,0,400);g.addColorStop(0,'rgba(200,180,255,0)');g.addColorStop(1,'rgba(200,180,255,.2)');c.fillStyle=g;c.beginPath();c.moveTo(B.x-26,60);c.lineTo(B.x+26,60);c.lineTo(B.x+66,398);c.lineTo(B.x-66,398);c.fill();
+      c.translate(B.x-1,B.y+B.crouch*40*B.s-172*B.s);c.rotate((-6-B.headDown*.6)*c_D2R);c.fillStyle='#9a7aff';c.beginPath();c.moveTo(-17,7);c.lineTo(-21,-20);c.lineTo(-9,-8);c.lineTo(0,-26);c.lineTo(9,-8);c.lineTo(21,-20);c.lineTo(17,7);c.closePath();c.fill();c.fillStyle='#e8dcff';c.fillRect(-17,2,34,4);c.fillStyle='#e0284f';c.beginPath();c.arc(0,-6,3,0,7);c.fill();c.restore()}});tw(clk,{v:0},500);await wait(600);tw(clk,{a:0},700);tw(cam,{z:1.35,x:520,y:300},1000);await wait(900);
+    say("Warden Nera, aged six. The crown is much too big for her.");await wait(3200);
+    say("She looks up at the dark, and the dark is very large, and very quiet.");await tw(B,{headDown:-14},500);await wait(2700);
+    say("\u201cI don't like it,\u201d says Nera.");await tw(B,{headDown:8,crouch:.3},500);await wait(2500);
+    say("So the king puts down his scepter, sits on the floor of the Hollow Throne, and lights a candle.");tw(K,{x:B.x-92},1700);await wait(1700);K.noWeapon=1;await tw(K,{crouch:1,armF:62},700);
+    const cd=ent({a:0,draw(c,T){if(this.a<=0)return;const x=B.x-46,y=382;c.save();c.globalAlpha=this.a;c.globalCompositeOperation='lighter';const g=c.createRadialGradient(x,y-28,2,x,y-28,190+Math.sin(T*9)*7);g.addColorStop(0,'rgba(255,206,120,.34)');g.addColorStop(1,'rgba(255,170,70,0)');c.fillStyle=g;c.fillRect(x-220,y-240,440,300);c.globalCompositeOperation='source-over';c.fillStyle='#f4ece0';c_rr(c,x-5,y-20,10,28,2);c.fillStyle='#ffd166';c.beginPath();c.moveTo(x-5,y-24);c.quadraticCurveTo(x-4,y-32,x+Math.sin(T*8)*1.6,y-42);c.quadraticCurveTo(x+5,y-32,x+5,y-24);c.quadraticCurveTo(x,y-19,x-5,y-24);c.fill();c.restore()}});
+    await tw(cd,{a:1},900);tw(dusk,{a:.18},1500);await tw(B,{crouch:.8,headDown:4},700);await wait(1600);
+    say("He hums something, badly. After a while, she hums it too.");
+    const nt=ent({on:1,l:0,n:[],tick(){this.l-=S.dt;if(this.on&&this.l<0){this.l=.55;this.n.push({x:Math.random()<.5?K.x+16:B.x,y:290,t:0})}this.n.forEach(o=>{o.t+=S.dt});this.n=this.n.filter(o=>o.t<2.4)},draw(c,T){c.save();c.fillStyle='#ffe9a8';c.strokeStyle='#ffe9a8';c.lineWidth=2;for(const o of this.n){c.globalAlpha=Math.min(1,o.t*3)*(1-o.t/2.4);const x=o.x+Math.sin(o.t*3)*9,y=o.y-o.t*42;c.beginPath();c.ellipse(x,y,5,3.6,-.4,0,7);c.fill();c.beginPath();c.moveTo(x+4.4,y-1);c.lineTo(x+4.4,y-17);c.lineTo(x+10,y-13);c.stroke()}c.restore()}});await wait(4600);
+    say("It turns out that isn't silence she wanted, all those years. It was company.");await wait(3500);nt.on=0;
+    tw(cam,{z:1,x:400,y:225},1500);tw(clk,{a:.7,v:-20},700);tw(kid,{a:0},500).then(()=>{B.f=CF.nera});await wait(500);B.glowC='#c8a8ff';tw(B,{glow:.6,crouch:0,headDown:0},900);for(let i=0;i<9;i++){tw(B,{s:old*(1-.055*(8-i))},180);await wait(190)}flashS('#fff0c8',.5);tw(clk,{a:0},600);tw(dusk,{a:0},2400);tw(S,{calm:1},3200);await wait(1200);
+    say("The years come back, all but one night of them. Warden Nera stands up tall, and she is still holding the candle.");tw(K,{crouch:0,armF:22,x:B.x-120},900);K.noWeapon=0;await wait(4000);
+    say("\u201cIf you tell anyone about the humming, Majesty,\u201d she says, and kneels, \u201cI'll cancel you.\u201d");await tw(B,{crouch:1,lean:8,headDown:10,armF:14},1000);await wait(3700)}}
 });
 // ===== After the last chapter: the Dark King, Nightmare, and the bragging rights they earn =====
 const NM_CH=['pr','bi','si','bl','vo'];
@@ -3700,7 +3931,7 @@ const SPECIAL_START={
   vo:[['narr',"Nightmare. Behind the fifth door there is nothing at all, and Warden Nera is standing in the middle of it."],['nera',"I held one night still for you until it broke me. The Dark King offered me silence. Do you know how long I had wanted silence?"],['vessa',"She'll cancel whatever you cast. But she only has so many hands, and you have all the Time in the world."]]};
 const SPECIAL_END={
   dk:[['narr',"The hall is silent. On the black glass there is an empty hood, a little ash, and a line written in green ink that wasn't there before: Till we meet again."],['vessa',"He got away. Of course he did. But you beat him, Majesty, on his own board, with every stolen rune in his hands. He'll remember that every night until he comes back."],['narr',"The five obsidian doors glow in the dark. Nightmare is open."],['narr',"And beyond them, two older doors, sealed for a thousand years with runes you have never seen, have cracked open: Dominion and Necromancy. The forbidden schools. Wren's last partners are awake."]],
-  nm:[['narr',"The Nightmare breaks. Black flakes off the Guardian's armour like old paint, and their eyes clear."],['king',"Whatever he promised you, I should have given you first."],['narr',"They press something cold into your hand: a sigil of polished obsidian, and a name the bards will use for you from now on. \u201cWhen you go through that last door,\u201d they say, \u201cyou won't be going alone.\u201d"]],
+  nm:[['king',"Whatever he promised you, I should have given you first."],['narr',"They press something cold into your hand: a sigil of polished obsidian, and a name the bards will use for you from now on. \u201cWhen you go through that last door,\u201d they say, \u201cyou won't be going alone.\u201d"]],
   nmdk:[['vessa',"It's over. I checked the ash myself this time. There wasn't any."],['king',"Bury the quill with the kings, under the name."],['vessa',"Wren would have hated that. And loved it. And look at your runes, Majesty: gold and violet. Everyone who plays against you will see that glow, and know exactly what you did."],['narr',"Dark Radiance is yours. Your titles and your glowing runes are shown to every opponent you face."]]};
 function startSpecial(kind,ch){
   const k=kload(),battle=kind==='nm'?(KD.find(c=>c.id===ch).nodes.find(n=>n.kind==='boss').battle):'dk-boss',diff=kind==='dk'?'hard':'nightmare';
@@ -3721,6 +3952,7 @@ function epilogueHTML(k){
     nmh=`<section class="chap" style="--c:#5a3a8a"><h3>${glyph('vo',34)}<span><small>Nightmare · for the very few</small>The Obsidian Doors</span>${nmAll?'<em>✓</em>':''}</h3>
       <p>The Guardians of the second half have sworn themselves to the Dark King. Each one fights with a full army and their own school, empowered. You bring a full army and the opposite school, one of the five you won first, empowered too. Each one you win back gives you an obsidian sigil and a title.</p>
       <div class="nm">${NM_CH.map(c=>`<button class="btn${nm[c]?'':' pri'}" data-k="nm" data-ch="${c}">${nm[c]?'<span class="sig">◆</span>':''}${esc(NM_WHO[c])}<small>${nm[c]?'Title: '+NM_TITLE[c]:'Nightmare'}</small></button>`).join('')}</div>
+      <p class="muted" style="margin:12px 0 6px">Watch again</p><div class="acts"><button class="btn" data-k="cine" data-ch="nmoath">The Oath</button>${NM_CH.filter(c=>nm[c]).map(c=>`<button class="btn" data-k="cine" data-ch="nm-${c}">${esc(NM_WHO[c].split(' ').pop())}</button>`).join('')}</div>
       ${nmAll?`<p class="muted" style="margin-top:10px">All five broken: you are the Nightwalker.</p><div class="acts"><button class="btn pri" data-k="nmdk">${k.nmdk?'Face the Nightmare Dark King again':'Face the Nightmare Dark King'}</button>${k.nmdk?'<button class="btn" data-k="cine" data-ch="nmdk">Watch the ending</button>':''}</div>`:''}
       ${k.nmdk?`<div class="acts" style="margin-top:10px"><button class="btn" data-k="skin" aria-pressed="${k.skin?'true':'false'}">Dark Radiance: ${k.skin?'on':'off'}</button><span class="muted">Your runes glow gold and violet, for you and your opponents.</span></div>`:''}</section>`}
   const tsel=t.length?`<section class="chap" style="--c:#e8c06a"><h3>${glyph('fo',34)}<span><small>Bragging rights</small>Your titles</span></h3><p>Opponents in multiplayer games see your title next to your name${k.nmdk?', and your runes glow if Dark Radiance is on':''}.</p>
@@ -3818,12 +4050,14 @@ function armyHTML(st){
     for(let i=0;i<v;i++)parts.push(`<span class="ak${i<h?' hurt':''}" title="${PIECE[t]}${i<h?' (injured)':''}">${SYM[t]}</span>`)}
   return parts.join('');
 }
-function openKingdom(noPush){
+// the Oath plays by itself once, the first time the Obsidian Doors are open
+function oathOnce(){const k=kload();if(!k.dk||k.oath||KV.view==='map')return;k.oath=1;ksave(k);playCine('nmoath',()=>kRender())}
+function openKingdom(noPush,ending){
   for(const v of ['lobbyView','builderView','gameView','advView'])$(v).hidden=true;$('kingdomView').hidden=false;
   if(!noPush&&location.hash!=='#kingdom'){history.pushState(null,'',location.pathname+'#kingdom');pushedNav++}
   const k=kload();
   if(!k.prologue){k.prologue=true;ksave(k);playScene(PROLOGUE,()=>kRender())}
-  kRender();window.scrollTo(0,0);
+  kRender();window.scrollTo(0,0);if(!ending)oathOnce();
 }
 function kRender(){
   const k=kload(),b=$('kBody');
@@ -4106,7 +4340,7 @@ document.addEventListener('click',e=>{
   if(a==='notyet'){KV.prep=null;kRender();return}
   if(a==='buy'){const k=kload(),st=k.ch[KV.ch],t=b.dataset.t;if(st.gold<PRICES[t]||count(st.army)>=23)return;st.gold-=PRICES[t];st.army[t]=(st.army[t]||0)+1;ksave(k);toast(`A ${PIECE[t].toLowerCase()} joins your army`);kRender();return}
   if(a==='heal'){const k=kload(),st=k.ch[KV.ch],n=count(st.injured);if(!n||st.gold<n*HEAL)return;st.gold-=n*HEAL;st.injured={};ksave(k);toast('Your wounded are back on their feet');kRender();return}
-  if(a==='back'&&KB&&KB.special){const won=KB.won,sp=KB.special;leaveGame();KV={view:'chapters'};openKingdom();if(won){const tale=()=>playScene(SPECIAL_END[sp]||[],()=>kRender());if(CINE[sp])playCine(sp,tale);else tale()}return}
+  if(a==='back'&&KB&&KB.special){const won=KB.won,sp=KB.special,film=sp==='nm'?'nm-'+KB.ch:sp;leaveGame();KV={view:'chapters'};openKingdom(false,won);if(won){const tale=()=>playScene(SPECIAL_END[sp]||[],()=>{kRender();oathOnce()});if(CINE[film])playCine(film,tale);else tale()}return}
   if(a==='retry'&&KB&&KB.special){const s=KB.special,ch=KB.ch;leaveGame();startSpecial(s,ch);return}
   if(a==='dk'||a==='nm'||a==='nmdk'){const s=a,ch=b.dataset.ch;playScene(SPECIAL_START[s==='nm'?ch:s]||[],()=>startSpecial(s,ch));return}
   if(a==='title'){const k=kload();k.title=b.value||'';ksave(k);toast(k.title?'You are now known as '+k.title:'No title shown');return}
