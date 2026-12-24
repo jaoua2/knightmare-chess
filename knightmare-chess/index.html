@@ -292,7 +292,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 .kn .fillk{fill:var(--c);fill-opacity:.35}
 .kn.shut .ik{stroke:#ffffff70}
 .kn .tick{fill:var(--tl)}
-.kn .here{font-size:4px;text-anchor:middle;fill:var(--gold)}
+.kn .here{paint-order:stroke;stroke:#1a0610;stroke-width:.8px;font-size:4px;text-anchor:middle;fill:var(--gold)}
 .kn .lbl{font:600 3px 'Alegreya Sans',sans-serif;text-anchor:middle;fill:#f4e6dc;paint-order:stroke;stroke:#1a0610;stroke-width:.8px}
 .kmap svg.tall .lbl{font-size:3.4px}
 .knode .rew{margin:6px 0 0;color:var(--gold);font-weight:600}
@@ -2287,7 +2287,7 @@ const KD=[
    {id:'hospital',x:48,y:70,short:'The Field Hospital',kind:'market',name:'The Field Hospital',links:['martyr','raid'],
     blurb:"A hospital tent in the valley, treating both sides.",
     intro:[['narr',"In the valley between the trenches stands a great tent with a red cross on one side and a white cross on the other. Inside, a woman in a stained apron is stitching up a Red soldier on one cot and a White soldier on the next."],['ada',"Surgeon Ada. I don't do sides, I do stitches. I'll heal your wounded, and I've a few soldiers here who are well enough to fight and sick of fighting for nothing."],['ada',"And if you're heading east, the raiders have been coming for my tent at night. Somebody wants me gone. I can't think why. I've saved half of them."]]},
-   {id:'raid',x:62,y:84,short:'The Hospital Raid',kind:'battle',battle:'bl-hospital',name:'The Hospital Raid',links:['mill'],
+   {id:'raid',x:57,y:88,short:'The Hospital Raid',kind:'battle',battle:'bl-hospital',name:'The Hospital Raid',links:['mill'],
     blurb:"Raiders coming for the surgeon in the night.",reward:{gold:50,army:{b:1}},
     intro:[['narr',"Night. Torches come over the rise towards the hospital tent. Surgeon Ada keeps working by lamplight and doesn't even look up."],['vessa',"Protect the surgeon, Majesty. She's the knight on e3. She won't leave her patients, so we'll have to hold them off around her."]],
     outro:[['narr',"The raiders scatter. In the morning, their leader turns out to be a chaplain who was paid in Fortune runes to burn the tent, and who has been crying about it all night."],['narr',"Father Aldo joins your army as a bishop, to make amends. Ada presses 50 gold on you from the hospital fund, and won't hear a word about it."]]},
@@ -2299,7 +2299,7 @@ const KD=[
     blurb:"The longest trench on the field, held by men who've forgotten why.",reward:{gold:60,army:{r:1}},
     intro:[['narr',"The long trench zigzags across the whole field. The Red soldiers in it have dug in so deep they've forgotten what the sky looks like."],['vessa',"Take the trench, Majesty. All of it. Then the field is open, and both armies can see each other's faces."]],
     outro:[['narr',"The trench falls quiet. The Red soldiers climb out, blinking, and see the White soldiers climbing out of their trench across the field, blinking back."],['narr',"Somebody waves. Somebody waves back. The trench's old siege cannon, dragged out of the mud, joins your army as a rook, with 60 gold from the officers' mess."]]},
-   {id:'mill',x:86,y:74,short:'The Broken Windmill',kind:'inn',name:'The Broken Windmill',links:['standard'],
+   {id:'mill',x:73,y:84,short:'The Broken Windmill',kind:'inn',name:'The Broken Windmill',links:['standard'],
     blurb:"A windmill with one sail left, where both sides drink.",
     again:"You rest in the Broken Windmill. Everyone who was hurt is rested and ready.",
     intro:[['narr',"A windmill with one sail left, standing in no man's land. Inside, Red and White soldiers drink at the same tables and pretend not to notice."],['hob',"Neutral ground, this. Always has been. Rest your wounded here, Majesty. Nobody fights in the windmill. It's the only rule both sides still remember."]]},
@@ -3767,18 +3767,27 @@ function drawMap(c,st,sel){
   const hash=t=>{let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))%997;return h};
   // roads bend a little, each its own way; folds arc right across the map
   const arc=(a,b,k)=>{const[x1,y1]=P(a),[x2,y2]=P(b),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;return `M${x1} ${y1} Q${mx-dy*k} ${my+dx*k} ${x2} ${y2}`};
-  let lines='',nodes='';
+  let lines='',nodes='',names='';
   for(const n of c.nodes){if(!shown(st,n))continue;for(const l of n.links){const m=nodeOf(c,l);if(!shown(st,m))continue;
     const k=c.curvy?((hash(n.id+l)%9)-4)*.05:0;
     lines+=k?`<path d="${arc(n,m,k)}" class="road${st.done[n.id]?' walked':''}"/>`:`<line x1="${P(n)[0]}" y1="${P(n)[1]}" x2="${P(m)[0]}" y2="${P(m)[1]}" class="${st.done[n.id]?'walked':''}"/>`}
     for(const f of n.folds||[]){const m=nodeOf(c,f.to);if(foldOpen(st,f)&&shown(st,m))lines+=`<path d="${arc(n,m,f.bend??.28)}" class="fold${f.kind?' '+f.kind:''}"/>`}}
   for(const n of c.nodes){if(!shown(st,n))continue;const [x,y]=P(n),open=nodeOpen(c,st,n),done=!!st.done[n.id];
     nodes+=`<g class="kn ${done?'done':open?'open':'shut'}${n.id===sel.id?' sel':''}${n.kind==='boss'?' boss':''}" data-kn="${n.id}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${esc(n.name)}${done?', done':open?'':', locked'}">
-      <circle r="${n.kind==='boss'?5:4.2}" class="dot"/>${nodeIcon(n,c.id)}${n.id===st.at?'<text y="-5.6" class="here">♔</text>':''}${done?'<circle cx="3.2" cy="-3.2" r="1.5" class="tick"/>':''}
-      <text y="${n.kind==='boss'?8.6:7.8}" class="lbl${x>W-12?' ae" x="2.5"':x<12?' as" x="-2.5"':'"'}>${esc(n.short||n.name)}</text></g>`}
+      <circle r="${n.kind==='boss'?5:4.2}" class="dot"/>${nodeIcon(n,c.id)}${done?'<circle cx="3.2" cy="-3.2" r="1.5" class="tick"/>':''}</g>`;
+    names+=`<g class="kn nm ${done?'done':open?'open':'shut'}${n.id===sel.id?' sel':''}" data-kn="${n.id}" transform="translate(${x} ${y})" aria-hidden="true">${n.id===st.at?'<text y="-5.6" class="here">♔</text>':''}<text y="${n.kind==='boss'?8.6:7.8}" class="lbl${x>W-12?' ae" x="2.5"':x<12?' as" x="-2.5"':'"'}>${esc(n.short||n.name)}</text></g>`}
   box.innerHTML=`<svg viewBox="-2 -4 ${W+4} ${H+8}" preserveAspectRatio="xMidYMid meet" class="${tall?'tall':''}">
     <defs><radialGradient id="kg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="var(--c)" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
-    <rect x="-2" y="-4" width="${W+4}" height="${H+8}" rx="4" fill="url(#kg)"/>${c.terrain?`<g class="terr" transform="${tall?'matrix(0 1.3 .9 0 6.5 6)':'matrix(1.55 0 0 1 8 3)'}">${c.terrain}</g>`:''}${lines}${nodes}</svg>`;
+    <rect x="-2" y="-4" width="${W+4}" height="${H+8}" rx="4" fill="url(#kg)"/>${c.terrain?`<g class="terr" transform="${tall?'matrix(0 1.3 .9 0 6.5 6)':'matrix(1.55 0 0 1 8 3)'}">${c.terrain}</g>`:''}${lines}${nodes}${names}</svg>`;
+}
+// what is still to be won, and where: places you can go to now get a button that shows them on the map
+function aheadHTML(c,st,title,openOnly){
+  const left=c.nodes.filter(m=>!st.done[m.id]&&m.reward&&shown(st,m)),now=left.filter(m=>nodeOpen(c,st,m)),list=openOnly?now:left;
+  if(!list.length)return '';
+  const army={};let g=0;for(const m of list){addTo(army,m.reward.army);g+=m.reward.gold?goldFor(st,m.reward.gold):0}
+  const what=[count(army)?(t=>t.charAt(0).toLowerCase()+t.slice(1))(describeArmy(army,false)):'',g?g+' gold':''].filter(Boolean).join(', ');
+  const ch=!openOnly&&c.nodes.some(m=>!st.done[m.id]&&shown(st,m)&&(m.intro||[]).some(x=>x.choice));
+  return `<p class="rew">${title}: ${esc(what)}${ch?', plus whatever your choices bring':''}.</p>${now.length?`<div class="acts" style="margin-top:0">${now.map(m=>`<button class="btn" type="button" data-kn="${m.id}">Show me: ${esc(m.short||m.name)}</button>`).join('')}</div>`:''}`;
 }
 function nodePanel(c,st,n){
   const open=nodeOpen(c,st,n),done=!!st.done[n.id],el=$('kNode');
@@ -3794,14 +3803,13 @@ function nodePanel(c,st,n){
   else if(n.kind==='battle'||n.kind==='boss'){
     const bench=st.diff==='medium'?count(st.injured):0;
     act=c.lessons&&done?`<button class="btn pri" data-k="go" data-n="${n.id}">Try it again</button>`
-      :`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Fight again (no rewards or losses)':n.kind==='boss'?(c.lessons?'Take the test':'Face the Guardian'):'Fight'}</button>${bench?`<span class="muted">${bench} injured piece${bench>1?'s':''} will sit this one out.</span>`:''}`;
+      :`<button class="btn pri" data-k="go" data-n="${n.id}">${done?'Fight again (no rewards or losses)':n.kind==='boss'?(c.lessons?'Take the test':'Face the Guardian'):'Fight'}</button>${bench?`<span class="muted">${bench} injured piece${bench>1?'s':''} will sit this one out.</span>`:''}${n.kind==='boss'&&!done&&!c.lessons?aheadHTML(c,st,'You could still win first',true):''}`;
 
   }else if(n.kind==='market'){
     const inj=count(st.injured),total=count(st.army);
     act=`<div class="shop">${Object.entries(PRICES).map(([t,p])=>`<button class="btn" data-k="buy" data-t="${t}"${st.gold<p||total>=23?' disabled':''}><span class="big">${SYM[t]}</span>${PIECE[t]} · ${p} gold</button>`).join('')}
       ${st.diff==='medium'?`<button class="btn" data-k="heal"${!inj||st.gold<inj*HEAL?' disabled':''}>Heal ${inj||'no'} injured piece${inj===1?'':'s'}${inj?' · '+inj*HEAL+' gold':''}</button>`:''}</div>
-      ${(()=>{const ahead={};let g=0;for(const m of c.nodes)if(!st.done[m.id]&&m.reward&&shown(st,m)){addTo(ahead,m.reward.army);g+=m.reward.gold?goldFor(st,m.reward.gold):0}
-        return count(ahead)||g?`<p class="rew">Still to come in this chapter: ${esc([count(ahead)?(t=>t.charAt(0).toLowerCase()+t.slice(1))(describeArmy(ahead,false)):'',g?g+' gold':''].filter(Boolean).join(', '))}, plus whatever your choices bring.</p>`:''})()}
+      ${aheadHTML(c,st,'Still to come in this chapter')}
       <p class="muted">An army can hold up to 23 pieces besides the king: a full set, plus extras that start on your third rank.</p>
       ${st.done[n.id]?'':`<button class="btn" data-k="go" data-n="${n.id}">Talk to ${esc((CAST[((n.intro||[]).find(l=>Array.isArray(l)&&l[0]!=='narr')||['narr'])[0]]||{n:'the keeper'}).n||'the keeper')}</button>`}`;
   }
@@ -3973,7 +3981,7 @@ function kReturn(ctx,won){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(b)startPuzzle(b.dataset.kp,{ch:KV.ch,node:KV.sel,replay:true,practice:true})});
 document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-kn]');if(g&&SC)return;if(g){KV.sel=g.dataset.kn;const k=kload();nodePanel(chapterOf(KV.ch),k.ch[KV.ch],nodeOf(chapterOf(KV.ch),KV.sel));drawMap(chapterOf(KV.ch),k.ch[KV.ch],nodeOf(chapterOf(KV.ch),KV.sel));return}
+  const g=e.target.closest('[data-kn]');if(g&&SC)return;if(g){KV.sel=g.dataset.kn;if(g.tagName==='BUTTON')$('kMapBox').scrollIntoView({behavior:'smooth',block:'start'});const k=kload();nodePanel(chapterOf(KV.ch),k.ch[KV.ch],nodeOf(chapterOf(KV.ch),KV.sel));drawMap(chapterOf(KV.ch),k.ch[KV.ch],nodeOf(chapterOf(KV.ch),KV.sel));return}
   const b=e.target.closest('[data-k]');if(!b)return;const a=b.dataset.k;
   if(a==='prologue'){playScene(PROLOGUE,()=>{});return}
   if(a==='cine'){playCine(b.dataset.ch,()=>{});return}
