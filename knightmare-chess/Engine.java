@@ -2905,8 +2905,8 @@ public class Engine {
             "Instead of your move, move an enemy pawn or knight that stands next to one of your pieces, using its own moves. It can't capture.",
             "Move the charmed piece, then make your move as usual.", "Choose the enemy pawn or knight to charm.", "Choose where it goes.");
         card("C52", "dm", "rare", "Turncoat", "you", "instead", "Permanent",
-            "Instead of your move, an enemy pawn or knight that stands next to two or more of your pieces joins your army for good.",
-            "Bishops can turn too, and then you make your move as usual.", "Choose the enemy piece to turn.");
+            "Instead of your move, an enemy pawn or knight next to two or more of your pieces joins your army for good. So does a rook or queen, if your pieces fill every square around it.",
+            "Bishops can turn too, a rook or queen needs only half the squares around it filled, and then you make your move as usual.", "Choose the enemy piece to turn.");
         card("C53", "dm", "rare", "Puppet", "you", "instead", "Instant",
             "Instead of your move, move any enemy piece except the king, using its own moves. It can't capture.",
             "Move the puppet, then make your move as usual.", "Choose the enemy piece to move.", "Choose where it goes.");
@@ -3573,6 +3573,8 @@ public class Engine {
             for (Mv m : ms) if (m.from == q && B[m.to] == null && m.castle == 0 && m.ep < 0 && !m.promo && !out.contains(m.to)) out.add(m.to);
             return out;
         }
+        // how many squares touch q: 8 in the open, 5 on the edge, 3 in a corner (the edge of the board holds a piece in, like a wall)
+        static int around(int q) { int r = q >> 3, f = q & 7; boolean er = r == 0 || r == 7, ef = f == 0 || f == 7; return er && ef ? 3 : er || ef ? 5 : 8; }
         int nextTo(char me, int q) { int n = 0; for (int x = 0; x < 64; x++) if (own(me, x) && dist(x, q) == 1) n++; return n; }
         List<Character> fallen(char c) { return cap.get(ix(c)); }
         boolean anyFallenPawn() { return fallen('w').contains('p') || fallen('b').contains('p'); }
@@ -3630,7 +3632,7 @@ public class Engine {
                 case "C53":
                     if (step == 0) return foe(me, q) && !typ(q, "k") && !immune(B[q]) && !puppetDests(q).isEmpty();
                     return puppetDests(pk.get(0)).contains(q);
-                case "C52": return foe(me, q) && typ(q, e ? "pnb" : "pn") && !immune(B[q]) && nextTo(me, q) >= 2;
+                case "C52": return foe(me, q) && !immune(B[q]) && (typ(q, e ? "pnb" : "pn") ? nextTo(me, q) >= 2 : typ(q, "rq") && nextTo(me, q) * (e ? 2 : 1) >= around(q));
                 case "C54": {
                     if (!foe(me, q) || typ(q, "k") || immune(B[q])) return false;
                     if (step == 0) { for (int x = 0; x < 64; x++) if (x != q && targetOk(id, 1, me, x, listOf(q))) return true; return false; }
