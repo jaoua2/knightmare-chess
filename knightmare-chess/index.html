@@ -4526,10 +4526,13 @@ function cardHTML(c,disc,act='card',note=null,extra=''){
 }
 // end the turn by itself once nothing is left to do (a setting, on by default)
 const autoEndOn=()=>load('rc-autoend')!=='off';
-let aeKey='';
-function autoEnd(){
-  const key=V.room+':'+V.turnNo+':'+V.turn;if(aeKey===key)return;aeKey=key;
-  setTimeout(()=>{if(V&&V.phase==='after'&&V.room+':'+V.turnNo+':'+V.turn===key&&!V.window&&!V.over&&autoEndOn()&&!V.hand.some(h=>!h.why))act('end')},900);
+let aeT=0;
+const turnDone=()=>V&&mine()&&V.turn===V.you&&V.phase==='after'&&V.rescue==null&&!V.window&&!V.discarding&&!V.over&&autoEndOn()&&!V.hand.some(h=>!h.why);
+// looks at the board as it is now, never at which turns it has ended before: starting over goes back to the same turn number
+function autoEnd(tries=0){
+  if(aeT)return;const seen=V;
+  aeT=setTimeout(async()=>{aeT=0;if(!turnDone())return;if(V.room!==seen.room||V.turnNo!==seen.turnNo){autoEnd();return}
+    await act('end');if(tries<3)setTimeout(()=>{if(turnDone())autoEnd(tries+1)},1200)},900);
 }
 document.addEventListener('change',e=>{if(e.target.id==='aeChk'){store('rc-autoend',e.target.checked?'on':'off');if(V)render()}});
 // the moment a rune is won: it draws itself in light, rings spread, sparks fly, then its name and powers appear

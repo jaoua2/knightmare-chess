@@ -1704,7 +1704,7 @@ public class Engine {
                 .say("Your deck holds Ward, Void Field, then Illusion. Oracle shows you all three, and you keep one.", "A pawn that moves like a queen reaches the back rank in one leap.");
             X("C35", 2).t("The Star That Jumps").goal("take:c6", 2).board("ka7 Ka2 pa6 bc6 Nh1 Qd3").deck("C40", "C07", "C01")
                 .say("Capture the bishop on c6 within two turns. Gamble, Phase Shift and Warp Step are the next three runes.", "Check first. Next turn, let a piece jump like a knight.");
-            X("C35", 3).t("Two Stars at Once").goal("take:b8", 2).board("kd8 Kh1 bb8 qa7 Rc3 Re2").deck("C33", "C10", "C01").attune("si")
+            X("C35", 3).t("Two Stars at Once").goal("take:b8", 2).board("kd8 Kh1 bb8 na6 pa7 Rc3 Re2").deck("C33", "C10", "C01").attune("si")
                 .say("Empowered, Oracle keeps two of the three runes: Snare, Frozen Tide and Warp Step. Capture the bishop within two turns.", "Keep Snare for Black's turn, so that whatever moves next can't move again.");
             X("C36", 1).t("The Hidden Snare").goal("mate", 1).board("kh8 Kh2 ph7 pg7 Qe6 Rd6").opp("C33", "C39", "C10").attune("si")
                 .say("Black holds three runes, and one of them can root the piece that mates. Empowered, Unveil lets you throw it away.", "Which of those three can be cast on your turn?");
@@ -1804,8 +1804,8 @@ public class Engine {
                 .say("Empowered, you move the puppet and then make your own move.", "The rook on h6 is blocking the h-file. Give it something else to do.");
             X("C54", 1).t("Trading Places").goal("mate", 1).board("kd8 Kc1 pc7 bd7 Nd5 Rf3")
                 .say("The bishop on d7 guards the back rank. The pawn next to it would not.", "Make them swap, and the back rank is open.");
-            X("C54", 2).t("The Wrong Queue").goal("take:e7", 1).board("kc8 Kd1 pd6 qe4 be7 Ra6 Ne1 Qh2")
-                .say("The bishop on e7 is out of your reach, but the pawn on d6 is not.", "If the two of them swap places, your rook is looking at the bishop.");
+            X("C54", 2).t("The Wrong Queue").goal("take:d8", 1).board("kg8 qd8 nd7 pc7 pf7 pg7 ph7 Kg1 Rd1 Pf2 Pg2 Ph2")
+                .say("Black's queen hides behind her knight. Take the knight, and she takes your rook.", "Make the two of them swap places, and look at who is standing in front of your rook.");
             X("C54", 3).t("A Longer Panic").goal("mate", 1).board("kf8 Kc1 pe7 pf7 qg7 Nf2 Rh1").attune("dm")
                 .say("Empowered, the two pieces can stand up to two squares apart. The queen guards h8.", "Swap the queen with a pawn that guards nothing back there.");
             X("C55", 1).t("A Queen Changes Sides").goal("mate", 2).board("kb8 Kg1 Qa5 Ra7 qh3 bf3").script("move h3 g2")
