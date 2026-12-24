@@ -982,7 +982,11 @@ public class Engine {
                 r.clear(); List<String> foeRunes = new ArrayList<>();
                 if (b.chapter.equals("dk")) {
                     // you hold every rune in the kingdom; he holds all but the ancients (in Nightmare, those too)
-                    for (CardDef C : CARDS.values()) { r.add(C.id()); if (!"ancient".equals(C.rarity()) || "nightmare".equals(diff)) foeRunes.add(C.id()); }
+                    for (CardDef C : CARDS.values()) {
+                        // Dominion and Necromancy are still sealed behind his throne: only the Nightmare battle has them
+                        if (!"nightmare".equals(diff) && (C.school().equals("dm") || C.school().equals("nc"))) continue;
+                        r.add(C.id()); if (!"ancient".equals(C.rarity()) || "nightmare".equals(diff)) foeRunes.add(C.id());
+                    }
                 } else {
                     // a Nightmare Guardian: you hold only his own school's runes, he holds every rune of the stolen school, attuned to it
                     String stolen = OPPOSITE.get(b.chapter);
