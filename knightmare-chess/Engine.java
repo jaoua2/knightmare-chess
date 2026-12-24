@@ -1335,7 +1335,7 @@ public class Engine {
             B("dm-puppets", "dm", "easy").t("The Puppet Guard").goal("rout", 26)
                 .board("kh8 nc6 pa6 pg6").opp("C52").deck("C51")
                 .text("Cut every puppet loose: capture every enemy piece except the king within 26 turns.")
-                .say("The Queen's guard are puppets on golden strings, and they never tire.", "Turncoat can steal a pawn or knight that stands next to two of their pieces. Don't crowd them.");
+                .say("The Queen's guard are puppets on golden strings, and they never tire.", "Turncoat can steal a pawn, knight or bishop that stands next to two of their pieces. Don't crowd them.");
             B("dm-mirror", "dm", "easy").t("The Hall of Strings").goal("queen", 18)
                 .board("kh8 ng6 pe6 pf7").opp("C51").deck("C54")
                 .text("Get one of your pawns to the far side of the board within 18 turns.")
@@ -1791,11 +1791,11 @@ public class Engine {
             X("C51", 3).t("Dance, Little Horse").goal("mate", 1).board("kh8 Kh2 pg7 ph6 Be4 Rf7 nf6").attune("dm")
                 .say("Empowered, you move the charmed piece and then still make your own move.", "That knight guards g8. Send it somewhere it only gets in the way.");
             X("C52", 1).t("Between Two Fires").goal("take:g5", 2).board("kb7 Kh2 pc6 ng5 Rf4 Nf5 nd5")
-                .say("Turncoat: an enemy pawn or knight next to two of your pieces joins your army for good, and that counts as taking it.", "Two of your pieces are already standing next to the knight on g5.");
+                .say("Turncoat: an enemy pawn, knight or bishop next to two of your pieces joins your army for good, and that counts as taking it.", "Two of your pieces are already standing next to the knight on g5.");
             X("C52", 2).t("One Guard Fewer").goal("mate", 2).board("ka8 Ka1 Rg5 Re7 nf6")
                 .say("Your rooks want the eighth rank, and one knight is guarding it all.", "Turn the knight, then finish on the back rank.");
             X("C52", 3).t("The Bishop Listens").goal("mate", 1).board("ka7 Kd2 Qd6 Nc4 Rf6 be5").attune("dm")
-                .say("Empowered, Turncoat works on bishops too, and you still have your move.", "The bishop on e5 attacks your queen. It would rather work for you.");
+                .say("Turncoat works on bishops too, and empowered, you still have your move.", "The bishop on e5 attacks your queen. It would rather work for you.");
             X("C53", 1).t("Pull the Rook Away").goal("survive:h1", 1).board("kc8 Kg2 pc7 rh4 Bh1")
                 .say("Black's rook attacks your bishop in the corner, and your king stands in its way out.", "Move the rook yourself, to a square where it attacks nothing.");
             X("C53", 2).t("The Pawn That Stood Between").goal("take:h8", 2).board("kg7 Ka1 pf6 pg5 na7 qh8 Be5 Rc1 Ne7")
@@ -1999,7 +1999,7 @@ public class Engine {
                      "The pawn that checks you stands right next to your king. Send it on its way.");
             P("C52").t("A Change of Heart").goal("survive", 1)
                 .board("Kh1 Rg1 Pg2 Ph2 ka8 nd3").script("move d3 f2")
-                .say("Turncoat: instead of your move, an enemy pawn or knight standing next to two or more of your pieces joins your army.",
+                .say("Turncoat: instead of your move, an enemy pawn, knight or bishop standing next to two or more of your pieces joins your army.",
                      "A smothered king. But the knight that smothers it is surrounded by your pieces.");
             P("C53").t("Strings Attached").goal("take:d8", 2)
                 .board("kc7 Kc2 pd6 pb6 qd8 Qa5")
@@ -2905,8 +2905,8 @@ public class Engine {
             "Instead of your move, move an enemy pawn or knight that stands next to one of your pieces, using its own moves. It can't capture.",
             "Move the charmed piece, then make your move as usual.", "Choose the enemy pawn or knight to charm.", "Choose where it goes.");
         card("C52", "dm", "rare", "Turncoat", "you", "instead", "Permanent",
-            "Instead of your move, an enemy pawn or knight next to two or more of your pieces joins your army for good. So does a rook or queen, if your pieces fill every square around it.",
-            "Bishops can turn too, a rook or queen needs only half the squares around it filled, and then you make your move as usual.", "Choose the enemy piece to turn.");
+            "Instead of your move, an enemy pawn, knight or bishop next to two or more of your pieces joins your army for good. So does a rook or queen, if your pieces fill every square around it.",
+            "A rook or queen turns with only half the squares around it filled, and then you make your move as usual.", "Choose the enemy piece to turn.");
         card("C53", "dm", "rare", "Puppet", "you", "instead", "Instant",
             "Instead of your move, move any enemy piece except the king, using its own moves. It can't capture.",
             "Move the puppet, then make your move as usual.", "Choose the enemy piece to move.", "Choose where it goes.");
@@ -3632,7 +3632,7 @@ public class Engine {
                 case "C53":
                     if (step == 0) return foe(me, q) && !typ(q, "k") && !immune(B[q]) && !puppetDests(q).isEmpty();
                     return puppetDests(pk.get(0)).contains(q);
-                case "C52": return foe(me, q) && !immune(B[q]) && (typ(q, e ? "pnb" : "pn") ? nextTo(me, q) >= 2 : typ(q, "rq") && nextTo(me, q) * (e ? 2 : 1) >= around(q));
+                case "C52": return foe(me, q) && !immune(B[q]) && (typ(q, "pnb") ? nextTo(me, q) >= 2 : typ(q, "rq") && nextTo(me, q) * (e ? 2 : 1) >= around(q));
                 case "C54": {
                     if (!foe(me, q) || typ(q, "k") || immune(B[q])) return false;
                     if (step == 0) { for (int x = 0; x < 64; x++) if (x != q && targetOk(id, 1, me, x, listOf(q))) return true; return false; }
