@@ -951,11 +951,11 @@ public class Engine {
         // what the battle screen says in Nightmare: here the stolen runes do answer the Guardians
         static final Map<String, String[]> NIGHT = new HashMap<>();
         static {
-            NIGHT.put("pr", new String[]{"Dame Ysolde has sworn herself to the Dark King, and her own Protection runes went with her, every one of them empowered. You answer with Destruction, the first school you ever won.", "Her Ward swallows your next two Destruction runes, so spend the small ones first. Empowered Sanctuary and Armor of Fate last two of your turns: hit something else until they fade."});
-            NIGHT.put("bi", new String[]{"Old Thorn has sworn himself to the Dark King. The roots of Rootdeep obey him again, empowered, and they are looking for you. You answer with Space.", "He roots, snares and silences. A piece that can jump is hard to pin down: keep Warp Step and Phase Shift for the moment he closes a line."});
-            NIGHT.put("si", new String[]{"Seer Ilen has sworn herself to the Dark King. Her own Sight is back, and empowered: she looks into your hand and throws your best rune away. You answer with Transformation.", "Don't keep your best rune for later, because she will see it. Her Mirror Move copies whatever you do, so ask what your move would do for her before you make it."});
-            NIGHT.put("bl", new String[]{"Marshal Vey has sworn both his armies to the Dark King, in blood, and his own empowered Blood runes with them. You answer with Fortune, and with four old runes that Fortune can find for you.", "Warp Step, Sudden Swap, Illusion and Double Time are waiting in your deck. Draw fast. And watch his knights and bishops: Blood Pact turns one into a queen, and Blood Price trades one for a piece of yours."});
-            NIGHT.put("vo", new String[]{"Warden Nera has sworn herself to the Dark King, and the silence of the Void with her, empowered. You answer with Time.", "She cancels. Cast something you can afford to lose first, and once Blitz Counter and Absorb are gone, time is yours."});
+            NIGHT.put("pr", new String[]{"A shade called Rampart has taken Dame Ysolde's body, and it plays her own Protection runes, every one of them empowered. You answer with Destruction, the first school you ever won.", "The Ward swallows your next two Destruction runes, so spend the small ones first. Empowered Sanctuary and Armor of Fate last two of your turns: hit something else until they fade."});
+            NIGHT.put("bi", new String[]{"A shade called Bramble is wearing Old Thorn. The roots of Rootdeep obey it, empowered, and they are looking for you. You answer with Space.", "It roots, snares and silences. A piece that can jump is hard to pin down: keep Warp Step and Phase Shift for the moment it closes a line."});
+            NIGHT.put("si", new String[]{"A shade called Blink is looking out of Seer Ilen's eyes. Her Sight is empowered: it looks into your hand and throws your best rune away. You answer with Transformation.", "Don't keep your best rune for later, because Blink will see it. Its Mirror Move copies whatever you do, so ask what your move would do for Blink before you make it."});
+            NIGHT.put("bl", new String[]{"A shade called Tally has Marshal Vey, both his armies, and his own Blood runes, empowered. You answer with Fortune, and with four old runes that Fortune can find for you.", "Warp Step, Sudden Swap, Illusion and Double Time are waiting in your deck. Draw fast. And watch its knights and bishops: Blood Pact turns one into a queen, and Blood Price trades one for a piece of yours."});
+            NIGHT.put("vo", new String[]{"A shade called Hush has Warden Nera, and the silence of the Void with her, empowered. You answer with Time.", "It cancels. Cast something you can afford to lose first, and once Blitz Counter and Absorb are gone, time is yours."});
             NIGHT.put("dk", new String[]{"The Dark King, without the scribe's hood. A full army, every rune in the world, the ancient and the forbidden ones too, and every one of them always empowered.", "You hold every rune as well, all sixty of them. Save your counters for the ancients: they are what he lacked the last time."});
         }
         // on Hard, every Guardian fights with a full army
@@ -999,7 +999,7 @@ public class Engine {
                         r.add(C.id()); if (!"ancient".equals(C.rarity()) || "nightmare".equals(diff)) foeRunes.add(C.id());
                     }
                 } else {
-                    // a Nightmare Guardian has gone over to the Dark King, and his own school with him, attuned to it.
+                    // a shade of the Dark King plays the Guardian's own school, attuned to it.
                     // You answer with the school you lost and won back, attuned to that: the opposite one every time
                     String yours = OPPOSITE.get(b.chapter);
                     for (CardDef C : CARDS.values()) { if (C.school().equals(yours)) r.add(C.id()); if (C.school().equals(b.chapter)) foeRunes.add(C.id()); }
