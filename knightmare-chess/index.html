@@ -521,7 +521,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
     <section class="panel advcta">
       <div class="orb" id="kOrb"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 72V34L36 50L50 22L64 50L80 34V72Z M20 84H80" fill="none" stroke="#f2c46d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
       <h2 class="lh">Kingdom</h2>
-      <p>The story campaign. Start each chapter as a lone king, raise an army, and free the Guardians, and face the forbidden schools.</p>
+      <p>The story campaign. Start each chapter as a lone king, raise an army, and free the Guardians.</p>
       <div class="row"><span class="muted" id="kCount"></span><button class="btn pri" type="button" data-go="kingdom" id="kGo">Enter the kingdom</button></div>
     </section>
     <section class="panel advcta">
@@ -926,7 +926,7 @@ function advCta(){
   const p=prog(),n=Object.keys(p.solved).length,nx=ADV?nextStep(p):null;
   $('advBar').style.width=(n/60*100)+'%';$('advCount').textContent=`${n}/60 runes`;
   $('advGo').textContent=n?(nx?'Continue the trials':'Revisit the trials'):'Open the trials';
-  const kk=kload(),kw=Object.keys(kk.won).filter(x=>x!=="k0").length;$('kCount').textContent=kw?`${kw}/12 chapters won`:Object.keys(kk.ch).length?'Journey under way':'';$('kGo').textContent=Object.keys(kk.ch).length?'Continue the story':'Enter the kingdom';
+  const kk=kload(),kw=Object.keys(kk.won).filter(x=>x!=="k0").length;$('kCount').textContent=kw?`${kw}/${kk.dk||kk.won.dm?12:10} chapters won`:Object.keys(kk.ch).length?'Journey under way':'';$('kGo').textContent=Object.keys(kk.ch).length?'Continue the story':'Enter the kingdom';
   const s=nx&&nx.pz?ADV.puzzles.find(z=>z.id===nx.pz).school:nx&&nx.boss?nx.boss:'vo';$('advOrb').innerHTML=glyph(s,40);
 }
 function openAdventure(noPush){
