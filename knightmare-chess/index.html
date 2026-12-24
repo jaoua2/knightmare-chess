@@ -3946,7 +3946,7 @@ function titlesOf(k){const t=[];if(k.dk)t.push("Kingslayer");for(const c of NM_C
 function brag(){try{const k=kload(),t=titlesOf(k);return{title:t.includes(k.title)?k.title:'',skin:!!(k.nmdk&&k.skin)}}catch(_){return{}}}
 const SPECIAL_START={
   dk:[['narr',"Every chapter won on Hard. Somewhere on the edge of the kingdom, a door of black glass that has never opened before swings wide."],['vessa',"Majesty. This is it. Wren's throne. Everything you have, against everything the traitor stole and kept."],['narr',"On a throne of black glass sits a slight figure in a scribe's hood. When it stands, its shadow on the wall has horns."],['wren',"You came all this way. I'm touched, Majesty. Truly. Now let me show you what a king looks like."]],
-  nmdk:[['narr',"Five Nightmares broken. The door of black glass opens a second time, and what waits behind it has stopped pretending to be a scribe."],['wren',"Every rune, Majesty. The ancient ones too, this time. Let's see how bright your crown shines in the dark."]],
+  nmdk:[['narr',"Five shades dead, and both forbidden crowns broken. The door of black glass opens a second time, and what waits behind it has stopped pretending to be a scribe."],['wren',"Every rune, Majesty. The ancient and the forbidden ones too, this time. Let's see how bright your crown shines in the dark."]],
   pr:[['narr',"Nightmare. The first obsidian door opens on a keep you know, with every gate shut. Dame Ysolde stands in front of it in black armour. She doesn't blink."],['rampart',"She's asleep, little king. I'm Rampart. I was in the rune you gave back to her. You really should have checked."],['vessa',"Don't listen to the voice, Majesty. That thing is a crumb of Wren in a stolen body. Burn it out of her. Destruction."]],
   bi:[['narr',"Nightmare. Behind the second door the forest is black, and Old Thorn is standing in it like a coat on a hook."],['bramble',"I am Bramble. He dreams about spring in here, over and over. I'm using the rest of him."],['vessa',"His own roots, and something else pulling them. Good thing you learned to fold a road, Majesty. Space it is."]],
   si:[['narr',"Nightmare. Behind the third door there is a dome with no stars in it. Seer Ilen doesn't turn around."],['blink',"I'm Blink. What lovely eyes she has. I've already watched you lose this, twice."],['vessa',"It can see our hand and throw away what it likes. So let's turn it into something it didn't see. Transformation."]],
@@ -3964,6 +3964,8 @@ function startSpecial(kind,ch){
     token=r.token;KB={ch:c,node,replay:true,applied:false,special:kind,th:kind==='nm'?ch:'dk'};PZ=null;BOSS=null;showGame()}catch(_){toast('Could not reach the server')}})();
 }
 function specialWon(kb){const k=kload();if(kb.special==='dk')k.dk=1;else if(kb.special==='nm'){k.nm=k.nm||{};k.nm[kb.ch]=1}else if(kb.special==='nmdk'){k.nmdk=1;k.skin=true}ksave(k)}
+// the Nightmare Dark King holds the forbidden runes too: first the five shades, then both forbidden Guardians on Hard
+const nmLeft=k=>FORBIDDEN.filter(c=>k.won[c]!=='hard');
 function epilogueHTML(k){
   if(!k.won.vo)return '';
   const hard=ALL_CH.filter(c=>k.won[c]==='hard').length,nm=k.nm||{},nmAll=NM_CH.every(c=>nm[c]),t=titlesOf(k);
@@ -3976,7 +3978,8 @@ function epilogueHTML(k){
       <p>The Dark King left a piece of himself in every rune he twisted. Now five shades have woken up inside them and taken the bodies of your Guardians. Each shade fights with a full army and its Guardian's own school, empowered. You bring a full army and the opposite school, one of the five you won first, empowered too. Kill the shade, save the Guardian, and earn an obsidian sigil and a title.</p>
       <div class="nm">${NM_CH.map(c=>`<button class="btn${nm[c]?'':' pri'}" data-k="nm" data-ch="${c}">${nm[c]?'<span class="sig">◆</span>':''}${esc(NM_WHO[c])}<small>${nm[c]?'Title: '+NM_TITLE[c]:'Nightmare'}</small></button>`).join('')}</div>
       <p class="muted" style="margin:12px 0 6px">Watch again</p><div class="acts"><button class="btn" data-k="cine" data-ch="nmoath">The Oath</button>${NM_CH.filter(c=>nm[c]).map(c=>`<button class="btn" data-k="cine" data-ch="nm-${c}">${esc(NM_WHO[c].split(' ').pop())}</button>`).join('')}</div>
-      ${nmAll?`<p class="muted" style="margin-top:10px">All five broken: you are the Nightwalker.</p><div class="acts"><button class="btn pri" data-k="nmdk">${k.nmdk?'Face the Nightmare Dark King again':'Face the Nightmare Dark King'}</button>${k.nmdk?'<button class="btn" data-k="cine" data-ch="nmdk">Watch the ending</button>':''}</div>`:''}
+      ${nmAll?'<p class="muted" style="margin-top:10px">All five broken: you are the Nightwalker.</p>':''}
+      ${nmAll&&!nmLeft(k).length||k.nmdk?`<div class="acts"><button class="btn pri" data-k="nmdk">${k.nmdk?'Face the Nightmare Dark King again':'Face the Nightmare Dark King'}</button>${k.nmdk?'<button class="btn" data-k="cine" data-ch="nmdk">Watch the ending</button>':''}</div>`:`<p class="muted" style="margin-top:10px"><b>The last door</b> is still sealed. Behind it waits the Nightmare Dark King, with every rune there is, the forbidden ones too. To open it:</p><ul class="muted" style="margin:6px 0 0;padding-left:20px"><li>${nmAll?'✓ ':''}Break all five shades (${NM_CH.filter(c=>nm[c]).length} of 5)</li>${FORBIDDEN.map(c=>`<li>${k.won[c]==='hard'?'✓ ':''}Win ${esc(chapterOf(c).title)} on Hard${k.won[c]&&k.won[c]!=='hard'?` (won on ${k.won[c]})`:''}</li>`).join('')}</ul>`}
       ${k.nmdk?`<div class="acts" style="margin-top:10px"><button class="btn" data-k="skin" aria-pressed="${k.skin?'true':'false'}">Dark Radiance: ${k.skin?'on':'off'}</button><span class="muted">Your runes glow gold and violet, for you and your opponents.</span></div>`:''}</section>`}
   const tsel=t.length?`<section class="chap" style="--c:#e8c06a"><h3>${glyph('fo',34)}<span><small>Bragging rights</small>Your titles</span></h3><p>Opponents in multiplayer games see your title next to your name${k.nmdk?', and your runes glow if Dark Radiance is on':''}.</p>
     <p><select data-k="title" onchange="this.click()"><option value="">No title</option>${t.map(x=>`<option${k.title===x?' selected':''}>${esc(x)}</option>`).join('')}</select></p></section>`:'';
@@ -4102,7 +4105,7 @@ function chapCard(k,c,i){
         <div class="acts"><button class="btn pri" data-k="map" data-ch="${c.id}">Continue</button>${won&&CINE[c.id]?`<button class="btn" data-k="cine" data-ch="${c.id}">Watch the ending</button>`:''}<button class="btn" data-k="restart" data-ch="${c.id}">${karm==='restart-'+c.id?'Click again to restart':'Restart chapter'}</button></div>`;
       else if(c.lessons)body=`<p>${esc(c.teaser)}</p>${won?'<p class="muted">Completed.</p>':''}<div class="acts"><button class="btn pri" data-k="begin" data-ch="${c.id}" data-diff="easy">${won?'Take the lessons again':'Start the lessons'}</button></div>`;
       else body=`<p>${esc(c.teaser)}</p>${won?`<p class="muted">Completed on ${won}.</p>${CINE[c.id]?`<button class="btn" data-k="cine" data-ch="${c.id}">Watch the ending</button>`:''}`:''}<p class="muted" style="margin-top:8px">Choose a difficulty:</p>
-        <div class="diffs">${[['easy','Easy','Captured pieces return after each battle.'],['medium','Medium','Captured pieces are injured: they sit out the next battle, or heal at an inn.'],['hard','Hard','Captured pieces are lost for good. Stronger bots.']].map(([d,n,t])=>`<button class="diff" data-k="begin" data-ch="${c.id}" data-diff="${d}"><b>${n}</b><small>${t}</small></button>`).join('')}</div>`;
+        <div class="diffs">${[['easy','Easy','Captured pieces return after each battle.'],['medium','Medium','Captured pieces are injured: they sit out the next battle, or heal at an inn.'],['hard','Hard','Captured pieces are lost for good. Stronger bots.'+(FORBIDDEN.includes(c.id)?' The Guardian fights as in Nightmare: runes always empowered.':'')]].map(([d,n,t])=>`<button class="diff" data-k="begin" data-ch="${c.id}" data-diff="${d}"><b>${n}</b><small>${t}</small></button>`).join('')}</div>`;
       return `<section class="chap ${open&&c.ready?'':'locked'}" style="--c:${s.c}"><h3>${glyph(c.id,34)}<span><small>Chapter ${i} · ${c.lessons?'For beginners':s.n}${c.against?' · against '+(SCH[c.against]||{n:''}).n:''}${FORBIDDEN.includes(c.id)?' · forbidden school':''}</small>${esc(c.title)}</span>${won?'<em>✓</em>':''}</h3>${body}</section>`;
 }
 function kMapView(k){
@@ -4251,7 +4254,7 @@ function finishNode(chId,nid){
   if(!st||st.done[nid])return;
   st.done[nid]=1;if(n.reward){if(n.reward.gold)st.gold+=goldFor(st,n.reward.gold);addTo(st.army,n.reward.army)}
   if(n.kind==='shrine'&&!st.runes.includes(n.pz))st.runes.push(n.pz);
-  if(n.kind==='boss')k.won[chId]=st.diff;
+  if(n.kind==='boss'&&KDIFF.indexOf(st.diff)>KDIFF.indexOf(k.won[chId]||''))k.won[chId]=st.diff;   // an easier replay never overwrites a Hard win
   ksave(k);
 }
 function goNode(nid){

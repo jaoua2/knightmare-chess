@@ -1051,6 +1051,11 @@ public class Engine {
             if (deficit >= 4) aid.add("a full opening hand");
             if (q.attune != null) aid.add("attunement to " + SCHOOLS.get(q.attune));
             if (deficit > 0) q.aid = "Outnumbered by " + deficit + " point" + (deficit > 1 ? "s" : "") + (aid.isEmpty() ? "." : ": you get " + String.join(", ", aid) + ".");
+            // the forbidden schools have no Nightmare of their own: on Hard their Guardians already fight like one, attuned, and so are you
+            if ("hard".equals(diff) && guardian(b) && (b.chapter.equals("dm") || b.chapter.equals("nc"))) {
+                q.oppAttune = b.chapter; q.attune = b.chapter;
+                q.aid = "Hard, as in Nightmare: the Guardian is attuned to " + SCHOOLS.get(b.chapter) + ". So are you." + (extra.isEmpty() ? "" : " You are outnumbered by " + deficit + " points, so you also get " + extra.size() + " extra rune" + (extra.size() > 1 ? "s" : "") + (deficit >= 4 ? " and a full opening hand." : "."));
+            }
             return q;
         }
 
