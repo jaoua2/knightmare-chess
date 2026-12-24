@@ -1665,10 +1665,10 @@ public class Engine {
             // ===== practice: Sight, Void, Blood, Dominion, Necromancy =====
             X("C09", 1).t("The Same Stride").goal("mate", 1).board("kg8 Kf2 Re1 Rd3 rh7").script("move h7 h3")
                 .say("Black's rook drops four squares down the board. With Mirror Move, one of your pieces goes four squares up.", "Put a second rook on the seventh rank, then finish on the eighth.");
-            X("C09", 2).t("Borrowed Hooves").goal("mate", 1).board("kg8 Ke2 ph6 Rd7 Bh3 Rb3 rb7 pa7").opp("C01").script("card C01 b7", "move b7 c5")
-                .say("Black casts Warp Step and the rook jumps like a knight. The mirror copies the jump as well.", "Your rook can make that same jump, and it lands on something worth taking.");
-            X("C09", 3).t("The Flying Knight").goal("mate", 1).board("kf8 Kd1 be4 Na5 Nb6 Rh5 pa7").opp("C06").script("card C06 a7", "move a7 f7")
-                .say("Black's pawn flies like a queen with Illusion: five squares along the rank. Any piece of yours can make the same flight.", "Which knight takes away the king's last squares after flying five squares to the right?");
+            X("C09", 2).t("The Queen's Reflection").goal("mate", 1).board("kf8 Kd2 pf7 pg7 Na7 Qe1 bb7").script("move b7 e4")
+                .say("Black's bishop slides three squares down a diagonal. Your queen can slide three squares up one.", "From h4, the queen sees all the way to the back rank.");
+            X("C09", 3).t("The Flying Knight").goal("mate", 1).board("kf8 Kd1 be4 Na5 Nb6 Rh5 pa7").opp("C06").script("card C06 a7", "move a7 f7").attune("si")
+                .say("Black's pawn flies like a queen with Illusion: five squares along the rank. Empowered, Mirror Move copies the rune too: any of your pieces can make the same flight.", "Which knight takes away the king's last squares after flying five squares to the right?");
             X("C35", 1).t("Three Futures").goal("mate", 2).board("ka8 Kg1 pa7 Pd3 Qe2").deck("C31", "C14", "C06")
                 .say("Your deck holds Ward, Void Field, then Illusion. Oracle shows you all three, and you keep one.", "A pawn that moves like a queen reaches the back rank in one leap.");
             X("C35", 2).t("The Star That Jumps").goal("take:c6", 2).board("ka7 Ka2 pa6 bc6 Nh1 Qd3").deck("C40", "C07", "C01")
@@ -2064,7 +2064,7 @@ public class Engine {
                      "That pawn on d6 is only a shadow.");
             P("C09").t("Mirror Image").goal("mate", 1)
                 .board("Ke1 Ra2 Rb1 kh8 rh7").script("move h7 h2")
-                .say("Mirror Move is a reaction: one of your pieces makes the move your opponent just made, mirrored to your side of the board. Any piece but the king can do it, however your opponent managed that move.",
+                .say("Mirror Move is a reaction: copy your opponent's move with one of your pieces, mirrored to your side of the board. Normally the piece must be able to move that way itself.",
                      "Black's rook drops five squares. Where would five squares up take one of yours?");
             // ===== Void =====
             P("C44").t("Unravel").goal("mate", 1)
@@ -2794,8 +2794,8 @@ public class Engine {
             "Your opponent cannot cast runes during their next two turns.");
         // ---- Sight ----
         card("C09", "si", "rare", "Mirror Move", "opp", "react", "Instant",
-            "One of your pieces (not the king) makes the move your opponent just made, mirrored, exactly as they made it, runes included.",
-            "One of your pieces (not the king) makes the move your opponent just made, runes included, and you draw a card.", "Choose the piece that copies the move.");
+            "Copy your opponent's move this turn with one of your pieces, if that piece could move that way.",
+            "Any of your pieces (not the king) copies your opponent's move exactly as they made it, runes included.", "Choose the piece that copies the move.");
         card("C35", "si", "common", "Oracle", "you", "before", "Instant",
             "Look at the top three cards of the deck. Keep one; the others go to the bottom.",
             "Look at the top three cards of the deck. Keep two; the other goes to the bottom.");
@@ -3440,12 +3440,12 @@ public class Engine {
             for (int i = 1; i < n; i++) if (B[at((a >> 3) + i * Integer.signum(dr), (a & 7) + i * Integer.signum(df))] != null) k++;
             return k;
         }
-        // Mirror Move: the piece on q makes exactly the move the opponent just made, mirrored, whatever rune made that move possible
-        Mv mirrorMove(char me, int q) {
+        // Mirror Move: the piece on q copies the opponent's move, mirrored. Empowered, it copies it exactly, whatever rune made that move possible
+        Mv mirrorMove(char me, int q, boolean exact) {
             Last lb = lastBy[ix(opp(me))];
             Mv m = vecMove(me, q, lb, -1);
             Piece p = B[q];
-            if (m == null && lb != null && lb.ply == ply && p != null && p.t != 'k' && !p.id.startsWith("bone") && !anchored(me) && !has("C32", p.id) && !(p.t == 'p' && frozen(me))) {
+            if (exact && m == null && lb != null && lb.ply == ply && p != null && p.t != 'k' && !p.id.startsWith("bone") && !anchored(me) && !has("C32", p.id) && !(p.t == 'p' && frozen(me))) {
                 int dr = (lb.from >> 3) - (lb.to >> 3), df = (lb.to & 7) - (lb.from & 7), d = at((q >> 3) + dr, (q & 7) + df);
                 if (d >= 0 && passed(q, d) <= lb.over && !(p.t == 'p' && df == 0 && Math.abs(dr) <= 2 && B[d] != null)) {
                     List<Mv> one = new ArrayList<>(); add(one, q, d, p, true);
@@ -3544,7 +3544,7 @@ public class Engine {
                 case "C06": return own(me, q) && typ(q, "p") && helps("C06", q, me);
                 case "C20": return own(me, q) && typ(q, "p");
                 case "C07": return own(me, q) && typ(q, "brq") && helps("C07", q, me);
-                case "C09": return own(me, q) && mirrorMove(me, q) != null;
+                case "C09": return own(me, q) && mirrorMove(me, q, resonant(me, id)) != null;
                 case "C11": return own(me, q) && !typ(q, "k");
                 case "C12": return own(me, q) && (step == 0 || (q != pk.get(0) && (e || swapSafe(me, pk.get(0), q))));   // empowered, your move follows: it may pass through check if that move gets out
                 case "C17": {
@@ -3750,7 +3750,7 @@ public class Engine {
                 case "C06": put(id, me, e ? "ownerStart" : "turn", B[q0].id, e ? 2 : 0); return "the pawn on " + sqn(q0) + " moves as a queen";
                 case "C07": put(id, me, "turn", B[q0].id, 0); return pieceAt(q0) + " can phase";
                 case "C08": counterRune(me, id, false); if (e) drawTo(me, 1); return "the opponent's rune is cancelled";
-                case "C09": doMove(mirrorMove(me, q0), false); if (e) drawTo(me, 1); return "the move is mirrored";
+                case "C09": doMove(mirrorMove(me, q0, e), false); return "the move is mirrored";
                 case "C10": put(id, me, "oppTurn", null, 1); return cn(opp(me)) + "'s pawns are frozen";
                 case "C11": put(id, me, "ownerStart", B[q0].id, e ? 2 : 1); return pieceAt(q0) + " is armoured";
                 case "C12": {
