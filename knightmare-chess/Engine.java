@@ -1596,12 +1596,12 @@ public class Engine {
             X("C14", 3).t("Cut Off").goal("mate", 2).board("Ke1 Qb4 Rc1 Bh2 ke8 rh8 pd6 pe6 pf6")
                 .say("Your queen and rook can build a mating net on the back rank, if the king stays where it is.", "Forbid castling, then use the queen to seal the seventh rank.");
             // ----- Snare -----
-            X("C33", 1).t("Snared Bishop").goal("mate", 2).board("Kd2 Qb7 Nf4 kh8 ph6 ph7 be8")
-                .say("A knight on e6 would guard g7, threatening queen to g7 and mate. The black bishop can stop that by blocking the seventh rank, but only from d7 or f7.", "Both of those squares are next to e6. Once the bishop is snared there, it can't get back to block your queen on the back rank.");
-            X("C33", 2).t("Net of Knights").goal("mate", 2).board("Kf2 Rf7 Ng4 Ng5 kh8 bh6")
-                .say("Rook to h7 would be mate if a knight guarded it. The black bishop is ready to take one of your knights.", "Bring the other knight to f6. If the bishop takes on g5, it lands right next to it.");
-            X("C33", 3).t("Bishop Hunt").goal("take:f7", 2).board("Kg2 Rg4 Rb2 Nh5 kh8 bf7")
-                .say("The black bishop on f7 has plenty of room to run.", "Put your knight where every escape lands next to it, and a rook ready to strike.");
+            X("C33", 1).t("Snared Knight").goal("mate", 1).board("Kc1 Qh5 Bd3 kg8 rf8 nd5 pf7 pg7").script("move d5 f6")
+                .say("Your queen and bishop both aim at h7. Black is about to bring the knight to f6, where it guards that square.", "Snare is a reaction: cast it right after the knight lands. A rooted piece guards nothing.");
+            X("C33", 2).t("Stopped at the Door").goal("survive", 1).board("Kg1 Pf2 Pg2 Ph2 kg8 ra8 pf7 pg7 ph7").script("move a8 a1")
+                .say("The black rook is about to slide down to a1, and that is mate on your back rank.", "A rooted piece gives no check. Snare the rook, then use your move to give your king some air.");
+            X("C33", 3).t("The Long Walk").goal("take:d8", 3).board("Kg1 ka8 rd8").script("move d8 d4").attune("bi")
+                .say("You are attuned to Binding: an empowered Snare holds a piece for two turns. Win the black rook within three turns, with only your king.", "Your king needs three steps to reach d4. Snare the rook as soon as it gets there, then start walking.");
             // ----- Silence -----
             X("C34", 1).t("No Take-Backs").goal("mate", 1).board("Ka1 Qe2 kh8 pg7 ph7").opp("C02")
                 .say("Queen to e8 is mate. But Black holds Rewind, and would simply take your move back.", "Silence them first.");
@@ -1777,10 +1777,10 @@ public class Engine {
                 .board("Kc1 Ra6 Bc4 kh8 pg7 pb7")
                 .say("Frozen Tide: your opponent cannot move pawns on their next turn, and frozen pawns guard nothing. You are attuned to Binding here, so it is empowered: you still make your move.",
                      "Rook to h6 is check. Only a pawn could answer it.");
-            P("C33").t("Caught in the Net").goal("mate", 2)
-                .board("Ke1 Nb2 Bf2 Pe3 Pg3 Bc4 Ph6 kh8 ph7 na1")
-                .say("Snare: until your next turn, an enemy piece that ends its move next to one of your knights is rooted for its next turn. A rooted piece guards nothing.",
-                     "Black can only move the knight, and wherever it lands it guards d4. Open the way for your bishop.");
+            P("C33").t("Caught in the Net").goal("mate", 1)
+                .board("Kg1 Rd1 Pf2 Pg2 Ph2 kg8 ra5 pf7 pg7 ph7").script("move a5 a8")
+                .say("Snare is a reaction: right after your opponent moves, the piece they moved is rooted. It gives no check, guards nothing, and can't move on their next turn.",
+                     "Black's rook is running home to guard the back rank. Let it arrive, then catch it.");
             P("C34").t("Hush").goal("mate", 1)
                 .board("Kg1 Rd1 Pf2 Pg2 Ph2 kg8 pf7 pg7 ph7").opp("C32")
                 .say("Silence: your opponent cannot cast runes until your next turn. Black is holding a Root that would stop your rook.",
@@ -2149,7 +2149,7 @@ public class Engine {
                 case "C21": return 120; case "C22": return 150; case "C23": return 20;  case "C24": return 200;
                 case "C25": return 60;  case "C26": return 90;  case "C27": return 30;  case "C28": return 70;
                 case "C29": return 50;  case "C30": return 40;  case "C31": return 40;  case "C32": return 45;
-                case "C33": return 30;  case "C34": return 60;  case "C35": return -10; case "C36": return -5;
+                case "C33": return 55;  case "C34": return 60;  case "C35": return -10; case "C36": return -5;
                 case "C37": return 15;  case "C38": return 25;  case "C39": return -30; case "C40": return -5;
                 case "C41": return 25;  case "C42": return 40; case "C43": return 50;  case "C44": return 30;
                 case "C45": return 140; case "C46": return 0;   case "C47": return 120; case "C48": return 35;
@@ -2632,9 +2632,9 @@ public class Engine {
         card("C32", "bi", "common", "Root", "you", "before", "Opponent's next turn",
             "An enemy piece (not the king) cannot move on your opponent's next turn.",
             "An enemy piece (not the king) cannot move on your opponent's next two turns.", "Choose the enemy piece to root.");
-        card("C33", "bi", "rare", "Snare", "you", "before", "Until your next turn",
-            "Until your next turn, an enemy piece that ends its move next to one of your knights is rooted for its next turn.",
-            "Until your next turn, an enemy piece that ends its move next to one of your knights or bishops is rooted for its next turn.");
+        card("C33", "bi", "rare", "Snare", "opp", "react", "Opponent's next turn",
+            "The piece your opponent just moved (not the king) is rooted: it gives no check, guards nothing, and cannot move on their next turn.",
+            "The piece your opponent just moved (not the king) is rooted: it gives no check, guards nothing, and cannot move on their next two turns.");
         card("C34", "bi", "rare", "Silence", "you", "before", "Until your next turn",
             "Your opponent cannot cast runes until your next turn.",
             "Your opponent cannot cast runes during their next two turns.");
@@ -3267,17 +3267,6 @@ public class Engine {
                 p.lives--;
                 if (p.lives <= 0) { B[m.to] = null; removeFxOn(p.id); log("The shadow clone fades after moving", c); }
             }
-            Fx sn = owned("C33", opp(c));
-            if (sn != null && B[m.to] == p && p.t != 'k' && !has("C32", p.id)) {
-                for (int[] o : KO) {
-                    int a = at((m.to >> 3) + o[0], (m.to & 7) + o[1]);
-                    if (a >= 0 && B[a] != null && B[a].c == opp(c) && (B[a].t == 'n' || (sn.emp && B[a].t == 'b'))) {
-                        fx.add(new Fx("C32", opp(c), "oppTurn", p.id, 2));
-                        log("Snare: the " + NAMES.get(p.t) + " on " + sqn(m.to) + " is rooted", opp(c));
-                        break;
-                    }
-                }
-            }
             lastBy[ix(c)] = new Last(m.from, m.to, p.id, ply); lastMv = new int[]{m.from, m.to};
             if (inCheck(opp(c))) log(cn(opp(c)) + " is in check", opp(c));
         }
@@ -3464,6 +3453,8 @@ public class Engine {
         // can c still draw a rune? (only the shared common deck is reshuffled)
         boolean canDraw(char c) { return !deckOf(c).isEmpty() || (!discOf(c).isEmpty() && !puzzle && shared()); }
 
+        // where the piece moved this turn stands now, or -1 (no move yet, or it is gone)
+        int justMoved() { Last lb = lastBy[ix(turn)]; int q = lb != null && lb.ply == ply ? sqOf(lb.id) : -1; return q >= 0 && B[q] != null && B[q].c == turn ? q : -1; }
         static final String ONLY_WAY = "That was the only way out of check, so it can't be rewound";
         // rewinding a move that got out of check: is there another move that gets the king out?
         boolean otherWayOut() {
@@ -3488,6 +3479,10 @@ public class Engine {
                 case "C02":
                     if (!moved || undo == null) return "Your opponent has not moved yet";
                     return !checkOn(undo.board, turn) || otherWayOut() ? "" : ONLY_WAY;
+                case "C33": {
+                    int q = justMoved(); if (q < 0) return "Your opponent has not moved yet";
+                    return B[q].t == 'k' ? "Kings can't be snared" : has("C32", B[q].id) ? "That piece is already rooted" : "";
+                }
                 case "C16": return moved ? "Play this before your opponent moves" : "";
                 case "C04": if (capturers(me).isEmpty()) return "No enemy piece has captured one of yours this turn"; return shieldTargets(me, true).isEmpty() ? "The piece that captured yours can't be destroyed" : "";
                 case "C48": return capturers(me).isEmpty() ? "No enemy piece has captured one of yours this turn" : "";
@@ -3616,7 +3611,7 @@ public class Engine {
                 case "C30": put(id, me, "ownerStart", null, 1); return "the king's guard stands";
                 case "C31": put(id, me, "use", null, e ? 2 : 1); return "a ward is raised";
                 case "C32": put(id, me, "oppTurn", B[q0].id, e ? 2 : 1); return pieceAt(q0) + " is rooted";
-                case "C33": put(id, me, "ownerStart", null, 1); return "a snare is set";
+                case "C33": { int q = justMoved(); put("C32", me, "oppTurn", B[q].id, e ? 3 : 2); return pieceAt(q) + " is rooted"; }
                 case "C34": put(id, me, "ownerStart", null, e ? 2 : 1); return cn(opp(me)) + " is silenced";
                 case "C35": {
                     pickCards = new ArrayList<>();

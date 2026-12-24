@@ -2095,8 +2095,8 @@ const KD=[
      ['vessa',"The path coils inward from here, Majesty, like a root around a stone: the Hunter's Shrine, the barrow of the Thorn Knights, the Fairy Ring, the Hushed Glade. The Heartwood is at the very centre."]]},
    {id:'snares',x:38,y:68,short:"Hunter's Shrine",kind:'shrine',pz:'C33',name:"The Hunter's Shrine",links:['barrow', 'ring'],
     blurb:"A shrine hung with old snares, all cut.",
-    intro:[['vessa',"Snare. The huntsman's rune. Set it, and anything that wanders too close to your knights gets caught."]],
-    outro:[['vessa',"Snare is yours. Until your next turn, any enemy piece that ends its move next to one of your knights is rooted for its next turn. Kings are too wary to be caught, sadly."]]},
+    intro:[['vessa',"Snare. The huntsman's rune. He never chases anything. He waits for it to move, and then he closes the net."]],
+    outro:[['vessa',"Snare is yours. It's a reaction: right after your opponent moves, the piece they moved is rooted. No check, no guard, and it can't move on their next turn. Kings are too wary to be caught, sadly."]]},
    {id:'barrow',x:25,y:52,short:'The Barrow',kind:'battle',battle:'bi-barrow',name:'The Thorn Knights',links:['ring'],
     blurb:"Old Thorn's knights, guarding an ancient barrow.",reward:{gold:80,army:{r:1}},
     intro:[['bracken',"Halt. By oath, nobody passes the barrow. By oath, nobody leaves the forest. By oath, nothing changes. I am Sir Bracken, and I keep my oaths."],['king',"Who did you swear them to?"],['bracken',"...To Old Thorn. On the night of the eclipse. He was very frightened. Guard! Bind them!"]],
@@ -3207,7 +3207,7 @@ const CINE={
     rune('C33');sigil('C33',K);
     tw(wolf,{x:K.x+112},900,c_EASE.lin);await tw(wolf,{y:250},450,c_EASE.out);await tw(wolf,{y:392},450,c_EASE.in);shake(5);
     await tw(wolf,{net:1},250);burst(wolf.x,350,20,'#7fd66a',{});
-    say("Snare. It lands beside your knight, and the net closes.");
+    say("Snare. The moment it lands, the net closes.");
     for(let i=0;i<3;i++){await tw(wolf,{x:wolf.x+5},90);await tw(wolf,{x:wolf.x-5},90)}
     await wait(1100);
 

@@ -260,7 +260,7 @@ Filter by school, tap a rune to add or remove it, or use *Fill randomly* to comp
 
 A few runes need a moment of explanation:
 - **Chasm** turns an empty square into a pit for a few turns. Nothing can land on it or slide across it.
-- **Root** and **Snare** hold a piece in place, and a held piece gives no check.
+- **Root** and **Snare** hold a piece in place, and a held piece gives no check. Root is cast on your own turn, on any piece but the king; Snare is a reaction that catches the piece your opponent just moved.
 - **Oracle** shows you the top cards of the deck; tap the ones you keep.
 - **Ward** blocks your opponent's next Destruction rune. The rune still counts as cast.
 
@@ -286,7 +286,7 @@ Red-topped cards are reactions, played on your opponent's turn (one per turn). W
 
 - after your opponent draws, before they move (Temporal Anchor)
 - right after your opponent plays a card (Blitz Counter)
-- when your opponent tries to end their turn (Rewind, Mirror Move, Vengeance, and the traps Sacrificial Shield and Martyr)
+- when your opponent tries to end their turn (Rewind, Mirror Move, Snare, Vengeance, and the traps Sacrificial Shield and Martyr)
 
 Sacrificial Shield and Martyr are traps: nothing shows before the capture, so your opponent can't play around them. Once an enemy piece has captured one of yours, you spring the trap before their turn ends. The Shield destroys the capturer (empowered: every capturer that turn), and Martyr roots it.
 
