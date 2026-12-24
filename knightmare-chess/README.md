@@ -135,7 +135,7 @@ Every card is a rune from one of twelve schools. The school sets the card's colo
 Dominion and Necromancy are the two forbidden schools, and each other's opposite. **Overflow** (Fortune) lets you cast two runes on your next turn; empowered, you cast two more runes this very turn. A few notes on the new runes:
 - *Crown of Command* (ancient) turns an enemy piece next to your king to your side, and can save you from checkmate. Empowered, it can take the piece giving check from anywhere.
 - *Bone Wall* raises a pawn of bone that can't move or capture but blocks, and can be captured. It crumbles after three turns.
-- *Grave Robber* (ancient) raises your opponent's last fallen piece on your side; *Army of the Dead* raises up to three fallen pawns of either side.
+- *Grave Robber* (ancient) raises your opponent's last fallen piece on your side (empowered, any fallen piece you choose); *Army of the Dead* raises up to three fallen pawns of either side.
 
 **Resonance.** Every rune has a regular effect and a stronger *empowered* effect. A rune is empowered when the last rune you cast, on your previous turn or as a reaction since then, was of the same school. The game shows your current resonance above your hand, and empowered runes glow with an *Empowered* badge.
 

@@ -2605,7 +2605,7 @@ const KD=[
    {id:'tomb',x:58,y:66,short:"Robbers' Tomb",kind:'shrine',pz:'C60',name:"The Robbers' Tomb",links:['cathedral'],reward:{gold:30},
     blurb:"A tomb that has been robbed so many times it's become a shrine to robbing.",
     intro:[['vessa',"Grave Robber. The ancient rune of Necromancy. It doesn't raise your dead. It raises theirs, on your side. The worst thing you can do to an enemy is to take what they lost."]],
-    outro:[['vessa',"Grave Robber is yours. That's all five. Instead of your move, the last piece your opponent lost rises on your back rank, as yours."],['narr',"In the robbed tomb, the robbers missed one purse: 30 gold, and a scribe's quill, with green ink still on the nib."]]},
+    outro:[['vessa',"Grave Robber is yours. That's all five. Instead of your move, the last piece your opponent lost rises on your back rank, as yours. Empowered, you choose who gets up."],['narr',"In the robbed tomb, the robbers missed one purse: 30 gold, and a scribe's quill, with green ink still on the nib."]]},
    {id:'cathedral',x:34,y:70,short:'Cathedral',kind:'boss',battle:'nc-boss',name:'The Bone Cathedral',links:[],needsShrines:true,
     blurb:"The Bone Abbot, in a cathedral made of the dead.",
     intro:[
@@ -4433,6 +4433,7 @@ const myTurn=()=>mine()&&V.turn===V.you;
 function tgCands(){
   if(!ui.tg)return[];
   const c=V.hand.find(h=>h.id===ui.tg.id);if(!c)return[];
+  if(ui.tg.piece){const k=(c.picks||[]).find(x=>x.t===ui.tg.piece);return k?k.cands:[]}
   const st=c.steps[ui.tg.picked.length];if(!st)return[];
   return st.cands||st.by[ui.tg.picked[0]]||[];
 }
@@ -4445,7 +4446,7 @@ function clickSq(q){
     if(ui.tg.picked.length<c.steps.length){render();return}
     const t=ui.tg;ui.tg=null;
     if(MOVE_CARDS.includes(t.id))ui.pendingSel=t.picked[0];
-    act('card',{card:t.id,targets:t.picked.join(',')});render();return;
+    act('card',Object.assign({card:t.id,targets:t.picked.join(',')},t.piece?{piece:t.piece}:{}));render();return;
   }
   if(!mine())return;
   const escaping=V.escape===V.you&&!V.window;   // a rune left your king in check on their turn: one move to get out
@@ -4505,6 +4506,7 @@ document.addEventListener('click',e=>{
     const c=V.hand.find(h=>h.id===b.dataset.c);if(!c)return;
     if(V.discarding&&myTurn()){act('discard',{card:c.id});return}
     if(c.why){toast(c.why);return}
+    if((c.picks||[]).length){if(c.picks.length>1){robAsk(c);return}ui.tg={id:c.id,picked:[],piece:c.picks[0].t};ui.sel=null;render();return}
     if(c.steps.length){ui.tg={id:c.id,picked:[]};ui.sel=null;render();return}
     act('card',{card:c.id});return;
   }
@@ -4568,6 +4570,14 @@ function promoPick(from,to){
 }
 // the touch that opened the picker must not also choose in it: phones send a late click for it,
 // which would land on whatever button is under the finger. Only a fresh touch (or the keyboard) counts.
+// empowered Grave Robber: which of their fallen gets up?
+function robAsk(c){
+  const box=$('promo'),nm={q:'Queen',r:'Rook',b:'Bishop',n:'Knight',p:'Pawn'};
+  box.innerHTML=`<div class="pbox"><b>Who rises for you?</b><div class="prow">${c.picks.map(x=>`<button class="btn" data-rob="${x.t}" data-card="${c.id}" aria-label="${nm[x.t]}"><span class="pc ${V.you}">${G[x.t]}</span><small>${nm[x.t]}</small></button>`).join('')}</div><button class="btn" data-rob="">Cancel</button></div>`;
+  box.hidden=false;box.querySelector('[data-rob]').focus();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rob]');if(!b)return;$('promo').hidden=true;
+  if(b.dataset.rob&&V&&V.hand.some(h=>h.id===b.dataset.card&&!h.why)){ui.tg={id:b.dataset.card,picked:[],piece:b.dataset.rob};ui.sel=null;render()}});
 let promoTouch=false;
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#promo'))promoTouch=true},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-promo]');if(!b)return;if(!promoTouch&&e.detail!==0)return;const box=$('promo');box.hidden=true;promoTouch=false;

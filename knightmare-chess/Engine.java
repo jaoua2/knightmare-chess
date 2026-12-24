@@ -1843,7 +1843,7 @@ public class Engine {
             X("C60", 2).t("Borrowed Tower").goal("mate", 2).board("kh8 Kf1 Rf3 Nf2").fallen("p r")
                 .say("One rook is not enough to mate a king in the corner. Black lost a rook earlier.", "Put it on the g-file, and use the h-file with your own.");
             X("C60", 3).t("The Dead Queen Rises").goal("mate", 1).board("kc8 Kg1 pc6 pc7 Rd2 Nf1").fallen("q p n").attune("nc")
-                .say("Empowered, you raise the strongest piece Black has lost, and you still have your move. Black lost a queen.", "Your rook holds the d-file. Which corner sees the back rank?");
+                .say("Empowered, you choose which of Black's fallen pieces rises, and you still have your move. Black lost a queen, a knight and a pawn.", "Your rook holds the d-file. Which corner sees the back rank?");
             // ===== end of practice, second half =====
             X("C41", 1).t("The Harbour Toll").goal("mate", 2).board("Kd2 Rc4 Pa6 kg8 pc7").deck("C31", "C06", "C14")
                 .say("Tithe: this turn, draw a rune whenever you capture. Your deck holds Ward, then Illusion. Without Tithe you only draw the Ward in time.", "Take the pawn and draw. Then the a-pawn moves like a queen.");
@@ -2933,7 +2933,7 @@ public class Engine {
             "Up to four rise, and then you make your move as usual.");
         card("C60", "nc", "ancient", "Grave Robber", "you", "instead", "Instant",
             "Instead of your move, the last piece your opponent lost rises on your side, on your back rank (a pawn on your second rank).",
-            "Take the strongest piece your opponent has lost, then make your move as usual.", "Choose where it rises.");
+            "Choose any piece your opponent has lost, then make your move as usual.", "Choose where it rises.");
     }
     // runes whose own action changes the board: under the Checkmate Rule they may never give checkmate directly
     // runes that may never give checkmate by their own action
@@ -3377,7 +3377,7 @@ public class Engine {
             n.pickBy = pickBy; n.pickCards = pickCards == null ? null : new ArrayList<>(pickCards); n.pickCount = pickCount; n.pickResume = pickResume; n.pickToss = pickToss;
             n.winOpen = winOpen; n.winThen = winThen; n.winId = winId; n.sim = true; n.escaping = escaping;
             n.puzzle = puzzle; n.pzTurns = pzTurns; n.began = began; n.script = script; n.scriptAt = scriptAt; n.discarding = discarding;
-            n.dummy = dummy; n.hist = hist;
+            n.dummy = dummy; n.hist = hist; n.robPick = robPick;
             return n;
         }
 
@@ -3600,7 +3600,21 @@ public class Engine {
         List<Character> fallen(char c) { return cap.get(ix(c)); }
         boolean anyFallenPawn() { return fallen('w').contains('p') || fallen('b').contains('p'); }
         char strongestLost(char c) { char best = 0; for (char t : fallen(c)) if (best == 0 || worth(t) > worth(best)) best = t; return best; }
-        char robbed(char me, boolean e) { return e ? strongestLost(opp(me)) : lastLost[ix(opp(me))]; }
+        // Grave Robber: normally the last piece they lost. Empowered, any fallen piece the caster names (robPick); if none is named, the strongest that can stand on q
+        char robPick = 0;
+        static int robRow(char me, char t) { return me == 'w' ? (t == 'p' ? 6 : 7) : (t == 'p' ? 1 : 0); }
+        char robbed(char me, boolean e, int q) {
+            if (!e) return lastLost[ix(opp(me))];
+            char best = 0;
+            for (char t : fallen(opp(me))) if ((robPick == 0 || t == robPick) && (q < 0 || (q >> 3) == robRow(me, t)) && (best == 0 || worth(t) > worth(best))) best = t;
+            return best;
+        }
+        // the choices to show: each kind of fallen piece, and where it could rise
+        List<Object> robChoices(char me) {
+            List<Object> out = new ArrayList<>(); Set<Character> seen = new HashSet<>();
+            for (char t : new char[]{'q', 'r', 'b', 'n', 'p'}) if (fallen(opp(me)).contains(t) && seen.add(t)) { robPick = t; List<Integer> c = cands("C60", 0, me, listOf()); robPick = 0; if (!c.isEmpty()) out.add(om("t", cs(t), "cands", c)); }
+            return out;
+        }
         boolean checking(char me, int q) { if (B[q] == null || !inCheck(me)) return false; Piece[] n = B.clone(); n[q] = null; return !attackedNow(n, kingSq(n, me), opp(me)); }
         boolean revealable(char me, boolean e) {
             for (int q = 0; q < 64; q++) if (B[q] != null && B[q].clone && B[q].c == opp(me)) return true;
@@ -3675,7 +3689,7 @@ public class Engine {
                     if (e) return true;
                     int r = q >> 3; return me == 'w' ? r >= 4 : r <= 3;
                 }
-                case "C60": { char t = robbed(me, e); return B[q] == null && t != 0 && (q >> 3) == (me == 'w' ? (t == 'p' ? 6 : 7) : (t == 'p' ? 1 : 0)); }
+                case "C60": { char t = robbed(me, e, e ? q : -1); return B[q] == null && t != 0 && (q >> 3) == robRow(me, t); }
                 case "C47":
                     if (step == 0) return own(me, q) && typ(q, "nb") && safeRemove(me, q);
                     return own(me, q) && typ(q, "p");
@@ -3761,7 +3775,7 @@ public class Engine {
                 case "C35": return deckOf(me).size() + (shared() ? discOf(me).size() : 0) > 0 ? "" : "The deck is empty";
                 case "C37": return revealable(me, e) ? "" : "Your opponent has nothing to reveal";
                 case "C56": case "C59": return anyFallenPawn() ? "" : "No pawn has fallen yet, on either side";
-                case "C60": return robbed(me, e) != 0 ? "" : "Your opponent has not lost a piece yet";
+                case "C60": return robbed(me, e, -1) != 0 ? "" : "Your opponent has not lost a piece yet";
                 default: return "";
             }
         }
@@ -3944,7 +3958,7 @@ public class Engine {
                     return n + " fallen pawn" + (n == 1 ? " rises" : "s rise");
                 }
                 case "C60": {
-                    char rt = robbed(me, e); fallen(opp(me)).remove((Character) rt); if (lastLost[ix(opp(me))] == rt) lastLost[ix(opp(me))] = 0;
+                    char rt = robbed(me, e, e ? q0 : -1); fallen(opp(me)).remove((Character) rt); if (lastLost[ix(opp(me))] == rt) lastLost[ix(opp(me))] = 0;
                     Piece r = new Piece("r" + (++clones), rt, me); r.moved = true; B[q0] = r;
                     return "the fallen " + NAMES.get(rt).toLowerCase() + " rises for " + cn(me) + " on " + sqn(q0);
                 }
@@ -4200,7 +4214,10 @@ public class Engine {
 
         static int num(Map<String, String> p, String k) { return Integer.parseInt(p.getOrDefault(k, "-1")); }
 
-        String act(char me, String type, Map<String, String> p) { String r = act0(me, type, p); syncTerrain(); promoteStranded(); return r; }
+        String act(char me, String type, Map<String, String> p) {
+            String k = type.equals("card") ? p.getOrDefault("piece", "") : ""; robPick = k.isEmpty() ? 0 : k.charAt(0);   // Grave Robber's choice lasts for this one cast
+            String r = act0(me, type, p); robPick = 0; syncTerrain(); promoteStranded(); return r;
+        }
 
         String act0(char me, String type, Map<String, String> p) {
             if (over != null) return "The game is over - start a new game";
@@ -4360,6 +4377,7 @@ public class Engine {
                 steps.add(st);
             }
             c.put("steps", steps);
+            if (id.equals("C60") && w.isEmpty() && resonant(me, id)) c.put("picks", robChoices(me));   // empowered Grave Robber: you name the piece
             return c;
         }
 
