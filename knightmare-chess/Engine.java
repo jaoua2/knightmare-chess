@@ -1801,7 +1801,7 @@ public class Engine {
             X("C53", 2).t("The Pawn That Stood Between").goal("take:h8", 2).board("kg7 Ka1 pf6 pg5 na7 qh8 Be5 Rc1 Ne7")
                 .say("Your bishop aims at the king, and at the queen behind it. One pawn is in the way.", "Push their pawn forward, and the king has to step out of the line.");
             X("C53", 3).t("Pull the String").goal("mate", 1).board("kb8 Ka2 pa7 pb7 pb6 be5 rh6 Rf7 Rh5").attune("dm")
-                .say("Empowered, you move the puppet and then make your own move.", "The rook on h6 is blocking the h-file. Give it something else to do.");
+                .say("Empowered, the puppet can capture too, and then you make your own move.", "The rook on h6 is blocking the h-file. Give it something else to do.");
             X("C54", 1).t("Trading Places").goal("mate", 1).board("kd8 Kc1 pc7 bd7 Nd5 Rf3")
                 .say("The bishop on d7 guards the back rank. The pawn next to it would not.", "Make them swap, and the back rank is open.");
             X("C54", 2).t("The Wrong Queue").goal("take:d8", 1).board("kg8 qd8 nd7 pc7 pf7 pg7 ph7 Kg1 Rd1 Pf2 Pg2 Ph2")
@@ -2308,6 +2308,8 @@ public class Engine {
                 else for (int b : g.cands(id, 1, me, listOf(a))) out.add(listOf(a, b));
             }
             Collections.shuffle(out, R);
+            // a puppet has many strings: look first at the captures that cost the enemy most
+            if (id.equals("C53")) out.sort(Comparator.comparingInt(t -> { Piece v = g.B[t.get(1)]; return v == null ? 0 : v.c == me ? 1 : -Game.worth(v.t) - Game.worth(g.B[t.get(0)].t); }));
             return out.size() > 30 ? out.subList(0, 30) : out;
         }
 
@@ -2909,7 +2911,7 @@ public class Engine {
             "A rook or queen turns with only half the squares around it filled, and then you make your move as usual.", "Choose the enemy piece to turn.");
         card("C53", "dm", "rare", "Puppet", "you", "instead", "Instant",
             "Instead of your move, move any enemy piece except the king, using its own moves. It can't capture.",
-            "Move the puppet, then make your move as usual.", "Choose the enemy piece to move.", "Choose where it goes.");
+            "The puppet can capture too, and then you make your move as usual. If it captures a piece of its own colour, both disappear.", "Choose the enemy piece to move.", "Choose where it goes.");
         card("C54", "dm", "common", "Mass Hysteria", "you", "before", "Instant",
             "Two enemy pieces standing next to each other (not the king) swap places.",
             "Two enemy pieces up to two squares apart (not the king) swap places.", "Choose the first enemy piece.", "Choose the piece it swaps with.");
@@ -3573,6 +3575,18 @@ public class Engine {
             for (Mv m : ms) if (m.from == q && B[m.to] == null && m.castle == 0 && m.ep < 0 && !m.promo && !out.contains(m.to)) out.add(m.to);
             return out;
         }
+        // what an empowered Puppet can be made to capture: your pieces, or its own side's (then both are gone); never a king
+        List<Integer> puppetHits(int q) {
+            List<Integer> out = new ArrayList<>(); Piece p = B[q]; if (p == null) return out;
+            for (int x = 0; x < 64; x++) {
+                Piece v = B[x]; if (x == q || v == null || v.t == 'k' || immune(v)) continue;
+                if (v.c == p.c) { B[x] = v.copy(); B[x].c = opp(p.c); }   // for a moment its friend looks like an enemy
+                List<Mv> ms = new ArrayList<>(); pieceMoves(q, p, false, ms); B[x] = v;
+                for (Mv m : ms) if (m.to == x && m.castle == 0 && (v.c == p.c || !m.promo)) { out.add(x); break; }
+            }
+            return out;
+        }
+        List<Integer> puppetAll(int q, boolean e) { List<Integer> out = puppetDests(q); if (e) out.addAll(puppetHits(q)); return out; }
         // how many squares touch q: 8 in the open, 5 on the edge, 3 in a corner (the edge of the board holds a piece in, like a wall)
         static int around(int q) { int r = q >> 3, f = q & 7; boolean er = r == 0 || r == 7, ef = f == 0 || f == 7; return er && ef ? 3 : er || ef ? 5 : 8; }
         int nextTo(char me, int q) { int n = 0; for (int x = 0; x < 64; x++) if (own(me, x) && dist(x, q) == 1) n++; return n; }
@@ -3630,8 +3644,8 @@ public class Engine {
                     if (step == 0) return foe(me, q) && typ(q, "pn") && !immune(B[q]) && nextTo(me, q) > 0 && !puppetDests(q).isEmpty();
                     return puppetDests(pk.get(0)).contains(q);
                 case "C53":
-                    if (step == 0) return foe(me, q) && !typ(q, "k") && !immune(B[q]) && !puppetDests(q).isEmpty();
-                    return puppetDests(pk.get(0)).contains(q);
+                    if (step == 0) return foe(me, q) && !typ(q, "k") && !immune(B[q]) && !puppetAll(q, e).isEmpty();
+                    return puppetAll(pk.get(0), e).contains(q);
                 case "C52": return foe(me, q) && !immune(B[q]) && (typ(q, "pnb") ? nextTo(me, q) >= 2 : typ(q, "rq") && nextTo(me, q) * (e ? 2 : 1) >= around(q));
                 case "C54": {
                     if (!foe(me, q) || typ(q, "k") || immune(B[q])) return false;
@@ -3890,7 +3904,13 @@ public class Engine {
                     nextCasts[ix(me)]++; return cn(me) + " may cast two runes next turn";
                 }
                 case "C51": case "C53": {
-                    Piece p = B[q0]; String d = pieceAt(q0); B[q1] = p; B[q0] = null; p.moved = true;
+                    Piece p = B[q0], v = B[q1]; String d = pieceAt(q0);
+                    if (v != null) {
+                        String w = pieceAt(q1); boolean own = v.c == p.c; destroy(q1);
+                        if (own) { destroy(q0); return d + " is made to strike " + w + ", and both are gone"; }
+                        B[q1] = p; B[q0] = null; p.moved = true; return d + " is made to take " + w;
+                    }
+                    B[q1] = p; B[q0] = null; p.moved = true;
                     return d + " is moved to " + sqn(q1);
                 }
                 case "C52": case "C55": {
