@@ -4185,6 +4185,7 @@ public class Engine {
                     if (m.promo) { String pr = p.getOrDefault("promo", "q"); m.into = pr.length() == 1 && "qrbn".contains(pr) ? pr.charAt(0) : 'q'; }
                     escaping = 0;
                     doMove(m, false);
+                    mateCheck();   // stepping out of check may leave the other king with no way out
                     return null;
                 }
                 return "That move does not get your king out of check";
@@ -4213,7 +4214,7 @@ public class Engine {
                         ward.left--; if (ward.left <= 0) fx.remove(ward);
                         hands.get(ix(me)).remove(id); discOf(me).add(id); castRune(me, id);
                         log(cn(me) + " casts " + C.name() + " - " + cn(opp(me)) + "'s Ward blocks it", me); withText(C);
-                        if (active) { castsLeft--; card = castsLeft <= 0; } else { react = true; if (winOpen) closeWindow(); }
+                        if (active) { castsLeft--; card = castsLeft <= 0; mateCheck(); } else { react = true; if (winOpen) closeWindow(); }   // the rune that would have saved the king is gone
                         return null;
                     }
                     if (!trial) {
