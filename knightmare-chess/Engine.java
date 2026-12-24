@@ -1814,10 +1814,10 @@ public class Engine {
                 .say("Mated again, with your own mate one move away.", "The Crown takes the queen, and Black gets only one move before you finish it.");
             X("C55", 3).t("From Across the Board").goal("mate", 1).board("kh8 ph6 pg7 ph7 Kg1 qa5 Pf2 Pg2 Ph2").script("move a5 e1").attune("dm")
                 .say("Empowered, the Crown commands whichever piece gives check, from any distance, and you still have your move.", "She came all the way to your back rank. Send her to theirs.");
-            X("C56", 1).t("One Small Grave").goal("survive:a1", 1).board("kh7 Kc1 pg5 qh8 Ba1").fallen("P")
-                .say("A pawn of yours has fallen. Black's queen looks down the long diagonal at your bishop, and it has no way out.", "The pawn can rise on your second rank, right in front of the bishop.");
-            X("C56", 2).t("Between Two Queens").goal("survive:e1", 1).board("kb8 Kd2 pb6 qc4 qe6 Re1").fallen("P")
-                .say("Your rook on e1 is attacked down the file, and your king is short of squares.", "The dead can stand in the middle of the file.");
+            X("C56", 1).t("One Small Grave").goal("survive:h1", 1).board("kg8 pf7 pg7 ph7 pa7 bb7 Kg1 Rh1 Ph2").fallen("P")
+                .say("Black's bishop looks down the long diagonal at your rook, and your own king and pawn have shut it in.", "A pawn of yours has fallen, and it can rise anywhere on your second rank. Close the diagonal.");
+            X("C56", 2).t("Between Two Rooks").goal("survive", 1).board("kg8 pf7 pg7 ph7 ra2 rb8 Kg1 Rh1 Ph2").fallen("P")
+                .say("One rook holds your second rank. The other one comes down to b1 next turn, and that is checkmate.", "Which road does the second rook need? Someone could stand up in the middle of it.");
             X("C56", 3).t("The Door Closes").goal("mate", 1).board("kd8 Kh1 be5 bb7 Qh7 Rf3").fallen("p n").attune("nc")
                 .say("Your rook is pinned: the bishop on b7 is aiming at your king through it. Empowered, a pawn rises and you still have your move.", "Put a pawn between your rook and your king.");
             X("C57", 1).t("A Wall for a Guard").goal("mate", 1).board("ka8 Kc2 qh4 Rb2 Rd3")
@@ -1832,12 +1832,12 @@ public class Engine {
                 .say("Black's king has walked right into your camp. Your second rank is empty except for d2, so the harvest rises on e2.", "Take the pawn. The queen needs a protector, and it is about to grow.");
             X("C58", 3).t("The Same Rook Twice").goal("mate", 1).board("kc8 pa7 rc4 Kg1 Rb1 Rh4").attune("nc")
                 .say("Empowered, whatever you capture rises as itself. Black's king has the d-file to run to, and Black's rook is there to be taken.", "Take the rook with check. Where will it stand when it wakes up on your side?");
-            X("C59", 1).t("Three Old Friends").goal("survive:e1", 1).board("kb7 Kf2 pc6 pb6 qa5 Be1").fallen("p p P")
-                .say("Three pawns have fallen. The queen attacks your bishop along the diagonal, through d2.", "The first of the dead always rises on d2.");
-            X("C59", 2).t("The Whole Row").goal("survive:c1", 1).board("kc8 Ke1 qf4 qc4 Rc1").fallen("p p p")
-                .say("Two queens attack your rook: one down the file, one along the diagonal.", "One pawn is not enough here. Three are.");
-            X("C59", 3).t("March at Midnight").goal("survive:f4", 1).board("kg8 Kf1 pf6 pg6 qf5 Rf4").fallen("P p p P").attune("nc")
-                .say("Your rook is pinned to your king. Empowered, up to four pawns rise, and then you make your move.", "The fourth pawn rises on f2, between your king and the rook.");
+            X("C59", 1).t("Three Old Friends").goal("survive:b1", 1).board("ke8 ra5 bf5 pa6 pa7 Kc1 Rb1 Pb2").fallen("p p P")
+                .say("Black's bishop attacks your rook, and the only square it could run to is watched by the other rook. The dead rise from the middle outwards: d2, then e2, then c2.", "One or two of them would miss the diagonal. Three won't.");
+            X("C59", 2).t("The Whole Row").goal("survive", 1).board("kg8 rc8 rc5 pf7 pg7 ph7 Kb1 Ra1 Pa2 Pa3").fallen("p p p")
+                .say("Two rooks stand behind each other on the c-file, and the first one is about to land on c1 with checkmate.", "Two pawns are not enough here. The third one stands on c2.");
+            X("C59", 3).t("March at Midnight").goal("mate", 1).board("ka8 bg1 be5 pg7 pf4 Kd1 Qb1 Rc4").fallen("P p p P").attune("nc")
+                .say("Your queen holds the b-file, and your rook would mate on the a-file, if Black's bishop on g1 couldn't come back to a7. Empowered, up to four pawns rise, and then you make your move.", "The fourth pawn rises on f2, right in the bishop's way.");
             X("C60", 1).t("A Rook with No Name").goal("survive:e4", 1).board("kb7 Kh1 qc6 Re4").fallen("p r")
                 .say("The last piece Black lost was a rook. Yours is pinned to your king, and it is about to be taken.", "Raise their rook where it gives check. Then Black has no time to take yours.");
             X("C60", 2).t("Borrowed Tower").goal("mate", 2).board("kh8 Kf1 Rf3 Nf2").fallen("p r")
