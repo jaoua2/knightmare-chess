@@ -125,7 +125,7 @@ Every card is a rune from one of twelve schools. The school sets the card's colo
 | Destruction | removes pieces | Vengeance, Meteor, Sunder, Chain Blast, Firestorm |
 | Protection | makes pieces hard to capture | Armor of Fate, Sacrificial Shield, Sanctuary, Guardian, Ward |
 | Binding | freezes and forbids moves | Frozen Tide, Void Field, Root, Snare, Silence |
-| Sight | reveals and copies | Mirror Move, Oracle, Unveil, Revelation, Pierce the Veil |
+| Sight | reveals and copies | Mirror Move, Oracle, Unveil (empowered: throw away a rune from their hand), Revelation, Pierce the Veil |
 | Fortune | cards and draws | Knight's Debt, Windfall, Gamble, Tithe, Overflow |
 | Void | cancels runes and effects | Blitz Counter, Dispel Mist, Null Field, Unravel, Absorb |
 | Blood | pay with your own pieces | Sacrifice, Blood Pact, Martyr, Blood Price, Frenzy |
@@ -206,6 +206,7 @@ Open the Kingdom from the first page. In the kingdom of Elderhaven, Chancellor V
   - **Inns:** rest, and your injured pieces heal for free.
   - **Folds:** dashed shortcuts between far-apart places, some only revealed by a choice.
   - **Hidden places and keyed gates** that open once you have been somewhere else first.
+  - **Chapters 8 and 10 (Sight and Void):** these schools only help or cancel other runes, so both sides also bring the same few useful runes, as in Port Gilt. From chapter 8 on, your first village gives you 3 pawns and a knight.
   - **Map shapes:** the Wastes are a spiral, Lys follows its Grand Canal, the Clockwork Abbey is laid out round a clock face with the tower at its centre, Port Gilt is a harbour with piers running out to sea, the Shield City is three rings of walls, Rootdeep is a coiled path into the Heartwood, the Observatory a switchback road up a mountain, the Crimson Fields two trench lines facing each other, and Highmere the shattered Great Rune.
   - **New battle goals:** rout an enemy (capture everything but the king), or bring a particular piece to a square without losing it.
 - **The map:** travel between places on the chapter's map. Stories move the plot, sometimes with a choice to make. Shrines hold the school's rune puzzles. Battles are full games against a bot using *your* army. Markets sell pieces. The Guardian's lair opens once you have all five runes.

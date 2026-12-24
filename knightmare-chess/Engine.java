@@ -964,7 +964,7 @@ public class Engine {
             List<String> r = new ArrayList<>();
             for (String id : runes) if (CARDS.containsKey(id) && !r.contains(id)) r.add(id);
             if (!b.shared.isEmpty()) {
-                // Port Gilt: Fortune only draws and trades runes, so both sides also bring the same few useful runes
+                // Fortune, Sight and Void only help other runes, so in their chapters both sides also bring the same few useful runes
                 for (String id : b.shared) { if (!r.contains(id)) r.add(id); if (!q.oppHand.contains(id) && !q.oppDeck.contains(id)) q.oppDeck.add(id); }
                 Collections.shuffle(q.oppDeck);
             }
@@ -1210,27 +1210,27 @@ public class Engine {
 
             // ===== Chapter 8: The Observatory (Sight). Seer Ilen holds the twisted Transformation runes =====
             B("si-switchback", "si", "easy").t("The Switchback").goal("take:d5", 24)
-                .board("kg8 nd5 pg7 ph7").opp("C06").deck("C22")
+                .board("kg8 nd5 pg7 ph7").opp("C22").deck("C21").both("C22", "C01", "C23", "C32")
                 .text("Capture the masked sentry (the knight on d5) within 24 turns.")
-                .say("A sentry in a silver mask guards the mountain road. Since the traitor's gift reached the Observatory, everyone on the mountain fights with your twisted Transformation runes.", "Petrify can turn one of your pieces to stone for good. Don't send your best piece in alone.");
+                .say("A sentry in a silver mask guards the mountain road. Since the traitor's gift reached the Observatory, everyone on the mountain fights with your twisted Transformation runes.", "Petrify can turn a knight or bishop into a pawn for good, and you both hold it. Use yours first.");
             B("si-orrery", "si", "easy").t("The Great Orrery").goal("reach:e1>d5,e5", 18)
-                .board("kg8 rb8 nf6 pa7 pg7 ph7").opp("C17").deck("C06")
+                .board("kg8 rb8 nf6 pa7 pg7 ph7").opp("C17").deck("C22").both("C17", "C12", "C05", "C23")
                 .text("Walk your king to the centre of the star map, d5 or e5, within 18 turns. Don't get checkmated on the way.")
                 .say("The floor of the orrery is a map of the sky, and the great machine only turns when a king stands at its centre. Ilen's astronomers will not make it easy.", "Your king is the piece that must travel. Clear the way with the rest, and watch for Shadow Clones appearing next to his path.");
             B("si-library", "si", "easy").t("The Star Library").goal("rout", 28)
-                .board("kh8 nc6 pa6 ph6").opp("C06").deck("C21")
+                .board("kh8 nc6 pa6 ph6").opp("C21").deck("C17").both("C21", "C01", "C25", "C23")
                 .text("Clear the library: capture every enemy piece except the king within 28 turns.")
-                .say("The librarians have rewritten every star chart to show the same ending, and they defend their lies with stolen runes.", "Mimic lets a piece copy another's moves for good, and Illusion lets a pawn move like a queen for a turn. Chase the knight down first.");
+                .say("The librarians have rewritten every star chart to show the same ending, and they defend their lies with stolen runes.", "Mimic turns a pawn into a copy of an enemy piece standing next to it, and Shadow Clone doubles a piece. Chase the knight down first.");
             B("si-pilgrims", "si", "medium").t("The Pilgrims' Stair").goal("survive", 12)
-                .board("ke8 qd8 nb8 rh8 pd7 pe7").opp("C06").deck("C17", "C21")
+                .board("ke8 qd8 nb8 rh8 pd7 pe7").opp("C06").deck("C17", "C21").both("C06", "C17", "C23", "C32")
                 .text("Hold the stair: don't get checkmated for 12 turns.")
                 .say("Ilen's pilgrims come down the last stair in a flood, every one of them sure they have seen how this ends.", "Illusion lets a pawn move like a queen for a turn. Keep your king away from open lines.");
             B("si-vision", "si", "easy").t("The Vision in the Stone").goal("queen", 18)
-                .board("kh8 ng6 pe6 pf7 pb6").opp("C20").deck("C06")
+                .board("kh8 ng6 pe6 pf7 pb6").opp("C22").deck("C21").both("C01", "C23", "C32", "C05")
                 .text("Make the vision come true: get one of your pawns to the far side of the board within 18 turns.")
-                .say("The stone showed you a pawn crowned on the far side of a board, and a queen where a pawn had been. Ilen's watchers want that future smashed.", "Wild Growth can turn their pawn into something far worse. Win the race, or stop their pawns first.");
+                .say("The stone showed you a pawn crowned on the far side of a board, and a queen where a pawn had been. Ilen's watchers want that future smashed.", "Petrify and Root can both stop a runner. Win the race, or stop their pawns first.");
             B("si-boss", "si", "hard").t("The Observatory").goal("mate", 0).oppAttune("si")
-                .board("ke8 qd8 rh8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7").opp("C22").deck("C06", "C17", "C21")
+                .board("ke8 qd8 rh8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7").opp("C22").deck("C06", "C17", "C21").both("C22", "C06", "C17", "C21", "C01", "C05")
                 .text("Checkmate Seer Ilen. There is no turn limit.")
                 .say("The Guardian of Sight faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Transformation runes the traitor gave her: your runes. She is still bound to Sight at heart, so they are never empowered for her.", "Revelation ends her Transformation tricks, and Unveil shows you what she is holding. See her plan before she makes it.");
 
@@ -1262,27 +1262,27 @@ public class Engine {
 
             // ===== Chapter 10: The Hollow Throne (Void). Warden Nera holds the twisted Time runes, and Varrick Morne holds the throne =====
             B("vo-avenue", "vo", "easy").t("The Avenue of Kings").goal("rout", 28)
-                .board("kh8 nc6 bf5 pa6").opp("C13").deck("C05")
+                .board("kh8 nc6 bf5 pa6").opp("C13").deck("C05").both("C13", "C05", "C01", "C25")
                 .text("Clear the avenue: capture every enemy piece except the king within 28 turns.")
                 .say("The great avenue of Highmere is lined with the statues of your ancestors, and Morne's guards hold it. They carry your twisted Time runes.", "Echo Strike lets a piece move twice the same way. Count every line two steps further.");
             B("vo-archive", "vo", "easy").t("The Burning Archive").goal("survive", 12)
-                .board("ke8 qd8 ra8 nb8 pd7 pe7").opp("C05").deck("C13", "C02")
+                .board("ke8 qd8 ra8 nb8 pd7 pe7").opp("C05").deck("C13", "C02").both("C05", "C02", "C23", "C04")
                 .text("Hold the archive: don't get checkmated for 12 turns.")
                 .say("Morne's men are burning the royal archive, page by page, and they would like to burn you with it.", "Double Time gives them two moves in a turn. Leave no square two moves away from mate.");
             B("vo-bridge", "vo", "medium").t("The Bridge of Hours").goal("reach:d3>g8,h7", 18)
-                .board("Bd3 kb8 rc8 ne5 pa7 pb7 pf6 pg6").opp("C02").deck("C13")
+                .board("Bd3 kb8 rc8 ne5 pa7 pb7 pf6 pg6").opp("C02").deck("C13").both("C02", "C13", "C12", "C23")
                 .text("Get your bishop on d3 across the bridge, to g8 or h7, within 18 turns. If it is captured, you lose.")
                 .say("Archmage Pellam, the last of the palace's rune-scholars, is your bishop on d3. He knows the old words that open the Rune Hall, and he must reach it alive.", "Rewind can undo your best move. Have a second route ready.");
             B("vo-treasury", "vo", "easy").t("The Royal Treasury").goal("take:b7,g7", 22)
-                .board("kd8 bb7 bg7 pc6 pf6").opp("C24").deck("C13")
+                .board("kd8 bb7 bg7 pc6 pf6").opp("C24").deck("C13").both("C24", "C13", "C01", "C26")
                 .text("Capture the two treasury wardens (the bishops on b7 and g7) within 22 turns.")
                 .say("Two wardens guard what is left of the royal treasury. Morne has been paying his guards from it all month.", "Resurrection can bring back a warden you have already taken. Take them both, quickly.");
             B("vo-court", "vo", "medium").t("The Chancellor's Court").goal("mate", 44)
-                .board("kg8 rf8 nd7 be7 pa7 pf7 pg7 ph7").opp("C02").deck("C05", "C24")
+                .board("kg8 rf8 nd7 be7 pa7 pf7 pg7 ph7").opp("C02").deck("C05", "C24").both("C02", "C05", "C24", "C06")
                 .text("Checkmate Chancellor Varrick Morne within 44 turns.")
                 .say("Varrick Morne sits on your throne, surrounded by his court. He holds Time runes he was never meant to have.", "He will Rewind your best move and Resurrect his fallen. Strike when his hand is empty.");
             B("vo-boss", "vo", "hard").t("The Hollow Throne").goal("mate", 0).oppAttune("vo")
-                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C13").deck("C02", "C05", "C16", "C24")
+                .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C13").deck("C02", "C05", "C16", "C24").both("C13", "C02", "C05", "C16", "C24", "C06")
                 .text("Checkmate Warden Nera. There is no turn limit.")
                 .say("The Guardian of Void faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Time runes the traitor gave her: your runes. She is still bound to Void at heart, so they are never empowered for her.", "Her Temporal Anchor can freeze you for a whole turn. Absorb and Blitz Counter are your answer: cancel the rune that matters.");
 
@@ -1896,10 +1896,10 @@ public class Engine {
                 .board("Ke1 Pb2 Bc4 Ph6 kh8 ph7 pa7").deck("C31", "C14", "C06")
                 .say("Oracle: look at the top three runes of the deck and keep one. The others go to the bottom.",
                      "One of the top three runes wins.");
-            P("C36").t("Unveil").goal("mate", 2).attune("si")
-                .board("Ke1 Pb2 Bc4 Ph6 kh8 ph7 pa7").deck("C31", "C06")
-                .say("Unveil lets you see your opponent's hand. You are attuned to Sight here, so it is empowered and also draws a rune.",
-                     "The rune you need is second in the deck. Get there a turn early.");
+            P("C36").t("Unveil").goal("mate", 1).attune("si")
+                .board("Kg1 Rd1 Pf2 Pg2 Ph2 kg8 pf7 pg7 ph7 pa7").opp("C39", "C02", "C10")
+                .say("Unveil lets you see your opponent's hand. You are attuned to Sight here, so it is empowered: you also choose one of those runes and throw it away.",
+                     "You have mate on the back rank, and one of Black's three runes could undo it.");
             P("C38").t("No Armour Holds").goal("take:d5", 1)
                 .board("Kg1 Rd1 Pa2 kd8 qd5 pa7").opp("C11").script("card C11 d5", "move a7 a6")
                 .say("Pierce the Veil: this turn your pieces may capture pieces protected by Armor of Fate, Sanctuary or Guardian.",
@@ -2647,7 +2647,7 @@ public class Engine {
             "Look at the top three cards of the deck. Keep two; the other goes to the bottom.");
         card("C36", "si", "common", "Unveil", "you", "before", "Until your next turn",
             "See your opponent's hand until your next turn.",
-            "See your opponent's hand until your next turn, and draw a card.");
+            "See your opponent's hand until your next turn, then choose one rune in it and throw it away.");
         card("C37", "si", "common", "Revelation", "you", "before", "Instant",
             "Your opponent's shadow clones vanish and their Transformation effects end.",
             "Your opponent's shadow clones vanish and their Transformation and Space effects end.");
@@ -2792,7 +2792,7 @@ public class Engine {
         String lastCard = null;                   // the rune the player to move cast this turn (for Blitz Counter / Absorb)
         String[] runeSchool = new String[2]; int[] runePly = {-99, -99};   // resonance
         char[] lastLost = new char[2];            // for Resurrection
-        char pickBy = ' '; List<String> pickCards = null; int pickCount = 0; boolean pickResume = false;   // Oracle
+        char pickBy = ' '; List<String> pickCards = null; int pickCount = 0; boolean pickResume = false, pickToss = false;   // Oracle; pickToss: an empowered Unveil throws away a rune of the opponent's
         boolean curEmp = false;
         final LinkedList<String[]> log = new LinkedList<>();
         boolean winOpen; int winId; long winEnds; String winThen, winWhy;
@@ -3169,7 +3169,7 @@ public class Engine {
             n.castsLeft = castsLeft; n.nextCasts = nextCasts.clone(); n.card = card; n.react = react; n.extra = extra; n.discarding = discarding; n.moved = moved; n.bonus = bonus; n.bonusLeft = bonusLeft;
             n.undo = copySnap(undo); n.cardSnap = copySnap(cardSnap); n.rescueSnap = copySnap(rescueSnap); n.lastCard = lastCard;
             n.runeSchool = runeSchool.clone(); n.runePly = runePly.clone(); n.lastLost = lastLost.clone();
-            n.pickBy = pickBy; n.pickCards = pickCards == null ? null : new ArrayList<>(pickCards); n.pickCount = pickCount; n.pickResume = pickResume;
+            n.pickBy = pickBy; n.pickCards = pickCards == null ? null : new ArrayList<>(pickCards); n.pickCount = pickCount; n.pickResume = pickResume; n.pickToss = pickToss;
             n.winOpen = winOpen; n.winThen = winThen; n.winId = winId; n.sim = true; n.escaping = escaping;
             n.puzzle = puzzle; n.pzTurns = pzTurns; n.script = script; n.scriptAt = scriptAt; n.discarding = discarding;
             n.dummy = dummy; n.hist = hist;
@@ -3634,7 +3634,10 @@ public class Engine {
                     if (pickCards.isEmpty()) pickCards = null;
                     return cn(me) + " looks at the top of the deck";
                 }
-                case "C36": put(id, me, "ownerStart", null, 1); if (e) drawTo(me, 1); return cn(opp(me)) + "'s hand is revealed";
+                case "C36":
+                    put(id, me, "ownerStart", null, 1);
+                    if (e && !hands.get(ix(opp(me))).isEmpty()) { pickCards = new ArrayList<>(hands.get(ix(opp(me)))); pickCount = 1; pickBy = me; pickKept = 0; pickToss = true; }
+                    return cn(opp(me)) + "'s hand is revealed";
                 case "C37": {
                     int n = 0;
                     for (int q = 0; q < 64; q++) if (B[q] != null && B[q].clone && B[q].c == opp(me)) { removeFxOn(B[q].id); B[q] = null; n++; }
@@ -3910,7 +3913,15 @@ public class Engine {
         void afterActiveCard(char me) { mateCheck(); if (over == null) openWindow("after " + cn(me) + "'s rune", "continue"); }
 
         int pickKept = 0;
-        void takePick(String id) { pickKept++; pickCards.remove(id); hands.get(ix(pickBy)).add(id); pickCount--; if (pickCount <= 0 || pickCards.isEmpty()) finishPick(); }
+        void takePick(String id) {
+            if (pickToss) {
+                char by = pickBy, op = opp(by); hands.get(ix(op)).remove(id); discOf(op).add(id);
+                log(cn(by) + " throws away " + cn(op) + "'s " + CARDS.get(id).name(), by);
+                pickToss = false; pickCards = null; pickBy = ' '; pickCount = 0;
+                if (pickResume) { pickResume = false; afterActiveCard(by); }
+                return;
+            }
+            pickKept++; pickCards.remove(id); hands.get(ix(pickBy)).add(id); pickCount--; if (pickCount <= 0 || pickCards.isEmpty()) finishPick(); }
         void finishPick() {
             for (String x : pickCards) deckOf(pickBy).add(0, x);
             log(cn(pickBy) + " keeps " + pickKept + " rune" + (pickKept == 1 ? "" : "s") + " and puts " + pickCards.size() + " at the bottom of the deck", pickBy);
@@ -4135,7 +4146,7 @@ public class Engine {
             v.put("log", lg);
             if (winOpen) v.put("window", om("why", winWhy, "reactor", cs(opp(turn)), "ms", Math.max(0, winEnds - System.currentTimeMillis())));
             if (pickCards != null) {
-                if (seated && pickBy == me) { List<Object> pc = new ArrayList<>(); for (String x : pickCards) pc.add(cardInfo(x, me, false)); v.put("pick", om("cards", pc, "count", pickCount)); }
+                if (seated && pickBy == me) { List<Object> pc = new ArrayList<>(); for (String x : pickCards) pc.add(cardInfo(x, pickToss ? opp(me) : me, false)); v.put("pick", om("cards", pc, "count", pickCount, "toss", pickToss)); }
                 else v.put("picking", cs(pickBy));
             }
             boolean escape = seated && escaping == me && over == null && !winOpen;

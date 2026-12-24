@@ -2148,7 +2148,7 @@ const KD=[
      ['king',"And now?"],
      ['vessa',"Now the traitor's carriage has been up this road too, and it left your Transformation runes behind. Everything on that mountain wears a mask now, Majesty. Even the future."]]},
    {id:'village',x:28,y:88,short:"Goatherd's Village",kind:'story',name:"The Goatherds' Village",links:['starwell','switchback'],
-    blurb:"A village of goatherds who no longer dare look up.",reward:{gold:20,army:{p:2}},
+    blurb:"A village of goatherds who no longer dare look up.",reward:{gold:20,army:{p:3,n:1}},join:"Word has climbed the mountain faster than you did. A rider from Rootdeep is waiting by the well, with a young spearman up behind him. They join you as a knight and one more pawn.",
     intro:[
      ['narr',"A cluster of stone houses clings to the mountainside. The goatherds walk with their eyes on the ground. Nobody here looks at the sky any more."],
      ['moss',"Don't look up, mister! If you look at the stars, you see the bad ending. Everyone does. Mine's a wolf. Gran's is the roof falling in. I'm Moss, by the way."],
@@ -2174,7 +2174,7 @@ const KD=[
    {id:'chapel',x:68,y:58,short:'The Glass Chapel',kind:'shrine',pz:'C36',name:'The Glass Chapel',links:['fork'],
     blurb:"A chapel with walls of clear glass, so that nothing in it can be hidden.",
     intro:[['vessa',"Unveil. In a chapel made of glass, you can't hide what you're holding. Ilen built it so that kings could see each other's hands before they made a treaty."]],
-    outro:[['vessa',"Unveil is yours. Until your next turn you see every rune your opponent holds. A gambler would give her right hand for that. I'd know."]]},
+    outro:[['vessa',"Unveil is yours. Until your next turn you see every rune your opponent holds. A gambler would give her right hand for that. I'd know. Empowered, you even reach in and throw one of them away."]]},
    {id:'fork',x:44,y:60,short:'The Fork of Futures',kind:'event',name:'The Fork of Futures',folds:[{to:'mirrorlake',hidden:'skyway',kind:'mirror',bend:.25}],links:['orrery','vision'],
     blurb:"Two standing stones where the road splits, and each one shows a different future.",
     intro:[
@@ -2249,7 +2249,7 @@ const KD=[
      ['king',"And now they stand facing each other."],
      ['vessa',"For a month. Nobody remembers why. And the traitor's carriage came this way too, Majesty. Fortune runes, mine and yours, twisted. Now every charge across those fields is a gamble, and the dice are loaded against everyone."]]},
    {id:'whitecamp',x:18,y:66,short:'The White Trenches',kind:'story',name:'The White Trenches',folds:[{to:'trench',hidden:'sap',kind:'blood',bend:-.2}],links:['ford','poppy','deserters'],
-    blurb:"The trenches of the White Sashes, and an old sergeant who remembers peace.",reward:{gold:20,army:{p:2}},
+    blurb:"The trenches of the White Sashes, and an old sergeant who remembers peace.",reward:{gold:20,army:{p:3,n:1}},join:"A third soldier folds up his white sash and falls in behind the others, leading the regiment's last horse, with its rider. They join you as a knight and one more pawn.",
     intro:[
      ['narr',"The white trenches are deep and wet. Soldiers in white sashes sleep standing up. An old sergeant with one ear is boiling tea on a candle."],
      ['hob',"Sergeant Hob. Thirty years in the Marshal's service, and I'll tell you what I tell the young ones: I don't know why we're fighting, and neither does anyone over there."],
@@ -2342,7 +2342,7 @@ const KD=[
   done:[['vessa',"Ten Guardians. Every rune in the kingdom, gathered. Your old runes are awake, Majesty. I can feel mine, warm in your purse again."],['nera',"The Great Rune is still broken, Majesty. Ten schools can hold it together for a while. Not forever. Not while the one who broke it walks free."],['king',"Wren."],['vessa',"Somewhere out there, on a throne of black glass, the traitor is waiting. And if you're as good as I think you are, Majesty, one day that door will open for you."]],
   nodes:[
    {id:'gate',x:57,y:86,short:'The Broken Gate',kind:'story',name:'The Broken Gate of Highmere',links:['avenue'],
-    blurb:"The gate of your own capital, standing open and unguarded.",
+    blurb:"The gate of your own capital, standing open and unguarded.",reward:{army:{p:3,n:1}},join:"Boots on the cobbles behind you. Three of the city's old watchmen and a knight of the royal guard have waited by this gate every night since the eclipse, in case you came back. They join your army.",
     intro:[
      ['narr',"Highmere. The gate you ran through on the night of the eclipse is still standing open. Nobody has closed it. Nobody has come in or out."],
      ['narr',"Inside, the city is grey. Not ruined: grey, as if someone had wiped the colour off it. A fountain hangs in the air, mid-splash."],
@@ -2448,7 +2448,7 @@ const KD=[
      ['pellam',"(in a letter) Majesty, I've studied the doors behind Wren's throne. Dominion and Necromancy: the schools that tried to rule the world a thousand years ago. Wren promised their lords a share of your kingdom. Even beaten, Wren set them loose."],
      ['vessa',"Dominion moves the living like pieces on a board. Its queen is Marisande. And Majesty: the threads all lead to the same place, the Court of Strings. I'd bet my crown the traitor has been there."]]},
    {id:'village',x:12,y:50,short:'The Village',kind:'story',name:'The Dancing Village',links:['musicbox','mgate'],
-    blurb:"A village that dances when the music box plays.",reward:{gold:20,army:{p:2}},
+    blurb:"A village that dances when the music box plays.",reward:{gold:20,army:{p:3,n:1}},join:"The music stumbles for a moment, and two more dancers break free: a stable boy, and the horseman he works for. They join you as a knight and one more pawn.",
     intro:[
      ['narr',"In the village square, everyone is dancing the same dance to a tune nobody is playing. Two young farmers at the edge of the square have snapped their threads, and they are hiding behind a cart."],
      ['narr',"\u201cWe broke free when we tripped,\u201d one of them whispers. \u201cTake us with you before the strings find us again.\u201d"],
@@ -2542,7 +2542,7 @@ const KD=[
      ['vessa',"Necromancy. The school of the dead, sealed away with Dominion a thousand years ago. Its lord is the Bone Abbot. He's raising the fallen of every battle this month, Majesty. Yours too."],
      ['king',"Then we go down."]]},
    {id:'hut',x:22,y:14,short:'The Hut',kind:'event',name:"The Gravedigger's Hut",folds:[{to:'market',hidden:'boneroad',kind:'mirror',bend:.25}],links:['graveyard','graves','lantern'],
-    blurb:"A hut at the top of the tunnels, and the last living gravedigger.",reward:{gold:20,army:{p:2}},
+    blurb:"A hut at the top of the tunnels, and the last living gravedigger.",reward:{gold:20,army:{p:3,n:1}},join:"Two more lanterns come bobbing through the gate: a rider who won't leave his king to the dead, and his squire. They join you as a knight and one more pawn.",
     intro:[
      ['narr',"Just inside the gate there is a little hut with a lantern in the window. An old woman sits outside it with a spade across her knees."],
      ['mags',"Mags. Gravedigger. Forty years I put them down, and now they won't stay down. My two grandsons will carry spears for you, Majesty, if you'll let them. And there's twenty in it."],
@@ -3672,7 +3672,9 @@ function playCine(id,done){
   C.run(X).then(()=>{if(stopped)return;const r=$('crune');r.innerHTML=`<span style="color:var(--gold)">${esc(C.free)}</span>`;r.classList.remove('in');void r.offsetWidth;r.classList.add('in','stay');$('ccap').classList.remove('in');const b=$('cSkip');b.textContent='Continue';b.classList.add('pri');b.focus()});
 }
 
-function kload(){try{const k=JSON.parse(load('rc-kingdom')||'null');if(k&&k.v===1){k.ch=k.ch||{};k.won=k.won||{};if(!k.mig1){rebuildWon(k);k.mig1=1;ksave(k)}return k}}catch(_){}return{v:1,prologue:false,ch:{},won:{},mig1:1}}
+// chapters 8-12 used to begin with too few pieces: journeys already under way get the missing ones
+function strongerStart(k){for(const[c,n,a]of[['si','village',{p:1,n:1}],['bl','whitecamp',{p:1,n:1}],['vo','gate',{p:3,n:1}],['dm','village',{p:1,n:1}],['nc','hut',{p:1,n:1}]]){const st=k.ch[c];if(st&&st.done&&st.done[n]){st.army=st.army||{};for(const[t,v]of Object.entries(a))st.army[t]=(st.army[t]||0)+v}}}
+function kload(){try{const k=JSON.parse(load('rc-kingdom')||'null');if(k&&k.v===1){k.ch=k.ch||{};k.won=k.won||{};if(!k.mig2){strongerStart(k);k.mig2=1;ksave(k)}if(!k.mig1){rebuildWon(k);k.mig1=1;ksave(k)}return k}}catch(_){}return{v:1,prologue:false,ch:{},won:{},mig1:1,mig2:1}}
 function ksave(k){store('rc-kingdom',JSON.stringify(k))}
 let KV={view:'chapters',ch:null,sel:null},KB=null,karm='';
 const chapterOf=id=>KD.find(c=>c.id===id);
@@ -3759,7 +3761,7 @@ function nodeIcon(n,school){
 }
 function drawMap(c,st,sel){
   const box=$('kMapBox'),tall=box.clientWidth<620,W=tall?92:168,H=tall?136:96;
-  const P=n=>tall?[n.y*0.95+8,n.x*1.3+6]:[n.x*1.55+8,n.y+3];
+  const P=n=>tall?[n.y*0.9+6.5,n.x*1.3+6]:[n.x*1.55+8,n.y+3];
   const hash=t=>{let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))%997;return h};
   // roads bend a little, each its own way; folds arc right across the map
   const arc=(a,b,k)=>{const[x1,y1]=P(a),[x2,y2]=P(b),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;return `M${x1} ${y1} Q${mx-dy*k} ${my+dx*k} ${x2} ${y2}`};
@@ -3774,7 +3776,7 @@ function drawMap(c,st,sel){
       <text y="${n.kind==='boss'?8.6:7.8}" class="lbl${x>W-12?' ae" x="2.5"':x<12?' as" x="-2.5"':'"'}>${esc(n.short||n.name)}</text></g>`}
   box.innerHTML=`<svg viewBox="-2 -4 ${W+4} ${H+8}" preserveAspectRatio="xMidYMid meet" class="${tall?'tall':''}">
     <defs><radialGradient id="kg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="var(--c)" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
-    <rect x="-2" y="-4" width="${W+4}" height="${H+8}" rx="4" fill="url(#kg)"/>${c.terrain?`<g class="terr" transform="${tall?'matrix(0 1.3 .95 0 8 6)':'matrix(1.55 0 0 1 8 3)'}">${c.terrain}</g>`:''}${lines}${nodes}</svg>`;
+    <rect x="-2" y="-4" width="${W+4}" height="${H+8}" rx="4" fill="url(#kg)"/>${c.terrain?`<g class="terr" transform="${tall?'matrix(0 1.3 .9 0 6.5 6)':'matrix(1.55 0 0 1 8 3)'}">${c.terrain}</g>`:''}${lines}${nodes}</svg>`;
 }
 function nodePanel(c,st,n){
   const open=nodeOpen(c,st,n),done=!!st.done[n.id],el=$('kNode');
@@ -3880,7 +3882,7 @@ function goNode(nid){
   const first=!st.done[nid];
   if(n.kind==='inn'){const heal=()=>{const k2=kload(),s2=k2.ch[c.id];if(s2){const had=count(s2.injured);s2.injured={};ksave(k2);if(had)toast(`${had} injured piece${had>1?'s are':' is'} rested and ready`)}};
     playScene(first?n.intro:[['narr',n.again||"You rest a while. Everyone who was hurt is back on their feet."]],()=>{heal();if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
-  if(n.kind==='story'||n.kind==='event'){playScene(first?n.intro.concat(n.reward?[{gain:{army:n.reward.army,gold:n.reward.gold?goldFor(st,n.reward.gold):0}}]:[]):n.intro.filter(x=>!x.choice),()=>{if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
+  if(n.kind==='story'||n.kind==='event'){playScene(first?n.intro.concat(n.join?[['narr',n.join]]:[],n.reward?[{gain:{army:n.reward.army,gold:n.reward.gold?goldFor(st,n.reward.gold):0}}]:[]):n.intro.filter(x=>!x.choice),()=>{if(first)finishNode(c.id,nid);kRender()},first?c.id:null);return}
   if(n.kind==='market'){ // the choice comes back on later visits until one of its paths is open
     const ch=n.intro.find(x=>x.choice),ids=ch?ch.choice.flatMap(o=>[].concat(o.reveal||[])):[],ask=first||ids.length>0&&!ids.some(r=>(st.open||{})[r]);
     playScene(ask?n.intro:n.intro.filter(x=>!x.choice),()=>{finishNode(c.id,nid);kRender()},ask?c.id:null);return}
@@ -4121,7 +4123,7 @@ function cardHTML(c,disc,act='card',note=null,extra=''){
     <span class="cg">${rglyph(c.id,34)}<span><span class="cn">${esc(c.name)}</span><br><span class="rar">${esc(k.n)} · ${esc(c.rarity)}</span></span></span>
     <span class="cx">${esc(c.empNow?c.emp:c.text)}</span>
     ${c.empNow?'':`<span class="ce"><b>Empowered:</b> ${esc(c.emp)}</span>`}
-    <span class="cw">${note!=null?esc(note):act==='pick'?'Click to keep':disc?'Click to discard':esc(c.why||'Click to cast')}</span></button>`;
+    <span class="cw">${note!=null?esc(note):act==='pick'?(V.pick&&V.pick.toss?'Click to throw away':'Click to keep'):disc?'Click to discard':esc(c.why||'Click to cast')}</span></button>`;
 }
 // end the turn by itself once nothing is left to do (a setting, on by default)
 const autoEndOn=()=>load('rc-autoend')!=='off';
@@ -4294,7 +4296,7 @@ function render(){
   const turnName=`${nm(c)} (${CN[c]})`;
   if(V.over)pr=`<span class="over">${esc(V.over)}</span>`;
   else if(V.waiting)pr='Waiting for a second player to sit down.';
-  else if(V.pick){pr=`<b>Oracle:</b> keep ${V.pick.count} of these. The rest go to the bottom of the deck.<div class="hand" style="margin-top:10px">${V.pick.cards.map(x=>cardHTML(x,false,'pick')).join('')}</div>`}
+  else if(V.pick){pr=`${V.pick.toss?'<b>Unveil:</b> choose one of your opponent\'s runes and throw it away.':`<b>Oracle:</b> keep ${V.pick.count} of these. The rest go to the bottom of the deck.`}<div class="hand" style="margin-top:10px">${V.pick.cards.map(x=>cardHTML(x,false,'pick')).join('')}</div>`}
   else if(V.picking){pr=`${nm(V.picking)} is looking at the top of the deck…`}
   else if(ui.tg){const cd=V.hand.find(x=>x.id===ui.tg.id);pr=`<b>${esc(cd.name)}:</b> ${esc(cd.steps[ui.tg.picked.length].p)}`;acts=`<button class="btn" data-act="cancel">Cancel rune</button>`}
   else if(V.escape&&!V.window&&!V.over){pr=V.escape===me?"A rune left your king in check: make one move to get out of it, then your opponent's turn carries on.":`${nm(V.escape)} is moving out of check…`}
