@@ -806,7 +806,7 @@ public class Engine {
             if (g.phase.equals("before") || g.phase.equals("move")) {
                 for (Mv m : g.legalNow(c)) out.add(new Opt(c, "move", sm("from", "" + m.from, "to", "" + m.to)));
                 if (g.bonus != null) out.add(new Opt(c, "skipbonus", sm()));
-                else if (g.legalNow(c).isEmpty()) out.add(new Opt(c, "pass", sm()));
+                else if (g.legalNow(c).isEmpty() || g.mayStay(c)) out.add(new Opt(c, "pass", sm()));
             }
             if (g.phase.equals("after")) {
                 cardOpts(g, c, out, C -> C.timing().equals("you") && C.moment().equals("after"));
@@ -1312,7 +1312,7 @@ public class Engine {
             B("vo-boss", "vo", "hard").t("The Hollow Throne").goal("mate", 0).oppAttune("vo")
                 .board("ke8 qd8 rh8 ng8 bc8 bf8 pa7 pb7 pc7 pd7 pe7 pf7 pg7 ph7").opp("C13").deck("C02", "C05", "C16", "C24").echo()
                 .text("Checkmate Warden Nera. There is no turn limit.")
-                .say("The Guardian of Void faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Time runes the traitor gave her: your runes. She is still bound to Void at heart, so they are never empowered for her.", "Her Temporal Anchor can freeze you for a whole turn. Absorb and Blitz Counter are your answer: cancel the rune that matters.");
+                .say("The Guardian of Void faces you with her army (all of it on Hard). Her own runes fled her, so she fights with the twisted Time runes the traitor gave her: your runes. She is still bound to Void at heart, so they are never empowered for her.", "Her Temporal Anchor can freeze every piece but your king for a whole turn. Absorb and Blitz Counter are your answer: cancel the rune that matters.");
 
             // ===== Chapter 11: The Court of Strings (Dominion), a mirror match against Queen Marisande =====
             B("dm-gate", "dm", "easy").t("The Marionette Gate").goal("take:d5", 22)
@@ -1668,11 +1668,11 @@ public class Engine {
             X("C24", 3).t("Queen Again").goal("mate", 1).board("Kd1 Qa2 Re5 kf8 pf7 pg7 be6").script("move e6 a2").attune("ti")
                 .say("You are attuned to Time here: an empowered Resurrection brings your piece back and then lets you move. Black's bishop is about to take your queen.", "She returns on b1, which is one move from b8.");
             // ----- Temporal Anchor -----
-            X("C16", 1).t("Stay Where You Are").goal("mate", 1).board("Kg1 Qf4 kh8 pg7 ph7").script("move h8 g8")
-                .say("Queen to f8 is mate if the black king stays on h8. But it's about to step to g8, where it could take her.", "Temporal Anchor is cast before your opponent moves.");
-            X("C16", 2).t("Frozen Bishop").goal("mate", 1).board("Kf2 Rb1 Rd6 ka8 bf7").script("move f7 b3")
-                .say("Rook to a6 is mate while your other rook holds the b-file. Black's bishop is about to block it on b3.", "Stop Black from moving at all.");
-            X("C16", 3).t("Before She Arrives").goal("mate", 1).board("Kg2 Qg7 Bf3 kb8 pa6 pa7 qc4 nc2").script("move c4 c6")
+            X("C16", 1).t("Stay Where You Are").goal("mate", 1).board("Kg1 Qf6 Bh6 kg8 pf7 pg6 ph7 nc7 pa7").script("move c7 e8")
+                .say("Queen to g7 is mate, guarded by your bishop. But the black knight is about to jump to e8 and cover that square.", "Temporal Anchor is cast before your opponent moves. The king can still walk, so look where he could go.");
+            X("C16", 2).t("Frozen Bishop").goal("mate", 1).board("Kf2 Rb1 Rd4 ka8 bf7").script("move f7 b3")
+                .say("Rook to a4 is mate while your other rook holds the b-file. Black's bishop is about to land on b3, where it spoils both.", "Freeze the bishop. The king may shuffle along the a-file, but does that save him?");
+            X("C16", 3).t("Before She Arrives").goal("mate", 1).board("Kg2 Qg7 Bf3 Rd1 kb8 pa6 pa7 qc4 nc2").script("move c4 c6")
                 .say("Queen to b7, guarded by your bishop, is mate. But the black queen is about to come to c6 to cover b7.", "Anchor them before the queen arrives.");
 
             // ---- Fortune (Chapter 5) ----
@@ -1979,8 +1979,8 @@ public class Engine {
                 .say("Rewind is a reaction: undo your opponent's move this turn.",
                      "Black is about to make room for the king. Take that move back.");
             P("C16").t("Hold Still").goal("mate", 1)
-                .board("Kg1 Rd1 Pf2 Pg2 Ph2 kg8 ra2 pf7 pg7 ph7").script("move a2 a8")
-                .say("Temporal Anchor is a reaction, cast before your opponent moves: they cannot move until your next turn.",
+                .board("Kg1 Rd1 Pf2 Pg2 Ph2 kh8 ra2 pf7 pg7 ph7").script("move a2 a8")
+                .say("Temporal Anchor is a reaction, cast before your opponent moves: only their king can move until your next turn.",
                      "Black's rook wants to guard the back rank. Freeze the board first.");
             P("C24").t("Return of the Rook").goal("survive", 1)
                 .board("Kg1 Rc1 Pf2 Pg2 Ph2 kg8 rc8 pf7 pg7 ph7").script("move c8 c1")
@@ -2373,6 +2373,15 @@ public class Engine {
             if (s.over == null && s.turn != me && s.phase.equals("draw")) s.act(s.turn, "skip", sm());
         }
 
+        // make the move; a king held by Temporal Anchor walks only if that is better than standing still
+        static void moveOrStay(Game g, char me, Mv m) {
+            if (m != null && g.mayStay(me)) {
+                Game a = g.copy(), b = g.copy(); a.act(me, "pass", sm()); b.act(me, "move", mv(m));
+                if (value(a, me, 1) >= value(b, me, 1)) m = null;
+            }
+            if (m == null || !ok(g.act(me, "move", mv(m)))) g.act(me, "pass", sm());
+        }
+
         // the opponent (to move in t) plays its best move; then I may answer with a reaction from my real hand
         static int reply(Game t, char me, int depth) {
             if (t.over != null) return value(t, me, 0);
@@ -2380,7 +2389,7 @@ public class Engine {
             if (op == me) return value(t, me, depth);
             Game u = t.copy();
             Mv m = bestMove(t.copy(), op, depth, 0);
-            if (m == null) u.act(op, "pass", sm()); else u.act(op, "move", mv(m));
+            moveOrStay(u, op, m);
             int best = value(u, me, 1);
             for (String id : new ArrayList<>(u.hands.get(Game.ix(me)))) {
                 if (!CARDS.get(id).timing().equals("opp") || !u.why(me, id).isEmpty()) continue;
@@ -2436,7 +2445,7 @@ public class Engine {
         static int finishTurn(Game s, char me, int depth, boolean hard) {
             if (s.phase.equals("before") || s.phase.equals("move")) {
                 Mv m = hard ? waryMove(s.copy(), me, depth, 0) : bestMove(s.copy(), me, depth, 0);
-                if (m == null) s.act(me, "pass", sm()); else s.act(me, "move", mv(m));
+                moveOrStay(s, me, m);
             }
             if (s.bonus != null) takeOrSkipBonus(s, me, Math.max(1, depth - 1));
             int best = afterTurn(s, me, hard);
@@ -2446,7 +2455,7 @@ public class Engine {
                     for (Map<String, String> o : options(s, me, id, 6)) {
                         Game x = s.copy();
                         if (x.act(me, "card", o) != null) continue;
-                        if (x.phase.equals("move") || x.phase.equals("before")) { Mv m = bestMove(x.copy(), me, Math.max(1, depth - 1), 0); if (m == null) x.act(me, "pass", sm()); else x.act(me, "move", mv(m)); }
+                        if (x.phase.equals("move") || x.phase.equals("before")) { Mv m = bestMove(x.copy(), me, Math.max(1, depth - 1), 0); moveOrStay(x, me, m); }
                         best = Math.max(best, afterTurn(x, me, false) - holdIn(x, me, id));
                     }
                 }
@@ -2497,7 +2506,7 @@ public class Engine {
                 for (Map<String, String> o : options(g, me, id, 10)) {
                     Game x = g.copy();
                     if (x.act(me, "card", o) != null) continue;
-                    if (x.phase.equals("move") || x.phase.equals("before")) { Mv m = bestMove(x.copy(), me, depth - 1, 0); if (m == null) x.act(me, "pass", sm()); else x.act(me, "move", mv(m)); }
+                    if (x.phase.equals("move") || x.phase.equals("before")) { Mv m = bestMove(x.copy(), me, depth - 1, 0); moveOrStay(x, me, m); }
                     int v = afterTurn(x, me, hard) - holdIn(g, me, id);
                     if (v > bestV) { bestV = v; best = o; }
                 }
@@ -2598,7 +2607,7 @@ public class Engine {
                     Mv m;
                     if (easy && R.nextInt(100) < 40) { List<Mv> ms = g.plainNow(me); m = ms.isEmpty() ? null : ms.get(R.nextInt(ms.size())); }
                     else m = hard ? waryMove(g.copy(), me, 3, 4) : bestMove(g.copy(), me, easy ? 1 : 2, easy ? 90 : 15);
-                    if (m == null || !ok(g.act(me, "move", mv(m)))) g.act(me, "pass", sm());
+                    moveOrStay(g, me, m);
                     return;
                 }
                 case "after":
@@ -2765,8 +2774,8 @@ public class Engine {
             "Repeat your move: the same piece moves the same way again.",
             "The piece you just moved makes one more move, any legal move you like.");
         card("C16", "ti", "ancient", "Temporal Anchor", "opp", "react", "Until your next turn",
-            "Your opponent cannot move until your next turn.",
-            "Your opponent cannot move or cast runes until your next turn.");
+            "Your opponent can only move their king until your next turn.",
+            "Your opponent can only move their king, and cannot cast runes, until your next turn.");
         card("C24", "ti", "ancient", "Resurrection", "you", "instead", "Instant",
             "Your last lost piece returns to an empty square on your back rank (a pawn: on your second rank).",
             "Your last lost piece returns to your back rank (a pawn: your second rank), then make your move as usual.", "Choose where it returns.");
@@ -3031,7 +3040,9 @@ public class Engine {
         boolean fxOwnedBy(String card, char owner) { return owned(card, owner) != null; }
         int sqOf(String id) { for (int i = 0; i < 64; i++) if (B[i] != null && B[i].id.equals(id)) return i; return -1; }
         boolean frozen(char c) { return fxOwnedBy("C10", opp(c)); }
+        // Temporal Anchor holds every piece but the king, who may walk (not castle) or stay where he is
         boolean anchored(char c) { return fxOwnedBy("C16", opp(c)); }
+        boolean mayStay(char c) { return anchored(c) && bonus == null && !inCheck(c); }
         boolean silenced(char c) {
             if (fxOwnedBy("C34", opp(c))) return true;
             for (Fx e : fx) if (e.card.equals("C43") && (!e.emp || e.owner != c)) return true;
@@ -3181,9 +3192,10 @@ public class Engine {
         // moves that leave the king in check, but that an after-move rune in hand can then put right
         List<Mv> rescueMoves(char c) {
             List<Mv> out = new ArrayList<>();
-            if (card || extra || anchored(c) || pickCards != null || !holdsAfterRune(c)) return out;
+            if (card || extra || pickCards != null || !holdsAfterRune(c)) return out;
             List<Mv> raw = new ArrayList<>();
-            for (int q = 0; q < 64; q++) if (B[q] != null && B[q].c == c) pieceMoves(q, B[q], true, raw);
+            for (int q = 0; q < 64; q++) if (B[q] != null && B[q].c == c && !(anchored(c) && B[q].t != 'k')) pieceMoves(q, B[q], true, raw);
+            if (anchored(c)) raw.removeIf(m -> m.castle != 0);
             for (Mv m : raw) {
                 if (!leavesCheck(m, c)) continue;
                 Game x = copy(); x.trial = true;
@@ -3213,8 +3225,8 @@ public class Engine {
         // Empower's bonus step: one square in any direction (pawns: one step forward, or a forward capture)
         List<Mv> bonusMoves(char c) {
             List<Mv> out = new ArrayList<>();
-            if (anchored(c)) return out;
             int q = sqOf(bonus);
+            if (q >= 0 && anchored(c) && B[q].t != 'k') return out;
             if (q >= 0 && bonusFree) { out = gen(c, true); out.removeIf(m -> m.from != q); return out; }
             if (q < 0) return out;
             Piece p = B[q]; int r = q >> 3, f = q & 7;
@@ -3233,7 +3245,7 @@ public class Engine {
         List<Integer> destWith(String card, int q, char me) {
             List<Integer> out = new ArrayList<>();
             Piece p = B[q];
-            if (p == null || anchored(me)) return out;
+            if (p == null || (anchored(me) && p.t != 'k')) return out;
             Fx tmp = card == null ? null : new Fx(card, me, "turn", p.id, 0);
             if (tmp != null) fx.add(tmp);
             List<Mv> ms = new ArrayList<>();
@@ -3252,8 +3264,9 @@ public class Engine {
 
         List<Mv> gen(char c, boolean useFx) {
             List<Mv> out = new ArrayList<>();
-            if (useFx && anchored(c)) return out;
-            for (int q = 0; q < 64; q++) if (B[q] != null && B[q].c == c) pieceMoves(q, B[q], useFx, out);
+            boolean held = useFx && anchored(c);
+            for (int q = 0; q < 64; q++) if (B[q] != null && B[q].c == c && !(held && B[q].t != 'k')) pieceMoves(q, B[q], useFx, out);
+            if (held) out.removeIf(m -> m.castle != 0);
             out.removeIf(m -> leavesCheck(m, c) && !(useFx && empowerSaves(m, c)));
             // a chasm or other effect that ends with this turn can't be what keeps your king safe
             if (useFx && c == turn) { List<Fx> end = endingNow(c); end.removeIf(e -> e.card.equals("C03")); if (!end.isEmpty()) out.removeIf(m -> leavesCheckAfter(m, c, end) && !empowerSaves(m, c)); }
@@ -3309,8 +3322,8 @@ public class Engine {
         // Checkmate Rule: a piece cannot give check with a move a card has made impossible.
         // Pieces held by Temporal Anchor or Root, and pawns under Frozen Tide, threaten nothing.
         boolean attackedNow(Piece[] n, int sq, char by) {
-            if (anchored(by)) return false;
-            return attacked(n, sq, by, !frozen(by), p -> held(p));
+            boolean anchor = anchored(by);   // only the king can still take
+            return attacked(n, sq, by, !frozen(by), p -> held(p) || anchor && p.t != 'k');
         }
 
         // ----- deck -----
@@ -4268,9 +4281,9 @@ public class Engine {
                     log(cn(me) + (bonusFree ? " skips the second move" : " skips the Empower step"), me); bonus = null; bonusLeft = 0; phase = "after"; extra = false; return null;
                 case "pass":
                     if (bonus != null) { if (inCheck(me)) return "Your king is in check: take the extra step to get out of it"; bonus = null; bonusLeft = 0; phase = "after"; extra = false; return null; }
-                    if ((!phase.equals("before") && !phase.equals("move")) || !gen(me, true).isEmpty()) return "You have a legal move";
+                    if ((!phase.equals("before") && !phase.equals("move")) || !gen(me, true).isEmpty() && !mayStay(me)) return "You have a legal move";
                     if (inCheck(me)) return "You are in check: get out of it with a move or a rune";
-                    log(cn(me) + " has no legal move and passes", me); phase = "after"; extra = false; return null;
+                    log(cn(me) + (anchored(me) ? " is anchored, and stays put" : " has no legal move and passes"), me); phase = "after"; extra = false; return null;
                 case "end":
                     if (!phase.equals("after")) return "Make your move first";
                     if (inCheck(me)) {
@@ -4367,9 +4380,9 @@ public class Engine {
             v.put("escape", escaping == 0 ? null : cs(escaping));
             v.put("bonusSq", bonus == null ? -1 : sqOf(bonus)); v.put("bonusFree", bonus != null && bonusFree);
             v.put("moves", mv);
-            v.put("noMoves", myMove && mv.isEmpty());
+            v.put("noMoves", myMove && mv.isEmpty()); v.put("mayStay", myMove && !mv.isEmpty() && mayStay(me));
             if (seated && me == turn && phase.equals("after") && over == null && inCheck(me)) { Map<String, String> r = rescueCard(me); v.put("rescue", r == null ? "" : CARDS.get(r.get("card")).name()); }
-            v.put("blocked", !seated ? null : anchored(me) ? "Temporal Anchor holds the board: none of your pieces can move this turn."
+            v.put("blocked", !seated ? null : anchored(me) ? "Temporal Anchor holds the board: only your king can move this turn."
                     : frozen(me) ? "Frozen Tide: your pawns cannot move this turn." : null);
             List<Object> hand = new ArrayList<>();
             if (seated) for (String id : hands.get(ix(me))) hand.add(cardInfo(id, me, true));

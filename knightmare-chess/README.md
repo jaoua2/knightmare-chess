@@ -282,6 +282,7 @@ Normal chess rules apply, with these additions for cards:
 - **Echo Strike, empowered:** the piece you just moved makes one more move, any legal one. You make that move yourself, so it can give checkmate.
 - **Double Time is a second turn:** after it you may cast one more rune (before or after the extra move). There is no second draw, and only one Double Time per turn.
 - **Moves you make yourself can mate, even when a card powers them:** Warp Step, Illusion, Phase Shift, the Empower step and the Double Time extra move.
+- **Temporal Anchor holds every piece except the king.** He may walk (no castling) or stay put, and he is the only piece that can still capture. If he is in check and can't get out on his own, it is checkmate.
 - **Lasting effects can help checkmate.** Frozen Tide, Temporal Anchor and Armor of Fate stay in force when a king is in check. If they leave no way out, that is checkmate.
 - **A piece cannot give check with a move a card has made impossible.** Pawns frozen by Frozen Tide, and pieces held by Temporal Anchor, threaten nothing while the effect lasts.
 - **You may be in check during your turn only if you get out of it that same turn.** Your move must escape check, or you can play a card that does. An instead-of-move card played while in check must be the thing that gets you out. If you are in check with no legal move, it is only checkmate once no card in your hand could save you.
