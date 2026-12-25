@@ -3681,6 +3681,17 @@ Object.assign(CINE,{
     say("The Dark King throws everything he has left.");tw(B,{armF:92,aW:92,lean:14},200,c_EASE.out);
     const beam=ent({a:0,m:.5,draw(c,T){if(this.a<=0)return;const x0=K.x+50,x1=B.x-50,mx=x0+(x1-x0)*this.m,y=262;c.save();c.globalAlpha=this.a;c.globalCompositeOperation='lighter';for(const[a,b,col]of[[x0,mx,'#f2c46d'],[mx,x1,'#8a2aff']])for(const w of[26,12,4]){c.strokeStyle=w===4?'#ffffff':col;c.globalAlpha=this.a*(w===26?.35:.8);c.lineWidth=w+Math.sin(T*30+w)*3;c.beginPath();c.moveTo(a,y);c.lineTo(b,y);c.stroke()}const g=c.createRadialGradient(mx,y,0,mx,y,54);g.addColorStop(0,'#ffffff');g.addColorStop(1,'rgba(180,110,255,0)');c.globalAlpha=this.a;c.fillStyle=g;c.beginPath();c.arc(mx,y,54,0,7);c.fill();c.restore();if(Math.random()<.6)burst(mx,y,1,Math.random()<.5?'#f2c46d':'#b46aff',{})}});
     tw(K,{armF:92,aW:92,lean:10},200,c_EASE.out);await tw(beam,{a:1},200);shake(14);await tw(beam,{m:.16},1300,c_EASE.io);shake(10);await wait(400);
+    // the first five he ever twisted: Vessa is already here, and the other four come in behind him
+    say("He is winning. And then somebody taps him on the shoulder.");
+    const four={};for(const[id,x,col,i]of[['hours',784,'#f2c46d',2],['seraphine',742,'#b57bff',1],['kaelor',698,'#ff7a2e',0]]){const a=four[id]=addActor(id,860+i*50,-1);a.y=i===1?382:392;a.s*=.8;a.calm=1;a.glowC=col;a.glow=.75;tw(a,{x},1600+i*180,c_EASE.io)}
+    const O=four.oru=addActor('oru',276,1);O.s*=.84;O.alpha=0;O.calm=1;O.glowC='#3fd5e8';O.glow=.75;const G2=[four.kaelor,O,four.seraphine,four.hours];
+    await wait(1900);tw(four.kaelor,{armF:80,aW:150},300);hit(B,1);shake(8);tw(beam,{m:.3},600,c_EASE.out);await wait(1100);
+    const fold=ent({k:0,draw(c,T){if(this.k<=0)return;c.save();c.translate(276,300);c.scale(this.k,1);c.shadowColor='#3fd5e8';c.shadowBlur=26;c.fillStyle='#06202c';c.strokeStyle='#7af0ff';c.lineWidth=3;c.beginPath();c.ellipse(0,0,34,104,0,0,7);c.fill();c.stroke();c.lineWidth=1.4;c.beginPath();c.ellipse(0,0,22+Math.sin(T*6)*4,84,0,0,7);c.stroke();c.restore()}});
+    await tw(fold,{k:1},350,c_EASE.back);O.alpha=1;burst(276,300,22,'#3fd5e8',{});await wait(250);tw(fold,{k:0},350,c_EASE.in).then(()=>{fold.dead=1});await wait(700);
+    say("\u201cRemember us?\u201d says Kaelor. The Ember-Warden, the Wayfarer, the Mirror Duchess and Brother Hours: the first Guardians Wren ever twisted.");await wait(4300);
+    const orbs2=G2.map(a=>ent({x:a.x,y:250,a:0,draw(c){if(this.a<=0)return;c.save();c.globalAlpha=this.a;c.shadowColor=a.glowC;c.shadowBlur=26;c.fillStyle=a.glowC;c.beginPath();c.arc(this.x,this.y,8,0,7);c.fill();c.restore()}}));
+    say("Four more runes, over his head and into the king's hand. With Vessa and the others, that makes ten.");G2.forEach(a=>tw(a,{armF:130,aW:170},400));orbs2.forEach(o=>tw(o,{a:1},300));await wait(400);
+    await Promise.all(orbs2.map((o,i)=>{tw(o,{x:K.x+10},1000+i*150,c_EASE.lin);return tw(o,{y:110},(1000+i*150)/2,c_EASE.out).then(()=>tw(o,{y:240},(1000+i*150)/2,c_EASE.in)).then(()=>{o.dead=1;burst(K.x+10,240,10,G2[i].glowC,{})})}));K.glow=1;await wait(1300);G2.forEach(a=>tw(a,{armF:22,aW:165},500));
     rune('C55');sigil('C55',K,1.5);say("Crown of Command. The king doesn't aim it at Wren. He aims it at the shadow on the wall.");tw(beam,{m:.4},1200);await wait(2300);
     S.dsh.free=1;say("And the horned shadow turns, and steps away from its master.");await tw(S.dsh,{x:B.x-120},1300,c_EASE.io);S.dsh.f=1;await tw(S.dsh,{kneel:1},1000,c_EASE.io);await wait(900);
     beam.m=.4;tw(beam,{m:1},700,c_EASE.in);await wait(700);flashS('#ffffff',1);shake(26);burst(B.x,270,70,'#07040c',{shard:1});burst(B.x,270,60,'#8a2aff',{});spawn({x:B.x,y:260,k:'ring',r:14,l:1,c:'#f2c46d',w:9});await tw(beam,{a:0},260);beam.dead=1;
@@ -3701,6 +3712,7 @@ Object.assign(CINE,{
     cast(G[2],'C23');say("Old Thorn: the other way up.");await flip(1900);await wait(300);
     cast(G[1],'C28');say("Ysolde: only the parts that aren't him. That turns out to be most of him.");await burn(2300);await wait(500);
     cast(G[5],'C13');say("Nera only smiles. \u201cEcho,\u201d she says. And it all happens again.");await wait(1700);await frog(430);await coin(420);await flip(430);await burn(500);await frog(430);await wait(600);
+    say("\u201cThose were our runes, you know,\u201d says Kaelor. \u201cKeep them,\u201d says Oru. \u201cThat was worth it.\u201d");await wait(3600);
     say("\u201cEnough,\u201d says the king. And the hall goes quiet.");await wait(2500);
     // a pawn
     say("\u201cYou called every one of them a pawn, Wren. You never asked what it is like.\u201d");await wait(3400);
@@ -3720,7 +3732,7 @@ Object.assign(CINE,{
     tw(S,{calm:1},4200);tw(PW,{a:0},3200,c_EASE.in);tw(sq,{k:0},2600);say("The little pawn reads it twice. Then it comes apart, like ink in water. No ash this time, no laughter, and no way back.");await wait(3400);fade.on=0;
     const quill=ent({x:PW.x,y:300,r:.6,draw(c){c.save();c.translate(this.x,this.y);c.rotate(this.r);c.fillStyle='#f4ece4';c.beginPath();c.moveTo(0,20);c.quadraticCurveTo(-12,-6,2,-32);c.quadraticCurveTo(12,-6,0,20);c.fill();c.strokeStyle='#5fd1c0';c.lineWidth=2;c.beginPath();c.moveTo(0,28);c.lineTo(1,-26);c.stroke();c.restore()}});tw(pg,{a:0},900);tw(quill,{r:1.7},1300);await tw(quill,{y:384},1300,c_EASE.in);
     say("Only the quill is left. Morning comes in through the black glass, and it isn't black any more.");await wait(2800);
-    tw(cam,{z:1,x:400,y:225},1200);tw(K,{crouch:0,lean:0},700);G.forEach(a=>{tw(a,{crouch:1,lean:6,headDown:10},1100,c_EASE.io)});K.face=-1;tw(K,{armF:150,aW:172},900);K.glow=1;
+    tw(cam,{z:1,x:400,y:225},1200);tw(K,{crouch:0,lean:0},700);[...G,...G2].forEach(a=>{tw(a,{crouch:1,lean:6,headDown:10},1100,c_EASE.io)});K.face=-1;tw(K,{armF:150,aW:172},900);K.glow=1;
     const rays=ent({a:0,draw(c,T){if(this.a<=0)return;c.save();c.globalCompositeOperation='lighter';c.translate(K.x,250);for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.fillStyle=i%2?`rgba(242,196,109,${.16*this.a})`:`rgba(180,110,255,${.16*this.a})`;c.beginPath();c.moveTo(0,0);c.lineTo(-20,-300);c.lineTo(20,-300);c.fill()}c.restore()}});await tw(rays,{a:1},1500);
     say("Every rune in the kingdom catches the light at once, gold and violet. Long live the king.");for(let i=0;i<40;i++)spawn({x:K.x+(Math.random()-.5)*220,y:380,vx:(Math.random()-.5)*50,vy:-90-Math.random()*90,l:2.2,r:2.8,c:i%2?'#f2c46d':'#b46aff',k:'spark',drag:1});await wait(3400)}}
 });
