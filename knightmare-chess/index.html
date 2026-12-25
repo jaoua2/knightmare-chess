@@ -1905,12 +1905,12 @@ const KD=[
     intro:[['wren',"Knight's Debt. This tower is covered in every debt ever owed in Port Gilt. The rune keeps its own account: every knight you lose is paid back in runes."]],
     outro:[['wren',"Knight's Debt is yours. Cast it once and it lasts all game: whenever you lose a knight, draw two runes. Empowered, your bishops count too. A loss is never only a loss."]]},
    {id:'beach',x:92,y:20,short:"The Wreckers' Beach",kind:'shrine',pz:'C42',name:"The Wreckers' Beach",links:['house'],reward:{gold:30},
-    blurb:"A beach where the sea gives back what it took.",
+    blurb:"A beach where the big waves always come in pairs.",
     intro:[
-     ['narr',"Below the cliffs is a long grey beach, strewn with driftwood, barrels and the ribs of old wrecks. The tide gives things back here, sometimes."],
-     ['wren',"Scavenge. The rarest Fortune rune. It doesn't make new luck; it finds what you threw away."],
+     ['narr',"Below the cliffs is a long grey beach, strewn with driftwood, barrels and the ribs of old wrecks. When the tide comes in here, it comes in twice as far as anyone expects."],
+     ['wren',"Overflow. The rarest Fortune rune. Most luck comes one wave at a time. This one brings the next wave with it."],
      ['narr',"A ship's figurehead lies half buried in the sand, a woman with dice in her crown. Someone has carved into it, long before the eclipse: 'Fortune favours the bold. Never the careful.'"]],
-    outro:[['wren',"Scavenge is yours. That's all five. Before you move, take the top rune of your discard pile back into your hand. Nothing you lose is gone for good."],['narr',"In the wreck of a rowing boat, a purse of 30 gold, and a single die, worn smooth, that rolls a different number every time."]]},
+    outro:[['wren',"Overflow is yours. That's all five. Cast it before you move, and on your next turn you may cast two runes instead of one. Empowered, you don't even wait: two more, this very turn."],['narr',"In the wreck of a rowing boat, a purse of 30 gold, and a single die, worn smooth, that rolls a different number every time."]]},
    {id:'house',x:94,y:58,short:'The House of Chance',kind:'boss',battle:'fo-boss',name:'The House of Chance',links:[],needsShrines:true,
     blurb:"The Dice Queen waits at her table in the House of Chance.",
     intro:[
@@ -3496,10 +3496,10 @@ const CINE={
     say("It rolls toward the king.");
     const roll=tw(big,{x:K.x+140,y:330,r:-6},1500,c_EASE.in);await wait(500);
     rune('C42');sigil('C42',K,1.3);flashS('#e8c06a',.35);
-    say("Scavenge. From everything he threw away, one rune comes back: the one that wins.");
-    const back=hand[2];back.col='#e8c06a';await tw(back,{x:K.x+20,y:220,r:0,s:1.3},500,c_EASE.out);
+    say("Overflow. One rune a turn is the rule. This turn, he casts two.");
+    const back=card(K.x,110,'#e8c06a',{s:.3}),back2=card(K.x,110,'#e8c06a',{s:.3});tw(back2,{x:K.x+58,y:250,r:.25,s:1.2},500,c_EASE.out);await tw(back,{x:K.x+20,y:220,r:0,s:1.3},500,c_EASE.out);
     await roll;await tw(K,{armF:160,aW:170},180,c_EASE.out);tw(K,{armF:60,aW:70,lean:10},140,c_EASE.in);
-    await tw(back,{x:big.x,y:big.y},260,c_EASE.in);back.dead=1;
+    await tw(back,{x:big.x,y:big.y},220,c_EASE.in);back.dead=1;shake(7);burst(big.x,big.y,14,'#e8c06a',{});await tw(back2,{x:big.x,y:big.y},220,c_EASE.in);back2.dead=1;
     big.crack=1;big.glow=0;shake(12);burst(big.x,big.y,30,'#f4ece0',{shard:1});
     await tw(big,{r:-9.4,x:big.x+30},700,c_EASE.out);big.pips=1;
     say("The great die settles, cracked. For the first time in a month, it comes up one.");
