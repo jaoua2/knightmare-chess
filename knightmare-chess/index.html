@@ -147,13 +147,28 @@ section h2 small{font:400 15px 'Alegreya Sans',sans-serif;color:var(--mute)}
 .reso b{font-family:Cinzel,serif}
 .sq .pit{position:absolute;inset:8%;border-radius:22%;background:radial-gradient(circle at 50% 45%,#000 0%,#0c0712 55%,#3fd5e8 140%);box-shadow:inset 0 0 0 2px #3fd5e8aa}
 .opph{display:flex;flex-wrap:wrap;gap:6px}
-.radiant .card,.card.radiant{box-shadow:0 0 0 1px #e8c06a99,0 0 16px #9a7affaa,0 0 4px #e8c06a;animation:radiance 2.6s ease-in-out infinite}
-@keyframes radiance{0%,100%{box-shadow:0 0 0 1px #e8c06a99,0 0 14px #9a7aff99,0 0 3px #e8c06a}50%{box-shadow:0 0 0 1px #e8c06a,0 0 26px #b98cffdd,0 0 8px #ffe2a0}}
-.fx li.radiant b{text-shadow:0 0 8px #b98cff,0 0 2px #ffe2a0}.oppback-radiant i{box-shadow:0 0 12px #9a7aff,0 0 3px #e8c06a}
+/* Dark Radiance: the prize for killing the Nightmare Dark King. Gold fire on the letters, violet around them, embers rising, a light passing over */
+.radiant .card,.card.radiant{position:relative;border-color:#ffd98a;background:radial-gradient(120% 60% at 22% 22%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),linear-gradient(#3a1250,#1a0626 60%,#2a0c1f);box-shadow:0 0 0 1.5px #ffd98a,0 0 14px #ffcf7a,0 0 34px #9a4dff;animation:radiance 2.6s ease-in-out infinite}
+@keyframes radiance{0%,100%{box-shadow:0 0 0 1.5px #e8c06a,0 0 10px #ffcf7a99,0 0 26px #9a4dffaa}50%{box-shadow:0 0 0 2px #fff0c0,0 0 20px #ffcf7a,0 0 48px #a95cff}}
+.radiant .card>*,.card.radiant>*{position:relative;z-index:1}
+.radiant .card::before,.card.radiant::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(100% + 420px);z-index:0;pointer-events:none;opacity:.6;background-image:radial-gradient(circle,#ffe9a8 0 .8px,#ffb84a66 2px,transparent 4px),radial-gradient(circle,#e8c0ff 0 1px,#a95cff66 2.6px,transparent 5px),radial-gradient(circle,#ffcf7a 0 .7px,transparent 2.6px);background-size:227px 420px,263px 420px,191px 210px;background-position:-86px 60px,52px 250px,71px 20px;animation:rembers 15s linear infinite}
+@keyframes rembers{to{transform:translateY(-420px)}}
+.radiant .card:nth-child(2n)::before{animation-delay:-6s}.radiant .card:nth-child(3n)::before{animation-delay:-11s}
+.radiant .card::after,.card.radiant::after{content:'';position:absolute;inset:-20% 0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#fff6d833 48%,#fff6d866 50%,#d8a0ff33 53%,transparent 59%);transform:translateX(-100%);animation:rsweep 5.2s ease-in-out infinite}
+.radiant .card:nth-child(2n)::after{animation-delay:.7s}.radiant .card:nth-child(3n)::after{animation-delay:1.5s}
+@keyframes rsweep{0%,45%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+.radiant .card .ct,.card.radiant .ct{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#ffe9a8),var(--c))}
+.radiant .card .cg svg,.card.radiant .cg svg{overflow:visible;filter:brightness(1.45) drop-shadow(0 0 2px #fff0c0) drop-shadow(0 0 7px var(--c)) drop-shadow(0 0 14px #a95cff)}
+.radiant .card .cn,.card.radiant .cn{color:color-mix(in srgb,var(--c) 38%,#fff6d8);text-shadow:0 0 3px #ffe2a0,0 0 10px var(--c),0 0 22px #a95cff}
+.radiant .card .ce b,.card.radiant .ce b{color:#ffe2a0;text-shadow:0 0 8px #ffb84a,0 0 14px #a95cff}
+.radiant .card .cx,.card.radiant .cx{text-shadow:0 0 7px #c890ff88}
+/* a rune you can't cast yet: the words fade, the fire doesn't */
+.radiant .card.no{opacity:1}.radiant .card.no .cx,.radiant .card.no .ce,.radiant .card.no .cw,.radiant .card.no .ct{opacity:.62}.radiant .card.no::after{display:none}
+.fx li.radiant b{text-shadow:0 0 3px #ffe2a0,0 0 12px #a95cff}.fx li.radiant svg{overflow:visible;filter:brightness(1.4) drop-shadow(0 0 5px #ffcf7a) drop-shadow(0 0 9px #a95cff)}.oppback-radiant i{border-color:#ffd98a;box-shadow:0 0 6px #ffcf7a,0 0 18px #a95cff}
 .ttl{font-style:italic;color:#e8c06a;font-weight:600}
 .epi{margin-top:18px;display:grid;gap:14px}.epi .chap{--c:#9a7aff}.epi .nm{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.epi .nm .btn small{display:block;font-size:11px;opacity:.8}
 .sig{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5a4a6a,#0c0810);border:1px solid #9a7aff;color:#d8c8ff;font-size:13px;margin-right:4px}
-@media (prefers-reduced-motion: reduce){.radiant .card,.card.radiant{animation:none}}
+@media (prefers-reduced-motion: reduce){.radiant .card,.card.radiant,.radiant .card::before,.card.radiant::before,.radiant .card::after,.card.radiant::after{animation:none}}
 .draftp h2{margin:0 0 6px}.dsch{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin:14px 0}
 .dsch button{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border-radius:12px;border:1px solid var(--c);background:#1a0c16;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .dsch button:disabled{cursor:default;opacity:.45}.dsch button.ban{opacity:.35;text-decoration:line-through}.dsch button.mine{background:color-mix(in srgb,var(--c) 22%,#1a0c16);opacity:1}.dsch button.theirs{border-style:dashed;opacity:.8}
@@ -4753,7 +4768,7 @@ function render(){
   $('hand').innerHTML=seated?(V.hand.map(x=>cardHTML(x,V.discarding&&myTurn())).join('')||'<p class="muted">No runes in hand.</p>'):'<p class="muted">Hands are hidden from spectators.</p>';
   const o=seated?opp(me):c;
   $('oppTitle').textContent=seated?`${V.names[o]||'Opponent'}${V.titles&&V.titles[o]?', '+V.titles[o]:''} (${CN[o]})`:`${CN[c]} to play`;
-  $('hand').classList.toggle('radiant',!!(seated&&V.skins&&V.skins[me]));$('oppBack').classList.toggle('oppback-radiant',!!(seated&&V.skins&&V.skins[o]));
+  $('hand').classList.toggle('radiant',!!(seated&&(V.skins&&V.skins[me]||KB&&brag().skin)));$('oppBack').classList.toggle('oppback-radiant',!!(seated&&V.skins&&V.skins[o]));
   const at=seated&&V.attune&&V.attune[me];
   $('reso').innerHTML=(at?`Attuned to <b style="color:${SCH[at].c}">${SCH[at].n}</b>: those runes are always empowered, <b style="color:${SCH[OPP[at]].c}">${SCH[OPP[at]].n}</b> runes never are. `:'')+(seated&&V.resonance[me]?`Resonance: <b style="color:${SCH[V.resonance[me]].c}">${SCH[V.resonance[me]].n}</b> — your next ${SCH[V.resonance[me]].n} rune is empowered.`:'');
   if(V.oppHand){$('oppBack').innerHTML='<div class="opph">'+V.oppHand.map(x=>`<span style="--c:${(SCH[x.school]||SCH.vo).c}">${esc(x.name)}</span>`).join('')+'</div>';}

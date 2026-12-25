@@ -2163,17 +2163,35 @@ public class Engine {
 
         // material plus a little for central knights/bishops and advanced pawns, from me's point of view
         static int eval(Game g, char me) {
-            int s = 0;
+            int s = 0; boolean wq = false, bq = false;
+            for (Piece p : g.B) if (p != null && p.t == 'q' && !p.clone) { if (p.c == 'w') wq = true; else bq = true; }
             for (int q = 0; q < 64; q++) {
                 Piece p = g.B[q]; if (p == null) continue;
                 int r = q >> 3, f = q & 7, v = val(p.t);
+                if (p.t == 'k' && (p.c == 'w' ? bq : wq)) v -= openDoor(g.B, q, p.c);
                 if (p.clone) v /= 2;
                 if (p.t == 'n' || p.t == 'b') v += (int) (12 - (Math.abs(3.5 - r) + Math.abs(3.5 - f)) * 3);
-                if (p.t == 'p') v += (p.c == 'w' ? 6 - r : r - 1) * 6 + (f >= 2 && f <= 5 ? 6 : 0);
+                if (p.t == 'p') v += (p.c == 'w' ? 6 - r : r - 1) * 6 + (f == 3 || f == 4 ? 12 : f == 2 ? 6 : 0);
                 if (p.t == 'k' && p.moved && (f == 2 || f == 6)) v += 25;
                 s += p.c == me ? v : -v;
             }
             return s;
+        }
+
+        // while the enemy queen is about, a king on his own back rank wants pawns in front of him. The f-pawn (with the king still
+        // at home) is the one that opens the diagonal to him
+        static int openDoor(Piece[] B, int q, char c) {
+            int home = c == 'w' ? 7 : 0, r = q >> 3, f = q & 7, up = c == 'w' ? -1 : 1, bad = 0, men = 0;
+            if (r != home) return 0;
+            for (Piece x : B) if (x != null && x.c != c && x.t != 'p' && x.t != 'k') men++;
+            if (men < 3) return 0;
+            for (int k = Math.max(0, f - 1); k <= Math.min(7, f + 1); k++) {
+                Piece a = B[(r + up) * 8 + k], b = B[(r + 2 * up) * 8 + k];
+                boolean one = a != null && a.c == c && a.t == 'p', two = b != null && b.c == c && b.t == 'p';
+                if (f == 3 || f == 4) { if (k == 5 && !one) bad += two ? 25 : 45; }   // centre pawns are meant to move
+                else if (!one) bad += two ? 8 : 25;
+            }
+            return bad;
         }
 
         static Piece[] lite(Game g, Piece[] B, Mv m) {
@@ -2205,6 +2223,8 @@ public class Engine {
             if (depth == 0) return side == me ? eval(g, me) : -eval(g, me);
             List<Mv> ms = g.gen(side, true);
             if (ms.isEmpty()) {
+                // in check, and a rune holds every piece that could help: mate, as long as the rune is still there when the turn comes
+                if (depth >= g.lookFrom && g.inCheck(side)) return -50000 - depth;
                 if (g.gen(side, false).isEmpty()) return g.inCheck(side) ? -100000 - depth : 0;
                 return side == me ? eval(g, me) : -eval(g, me);
             }
@@ -2228,6 +2248,7 @@ public class Engine {
             if (ms.isEmpty()) return null;
             ms.sort((x, y) -> Integer.compare(order(g, y), order(g, x)));
             Mv bm = null; int bv = Integer.MIN_VALUE;
+            g.lookFrom = Math.max(1, depth - 1);
             for (Mv m : ms) {
                 Piece[] sb = g.B; int[] se = g.ep;
                 int[] ne = liteEp(sb, m); g.B = lite(g, sb, m); g.ep = ne;
@@ -2235,6 +2256,7 @@ public class Engine {
                 g.B = sb; g.ep = se;
                 if (v > bv) { bv = v; bm = m; }
             }
+            g.lookFrom = 99;
             return bm;
         }
 
@@ -2249,32 +2271,48 @@ public class Engine {
             if (!g.hands.get(Game.ix(op)).contains(id) && !g.deckOf(op).contains(id)) return 0;
             return Math.min(1.0, (hand + 1) / (double) Math.max(1, hand + g.deckOf(op).size()));
         }
-        // could the opponent, to move here, give a check that only capturing the checking piece would answer?
-        // armoured, that piece can't be captured, and it is mate
-        static boolean armourMate(Game g, char me) {
-            char op = Game.opp(me);
+        // the runes that turn a check into mate: Armor of Fate if only a capture answers it, Root if only one
+        // piece can answer it, Temporal Anchor if the king himself has no way out
+        static double[] mateRunes(Game g, char me) {
+            return new double[]{mayHold(g, me, "C11"), mayHold(g, me, "C32"), mayHold(g, me, "C16")};
+        }
+        // the opponent is to move: how likely is it that one of its checks can be made mate with a rune like that?
+        static double runeMate(Game g, char me, double[] p) {
+            char op = Game.opp(me); double worst = 0;
             for (Mv m : g.gen(op, true)) {
                 if (g.B[m.from].t == 'k') continue;
                 Piece[] sb = g.B; int[] se = g.ep, ne = liteEp(sb, m); g.B = lite(g, sb, m); g.ep = ne;
-                boolean mate = g.B[m.to] != null && g.inCheck(me);
-                if (mate) for (Mv r : g.gen(me, true)) if (r.to != m.to) { mate = false; break; }
+                if (g.B[m.to] != null && g.inCheck(me)) {
+                    boolean capture = true, king = false, single = true; int by = -1;
+                    for (Mv r : g.gen(me, true)) {
+                        if (r.to != m.to) capture = false;
+                        if (g.B[r.from].t == 'k') { king = true; single = false; }
+                        if (by >= 0 && by != r.from) single = false;
+                        by = r.from;
+                    }
+                    double x = 0;
+                    if (capture) x += p[0];
+                    if (single) x += p[1];
+                    if (!king) x += p[2];
+                    worst = Math.max(worst, Math.min(1, x));
+                }
                 g.B = sb; g.ep = se;
-                if (mate) return true;
             }
-            return false;
+            return worst;
         }
         // the best move, steering away from moves that allow that mate
         static Mv waryMove(Game g, char me, int depth, int noise) {
-            double p = mayHold(g, me, "C11");
-            if (p <= 0 || g.bonus != null) return bestMove(g, me, depth, noise);
+            double[] p = mateRunes(g, me);
+            if (p[0] + p[1] + p[2] <= 0 || g.bonus != null) return bestMove(g, me, depth, noise);
             List<Mv> ms = g.plainNow(me);
             if (ms.isEmpty()) return bestMove(g, me, depth, noise);
-            final int fear = (int) (3000 * p);
             Mv bm = null; int bv = Integer.MIN_VALUE;
             for (Mv m : ms) {
                 Piece[] sb = g.B; int[] se = g.ep, ne = liteEp(sb, m); g.B = lite(g, sb, m); g.ep = ne;
+                g.lookFrom = Math.max(1, depth - 1);
                 int v = -search(g, Game.opp(me), depth - 1, -1_000_000, 1_000_000, me) + (noise > 0 ? R.nextInt(2 * noise + 1) - noise : 0);
-                if (v > bv && v < 90000 && armourMate(g, me)) v -= fear;
+                g.lookFrom = 99;
+                if (v > bv && v < 40000) v -= (int) (3000 * runeMate(g, me, p));
                 g.B = sb; g.ep = se;
                 if (v > bv) { bv = v; bm = m; }
             }
@@ -2295,7 +2333,9 @@ public class Engine {
                 }
                 return side == me ? best : -best;
             }
+            g.lookFrom = Math.max(1, depth - 1);
             int s = search(g, side, depth, -1_000_000, 1_000_000, me);
+            g.lookFrom = 99;
             return side == me ? s : -s;
         }
 
@@ -2421,8 +2461,7 @@ public class Engine {
             if (t.over != null) return value(t, me, 0);
             int base = reply(t, me, hard ? 2 : 1);
             if (!hard) return base;
-            double armour = mayHold(t, me, "C11");
-            if (armour > 0 && t.turn != me && armourMate(t.copy(), me)) base -= (int) (3000 * armour);
+            if (t.turn != me) base -= (int) (3000 * runeMate(t.copy(), me, mateRunes(t, me)));
             List<String> pool = unseen(s, me);
             int oppCards = s.hands.get(Game.ix(op)).size();
             if (pool.isEmpty() || oppCards == 0) return base;
@@ -3601,6 +3640,7 @@ public class Engine {
         boolean anyFallenPawn() { return fallen('w').contains('p') || fallen('b').contains('p'); }
         char strongestLost(char c) { char best = 0; for (char t : fallen(c)) if (best == 0 || worth(t) > worth(best)) best = t; return best; }
         // Grave Robber: normally the last piece they lost. Empowered, any fallen piece the caster names (robPick); if none is named, the strongest that can stand on q
+        int lookFrom = 99;   // bots only: how deep in a search the runes on the board now can still be counted on
         char robPick = 0;
         static int robRow(char me, char t) { return me == 'w' ? (t == 'p' ? 6 : 7) : (t == 'p' ? 1 : 0); }
         char robbed(char me, boolean e, int q) {
