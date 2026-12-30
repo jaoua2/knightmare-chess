@@ -31,6 +31,7 @@ public class MainActivity extends Activity {
     // one server per app process, so games survive screen rotation and switching apps
     private static Engine.Http server;
     private WebView web;
+    private Money money;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -65,6 +66,8 @@ public class MainActivity extends Activity {
         // decks, adventure progress and your name live in the app itself, so they follow you
         // to tables on any server you open (a web page's own storage is tied to its address)
         web.addJavascriptInterface(new Store(getSharedPreferences("runic", Context.MODE_PRIVATE)), "RCStore");
+        money = new Money(this, web);
+        web.addJavascriptInterface(money, "RCAds");
         // Android 15 draws apps under the status and navigation bars: keep the game inside the visible area
         android.widget.FrameLayout root = new android.widget.FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#22091A"));
@@ -129,6 +132,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (money != null) money.close();
         if (web != null) web.destroy();
         super.onDestroy();
     }

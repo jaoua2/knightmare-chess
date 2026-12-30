@@ -43,8 +43,10 @@ jobs:
       - name: Build
         working-directory: knightmare-chess/android
         run: |
+          set -o pipefail
           chmod +x gradlew
-          ./gradlew assembleRelease bundleRelease ${{ env.RC_KEYSTORE == '' && 'assembleDebug' || '' }} --no-daemon --stacktrace
+          ./gradlew assembleRelease bundleRelease ${{ env.RC_KEYSTORE == '' && 'assembleDebug' || '' }} --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/build.log" || {
+            grep -E "error:|What went wrong|^> |Caused by|warning: \[" "$RUNNER_TEMP/build.log" | sort -u | head -9 | while read -r l; do echo "::error title=Build::$l"; done; exit 1; }
 
       - name: Check the release
         working-directory: knightmare-chess/android/app/build/outputs

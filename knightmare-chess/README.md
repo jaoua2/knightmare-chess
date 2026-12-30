@@ -64,6 +64,8 @@ Every time you upload changed files, GitHub builds a fresh APK.
 
 **Release or test build?** With the signing key saved as the repository secret `RUNIC_SIGNING` (*Settings → Secrets and variables → Actions → New repository secret*), you get the real release, plus a `runic-chess-google-play` bundle for Google Play. Without it you get a test build, which installs as a separate app. Never put the key in the repository, and keep a copy somewhere safe: only an app signed with the same key can update one that is already installed.
 
+**Ads and "Remove ads".** The app can show an ad when you leave a finished battle from chapter 6 on, and after a game against another person, at most once every three minutes. It never does so in puzzles, bot games or pass-and-play, or before a story film. A one-time purchase removes them. To earn from it, fill in your two AdMob ids in `android/gradle.properties` (until then the app shows Google's test ads) and create a one-time product called `remove_ads` in Play Console. The code is in `Money.java`.
+
 ### Or build it with Android Studio
 
 1. Install **Android Studio** (free, from https://developer.android.com/studio).

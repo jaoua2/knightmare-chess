@@ -14,6 +14,9 @@ android {
         def buildNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
         versionCode buildNo
         versionName "1.0.$buildNo"
+        // Google's public test ads: they look real, pay nothing, and are safe to tap
+        manifestPlaceholders = [admobApp: 'ca-app-pub-3940256099942544~3347511713']
+        resValue 'string', 'ad_interstitial', 'ca-app-pub-3940256099942544/1033173712'
     }
 
     compileOptions {
@@ -51,7 +54,14 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false      // the whole app is a few hundred kilobytes: nothing to gain
+            // real ads only in the real release, once both AdMob ids are filled in (gradle.properties)
+            def app = providers.gradleProperty('admobAppId').getOrElse('').trim()
+            def unit = providers.gradleProperty('admobInterstitialId').getOrElse('').trim()
+            if (app && unit) {
+                manifestPlaceholders = [admobApp: app]
+                resValue 'string', 'ad_interstitial', unit
+            }
+            minifyEnabled false
             signingConfig signingConfigs.findByName('release')
         }
     }
@@ -77,3 +87,9 @@ def syncShared = tasks.register('syncShared') {
     }
 }
 tasks.named("preBuild") { dependsOn(syncShared) }
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:25.6.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    implementation 'com.android.billingclient:billing:9.1.0'
+}

@@ -557,6 +557,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
       <ul class="rooms" id="rooms"><li class="muted">No tables yet — start one.</li></ul>
     </section>
     </div>
+    <section class="panel" id="shopBox" style="display:grid;gap:10px" hidden></section>
     <form class="panel lobby" id="goForm">
       <h2 class="lh">Another server</h2>
       <p class="muted" style="margin:0">Join tables hosted on a different computer or phone on your Wi-Fi. Type the address shown on that device.</p>
@@ -720,6 +721,28 @@ const NS=window.RCStore||null;
 function store(k,v){try{if(NS){NS.set(k,v==null?'':String(v));return}v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}
 function load(k){try{if(NS){let v=NS.get(k);if(v==null||v===''){const l=localStorage.getItem(k);if(l!=null){NS.set(k,l);v=l}else v=null}return v}return localStorage.getItem(k)}catch(_){return null}}
 
+/* ---------- ads and "remove ads" (only in the Android app, which provides RCAds) ----------
+   One rule: an ad never interrupts anything. It can only come up when you leave a finished battle after the fifth
+   chapter, or when a game against another person is over. Never in puzzles, bot games or pass-and-play, never before a story film. */
+const ADS=window.RCAds||null,AD_FREE_CH=['k0','de','sp','tr','ti','fo'];
+let adAsked=false;
+function adBreak(next){let up=false;window.rcAdDone=()=>{window.rcAdDone=null;next()};try{up=!!(ADS&&ADS.show())}catch(_){}if(!up)window.rcAdDone()}
+const adBattle=()=>!!KB&&(!!KB.special||!AD_FREE_CH.includes(KB.ch));
+const adOnline=()=>!!V&&!KB&&!PZ&&!BOSS&&!V.bot&&!V.hotseat&&!V.puzzle&&!!V.you;
+function adPrepare(){if(ADS&&!adAsked&&(adBattle()||adOnline())){adAsked=true;try{ADS.prepare()}catch(_){}}}
+function adAfterBattle(){if(!ADS||!adBattle()||!V||!V.puzzle||!V.puzzle.state)return false;
+  const film=V.puzzle.state==='won'&&(KB.special||!KB.replay&&nodeOf(chapterOf(KB.ch),KB.node).kind==='boss');return !film}
+function shopRender(msg){const box=$('shopBox');if(!box||!ADS)return;let z={};try{z=JSON.parse(ADS.state())}catch(_){}
+  if(msg==='bought')toast('Thank you, Majesty. No more ads.');else if(msg==='pending')toast('Your payment is pending. The ads go away as soon as it clears.');else if(msg==='none')toast('No earlier purchase found on this Google account');else if(msg==='failed')toast('The purchase did not go through');
+  box.hidden=false;
+  box.innerHTML=`<h2 class="lh">${z.removed?'No ads. Thank you!':'Remove ads'}</h2>
+    ${z.removed?'<p class="muted" style="margin:0">You removed the ads for good. You are helping to keep the kingdom standing.</p>'
+      :`<p class="muted" style="margin:0">Runic Chess is free. An ad can appear after a battle from chapter 6 on, and after online games. Pay once, and they are gone forever.</p>
+    <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap">${z.price?`<button class="btn pri" type="button" data-shop="buy">Remove ads · ${esc(z.price)}</button>`:'<span class="muted">The purchase is available when the game is installed from Google Play and you are online.</span>'}<button class="btn" type="button" data-shop="restore">Restore purchase</button></div>`}
+    ${z.privacy&&!z.removed?'<div><button class="btn" type="button" data-shop="privacy">Ad privacy choices</button></div>':''}`}
+window.rcShop=shopRender;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(b&&ADS)try{ADS[b.dataset.shop]()}catch(_){}});
+
 let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),Math.max(2600,String(t).length*65))}   // long messages stay longer
 function flash(n,who){const f=$('flash');$('flashN').textContent=n;$('flashP').textContent=who;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 
@@ -788,7 +811,7 @@ async function loadRooms(){
   }
 }
 $('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)sitDown(b.dataset.room)});
-loadRooms();setInterval(loadRooms,3000);
+loadRooms();setInterval(loadRooms,3000);shopRender();
 
 /* ---------- decks ---------- */
 const OPP={de:'pr',pr:'de',sp:'bi',bi:'sp',ti:'vo',vo:'ti',tr:'si',si:'tr',fo:'bl',bl:'fo',dm:'nc',nc:'dm'};
@@ -4403,6 +4426,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(b
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-kn]');if(g&&SC)return;if(g){KV.sel=g.dataset.kn;if(g.tagName==='BUTTON')$('kMapBox').scrollIntoView({behavior:'smooth',block:'start'});const k=kload();nodePanel(chapterOf(KV.ch),k.ch[KV.ch],nodeOf(chapterOf(KV.ch),KV.sel));drawMap(chapterOf(KV.ch),k.ch[KV.ch],nodeOf(chapterOf(KV.ch),KV.sel));return}
   const b=e.target.closest('[data-k]');if(!b)return;const a=b.dataset.k;
+  if((a==='back'||a==='retry')&&adAfterBattle()){adBreak(()=>kDo(b));return}
+  kDo(b);
+});
+function kDo(b){const a=b.dataset.k;
   if(a==='prologue'){playScene(PROLOGUE,()=>{});return}
   if(a==='cine'){playCine(b.dataset.ch,()=>{});return}
   if(a==='chapters'){KV.view='chapters';kRender();return}
@@ -4425,7 +4452,7 @@ document.addEventListener('click',e=>{
     kReturn(ctx,KB?KB.won:!!(PZ&&V&&V.puzzle&&V.puzzle.state==='won'));return}
   if(a==='khint'){KB.hint=true;render();return}
   if(a==='retry'){const ctx=KB;leaveGame();const c=chapterOf(ctx.ch);KV={view:'map',ch:ctx.ch,sel:ctx.node};startBattle(ctx.ch,nodeOf(c,ctx.node),ctx.replay);return}
-});
+}
 addEventListener('resize',()=>{if(!$('kingdomView').hidden&&KV.view==='map'){const k=kload(),c=chapterOf(KV.ch);if(c&&k.ch[c.id])drawMap(c,k.ch[c.id],nodeOf(c,KV.sel)||c.nodes[0])}});
 
 if(location.hash==='#kingdom')setTimeout(()=>openKingdom(true),0);
@@ -4531,8 +4558,8 @@ document.addEventListener('click',e=>{
   if(a==='dbt')return;   // handled by the deck builder
   if(a==='cancel'){ui.tg=null;render();return}
   if(a==='reveal'){ui.ack=V&&V.you;render();return}
-  if(a==='new'){if(!arm){arm=true;render();setTimeout(()=>{arm=false;render()},3000);return}arm=false;act('new');return}
-  if(a==='leave'){leaveGame();history.replaceState(null,'',location.pathname);showLobby();return}
+  if(a==='new'){if(!arm){arm=true;render();setTimeout(()=>{arm=false;render()},3000);return}arm=false;if(V&&V.over&&adOnline())adBreak(()=>act('new'));else act('new');return}
+  if(a==='leave'){const go=()=>{leaveGame();history.replaceState(null,'',location.pathname);showLobby()};if(V&&V.over&&adOnline())adBreak(go);else go();return}
   if(a==='pick'){act('pick',{card:b.dataset.c});return}
   if(a==='card'){
     const c=V.hand.find(h=>h.id===b.dataset.c);if(!c)return;
@@ -4683,6 +4710,7 @@ function renderDraft(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-draft]');if(b&&!b.disabled)act('draft',{school:b.dataset.draft})});
 function render(){
   if(!V)return;
+  adPrepare();
   renderDraft();if(V.draft){$('cover').hidden=true;return}
   // pass and play: cover the screen whenever the device changes hands
   const cv=$('cover');
