@@ -1,10 +1,16 @@
 # Builds the Android app on GitHub every time you upload changes.
 # Download it from the Actions tab: open the latest run, then "runic-chess-apk" under Artifacts.
+#
+# The release is signed with the key in the repository secret RUNIC_SIGNING
+# (Settings > Secrets and variables > Actions). Until that secret exists, you get a test build instead.
 name: Build Android APK
 
 on:
   push:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -22,13 +28,50 @@ jobs:
       - name: Stamp the build number
         run: sed -i "s|<span id=\"bn\">dev</span>|<span id=\"bn\">${{ github.run_number }} · $(date -u +%Y-%m-%d)</span>|" knightmare-chess/index.html
 
-      - name: Build the APK
+      - name: Unpack the signing key
+        env:
+          SIGNING: ${{ secrets.RUNIC_SIGNING }}
+        run: |
+          SIGNING="$(printf '%s' "$SIGNING" | tr -d '[:space:]')"
+          if [ -z "$SIGNING" ]; then echo "::notice title=Test build::The secret RUNIC_SIGNING is not set, so this run makes a test build."; exit 0; fi
+          PW="${SIGNING%%:*}"; echo "::add-mask::$PW"
+          printf '%s' "${SIGNING#*:}" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/release.keystore" -storepass "$PW" -alias runicchess > /dev/null || { echo "::error title=Signing key::RUNIC_SIGNING was not pasted whole. Copy all of the text again."; exit 1; }
+          echo "RC_KEY_PASSWORD=$PW" >> "$GITHUB_ENV"
+          echo "RC_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      - name: Build
         working-directory: knightmare-chess/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease bundleRelease ${{ env.RC_KEYSTORE == '' && 'assembleDebug' || '' }} --no-daemon --stacktrace
+
+      - name: Check the release
+        working-directory: knightmare-chess/android/app/build/outputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          APK="$(ls apk/release/*.apk)"
+          INFO="$("$BT/aapt2" dump badging "$APK")"
+          if echo "$INFO" | grep -q application-debuggable; then echo "::error::The release is debuggable"; exit 1; fi
+          echo "::notice title=Release::$(echo "$INFO" | head -1), target $(echo "$INFO" | grep targetSdk), $(stat -c %s "$APK") bytes"
+          if [ -n "$RC_KEYSTORE" ]; then
+            "$BT/apksigner" verify --print-certs "$APK" | grep -q "CN=Runic Chess"
+            echo "::notice title=Signature::$("$BT/apksigner" verify --print-certs "$APK" | grep SHA-256 | head -1)"
+            cp "$APK" "$RUNNER_TEMP/out/Runic-Chess-1.0.${{ github.run_number }}.apk"
+            cp bundle/release/*.aab "$RUNNER_TEMP/Runic-Chess-1.0.${{ github.run_number }}.aab"
+          else
+            cp apk/debug/*.apk "$RUNNER_TEMP/out/"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: runic-chess-apk
-          path: knightmare-chess/android/app/build/outputs/apk/debug/*.apk
+          path: ${{ runner.temp }}/out/*.apk
+
+      # only for uploading to Google Play; phones can't install it directly
+      - uses: actions/upload-artifact@v4
+        if: env.RC_KEYSTORE != ''
+        with:
+          name: runic-chess-google-play
+          path: ${{ runner.temp }}/*.aab

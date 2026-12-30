@@ -79,6 +79,11 @@ public class MainActivity extends Activity {
             return insets;
         });
         setContentView(root);
+        // Android 13 and newer report the back gesture here; onBackPressed below serves the older ones
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBack);
+        }
 
         if (saved != null) web.restoreState(saved);
         else if (server != null) web.loadUrl("http://127.0.0.1:" + server.port() + "/");
@@ -114,11 +119,13 @@ public class MainActivity extends Activity {
         web.saveState(out);
     }
 
-    @Override
-    public void onBackPressed() {
+    private void goBack() {
         if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        else moveTaskToBack(true);   // leave the app, but keep the game in progress
     }
+
+    @Override
+    public void onBackPressed() { goBack(); }
 
     @Override
     protected void onDestroy() {

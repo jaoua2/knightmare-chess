@@ -4,14 +4,16 @@ plugins {
 
 android {
     namespace 'com.knightmare.chess'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
-        applicationId 'com.knightmare.chess'   // kept from the first release, so updates install over it and keep your progress
+        applicationId 'com.runicchess.app'
         minSdk 26
-        targetSdk 35
-        versionCode 2
-        versionName '1.1'
+        targetSdk 36
+        // GitHub's build number, so every build is newer than the one before and installs over it
+        def buildNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+        versionCode buildNo
+        versionName "1.0.$buildNo"
     }
 
     compileOptions {
@@ -28,8 +30,8 @@ android {
         }
     }
 
-    // One fixed key for every build (the keystore is in this folder), so each new APK from GitHub
-    // installs over the old one instead of asking you to uninstall it and lose your progress.
+    // The real key is never in this repository, which anyone can read. GitHub hands it to the build
+    // from the repository secret RUNIC_SIGNING (see build-apk.yml). Without it, the release is left unsigned.
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
@@ -37,14 +39,27 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        if (System.getenv('RC_KEYSTORE')) {
+            release {
+                storeFile file(System.getenv('RC_KEYSTORE'))
+                storePassword System.getenv('RC_KEY_PASSWORD')
+                keyAlias 'runicchess'
+                keyPassword System.getenv('RC_KEY_PASSWORD')
+            }
+        }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
-            signingConfig signingConfigs.debug   // lets you install the release build directly; use your own key before publishing
+            minifyEnabled false      // the whole app is a few hundred kilobytes: nothing to gain
+            signingConfig signingConfigs.findByName('release')
         }
     }
+}
+
+// test builds keep the app's first name, so they update the old test app and stay apart from the real one
+androidComponents {
+    onVariants(selector().withBuildType('debug')) { it.applicationId.set('com.knightmare.chess') }
 }
 
 def syncShared = tasks.register('syncShared') {

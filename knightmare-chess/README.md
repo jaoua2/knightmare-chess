@@ -57,10 +57,12 @@ The app runs the same game server inside the phone, so it plays fully offline.
 
 1. Create a free account at https://github.com, then click **+ → New repository**. Name it `knightmare-chess`, choose **Private**, and click **Create repository**.
 2. On the new repository's page, click **uploading an existing file**. Open your unzipped `knightmare-chess` folder, select everything inside it (including the `.github` folder), drag it onto the page, and click **Commit changes**.
-3. Open the **Actions** tab. A run called *Build Android APK* starts by itself and takes about 5 to 10 minutes. When it shows a green tick, click it and download **knightmare-chess-apk** under *Artifacts*.
-4. Unzip that download to get `app-debug.apk`, and copy it to your phone.
+3. Open the **Actions** tab. A run called *Build Android APK* starts by itself and takes about 5 to 10 minutes. When it shows a green tick, click it and download **runic-chess-apk** under *Artifacts*.
+4. Unzip that download to get the `.apk`, and copy it to your phone.
 
 Every time you upload changed files, GitHub builds a fresh APK.
+
+**Release or test build?** With the signing key saved as the repository secret `RUNIC_SIGNING` (*Settings → Secrets and variables → Actions → New repository secret*), you get the real release, plus a `runic-chess-google-play` bundle for Google Play. Without it you get a test build, which installs as a separate app. Never put the key in the repository, and keep a copy somewhere safe: only an app signed with the same key can update one that is already installed.
 
 ### Or build it with Android Studio
 

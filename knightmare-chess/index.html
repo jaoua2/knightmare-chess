@@ -921,7 +921,7 @@ function parseBackupCode(t){const c=clean(t);if((c.length!==90&&c.length!==91&&c
 function restoreCode(t){const o=parseBackupCode(t)||parseProgressCode(t);if(!o)return false;const p=prog();
   for(const[id,st]of Object.entries(o.solved))p.solved[id]=Math.max(p.solved[id]||0,st);for(const s of Object.keys(o.boss))p.boss[s]=1;
   for(const[id,st]of Object.entries(o.practice||{}))p.practice[id]=Math.max(p.practice[id]||0,st);saveProg(p);
-  if(o.won){const k=kload();for(const[id,d]of Object.entries(o.won))if(KDIFF.indexOf(d)>KDIFF.indexOf(k.won[id]||''))k.won[id]=d;if(o.prologue)k.prologue=true;if(o.dk)k.dk=1;if(o.nmdk)k.nmdk=1;if(o.nm&&Object.keys(o.nm).length)k.nm=Object.assign(k.nm||{},o.nm);rebuildWon(k);k.mig1=1;ksave(k)}return true}
+  if(o.won){const k=kload();for(const[id,d]of Object.entries(o.won))if(KDIFF.indexOf(d)>KDIFF.indexOf(k.won[id]||''))k.won[id]=d;if(o.prologue)k.prologue=true;if(o.dk)k.dk=1;if(o.nmdk){if(!k.nmdk)k.skin=true;k.nmdk=1}if(o.nm&&Object.keys(o.nm).length)k.nm=Object.assign(k.nm||{},o.nm);rebuildWon(k);k.mig1=1;ksave(k)}return true}
 const backupPanel=()=>`<section class="panel codes"><h2 class="lh" style="font-size:20px">Back up your progress</h2>
   <p class="muted" style="margin:0">Your progress is saved on this device only, and uninstalling the app deletes it. This code holds your Rune Trials, practice stars and every Kingdom chapter you have won. Keep a copy somewhere safe, and paste it here on a new device or after reinstalling.</p>
   <div class="row"><input readonly data-bkcode aria-label="Your backup code" value="${backupCode()}"><button class="btn" type="button" data-bk="copy">Copy</button></div>
